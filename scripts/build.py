@@ -152,6 +152,19 @@ def shop_logo(sh, cls="shop-logo"):
     return f'<img class="{cls}" src="{esc(sh["logo"])}" alt="{esc(sh.get("name", ""))}" width="{w}" height="{h}" loading="lazy" decoding="async">'
 
 
+def shop_strip(live_shops):
+    """Keep every active shop in the HTML; enhance the mobile list with a compact preview."""
+    if not live_shops:
+        return ""
+    toggle = (f'<button class="shop-strip-toggle" type="button" aria-expanded="false" '
+              f'aria-controls="shop-strip-logos" hidden><span data-shop-toggle-label>Zobrazit všech {len(live_shops)} obchodů</span>'
+              '<span class="shop-strip-chevron" aria-hidden="true"></span></button>') if len(live_shops) > 6 else ""
+    return ('<section class="shop-strip" aria-labelledby="shop-strip-h"><h2 id="shop-strip-h">Srovnáváme ceny z obchodů</h2>'
+            '<ul class="shop-strip-logos" id="shop-strip-logos">'
+            + "".join(f'<li>{shop_logo(sh) or esc(sh["name"])}</li>' for sh in live_shops)
+            + f'</ul>{toggle}<a class="text-link" href="/obchody/">Jak obchody vybíráme</a></section>')
+
+
 def card(v, shops):
     best = next((o for o in v["offers"] if o["eligible"]), None)
     price = (f'<span class="price">od {czk(v["min_h"])}</span>' if best else '<span class="price muted">bez aktuální nabídky</span>')
@@ -538,9 +551,7 @@ def main():
                    f'{icon("arrow-right", "icon species-arrow")}</a></li>' for sp in species_live)
     n_shops = len({o["shop"] for v in variants for o in v["offers"] if o["eligible"]})
     live_shops = [shops[sid] for sid in shops if any(o["shop"] == sid and o["eligible"] for v in variants for o in v["offers"])]
-    logo_strip = ('<section class="shop-strip" aria-labelledby="shop-strip-h"><h2 id="shop-strip-h">Srovnáváme ceny z obchodů</h2><ul>'
-                  + "".join(f'<li>{shop_logo(sh) or esc(sh["name"])}</li>' for sh in live_shops)
-                  + '</ul><a class="text-link" href="/obchody/">Jak obchody vybíráme</a></section>') if live_shops else ""
+    logo_strip = shop_strip(live_shops)
 
     advice_cards = ''.join(
         f'<li><a class="advice-card advice-card-image" href="/poradna/{esc(item["slug"])}/">'

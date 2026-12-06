@@ -19,7 +19,8 @@ const catalogueMeta = JSON.parse(readFileSync("dist/data/meta.json", "utf8"));
 // Render the real header with every supported species, even when the normal
 // synthetic catalogue publishes only two. Intercept it locally, never add it to dist.
 const navigationFixturePath = "/__checks/header-navigation/";
-const assetVersion = readFileSync("dist/index.html", "utf8").match(/src="\/assets\/([0-9a-f]{12})\/app\.js"/)?.[1];
+const homepage = readFileSync("dist/index.html", "utf8");
+const assetVersion = homepage.match(/src="\/assets\/([0-9a-f]{12})\/app\.js"/)?.[1];
 if (!assetVersion) throw new Error("Built homepage has no versioned app module");
 const navigationFixture = execFileSync("python3", ["tests/test_header_navigation.py", "--fixture", assetVersion, catalogueMeta.built], { encoding: "utf8" });
 const prods = searchRows.slice(0, 3).map((row) => `/produkt/${row[0]}/`);
@@ -40,6 +41,23 @@ const mandatoryPages = [
 const widths = [360, 390, 820, 1366], problems = [], scenarios = [];
 const navigationWidths = [360, 390, 820, 900, 901, 1024, 1120, 1280, 1366, 1536];
 const navigationOnly = process.argv.includes("--navigation-only");
+// The synthetic catalogue has too few merchants to expose the mobile logo
+// layout. Render the production component with every enabled local shop, then
+// intercept this browser-only page without adding it to the published output.
+const shopStripFixturePath = "/__checks/shop-strip/";
+const shopStripWidths = [320, 360, 390, 640, 641, 1366];
+const shopStripData = navigationOnly ? null : JSON.parse(execFileSync("python3", ["-c", `
+import importlib.util, json
+spec = importlib.util.spec_from_file_location("zv_build", "scripts/build.py")
+build = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(build)
+shops = [shop for shop in json.loads(build.APP.joinpath("data/shops.json").read_text())["shops"] if shop.get("enabled")]
+print(json.dumps({"html": build.shop_strip(shops), "count": len(shops)}))
+`], { encoding: "utf8" }));
+const shopStripFixture = shopStripData && homepage.replace(/<section class="shop-strip"[\s\S]*?<\/section>/, () => shopStripData.html);
+if (shopStripData && (shopStripData.count <= 6 || shopStripFixture === homepage && !homepage.includes(shopStripData.html))) {
+  throw new Error("Full shop-strip fixture was not rendered");
+}
 const uniqueProblems = new Set();
 let cur = { w: 0, p: "" }, pages = navigationOnly ? [navigationFixturePath] : [...new Set(mandatoryPages)], browser;
 let purchaseJourneyProduct;
@@ -70,6 +88,10 @@ try {
       local = url.origin === base;
       if (local && url.pathname === navigationFixturePath && request.resourceType() === "document") {
         request.respond({ status: 200, contentType: "text/html; charset=utf-8", body: navigationFixture });
+        return;
+      }
+      if (local && url.pathname === shopStripFixturePath && shopStripFixture && request.resourceType() === "document") {
+        request.respond({ status: 200, contentType: "text/html; charset=utf-8", body: shopStripFixture });
         return;
       }
       if (local && url.pathname.startsWith("/data/") && url.pathname.endsWith(".json") &&
@@ -304,6 +326,82 @@ try {
       await page.click("#nav-help > summary");
       await atStep("no-script help links are visible", () => page.waitForSelector('#nav-help a[href="/pruvodce/"]', { visible: true }));
       await checkHeader();
+    } finally {
+      await page.setJavaScriptEnabled(true);
+    }
+  });
+
+  if (!navigationOnly) await scenario("compact mobile shop logos with all merchants available", async () => {
+    const state = () => page.$eval(".shop-strip", (strip) => {
+      const list = strip.querySelector(".shop-strip-logos"), button = strip.querySelector(".shop-strip-toggle");
+      const items = [...list.children].filter((item) => item.getClientRects().length);
+      const boxes = items.map((item) => item.getBoundingClientRect());
+      const bounds = strip.getBoundingClientRect();
+      return {
+        total: list.children.length, visible: items.length,
+        columns: new Set(boxes.map((box) => Math.round(box.left))).size,
+        rows: new Set(boxes.map((box) => Math.round(box.top))).size,
+        buttonVisible: !!button.getClientRects().length, buttonHeight: button.getBoundingClientRect().height,
+        expanded: button.getAttribute("aria-expanded"), controls: button.getAttribute("aria-controls") === list.id,
+        height: bounds.height,
+        overflow: bounds.left < -1 || bounds.right > document.documentElement.clientWidth + 1 ||
+          [strip, list, ...items].some((item) => item.scrollWidth > item.clientWidth + 1),
+      };
+    });
+    const capture = async (label) => {
+      const viewport = page.viewport();
+      if (label === "360_expanded") await page.setViewport({ ...viewport, height: 1200 });
+      await page.$eval(".shop-strip", (strip) => strip.scrollIntoView({ block: "center", behavior: "instant" }));
+      await page.waitForFunction(() => [...document.querySelectorAll(".shop-strip img")]
+        .filter((image) => image.getClientRects().length).every((image) => image.complete && image.naturalWidth > 0));
+      await page.evaluate(() => document.fonts.ready);
+      await (await page.$(".shop-strip")).screenshot({ path: `${outDir}/${label}_shop_logos.png` });
+      if (label === "360_expanded") await page.setViewport(viewport);
+    };
+    for (const width of shopStripWidths) {
+      cur.w = width;
+      await page.setViewport({ width, height: 900, isMobile: width <= 640, hasTouch: width <= 640 });
+      await visit(shopStripFixturePath);
+      const shown = await state();
+      check(shown.total === shopStripData.count, "Shop strip lost a configured merchant");
+      check(!shown.overflow, `${width}px shop strip overflows its container`);
+      if (width <= 640) {
+        check(shown.visible === 6 && shown.columns === 3 && shown.rows === 2, `${width}px preview must have six logos in two equal rows`);
+        check(shown.buttonVisible && shown.buttonHeight >= 44 && shown.controls && shown.expanded === "false", "Mobile expansion button is not accessible");
+        check(shown.height <= 320, `${width}px collapsed shop strip is unnecessarily tall`);
+      } else {
+        check(shown.visible === shopStripData.count && !shown.buttonVisible, `${width}px desktop must show every merchant without an extra button`);
+      }
+      if (width === 360) {
+        await capture("360_collapsed");
+        await page.focus(".shop-strip-toggle");
+        await page.keyboard.press("Enter");
+        const expanded = await state();
+        check(expanded.visible === shopStripData.count && expanded.expanded === "true" && !expanded.overflow, "Expanding with the keyboard did not reveal every logo");
+        await capture("360_expanded");
+        await page.keyboard.press("Space");
+        check((await state()).visible === 6, "Keyboard collapse did not restore the compact strip");
+        check(await page.$eval(".shop-strip-toggle", (button) => document.activeElement === button), "Collapsing lost keyboard focus");
+      }
+      if (width === 640) {
+        await clickVisible(".shop-strip-toggle");
+        check((await state()).visible === shopStripData.count, "Touch/click did not reveal all merchants at the mobile breakpoint");
+        await clickVisible(".shop-strip-toggle");
+        check((await state()).visible === 6, "Touch/click did not collapse the merchant list");
+        await page.setViewport({ width: 641, height: 900 });
+        await page.waitForFunction(() => document.querySelector(".shop-strip-toggle").hidden);
+        check((await state()).visible === shopStripData.count, "Resizing a collapsed mobile strip hid desktop merchants");
+      }
+      if (width === 1366) await capture("1366_all");
+    }
+    cur.w = 360;
+    await page.setViewport({ width: 360, height: 900, isMobile: true, hasTouch: true });
+    try {
+      await page.setJavaScriptEnabled(false);
+      await visit(shopStripFixturePath);
+      const fallback = await state();
+      check(fallback.visible === shopStripData.count && !fallback.buttonVisible && !fallback.overflow,
+        "Without JavaScript all merchants must remain visible with no unusable expansion button");
     } finally {
       await page.setJavaScriptEnabled(true);
     }
@@ -682,7 +780,8 @@ try {
   problem(`Browser gate failed: ${String(error.message || error).slice(0, 250)}`);
 } finally {
   if (browser) await browser.close();
-  writeFileSync(`${outDir}/report.json`, JSON.stringify({ pages: pages.length, widths: navigationOnly ? navigationWidths : widths, navigationWidths, scenarios, problems }, null, 1));
+  writeFileSync(`${outDir}/report.json`, JSON.stringify({ pages: pages.length, widths: navigationOnly ? navigationWidths : widths, navigationWidths,
+    ...(!navigationOnly ? { shopStripWidths, shopStripMerchants: shopStripData.count } : {}), scenarios, problems }, null, 1));
 }
 
 console.log(`checked ${pages.length} pages x ${(navigationOnly ? navigationWidths : widths).length} widths; scenarios: ${scenarios.length}; problems: ${problems.length}`);
