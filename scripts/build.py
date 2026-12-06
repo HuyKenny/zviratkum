@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 APP = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(APP / "scripts"))
 from zv import catalog as C, settings as S, taxonomy as T, units as U  # noqa: E402
-from zv import listings as L  # noqa: E402
+from zv import listings as L, feeds as FD, offers as OF  # noqa: E402
 from zv.html import Site, esc, czk, jsonld, icon, SITE, OPERATOR  # noqa: E402
 from zv.recommendations import comparable_products, small_food_packs  # noqa: E402
 from zv.editorial import build_editorial_pages, load_editorial  # noqa: E402
@@ -30,7 +30,7 @@ STATE = APP / "data/state"
 PRAGUE = ZoneInfo("Europe/Prague")
 MIN_LIST = 6                 # a listing page needs at least this many products, otherwise it is not published
 PER_PAGE = 48
-SHARDS = 16
+SHARDS = 64                  # client: static/assets/app.js shardOf (last SHA-1 byte & 63)
 SPECIES_SLUG = L.SPECIES_SLUG
 CAT_SLUG = {c: c for c in T.CATEGORY_LABEL}
 SP_DAT = L.SP_DAT
@@ -95,9 +95,11 @@ def approved_shops(shops, synthetic=False, env="local", now=None):
     if pid.get("ok") is not True or str(pid.get("id")) != S.EXPECTED_PID:
         raise SystemExit("CJ website identity is not verified: refusing to publish")
     advertisers = report.get("advertisers") or {}
+    # eHub shops: the campaign id was resolved from our eHub publisher account; every link is re-checked in C.build
     return {sid: shop for sid, shop in enabled.items()
-            if advertisers.get(str(shop["advertiser"]), {}).get("joined") is True
-            and advertisers.get(str(shop["advertiser"]), {}).get("active") is True}
+            if shop.get("network") == "ehub" and re.fullmatch(r"[0-9a-f]{8}", shop.get("a_bid") or "")
+            or advertisers.get(str(shop.get("advertiser")), {}).get("joined") is True
+            and advertisers.get(str(shop.get("advertiser")), {}).get("active") is True}
 
 
 def local_time(iso):
@@ -380,15 +382,21 @@ def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key, *,
         page_description = (description or f'{h1}: porovnejte ceny a nabídky českých obchodů.') + ("" if n == 1 else f" Strana {n}.")
         out.page(p, site.layout(p, page_title, page_description, body,
                                 crumbs=crumbs if n == 1 else crumbs + [(f"Strana {n}", p)], index=True, page_class="pg-list"), index=n == 1)
-    out.write(f'/data/l/{list_key}.json', json.dumps([client_row(v) for v in items], ensure_ascii=False, separators=(",", ":")))
+    out.write(f'/data/l/{list_key}.json', json.dumps([client_row(v, links=False, current_only=True) for v in items], ensure_ascii=False, separators=(",", ":")))
 
 
-def client_row(v):
-    """Slim public product record for the browser (list, compare, guide, filters). No raw feed fields."""
+def client_row(v, links=True, current_only=False, best_only=False):
+    """Slim public product record for the browser (list, compare, guide, filters). No raw feed fields.
+    links=False / current_only=True for listing filters: their cards link to the product page, so the shop links and the
+    stale offers would only make /data/l/*.json several MB larger."""
+    offers = [o for o in v["offers"] if o["eligible"] or not current_only]
+    if best_only:                      # offers are sorted: fresh, in stock, cheapest first
+        offers = offers[:1]
     return {"s": v["slug"], "t": v["title"], "b": v["brand"], "i": v["img"], "sp": v["species"], "c": v["category"], "ft": v["food_type"],
             "ls": v["life_stage"], "ds": v["dog_size"], "vd": v["vet_diet"], "z": v["size"], "ul": v["ulabel"], "m": v["min_h"], "u": v["u_min"], "gtin": v.get("gtin"),
             "n": len([o for o in v["offers"] if o["eligible"]]), "f": v["fresh"],
-            "o": [{"s": o["shop"], "p": o["p"], "a": o["av"], "g": o["go"], "e": o["eligible"], "st": o["stale"], "at": o["at"], "sh": o.get("ship")} for o in v["offers"]]}
+            "o": [{"s": o["shop"], "p": o["p"], "a": o["av"], **({"g": o["go"]} if links else {}), "e": o["eligible"], "st": o["stale"], "at": o["at"],
+                   **({"sh": o["ship"]} if o.get("ship") is not None else {})} for o in offers]}
 
 
 def shard_of(slug):
@@ -411,6 +419,11 @@ def main():
     limits, features = S.limits(), S.features()
     shops = approved_shops(S.all_shops(), synthetic=synthetic, env=env)
     raw = {sid: data for sid, data in load_raw(synthetic).items() if sid in shops}
+    for sid, data in raw.items():        # second line of defence: only OUR tracking links of THIS shop are published
+        shop = shops[sid]
+        ok = (lambda o: FD.ehub_click_ok(o.get("go") or "", shop)) if shop.get("network") == "ehub" else \
+             (lambda o: synthetic or OF.cj_click_ok(o.get("go") or "", S.EXPECTED_PID))
+        data["offers"] = [o for o in data.get("offers") or [] if ok(o)]
     if not raw:
         sys.exit("no offers in data/raw - nothing to build (the last deployed version stays live)")
     prev = {} if synthetic else load_state()
@@ -509,7 +522,7 @@ def main():
         if v.get("gtin"):
             eans.setdefault(v["gtin"], []).append(v["slug"])
     out.write("/data/ean.json", json.dumps(eans, ensure_ascii=False, separators=(",", ":")))
-    out.write("/data/guide.json", json.dumps([client_row(v) for v in variants if v["category"] in T.FOOD_CATS | {"stelivo"} and v["fresh"]],
+    out.write("/data/guide.json", json.dumps([client_row(v, current_only=True, best_only=True) for v in variants if v["category"] in T.FOOD_CATS | {"stelivo"} and v["fresh"]],
                                             ensure_ascii=False, separators=(",", ":")))
     pub_shops = {sid: {"name": s["name"], "domain": s["domain"], "shipping": s.get("shipping"),
                       **({"logo": s["logo"], "lw": s["lw"], "lh": s["lh"]} if s.get("logo") else {})} for sid, s in shops.items() if s.get("enabled")}
@@ -518,7 +531,7 @@ def main():
 
     # home
     multi = sorted([v for v in variants if len([o for o in v["offers"] if o["eligible"]]) > 1], key=lambda v: -len(v["offers"]))[:10]
-    species_icons = {"pes": "dog", "kocka": "cat", "hlodavci": "rabbit", "ptaci": "bird", "ryby": "fish", "teraristika": "reptile"}
+    species_icons = {"pes": "dog", "kocka": "cat", "hlodavci": "rabbit", "ptaci": "bird", "ryby": "fish", "teraristika": "reptile", "kone": "horse", "farma": "hen"}
     hubs = "".join(f'<li><a href="/{SPECIES_SLUG[sp]}/"><span class="species-symbol">{icon(species_icons[sp])}</span>'
                    f'<span class="species-name">{esc(T.SPECIES_LABEL[sp])}</span><span class="species-count">{len(lists[(sp, None)])} produktů</span>'
                    f'{icon("arrow-right", "icon species-arrow")}</a></li>' for sp in species_live)
@@ -550,7 +563,7 @@ def main():
         f'<div class="hero-label">{icon("heart")}<span>Malí i velcí.<strong>Všichni naši.</strong></span></div></div></section>'
         '<section id="druhy" class="home-section"><div class="section-heading"><div><p class="eyebrow">Každý parťák je jiný</p>'
         '<h2>Pro koho dnes vybíráte?</h2></div><span class="section-hint">Začněte svým zvířetem</span></div>'
-        f'<ul class="species-grid">{hubs}</ul></section>'
+        f'<ul class="species-grid" data-count="{len(species_live)}">{hubs}</ul></section>'
         '<section class="returning" data-returning hidden aria-label="Vaše uložené věci"></section>'
         '<ul class="benefits" aria-label="Proč vybírat u nás">'
         f'<li>{icon("bag")}<div><b>České obchody na jednom místě</b><span>Zapojené e-shopy: {n_shops}. Ceny s datem načtení.</span></div></li>'
@@ -581,7 +594,7 @@ def main():
         f'<a class="text-link" href="/jak-to-funguje/">Jak web funguje a z čeho žije {icon("arrow-right")}</a></div></section>')
     home_ld = jsonld({"@context": "https://schema.org", "@type": "WebSite", "name": "Zvířátkům", "url": SITE + "/",
                       "potentialAction": {"@type": "SearchAction", "target": SITE + "/hledat/?q={q}", "query-input": "required name=q"}})
-    out.page("/", site.layout("/", "Zvířátkům – srovnání cen krmiv a chovatelských potřeb", "Srovnání cen krmiv, steliv a potřeb pro psy a kočky z českých e‑shopů. Cena za kilogram, za den krmení a nákupní seznam pro opakovaný nákup.",
+    out.page("/", site.layout("/", "Zvířátkům – srovnání cen krmiv a chovatelských potřeb", f"Srovnání cen krmiv a chovatelských potřeb {L._shops_word(n_shops)}: psi, kočky, hlodavci, ptáci, akvaristika, teraristika i koně. Cena za kilogram a nákupní seznam.",
                               home, index=True, extra_head=home_ld, page_class="pg-home"), index=True)
 
     # tools (client-side; personal data never leaves the browser)
@@ -644,19 +657,19 @@ def main():
         f'<td>{"ověřeno" if s.get("shipping") else "neověřeno – zkontrolujte v obchodě"}</td><td>{local_time(raw[sid]["fetched_at"]) if sid in raw else "–"}</td></tr>'
         for sid, s in shops.items() if s.get("enabled"))
     out.page("/obchody/", text_page(site, "/obchody/", "Obchody, které srovnáváme", "Seznam e‑shopů s chovatelskými potřebami, jejichž ceny srovnáváme.",
-                                    f'<h1>Obchody, které srovnáváme</h1><p>Srovnáváme jen obchody, se kterými máme schválenou partnerskou spolupráci v síti CJ a které posílají ceny v korunách. '
+                                    f'<h1>Obchody, které srovnáváme</h1><p>Srovnáváme jen obchody, se kterými máme schválenou partnerskou spolupráci v sítích CJ nebo eHub a které posílají ceny v korunách. '
                                     f'Lékárny zařazujeme jen se sekcí krmiv a pamlsků, léky a přípravky ne.</p>'
                                     f'<div class="tbl-wrap" data-scroll><table class="spec"><thead><tr><th>Obchod</th><th>Web</th><th>Aktuální nabídky</th><th>Doprava</th><th>Poslední načtení</th></tr></thead><tbody>{shop_rows}</tbody></table></div>'
                                     f'<p class="muted small">Loga a názvy obchodů jsou ochranné známky jejich vlastníků. Používáme je jen k označení, ve kterém obchodě nabídka je.</p>',
                                     "Obchody"), index=True)
     out.page("/jak-to-funguje/", text_page(site, "/jak-to-funguje/", "Jak to funguje a z čeho žijeme", "Odkud bereme ceny, jak párujeme produkty, jak počítáme cenu za kilogram a den a jak web vydělává.", f'''
 <h1>Jak to funguje a z čeho žijeme</h1>
-<h2>Odkud jsou ceny</h2><p>Ceny, dostupnost, obrázky a popisy posílají obchody v produktových feedech přes partnerskou síť CJ. Načítáme je jednou denně. U každé nabídky vidíte, kdy jsme ji načetli. Nabídku starší než {limits["stale_after_hours"]} hodin označíme jako zastaralou a nepočítáme ji do nejnižší ceny. Platí vždy cena v obchodě.</p>
+<h2>Odkud jsou ceny</h2><p>Ceny, dostupnost, obrázky a popisy posílají obchody v produktových feedech, buď přes partnerskou síť CJ, nebo přímo z obchodu (partneři sítě eHub). Načítáme je jednou denně. U každé nabídky vidíte, kdy jsme ji načetli. Nabídku starší než {limits["stale_after_hours"]} hodin označíme jako zastaralou a nepočítáme ji do nejnižší ceny. Platí vždy cena v obchodě.</p>
 <h2>Jak poznáme stejný produkt</h2><p>Nabídky různých obchodů spojíme jen podle platného čárového kódu (EAN), nebo podle značky, kódu výrobce a stejné velikosti balení. Jinou příchuť, recepturu, gramáž nebo multipack nikdy nespojujeme jen kvůli podobnému názvu. Když si nejsme jistí, necháme produkty zvlášť.</p>
 <h2>Cena za kilogram a za den</h2><p>Velikost balení čteme z názvu produktu, případně z údajů obchodu. U multipacku počítáme počet kusů i obsah jednoho kusu. Litry steliva na kilogramy nepřevádíme. Cenu za den počítá kalkulačka z denní dávky, kterou zadáte vy; plemeno ani hmotnost za vás nehádáme. Stejný počet gramů dvou různých krmiv neznamená stejnou výživu.</p>
 <h2>Krmiva a zdraví</h2><p>Neposuzujeme, které krmivo je zdravější, a nedáváme žádné skóre podle procenta masa ani bez obilovin. Filtr podle složení nezaručuje bezpečnost při alergii. U veterinárních diet se řiďte veterinářem.</p>
 <h2>Doprava</h2><p>Podmínky dopravy, hlavně limity pro dopravu zdarma, zatím ověřené nemáme. Proto u nákupního seznamu ukazujeme cenu zboží a dopravu necháváme na ověření v obchodě.</p>
-<h2>Jak web vydělává</h2><p>Odkazy do obchodů jsou partnerské (síť CJ). Když přes ně nakoupíte, obchod nám může zaplatit provizi. Cenu pro vás to nemění. Pořadí nabídek provize neovlivňuje: řadíme podle ceny a počtu obchodů s aktuální nabídkou. Placené pozice nemáme; kdyby vznikly, budou zřetelně označené.</p>
+<h2>Jak web vydělává</h2><p>Odkazy do obchodů jsou partnerské (sítě CJ a eHub). Když přes ně nakoupíte, obchod nám může zaplatit provizi. Cenu pro vás to nemění. Pořadí nabídek provize neovlivňuje: řadíme podle ceny a počtu obchodů s aktuální nabídkou. Placené pozice nemáme; kdyby vznikly, budou zřetelně označené.</p>
 <h2>Vaše data</h2><p>Nákupní seznam, porovnání a profily mazlíčků se ukládají jen ve vašem prohlížeči. Nemáme registraci ani účty. Více v <a href="/ochrana-osobnich-udaju/">ochraně osobních údajů</a>.</p>''', "Jak to funguje"), index=True)
     o = OPERATOR
     out.page("/kontakt/", text_page(site, "/kontakt/", "Kontakt a provozovatel", "Kontakt na provozovatele srovnávače Zvířátkům.", f'''
@@ -672,7 +685,7 @@ def main():
 <h2>Vaše osobní nástroje</h2><p>Seznam, porovnání, mazlíčky, výdaje, deník, hlídané ceny, vlastní zkušenosti a uložené checklisty drží jen váš prohlížeč (localStorage) na tomto zařízení. Na náš server se jejich obsah neposílá, není v odkazech do obchodů ani v měření. Smažete jej tlačítkem „Smazat všechna lokální data“ na stránkách <a href="/seznam/">Seznam</a> a <a href="/moji-mazlicci/">Moji mazlíčci</a>, nebo vymazáním dat webu v prohlížeči. Export uloží kopii do souboru na vašem zařízení. Import soubor zpracuje pouze v prohlížeči. Bez vlastní zálohy nelze smazaná data obnovit.</p>
 <h2>Čárové kódy a kamera</h2><p>Kameru spouštíte sami tlačítkem a povolením v prohlížeči. Čárové kódy se rozpoznávají přímo na zařízení. Obraz neukládáme ani neodesíláme. Pokud prohlížeč rozpoznávání nepodporuje nebo kameru nepovolíte, zadejte kód ručně.</p>
 {ga_txt}
-<h2>Odkazy do obchodů</h2><p>Odkazy vedou přes partnerskou síť CJ, která si může uložit cookie, aby obchod poznal, že jste přišli od nás. Do odkazu nevkládáme žádné údaje o vás ani o vašem zvířeti.</p>''', "Ochrana osobních údajů"))
+<h2>Odkazy do obchodů</h2><p>Odkazy vedou přes partnerské sítě CJ a eHub, které si mohou uložit cookie, aby obchod poznal, že jste přišli od nás. Do odkazu nevkládáme žádné údaje o vás ani o vašem zvířeti.</p>''', "Ochrana osobních údajů"))
 
     nf = site.layout("/404.html", "Stránka nenalezena", "Tuto stránku jsme nenašli.", '<h1>Tuto stránku jsme nenašli</h1><p>Produkt mohl z nabídky zmizet. Zkuste hledání nahoře, nebo začněte na <a href="/">úvodní stránce</a>.</p>', index=False)
     out.write("/404.html", nf)

@@ -80,6 +80,41 @@ def variant_key(o, size):
     return f"t:{o['shop']}:{norm_words(clean_title(o['t']))}:{size_tag(size)}"
 
 
+def _rank(v):
+    return (-len([o for o in v["offers"] if o["eligible"]]), v["size"] is None, not v["fresh"], not v["img"], v["title"])
+
+
+def select(variants, cap, reserve=0.15):
+    """Which products get a page when there are more than the file budget allows (never by commission - we do not
+    know it). First everything that can be compared (2+ shops with a current offer), most shops first. The remaining
+    places (at least `reserve` of the cap) go round-robin over (species, category) buckets, and inside a bucket round-robin over shops, so one big
+    single-shop catalogue cannot crowd out whole categories or the other shops."""
+    multi = sorted((v for v in variants if len([o for o in v["offers"] if o["eligible"]]) > 1), key=_rank)
+    multi = multi[: cap - int(cap * reserve)]       # keep room for categories that only one shop sells (horses, aquaria)
+    rest = [v for v in variants if len([o for o in v["offers"] if o["eligible"]]) <= 1 and v["fresh"]]
+    buckets = {}
+    for v in sorted(rest, key=_rank):
+        b = buckets.setdefault((v["species"] or "", v["category"] or ""), {})
+        b.setdefault(v["offers"][0]["shop"], []).append(v)
+    queues = []
+    for key in sorted(buckets, key=lambda k: (k[0] == "" or k[1] == "", k)):        # classified products first
+        by_shop = [list(reversed(x)) for _, x in sorted(buckets[key].items())]
+        order = []
+        while by_shop:
+            for q in by_shop:
+                order.append(q.pop())
+            by_shop = [q for q in by_shop if q]
+        queues.append(list(reversed(order)))
+    picked = list(multi)
+    while queues and len(picked) < cap:
+        for q in queues:
+            if len(picked) >= cap:
+                break
+            picked.append(q.pop())
+        queues = [q for q in queues if q]
+    return picked
+
+
 def build(raw_by_shop, prev_state, limits, shops, now=None):
     """raw_by_shop: {shop_id: {"fetched_at": iso, "offers": [...]}}; prev_state: dict from the last run (or {}).
     Returns (variants, state, report)."""
@@ -177,10 +212,11 @@ def build(raw_by_shop, prev_state, limits, shops, now=None):
             "history": h, "first_seen": first_seen[key], "line": line_key(brand, title),
         })
     # cap: products with more shops, a known size and fresh offers first (never by commission - we do not know it)
-    variants.sort(key=lambda v: (-len([o for o in v["offers"] if o["eligible"]]), v["size"] is None, not v["fresh"], v["title"]))
     if len(variants) > limits["max_products"]:
         report["variants_capped"] = len(variants) - limits["max_products"]
-        variants = variants[: limits["max_products"]]
+        variants = select(variants, limits["max_products"])
+    else:
+        variants.sort(key=_rank)
     keep = {v["key"] for v in variants}
     # other sizes of the same line (only variants that are on the site)
     by_line = {}

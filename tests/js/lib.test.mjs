@@ -340,3 +340,19 @@ test("calculator selection clears previous values for expired, unavailable or mi
   assert.deepEqual(L.calculatorProductValues(null, NOW, 72), { price: "", pack: "" });
   assert.deepEqual(L.calculatorProductValues({ m: 50000, n: 1, f: true }, NOW, 72), { price: "", pack: "" });
 });
+
+test("eHub partner links: only our publisher id, a campaign id and an https destination", () => {
+  const ok = "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=b9123dcf&desturl=" + encodeURIComponent("https://www.zvireci-potreby.cz/x/");
+  assert.equal(L.partnerUrl(ok), ok);
+  assert.equal(L.ehubUrl(ok), ok);
+  for (const bad of [
+    "https://ehub.cz/system/scripts/click.php?a_aid=deadbeef&a_bid=b9123dcf&desturl=https%3A%2F%2Fa.cz%2F",
+    "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=xyz&desturl=https%3A%2F%2Fa.cz%2F",
+    "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=b9123dcf&desturl=javascript%3Aalert(1)",
+    "https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=b9123dcf&desturl=http%3A%2F%2Fa.cz%2F",
+    "http://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=b9123dcf&desturl=https%3A%2F%2Fa.cz%2F",
+    "https://ehub.cz.evil.example/system/scripts/click.php?a_aid=052443b7&a_bid=b9123dcf&desturl=https%3A%2F%2Fa.cz%2F",
+  ]) assert.equal(L.partnerUrl(bad), null);
+  const product = { o: [{ s: "zvireci-potreby", p: 10000, a: "in_stock", e: true, at: new Date().toISOString(), g: ok }] };
+  assert.equal(L.partnerOffer(product)?.g, ok);
+});

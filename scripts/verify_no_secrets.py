@@ -37,6 +37,13 @@ def secret_values():
         v = os.environ.get(n, "")
         if len(v) >= 10:
             vals[n] = v
+    try:                                   # shop feed URLs carry tokens: neither a whole URL nor its token may leak
+        for k, u in json.loads(os.environ.get("FEEDS_JSON") or "{}").items():
+            vals[f"FEEDS_JSON:{k}"] = u
+            for i, tok in enumerate(re.findall(r"[A-Za-z0-9_\-]{20,}", u)):
+                vals[f"FEEDS_JSON:{k}:token{i}"] = tok
+    except ValueError:
+        sys.exit("FEEDS_JSON is not valid JSON")
     cred = Path(os.environ.get("ZV_CRED_DIR", "/home/kenny/ai/credentials"))
     if not os.environ.get("GITHUB_ACTIONS") and cred.exists():
         for f in cred.glob(".*"):

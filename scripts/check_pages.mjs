@@ -367,8 +367,11 @@ try {
       const url = new URL(offer.href), ageHours = (Date.now() - Date.parse(offer.at)) / 3600000;
       const cjHosts = new Set(["anrdoezrs.net", "jdoqocy.com", "tkqlhce.com", "dpbolvw.net", "kqzyfj.com"]
         .flatMap((host) => [host, `www.${host}`]));
-      check(url.protocol === "https:" && cjHosts.has(url.hostname) && !url.username && !url.password && !url.port &&
-        /^\/click-101951839-\d+(?:\/|$)/.test(url.pathname), "Primary action is not an HTTPS CJ link for PID 101951839");
+      const cjOk = cjHosts.has(url.hostname) && /^\/click-101951839-\d+(?:\/|$)/.test(url.pathname);
+      const ehubOk = url.hostname === "ehub.cz" && url.pathname === "/system/scripts/click.php" && url.searchParams.get("a_aid") === "052443b7" &&
+        /^[0-9a-f]{8}$/.test(url.searchParams.get("a_bid") || "") && /^https:\/\//.test(url.searchParams.get("desturl") || "");
+      check(url.protocol === "https:" && (cjOk || ehubOk) && !url.username && !url.password && !url.port,
+        "Primary action is not our HTTPS partner link (CJ PID 101951839 or eHub publisher 052443b7)");
       check(["sponsored", "nofollow", "noopener"].every((rel) => offer.rel.includes(rel)) && offer.target === "_blank",
         "Partner action lost its sponsored relationship or safe new-window attributes");
       check(Number.isFinite(ageHours) && ageHours >= 0 && ageHours <= catalogueMeta.stale_after_hours,

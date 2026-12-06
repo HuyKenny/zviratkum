@@ -12,12 +12,13 @@ stored in GitHub or Cloudflare. Export/import is manual and local. No login, ema
 
 ## Capacity
 
-The build is capped at 12,000 files / 400 MB and the importer at 3,000 variants, 3,000 offers, 6 partners, 400 API calls and
-20 minutes. Every limit in `config/limits.json` is mandatory. Individual upload files are checked against the static-asset limit.
-The design uses static assets and standard public GitHub runners; do not enable paid features to fix a capacity error.
-The variant cap matches the existing offer cap so new equipment does not displace existing products merely because it has
-no package weight. API, offer, file, byte and execution-time budgets remain enforced. The 28 discovery queries are sampled
-fairly per shop; they are still a bounded catalogue sample, not the complete inventory of every merchant.
+The build is capped at 19,500 files (Workers static assets Free: 20,000 per version) and 700 MB (our own cap; Cloudflare limits
+the file count and 25 MiB per file). One product = one page, so `max_products` (17,000) is the real lever. Products that can be
+compared (2+ shops with a current offer) go first, most shops first; at least 15 % of the places are filled round-robin over
+(species, category) and, inside each, over shops, so categories that only one shop sells (horses, aquaria) still appear
+(`catalog.select`). The CJ importer stays at 6 partners and 400 API calls; feed shops have their own caps (30 shops,
+30,000 offers per shop, 1.5 GB per feed, 15 minutes). Every limit in `config/limits.json` is mandatory. The design uses static
+assets and standard public GitHub runners; do not enable paid features to fix a capacity error.
 
 Official references, reviewed 6 December 2026:
 
@@ -98,3 +99,22 @@ Fallback does not rewrite the report or renew `checked`. The current enabled-sho
 advertisers explicitly marked `joined: true` and `active: true` can be published. A newly added shop absent from the
 cached report remains unverified. If the report expires during later gates, the production build still refuses to publish.
 The encrypted restore/save path, offer freshness limits and all build budgets are unchanged.
+
+## eHub shop feeds
+
+19 shops come from their own XML feeds (Heureka SHOPITEM or Google Merchant), listed in `data/shops.json` with
+`network: "ehub"`. `scripts/fetch_feeds.py` downloads them in the nightly build (after the CJ import), keeps only offers whose
+product URL is https on the shop's own domain and builds the buy link as our eHub click link
+(`https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=<campaign>&desturl=<product URL>`). `build.py` re-checks every
+link (`feeds.ehub_click_ok`) and the browser accepts only CJ links with our PID or eHub links with our publisher id
+(`lib.js partnerUrl`).
+
+- Feed URLs carry tokens: they live only in the `FEEDS_JSON` secret of the `production` environment (locally
+  `~/ai/credentials/.zviratkum-feeds.json`), are masked in the log and checked by `verify_no_secrets.py`.
+- `a_bid` comes from our eHub publisher account (campaign list, `defaultLink`), never guessed. A new shop: get its campaign
+  id from eHub, add the feed URL to the credentials file and to `FEEDS_JSON` (`gh secret set FEEDS_JSON --env production`),
+  add the shop to `data/shops.json`, then `python3 ~/ai/scripts/portfolio/shop-logos.py zviratkum --apply` for its logo.
+- Only offers in stock count (`eligible`); Heureka `DELIVERY_DATE` over 3 days and Google `preorder`/`backorder` do not.
+- A failed or shrunken feed keeps the shop's previous file; its offers become stale after 72 hours and are dropped after 14 days.
+- Medicines, antiparasitics, veterinary pharmacy, goods for people, subscriptions and merchandise are excluded per shop
+  (`exclude`), and from Fionshop (a general vidaXL reseller) only pet categories are imported (`include`).
