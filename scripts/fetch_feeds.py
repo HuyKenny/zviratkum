@@ -13,8 +13,10 @@ shrink_guard - otherwise the previous file stays and its offers age into "stale"
 """
 import argparse
 import concurrent.futures as cf
+import csv
 import fcntl
 import gzip
+import io
 import json
 import os
 import re
@@ -23,11 +25,12 @@ import tempfile
 import time
 import urllib.request
 from datetime import datetime, timezone
+from urllib.parse import unquote
 from pathlib import Path
 
 APP = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(APP / "scripts"))
-from zv import feeds as F, settings  # noqa: E402
+from zv import feeds as F, settings, units  # noqa: E402
 
 RAW = APP / "data/raw"
 STATE = APP / "data/state"
@@ -73,6 +76,39 @@ def download(url, max_bytes, timeout):
             f.write(chunk)
     f.seek(0)
     return f
+
+
+_AW_ID = re.compile(r"pclick\.php\?p=(\d+)")
+_BUNDLE = re.compile(r"(?i)výhodn\w* balení|zdarma|\+|\bsad[ay]\b|\bmix\b|\bset\b|zkušební|dárk|kombi|balíček")
+
+
+def awin_eans(fileobj):
+    """Awin product feed (gzip CSV with aw_product_id + ean) -> {aw_product_id: GTIN}. Only used to add EANs to a shop
+    whose own feed lacks them; prices and links never come from here."""
+    out = {}
+    with gzip.open(fileobj) as gz:
+        for row in csv.DictReader(io.TextIOWrapper(gz, encoding="utf-8", newline="")):
+            g = units.valid_gtin(row.get("ean") or row.get("product_GTIN"))
+            if g and (row.get("aw_product_id") or "").isdigit():
+                out.setdefault(row["aw_product_id"], g)
+    return out
+
+
+def add_eans(offers, eans):
+    """Zoohit: its AffiliatePort feed links are Awin clicks (pclick.php?p=<aw_product_id>), the Awin feed has the EAN."""
+    added = 0
+    for o in offers:
+        # The Awin EAN is often the single unit's: a bundle or a pack without a stated size would be merged with the
+        # single item and compared at a wrong price. Only an explicit size lets the catalogue split packs safely.
+        if o["gtin"] or _BUNDLE.search(o["t"]) or not units.parse_size(o["t"]):
+            continue
+        m = _AW_ID.search(unquote(unquote(o["go"])))
+        g = eans.get(m.group(1)) if m else None
+        if g:
+            o["gtin"] = g
+            o["h"] = F.offer_hash(o)
+            added += 1
+    return added
 
 
 def parse_shop(shop, fileobj, cap, now_iso):
@@ -155,6 +191,17 @@ def run(shops, feeds, limits):
             return shop, None, None, type(e).__name__ + (f" {e.code}" if hasattr(e, "code") else ""), time.time() - t0
         try:
             got, rejected = parse_shop(shop, f, limits["max_offers_per_feed_shop"], now_iso)
+            eans = {}
+            for k in shop.get("ean_feed_keys") or []:      # optional; a failed EAN feed only means fewer matches
+                if feeds.get(k):
+                    try:
+                        with download(feeds[k], limits["max_feed_bytes"], limits["max_feed_seconds"]) as ef:
+                            for aw_id, g in awin_eans(ef).items():
+                                eans.setdefault(aw_id, g)
+                    except Exception as e:
+                        rejected["ean_feed_failed"] = type(e).__name__
+            if eans:
+                rejected["ean_added"] = add_eans(got, eans)
             return shop, got, rejected, None, time.time() - t0
         except Exception as e:
             return shop, None, None, "parse:" + type(e).__name__, time.time() - t0

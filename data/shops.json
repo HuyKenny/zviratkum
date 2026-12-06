@@ -471,13 +471,17 @@
    "dest_hosts": [
     "awin1.com"
    ],
-   "_note": "AffiliatePort offer 869 (approved, deep linking on). Its feed links are Awin clicks of AffiliatePort's own account; conversions are recorded by that third party. No EAN in the feed.",
+   "_note": "AffiliatePort offer 869 (approved, deep linking on). Its feed links are Awin clicks of AffiliatePort's own account; conversions are recorded by that third party. No EAN in the feed. EANs come from the zooplus CZ Awin product feeds (ean_feed_keys), matched by aw_product_id; prices and links stay from the AffiliatePort feed.",
    "shipping": null,
    "color": "#f28c00",
    "logo": "/img/shops/zoohit.webp",
    "lw": 360,
    "lh": 113,
-   "logo_src": 23191
+   "logo_src": 23191,
+   "ean_feed_keys": [
+    "aw_22201",
+    "aw_58275"
+   ]
   },
   {
    "id": "benu",

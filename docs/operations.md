@@ -128,7 +128,11 @@ Zoohit.cz (offer 869) and BENU.cz (offer 799) come through AffiliatePort (`netwo
 only with our partner id and this offer (`feeds.ap_link`), the destination must be the shop domain or a listed `dest_hosts`.
 
 - Zoohit's feed links are Awin clicks of AffiliatePort's own account (`dest_hosts: awin1.com`); the offer says conversions
-  are recorded by that third party. The feed has no EAN, so its products are not matched with other shops.
+  are recorded by that third party. The feed has no EAN: `ean_feed_keys` adds them from the zooplus CZ Awin product feeds
+  (`aw_*` in `FEEDS_JSON`), matched by Awin product id (`pclick.php?p=`). Prices and links stay from AffiliatePort. The Awin
+  EAN is often the single unit's, so bundles, "výhodné balení" and titles without a size get no EAN (`fetch_feeds.add_eans`);
+  packs with a stated size are split from the single item by `catalog.build`. The Awin feeds belong to publisher 496083, not
+  to the account in `.awin-credentials.env`; their links are not used.
 - BENU is a pharmacy: only its `Veterinární potřeby | Potřeby pro …` branch, without medicines, supplements, vet
   preparations or drops (`include`, `exclude`, `title_exclude`).
 - Check an offer's status before adding it: `GET /api/v2/affiliate/offers/<id>?api-key=…` must return `status: 1`.

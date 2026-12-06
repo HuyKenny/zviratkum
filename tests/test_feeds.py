@@ -214,5 +214,20 @@ class AffiliatePort(unittest.TestCase):
         self.assertEqual({s["id"] for s in S.shops(network="affiliateport")}, {"zoohit", "benu"})
 
 
+class AwinEans(unittest.TestCase):
+    def test_eans_from_the_awin_feed_are_matched_by_awin_product_id(self):
+        csv_gz = gzip.compress("aw_product_id,ean,search_price\n24430261247,5060481893138,59\n999,bad,1\n".encode())
+        eans = fetch_feeds.awin_eans(io.BytesIO(csv_gz))
+        self.assertEqual(eans, {"24430261247": "05060481893138"})
+        (o,), _ = AffiliatePort.item(self, "https%3A%2F%2Fwww.awin1.com%2Fpclick.php%3Fp%3D24430261247%26a%3D2%26m%3D3")
+        self.assertIsNone(o["gtin"])
+        self.assertEqual(fetch_feeds.add_eans([o], eans), 1)
+        self.assertEqual(o["gtin"], "05060481893138")
+        self.assertEqual(o["p"], 21900)                        # price and link stay from the shop feed
+        bundle = dict(o, gtin=None, t="Josera mini granule + silikonová miska zdarma")
+        nosize = dict(o, gtin=None, t="Dokas žvýkací rolka - výhodné balení")
+        self.assertEqual(fetch_feeds.add_eans([bundle, nosize], eans), 0)
+
+
 if __name__ == "__main__":
     unittest.main()
