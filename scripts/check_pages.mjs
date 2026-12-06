@@ -41,6 +41,7 @@ const mandatoryPages = [
 const widths = [360, 390, 820, 1366], problems = [], scenarios = [];
 const navigationWidths = [360, 390, 820, 900, 901, 1024, 1120, 1280, 1366, 1536];
 const navigationOnly = process.argv.includes("--navigation-only");
+const shippingShops = navigationOnly ? {} : JSON.parse(readFileSync("dist/data/shops.json", "utf8"));
 // The synthetic catalogue has too few merchants to expose the mobile logo
 // layout. Render the production component with every enabled local shop, then
 // intercept this browser-only page without adding it to the published output.
@@ -532,11 +533,12 @@ try {
           .filter((href) => /^\/produkt\/[a-z0-9-]+\/$/.test(href)));
         productPath = linked.find((path) => {
           const html = readFileSync(`dist${path}index.html`, "utf8");
-          return html.includes("data-calc") && html.includes('data-placement="product_primary"') && html.includes("Při načtení skladem");
+          return html.includes("data-calc") && html.includes('data-placement="product_primary"') && html.includes("Při načtení skladem")
+            && html.includes('<section class="prose"><h2>') && /class="shipping-price">od\s+\d/.test(html);
         });
         if (productPath) break;
       }
-      check(productPath, "Published categories have no linked food product with a current partner offer and calculator");
+      check(productPath, "Published categories have no linked food product with a current partner offer, calculator, description and shipping estimate");
       await Promise.all([
         page.waitForNavigation({ waitUntil: "networkidle0" }),
         clickVisible(`#grid .card-a[href="${productPath}"]`),
@@ -575,7 +577,42 @@ try {
       check(offer.shopName && offer.text.includes(offer.shopName) && offer.shopName === offer.rowShop &&
         offer.price === offer.rowPrice && offer.at === offer.rowAt && !offer.rowStale,
         "Primary action's shop, price or timestamp disagrees with its actual offer row");
-      purchaseJourneyProduct = { ...offer, path: productPath, slug: productPath.split("/")[2] };
+      check(await page.$$eval(".product .prose h2", (headings) =>
+        headings.length === 1 && headings[0].textContent.trim() === "Popis"),
+        "Product description heading must be exactly Popis, without a merchant name");
+      const productSlug = productPath.split("/")[2];
+      const shard = (createHash("sha1").update(productSlug).digest().at(-1) & 63).toString(16).padStart(2, "0");
+      const clientProduct = JSON.parse(readFileSync(`dist/data/p/${shard}.json`, "utf8"))[productSlug];
+      const shippingOffers = clientProduct.o.filter((item) => {
+        const age = (Date.now() - Date.parse(item.at)) / 3600000;
+        return item.e === true && item.a === "in_stock" && !item.st && Number.isSafeInteger(item.p) && item.p > 0 &&
+          Number.isFinite(age) && age >= 0 && age <= catalogueMeta.stale_after_hours;
+      });
+      const shipping = await page.$$eval(".offers tbody tr", (rows, eligible) => {
+        const row = rows.find((element) => !element.classList.contains("stale") &&
+          element.querySelector('[data-l="Dostupnost"]')?.textContent.trim() === "Při načtení skladem" &&
+          /^od\s+\d/.test(element.querySelector(".shipping-price")?.textContent.trim() || "") &&
+          eligible.some((item) => item.s === element.querySelector("a.go")?.dataset.shop && item.g === element.querySelector("a.go")?.href &&
+            item.at === element.dataset.offerAt));
+        if (!row) return null;
+        row.setAttribute("data-ci-shipping-row", "");
+        const details = row.querySelector("details.shipping-details"), source = details?.querySelector("a[href]");
+        return { shop: row.querySelector("a.go").dataset.shop, href: row.querySelector("a.go").href, at: row.dataset.offerAt,
+          price: row.querySelector(".shipping-price").textContent.trim(),
+          goodsPrice: row.querySelector('[data-l="Cena"] b')?.textContent.trim(),
+          summary: details?.querySelector("summary")?.textContent.trim(), text: details?.textContent,
+          sourceUrl: source?.href, target: source?.target, rel: source?.rel.split(/\s+/) || [] };
+      }, shippingOffers);
+      check(shipping && shipping.summary === "Podmínky" && /kontrola\s+\d{1,2}\.\s*\d{1,2}\.\s*\d{4}/.test(shipping.text),
+        "Product shipping estimate has no expandable conditions and verification date");
+      const source = new URL(shipping.sourceUrl);
+      check(source.protocol === "https:" && !source.username && !source.password &&
+        source.href === new URL(shippingShops[shipping.shop]?.shipping?.sourceUrl).href &&
+        shipping.target === "_blank" && shipping.rel.includes("noopener"),
+        "Product shipping source does not match the shop's safe official tariff URL");
+      await clickVisible("[data-ci-shipping-row] .shipping-details summary");
+      await page.waitForSelector("[data-ci-shipping-row] details[open] a[href]", { visible: true });
+      purchaseJourneyProduct = { ...offer, path: productPath, slug: productPath.split("/")[2], shipping };
 
       // Cancel native navigation in capture phase, before a target=_blank popup
       // could be created. Both real pointer and keyboard activation are recorded
@@ -612,6 +649,29 @@ try {
       for (const width of [360, 1366]) {
         cur.w = width;
         await page.setViewport({ width, height: 900, isMobile: width < 800, hasTouch: width < 800 });
+        // Changing isMobile/hasTouch reloads the document in Puppeteer. Restore
+        // the same real offer and its expanded conditions after each viewport.
+        await page.waitForSelector(".offers tbody tr", { visible: true });
+        check(await page.$$eval(".offers tbody tr", (rows, expected) => {
+          const row = rows.find((element) => element.dataset.offerAt === expected.at &&
+            [...element.querySelectorAll("a.go[data-shop]")].some((link) => link.dataset.shop === expected.shop && link.href === expected.href));
+          if (!row || row.classList.contains("stale") ||
+              row.querySelector('[data-l="Dostupnost"]')?.textContent.trim() !== "Při načtení skladem" ||
+              row.querySelector(".shipping-price")?.textContent.trim() !== expected.price || !row.querySelector("details.shipping-details")) return false;
+          row.setAttribute("data-ci-shipping-row", "");
+          return true;
+        }, shipping), `The same eligible shipping offer was not restored at ${width}px`);
+        if (!await page.$eval("[data-ci-shipping-row] details.shipping-details", (details) => details.open)) {
+          await clickVisible("[data-ci-shipping-row] .shipping-details summary");
+        }
+        await page.waitForSelector("[data-ci-shipping-row] details[open] a[href]", { visible: true });
+        await page.$eval("[data-ci-shipping-row]", (row) => row.scrollIntoView({ block: "center", behavior: "instant" }));
+        check(await page.$eval("[data-ci-shipping-row] .shipping-quote", (quote) => {
+          const bounds = quote.getBoundingClientRect(), cell = quote.closest("td").getBoundingClientRect();
+          return bounds.left >= cell.left - 1 && bounds.right <= cell.right + 1 && quote.scrollWidth <= quote.clientWidth + 1;
+        }), `Expanded shipping conditions overflow their table cell at ${width}px`);
+        await inspectLayout();
+        await page.screenshot({ path: `${outDir}/shipping-${width}-product-offers.png` });
         await page.$eval("#calc-g", (input) => input.scrollIntoView({ block: "center", behavior: "instant" }));
         const gap = await page.evaluate(() => {
           const label = document.querySelector('.calc-field label[for="calc-g"]').getBoundingClientRect();
@@ -682,7 +742,8 @@ try {
 
   await scenario("product to comparison and shopping list", async () => {
     check(prods.length > 0, "Built catalogue has no product");
-    for (const path of prods.slice(0, 2)) {
+    const selectedProducts = [...new Set([purchaseJourneyProduct?.path, ...prods].filter(Boolean))].slice(0, 2);
+    for (const path of selectedProducts) {
       await visit(path);
       await clickVisible(".p-main [data-compare]");
       await page.waitForFunction(() => document.querySelector('.p-main [data-compare]')?.getAttribute('aria-pressed') === 'true');
@@ -691,7 +752,7 @@ try {
     }
     await visit("/porovnat/");
     await page.waitForSelector("table.cmp");
-    check((await page.$$("table.cmp [data-rm]")).length === Math.min(2, prods.length), "Comparison did not retain selected products");
+    check((await page.$$("table.cmp [data-rm]")).length === selectedProducts.length, "Comparison did not retain selected products");
     check(await page.$$eval("table.cmp .comparison-offer a.go", (links) => links.every((link) =>
       link.dataset.placement === "compare" && !!link.closest('[data-primary-offer][data-price-at]') &&
       ["sponsored", "nofollow", "noopener"].every((rel) => link.relList.contains(rel)))),
@@ -706,6 +767,37 @@ try {
     await page.reload({ waitUntil: "networkidle0" });
     await page.waitForFunction(() => document.querySelector("[data-qty]")?.value === "2");
     await inspectLayout();
+    // Keep one real product with a documented tariff. Unrelated products may
+    // legitimately have no common merchant, which cannot exercise a basket sum.
+    check(purchaseJourneyProduct?.shipping, "Purchase journey did not supply a product with a documented shipping estimate");
+    const shippingSlug = purchaseJourneyProduct.slug;
+    const remove = await page.$$eval("[data-del]", (buttons, keep) => buttons.map((button) => button.dataset.del).filter((slug) => slug !== keep), shippingSlug);
+    for (const slug of remove) {
+      await clickVisible(`[data-del="${slug}"]`);
+      await page.waitForFunction((removed) => !document.querySelector(`[data-del="${removed}"]`), {}, slug);
+    }
+    await fill(`[data-qty="${shippingSlug}"]`, "1");
+    await page.waitForFunction((expected) => {
+      const card = [...document.querySelectorAll(".merchant-list")].find((element) =>
+        [...element.querySelectorAll(".merchant-links a.go")].some((link) => link.dataset.shop === expected.shop));
+      return card?.querySelector(".merchant-totals dd")?.textContent.trim() === expected.goodsPrice &&
+        [...card.querySelectorAll(".merchant-totals dt")].some((dt) => dt.textContent === "Orientační součet");
+    }, {}, purchaseJourneyProduct.shipping);
+    check(await page.$$eval(".merchant-list", (cards, expected) => {
+      const card = cards.find((element) => [...element.querySelectorAll(".merchant-links a.go")].some((link) => link.dataset.shop === expected.shop));
+      if (!card) return false;
+      const values = Object.fromEntries([...card.querySelectorAll(".merchant-totals > div")]
+        .map((row) => [row.querySelector("dt")?.textContent.trim(), row.querySelector("dd")?.textContent.trim()]));
+      const source = card.querySelector(".shipping-details a[href]");
+      card.setAttribute("data-ci-list-shipping", "");
+      return values.Zboží === expected.goodsPrice && values.Doprava === expected.price && /^od\s+\d.*Kč$/.test(values["Orientační součet"] || "") &&
+        !values["Celkem včetně dopravy"] && !card.querySelector(".tool-badge") &&
+        source?.href === expected.sourceUrl && source.target === "_blank" && source.relList.contains("noopener") &&
+        /ověřeno\s+\d{1,2}\.\s*\d{1,2}\.\s*\d{4}/.test(card.querySelector(".shipping-details").textContent);
+    }, purchaseJourneyProduct.shipping), "Shopping list lost the indicative shipping price, sum, source or verification date");
+    await page.$eval("[data-ci-list-shipping]", (card) => card.scrollIntoView({ block: "center", behavior: "instant" }));
+    await inspectLayout();
+    await page.screenshot({ path: `${outDir}/shipping-360-shopping-list.png` });
   });
 
   await scenario("pet profile persists", async () => {

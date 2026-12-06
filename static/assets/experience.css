@@ -543,6 +543,18 @@ html.js .purchase-dock{display:none}
 .offer-shop{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 .shop-logo{display:inline-block;max-width:96px;height:auto;object-fit:contain;vertical-align:middle}
 .shop-logo.sm{max-width:76px;max-height:22px;width:auto;margin-left:2px}
+.shipping-quote{min-width:0}
+.shipping-price{font-weight:600}
+.shipping-note{display:block;font-size:.73rem;line-height:1.4;margin-top:3px;color:var(--muted)}
+.shipping-details{margin-top:5px;font-size:.74rem;line-height:1.45;max-width:34ch}
+.shipping-details summary{cursor:pointer;color:var(--pine);width:max-content;max-width:100%;padding:4px 0}
+.shipping-details p{margin:8px 0 0;overflow-wrap:anywhere;font-size:inherit}
+@media(max-width:900px){
+ .offers td[data-l="Doprava"]{align-items:flex-start}
+ .offers .shipping-quote{flex:1;max-width:70%}
+ .offers .shipping-details{margin-left:auto;text-align:left}
+ .offers .shipping-details summary{margin-left:auto}
+}
 .card .shops{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-height:24px}
 .shop-strip{margin:28px 0;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
 .shop-strip h2{font-size:1rem;margin:0}

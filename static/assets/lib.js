@@ -123,9 +123,72 @@ export function calculatorProductValues(product, now = Date.now(), hours = STALE
   return { price: p.m !== null ? (p.m / 100).toFixed(2) : "", pack: p.z?.unit === "g" && Number.isFinite(p.z.total) && p.z.total > 0 ? String(p.z.total) : "" };
 }
 
-// Shipping for one shop and a goods total. shipping = null (unknown) or a VERIFIED object
-// {priceH, freeFromH (null = no free shipping), maxWeightG (null = no known limit), verified: "YYYY-MM-DD"}.
-export function shippingFor(shipping, goodsH, weightG) {
+// Published shipping tariffs are indicative: packing, dimensions and the final
+// basket can change the charge. They must never become an exact comparison total.
+export function shippingSourceUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password && !url.port ? url.href : null;
+  } catch { return null; }
+}
+
+export function shippingFor(shipping, goodsH, weightG, title = "") {
+  if (shipping && typeof shipping === "object" && ("methods" in shipping || !Number.isFinite(shipping.priceH))) {
+    const amount = (value) => Number.isFinite(value) && value >= 0;
+    const goodsKnown = amount(goodsH), weightKnown = amount(weightG);
+    const pricingGoods = goodsKnown ? goodsH : amount(shipping.minOrderH) ? shipping.minOrderH : 0;
+    const sourceUrl = shippingSourceUrl(shipping.sourceUrl);
+    const verified = validDate(shipping.verified) ? shipping.verified : null;
+    const provenance = { ...(sourceUrl ? { sourceUrl } : {}), ...(verified ? { verified } : {}),
+      ...(amount(shipping.minOrderH) ? { minOrderH: shipping.minOrderH } : {}) };
+    const note = (...parts) => [...parts, shipping.note].filter((part) => typeof part === "string" && part.trim()).join("; ");
+    const unknown = (reason) => ({ known: false, h: null, fromH: null, note: note(reason), ...provenance });
+    if (!verified || !Array.isArray(shipping.methods)) return unknown("dopravu ověřte v obchodě");
+    if (goodsKnown && amount(shipping.minOrderH) && goodsH < shipping.minOrderH) {
+      return unknown("minimální objednávka je " + czk(shipping.minOrderH));
+    }
+    if (shipping.excludedTitlePattern) {
+      try {
+        if (new RegExp(shipping.excludedTitlePattern, "i").test(String(title))) {
+          return unknown(shipping.excludedNote || "speciální dopravu tohoto zboží ověřte v obchodě");
+        }
+      } catch { return unknown("podmínky dopravy ověřte v obchodě"); }
+    }
+    let best = null, freeOption = null;
+    for (const method of shipping.methods) {
+      if (!method || typeof method !== "object") continue;
+      if ((amount(method.minGoodsH) && pricingGoods < method.minGoodsH)
+        || (amount(method.maxGoodsH) && pricingGoods > method.maxGoodsH)) continue;
+      if (weightKnown && ((amount(method.minWeightG) && weightG < method.minWeightG)
+        || (amount(method.maxWeightG) && weightG >= method.maxWeightG))) continue;
+      if (amount(method.freeFromH) && (!freeOption || method.freeFromH < freeOption.freeFromH)) freeOption = method;
+      const free = goodsKnown && amount(method.freeFromH)
+        && (method.freeAbove ? goodsH > method.freeFromH : goodsH >= method.freeFromH);
+      // Some merchants publish only their free-shipping threshold, not a base rate.
+      if (!free && !amount(method.priceH)) continue;
+      let price = free ? 0 : method.priceH;
+      if (weightKnown && Array.isArray(method.surcharges)) {
+        price += method.surcharges.reduce((highest, surcharge) => surcharge
+          && amount(surcharge.aboveG) && weightG >= surcharge.aboveG && amount(surcharge.priceH)
+          ? Math.max(highest, surcharge.priceH) : highest, 0);
+      }
+      if (!best || price < best.price) best = { method, price };
+    }
+    if (!best) return { ...unknown("dopravu pro tento nákup ověřte v obchodě"),
+      ...(freeOption ? { freeFromH: freeOption.freeFromH, freeAbove: !!freeOption.freeAbove } : {}) };
+    const { method, price } = best;
+    const weightLimit = amount(method.maxWeightG)
+      ? "balík do " + (method.maxWeightG / 1000).toLocaleString("cs-CZ") + " kg včetně obalu" : "";
+    return {
+      known: false, h: null, fromH: price,
+      note: note(method.label, weightLimit, !weightKnown ? "hmotnost nákupu neznáme" : "", method.note),
+      ...(typeof method.label === "string" ? { label: method.label } : {}),
+      ...(amount(method.freeFromH) ? { freeFromH: method.freeFromH, freeAbove: !!method.freeAbove } : {}),
+      ...(amount(method.maxWeightG) ? { maxWeightG: method.maxWeightG } : {}),
+      ...provenance,
+    };
+  }
+  // Keep the legacy verified, exact-price shape working for existing consumers.
   if (!shipping || !shipping.verified || !Number.isFinite(shipping.priceH)) return { known: false, h: null, note: "dopravu ověřte v obchodě" };
   if (shipping.maxWeightG && weightG !== null && weightG > shipping.maxWeightG) return { known: false, h: null, note: "nad známý limit hmotnosti – ověřte v obchodě" };
   if (shipping.maxWeightG && weightG === null) return { known: false, h: null, note: "hmotnost nákupu neznáme – ověřte v obchodě" };
@@ -138,6 +201,7 @@ export function shippingFor(shipping, goodsH, weightG) {
 export function listTotals(items, products, shops, now = Date.now(), staleHours = STALE_HOURS_DEFAULT) {
   const res = [];
   const valid = items.filter((it) => it.qty > 0);
+  const titles = valid.map((it) => products[it.slug]?.t || "").join(" ");
   for (const [sid, shop] of Object.entries(shops)) {
     let goods = 0, missing = [], oldest = null, weight = 0, weightKnown = true;
     for (const it of valid) {
@@ -147,12 +211,13 @@ export function listTotals(items, products, shops, now = Date.now(), staleHours 
       goods += o.p * it.qty;
       const at = Date.parse(o.at);
       oldest = oldest === null ? at : Math.min(oldest, at);
-      if (p.z && p.z.unit === "g") weight += p.z.total * it.qty; else weightKnown = false;
+      if (p.z && p.z.unit === "g" && Number.isFinite(p.z.total)) weight += p.z.total * it.qty; else weightKnown = false;
     }
     const complete = valid.length > 0 && missing.length === 0;
-    const ship = complete ? shippingFor(shop.shipping, goods, weightKnown ? weight : null) : { known: false, h: null, note: "" };
+    const ship = complete ? shippingFor(shop.shipping, goods, weightKnown ? weight : null, titles) : { known: false, h: null, note: "" };
     res.push({ shop: sid, name: shop.name, complete, missing, goodsH: complete ? goods : null, shipping: ship,
-               totalH: complete && ship.known ? goods + ship.h : null, oldest });
+               totalH: complete && ship.known ? goods + ship.h : null,
+               totalFromH: complete && Number.isFinite(ship.fromH) ? goods + ship.fromH : null, oldest });
   }
   // complete first; among them by known total, then goods; never call an unknown-shipping total "the cheapest"
   res.sort((a, b) => (b.complete - a.complete) || ((a.totalH ?? Infinity) - (b.totalH ?? Infinity)) || ((a.goodsH ?? Infinity) - (b.goodsH ?? Infinity)));

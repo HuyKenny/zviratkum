@@ -5,7 +5,8 @@
 - **Product line** – brand + title without sizes. Used only to link "other pack sizes"; never to compare prices.
 - **Exact variant** (one page) – key: valid GTIN (check digit verified), else brand + MPN + pack size, else one shop's own item.
 - **Offer** – one shop's price for the variant: price (haléře), currency CZK, availability, CJ click link, shop, fetch time,
-  feed update time, stated shipping (feed value, unverified).
+  feed update time, stated shipping (raw feed value, unverified). Displayed indicative postage instead uses the separately
+  sourced shop tariff registry described below; a raw feed value is not a verified final shipping quote.
 
 Never merged: a GTIN group whose offers state different sizes (split by size), different flavour/recipe/size/multipack
 without GTIN, offers of different shops that only look alike.
@@ -45,10 +46,35 @@ structured data (`AggregateOffer`). Pages whose offers are all stale stay reacha
 | Similar products | on, only where category and attributes allow | same species/category; food also needs the same declared complete/complementary type, units, and known life stage/dog size. No nutritional equivalence claim |
 | Compatible accessories | off | needs exact model data from manufacturers |
 | Small packs | on, page appears only with real eligible offers | total pack weight at most 500 g, complete dog/cat food; ordinary paid packs, no claim of free samples or shipping included |
-| Split basket (2 shops) | off | needs verified shipping per shop |
+| Split basket (2 shops) | off | needs reliable whole-basket shipping, including packing, parcel count and surcharges; indicative shop tariffs are insufficient |
 
-Shipping per shop is `null` in `data/shops.json` until verified (`{"priceH", "freeFromH", "maxWeightG", "verified"}`);
-until then the list shows goods totals and "dopravu ověřte v obchodě" and never names a cheapest final purchase.
+## Shipping
+
+`data/shops.json` now stores separately sourced shipping conditions for all 26 shops, checked on `2026-12-06`.
+There are 22 shops with numeric public base prices, including Fionshop's explicit free delivery. Svět chovatelů has only
+a verified free-shipping threshold; its paid base price is `null`. ROSSMANN and Magnum have no verified retail tariff.
+Vaše-krmivo.cz is `conflicting`, with no automatic price because its official pages disagree. See the complete table,
+official sources and unresolved conditions in [shipping-sources.md](shipping-sources.md).
+
+A shipping record contains `verified`, `sourceUrl`, optional `sourceUrls`, a public explanation and a `methods` array.
+Each method can specify `priceH`, `freeFromH`, `freeAbove`, `minGoodsH`, `maxGoodsH`, `minWeightG`, `maxWeightG`,
+its label and conditions. Monetary values are integer haléře; weights are grams. Goods-value bands are inclusive.
+`freeAbove: true` means strictly above the threshold; otherwise the threshold includes equality. `minOrderH` represents
+a merchant's known minimum order, such as Zoohit's 299 Kč. Documented special-goods exclusions and weight surcharges
+must be considered before selecting a tariff. No unknown value is converted into zero.
+
+Product weight is net content, whereas published carrier limits cover the parcel and its packaging. The quote excludes
+a known lower weight band at its upper boundary and uses a documented larger-band alternative if available. A missing
+maximum is unknown, not unlimited. A 15 kg food bag therefore cannot automatically use a service capped at 15 kg.
+Unknown size, box availability, frozen or fragile goods, separate parcels and basket-specific conditions can invalidate
+the displayed lower bound. Free-shipping promotions, memberships, own-store collection and local-only delivery are not
+treated as generally available postage. Prices assume prepaid delivery and exclude cash-on-delivery fees.
+
+Python (`scripts/zv/shipping.py`) and browser (`static/assets/lib.js`) return an indicative `fromH`, never a guaranteed
+delivered total from these tariffs. Product and shop pages expose the source, review date and conditions. The shopping
+list shows goods totals separately from an indicative sum including postage (`totalFromH`). That estimate does not
+establish a cheapest final purchase or enable split-basket optimisation.
+When no applicable tariff is documented, the visitor is directed to verify the price with the merchant.
 
 Editorial guides, breed profiles and equipment checklists are now core content. The registry `data/editorial.json` records
 primary sources and review dates. Build-time linking includes only existing category URLs and actual matching products.
