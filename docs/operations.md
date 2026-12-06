@@ -77,3 +77,10 @@ never commit raw feeds, decrypted state, generated output or credentials.
 The existing Cloudflare custom domain and production GitHub environment are reused. Environment names are documented in
 `.env.example`. CJ token, publisher ID, website PID, scoped Cloudflare token/account ID and the state key belong in secrets.
 GA4 and IndexNow are optional. The project creates no new billable service and does not change repository protections.
+
+## CJ partner check when CJ does not answer
+
+`scripts/partners.py` has its own budget (about 110 s, 25 s per request, 2 retries). If CJ times out or keeps answering
+403, it reuses the last verified `data/state/partners.json` from the encrypted state, but only when it verified the same
+PID and is younger than 7 days; otherwise the step fails and nothing is deployed (build #6 on 6 December 2026 hung on
+this step for 5 minutes and blocked the deploy).

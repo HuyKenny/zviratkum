@@ -59,7 +59,7 @@ class Client:
             self._check_budget()
             self.calls += 1
             try:
-                status, body, hdrs = self.transport(url, data, headers, 120, self.limits["max_response_bytes"])
+                status, body, hdrs = self.transport(url, data, headers, self.limits.get("request_timeout", 120), self.limits["max_response_bytes"])
             except (TimeoutError, OSError) as e:
                 status, body, hdrs, err = 0, b"", {}, type(e).__name__
             else:
@@ -76,7 +76,10 @@ class Client:
             if status in (403, 429):           # CJ answers 403 for ~30 s after bursts; 429 = rate limited
                 ra = (hdrs or {}).get("Retry-After") or (hdrs or {}).get("retry-after")
                 wait = int(ra) if ra and str(ra).isdigit() else 30 * (attempt + 1)
-            self.sleep(min(wait, 180))
+            wait = min(wait, 180)
+            if self.clock() - self.started + wait > self.limits["max_import_seconds"]:
+                raise BudgetExceeded("time budget would be exceeded while backing off")
+            self.sleep(wait)
         raise ApiError("unreachable")
 
     def gql(self, query, url=PRODUCTS_URL):
