@@ -31,6 +31,17 @@ an independent editorial review of every product in partner feeds. One observed
 misclassification, explicitly named feed pasta under granules, is corrected with
 a narrow taxonomy rule.
 
+## Catalogue updates
+
+The final live check exposed a cached-data mismatch: a newly built product page
+already showed the corrected category while a returning visitor's guide reused
+older JSON. Catalogue requests now include the HTML build timestamp as their
+cache version. New HTML therefore does not reuse an earlier build's browser
+cache; repeat requests within the same build still use the normal 30-minute
+cache. This covers guide, search, product shards, listings, shops, metadata and
+the barcode index. The version is a public build timestamp, not user data. It
+does not create archived catalogue snapshots for indefinitely open old tabs.
+
 ## Measurement
 
 `click_shop` carries only the public `shop` identifier and a fixed `placement`

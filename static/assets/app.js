@@ -129,6 +129,8 @@ function consentBar(force) {
 }
 
 // ---------- product data (sharded JSON, loaded on demand)
+const CATALOG_BUILD = document.querySelector('meta[name="zv-built"]')?.content || "";
+const catalogFetch = (path) => fetch(L.catalogURL(path, CATALOG_BUILD));
 const shardCache = {};
 async function shardOf(slug) {
   const buf = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(slug));
@@ -140,7 +142,7 @@ async function products(slugs) {
   const need = {};
   for (const s of slugs) (need[await shardOf(s)] ||= []).push(s);
   await Promise.all(Object.keys(need).map(async (k) => {
-    if (!shardCache[k]) shardCache[k] = fetch(`/data/p/${k}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+    if (!shardCache[k]) shardCache[k] = catalogFetch(`/data/p/${k}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
     const rows = await shardCache[k];
     for (const s of need[k]) if (Object.hasOwn(rows, s) && rows[s]) out[s] = rows[s];
   }));
@@ -148,14 +150,14 @@ async function products(slugs) {
 }
 let shopsP, metaP, catalogStaleHours = L.STALE_HOURS_DEFAULT;
 let shopsCache = {};
-const shops = () => (shopsP ||= fetch("/data/shops.json").then((r) => r.json()).then((x) => (shopsCache = x)).catch(() => ({})));
+const shops = () => (shopsP ||= catalogFetch("/data/shops.json").then((r) => r.json()).then((x) => (shopsCache = x)).catch(() => ({})));
 // Local logo from /img/shops (same balancing as build.py shop_logo); empty when the shop has none.
 const shopLogo = (sh, cls = "shop-logo") => {
   if (!sh || !sh.logo || !sh.lw || !sh.lh) return "";
   const hh = sh.lw / sh.lh > 1.8 ? 22 : 28;
   return `<img class="${cls}" src="${h(sh.logo)}" alt="${h(sh.name || "")}" width="${Math.round(sh.lw * hh / sh.lh)}" height="${hh}" loading="lazy" decoding="async">`;
 };
-const meta = () => (metaP ||= fetch("/data/meta.json").then((r) => r.json()).then((m) => { if (Number.isFinite(m.stale_after_hours) && m.stale_after_hours > 0) catalogStaleHours = m.stale_after_hours; return m; }).catch(() => ({ stale_after_hours: L.STALE_HOURS_DEFAULT })));
+const meta = () => (metaP ||= catalogFetch("/data/meta.json").then((r) => r.json()).then((m) => { if (Number.isFinite(m.stale_after_hours) && m.stale_after_hours > 0) catalogStaleHours = m.stale_after_hours; return m; }).catch(() => ({ stale_after_hours: L.STALE_HOURS_DEFAULT })));
 const sizeTxt = (z) => {
   if (!z) return "neuvedeno";
   const f = (x, u) => (u === "g" && x >= 1000 ? `${String(+(x / 1000).toFixed(3)).replace(".", ",")} kg` : u === "ml" && x >= 1000 ? `${String(+(x / 1000).toFixed(3)).replace(".", ",")} l` : `${String(x).replace(".", ",")} ${u}`);
@@ -275,7 +277,7 @@ async function appCalc(root) {
 
 // ---------- search
 let idxP, searchUnavailable = false;
-const searchIndex = () => (idxP ||= fetch("/data/search.json").then((response) => {
+const searchIndex = () => (idxP ||= catalogFetch("/data/search.json").then((response) => {
   if (!response.ok) throw new Error("search unavailable");
   return response.json();
 }).then((rows) => { searchUnavailable = false; return rows; }).catch(() => {
@@ -371,7 +373,7 @@ async function appSearch(root) {
 // ---------- listing filters (hash state = no new indexable URLs)
 async function initFilters() {
   const box = $(".filters[data-list-key]"); if (!box) return;
-  const [rows, M] = await Promise.all([fetch(`/data/l/${box.dataset.listKey}.json`).then((r) => r.json()).catch(() => null), meta(), shops()]);
+  const [rows, M] = await Promise.all([catalogFetch(`/data/l/${box.dataset.listKey}.json`).then((r) => r.json()).catch(() => null), meta(), shops()]);
   if (!rows) return;
   const brands = [...new Set(rows.map((r) => r.b).filter(Boolean))].sort((a, b) => a.localeCompare(b, "cs"));
   const stages = [...new Set(rows.map((r) => r.ls).filter(Boolean))];
@@ -660,7 +662,7 @@ async function appPets(root) {
 
 // ---------- guide
 async function appGuide(root) {
-  const [allRows, M] = await Promise.all([fetch("/data/guide.json").then((r) => r.json()).catch(() => []), meta()]);
+  const [allRows, M] = await Promise.all([catalogFetch("/data/guide.json").then((r) => r.json()).catch(() => []), meta()]);
   const rows = allRows.map((r) => liveRow(r, M.stale_after_hours || 72));
   if (!rows.length) { root.innerHTML = '<section class="empty empty-state"><h2>Průvodce se nepodařilo načíst</h2><p>Kategorie můžete procházet dál. Průvodce zkuste znovu za chvíli.</p><a class="btn" href="/#druhy">Vybrat podle zvířete</a></section>'; return; }
   const sp = [...new Set(rows.map((r) => r.sp).filter(Boolean))];
@@ -878,7 +880,7 @@ async function appScan(root) {
     if (!gtin) { out.innerHTML = '<p class="warn">Kód má neplatnou délku nebo kontrolní číslici. Opište číslice pod čárovým kódem.</p>'; return; }
     out.innerHTML = '<p>Hledáme přesnou variantu v katalogu…</p>';
     try {
-      indexP ||= fetch("/data/ean.json").then((r) => { if (!r.ok) throw new Error("index"); return r.json(); });
+      indexP ||= catalogFetch("/data/ean.json").then((r) => { if (!r.ok) throw new Error("index"); return r.json(); });
       const idx = await indexP, value = idx[gtin], slugs = (Array.isArray(value) ? value : typeof value === "string" ? [value] : []).filter((s) => typeof s === "string" && /^[a-z0-9-]{1,90}$/.test(s)).slice(0, 20);
       const [P, M] = await Promise.all([products(slugs), meta()]); if (current !== lookupGeneration) return;
       const found = slugs.map((s) => P[s]).filter(Boolean).map((p) => liveRow(p, M.stale_after_hours || 72));

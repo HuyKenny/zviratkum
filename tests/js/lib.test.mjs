@@ -12,6 +12,20 @@ const P = {
   bowl: { s: "bowl", z: null, o: [off("a", 12900), off("b", 9900)] },
 };
 
+test("catalogue URLs invalidate old browser cache on a data-only build and stay stable within a build", () => {
+  const previous = "2026-12-06T15:00:00+00:00", current = "2026-12-06T16:05:00+00:00";
+  for (const path of ["/data/guide.json", "/data/p/0a.json", "/data/l/psi-granule.json", "/data/shops.json", "/data/meta.json", "/data/search.json", "/data/ean.json"]) {
+    const url = new URL(L.catalogURL(path, current), "https://zviratkum.cz");
+    assert.equal(url.origin, "https://zviratkum.cz");
+    assert.equal(url.pathname, path, "query version keeps the static file path intact");
+    assert.equal(url.searchParams.get("v"), current, "timestamp including timezone survives encoding");
+    assert.notEqual(L.catalogURL(path, previous), L.catalogURL(path, current), "new catalogue build gets a new browser cache key");
+  }
+  assert.equal(L.catalogURL("/data/guide.json"), "/data/guide.json", "legacy HTML without build metadata still works");
+  assert.throws(() => L.catalogURL("https://example.com/data/guide.json", current));
+  assert.throws(() => L.catalogURL("/data/../private.json", current));
+});
+
 test("czk formatting", () => {
   assert.equal(L.czk(129990), "1 299,90 Kč");
   assert.equal(L.czk(20900), "209 Kč");
