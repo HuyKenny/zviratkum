@@ -51,6 +51,20 @@ export function offerFor(product, shop = null, now = Date.now(), hours = STALE_H
     && Number.isSafeInteger(o.p) && o.p > 0 && !isStale(o, now, hours)).sort((a, b) => a.p - b.p)[0] || null;
 }
 
+// Purchase actions need both a current offer and a verified partner link. Keep
+// this separate from price comparisons, which may also show an unlinked offer.
+export function partnerOffer(product, shop = null, now = Date.now(), hours = STALE_HOURS_DEFAULT) {
+  return offerFor({ o: (product?.o || []).filter((offer) => offer.e === true && cjUrl(offer.g)) }, shop, now, hours);
+}
+
+const SHOP_PLACEMENTS = new Set(["product_primary", "product_offer", "product_sticky", "compare", "calculator", "shopping_list", "watch"]);
+export function shopClickParams(shop, placement) {
+  const params = {};
+  if (typeof shop === "string" && /^[a-z0-9][a-z0-9_-]{0,80}$/.test(shop)) params.shop = shop;
+  if (SHOP_PLACEMENTS.has(placement)) params.placement = placement;
+  return params;
+}
+
 // Recompute all price-derived fields together: a build-time low price cannot survive
 // after its offer expires while another (more expensive) shop remains current.
 export function liveProductRow(product, now = Date.now(), hours = STALE_HOURS_DEFAULT) {
@@ -59,6 +73,17 @@ export function liveProductRow(product, now = Date.now(), hours = STALE_HOURS_DE
     && Number.isSafeInteger(o.p) && o.p > 0 && !isStale(o, now, hours));
   const m = offers.length ? Math.min(...offers.map((o) => o.p)) : null;
   return { ...p, n: new Set(offers.map((o) => o.s)).size, f: !!offers.length, m, u: m ? unitPriceH(m, p.z) : null };
+}
+
+// Filter before paginating, using today's eligible prices throughout. Returning
+// the whole result lets the UI reveal more pages without losing the selection.
+export function listingResults(rows, filters = {}, now = Date.now(), hours = STALE_HOURS_DEFAULT) {
+  const result = rows.map((row) => liveProductRow(row, now, hours)).filter((row) =>
+    (!filters.b || row.b === filters.b) && (!filters.l || row.ls === filters.l) && (!filters.f || row.f));
+  if (filters.s === "u") result.sort((a, b) => (a.u ?? Infinity) - (b.u ?? Infinity));
+  else if (filters.s === "p") result.sort((a, b) => (a.m ?? Infinity) - (b.m ?? Infinity));
+  else result.sort((a, b) => b.n - a.n || (a.u ?? Infinity) - (b.u ?? Infinity));
+  return result;
 }
 
 export function calculatorProductValues(product, now = Date.now(), hours = STALE_HOURS_DEFAULT) {

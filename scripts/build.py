@@ -177,8 +177,9 @@ def history_svg(h):
             f'<figcaption>Nejnižší cena, kterou jsme zaznamenali: {czk(lo)} · nejvyšší {czk(hi)} · {len(pts)} denních záznamů od {cz_date(h[0][0])}.</figcaption></figure>')
 
 
-def product_page(site, v, shops, limits, features, by_slug, built_iso, species_live=None):
-    elig = [o for o in v["offers"] if o["eligible"]]
+def product_page(site, v, shops, limits, features, by_slug, built_iso, species_live=None, category_paths=None):
+    elig = sorted((o for o in v["offers"] if o["eligible"]), key=lambda o: (o["p"], o["shop"]))
+    best = elig[0] if elig else None
     rows = []
     for o in v["offers"]:
         sh = shops.get(o["shop"], {})
@@ -191,7 +192,7 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
         rows.append(f'<tr class="{"stale" if o["stale"] else ""}" data-offer-at="{esc(o["at"])}"><th scope="row"><span class="offer-shop">{shop_logo(sh)}<span>{esc(sh.get("name", o["shop"]))}</span></span></th>'
                     f'<td class="num" data-l="Cena"><b>{czk(o["p"])}</b>{was}</td><td class="num" data-l="Za jednotku">{u}</td><td data-l="Dostupnost">{esc(status)}</td><td data-l="Doprava">{esc(ship)}</td>'
                     f'<td data-l="Aktualizováno"><time datetime="{esc(o["at"])}">{local_time(o["at"])}</time></td>'
-                    f'<td class="go-c"><a class="btn go" href="{esc(o["go"])}" rel="sponsored nofollow noopener" target="_blank" data-shop="{esc(o["shop"])}">Přejít do obchodu</a></td></tr>')
+                    f'<td class="go-c"><a class="btn go" href="{esc(o["go"])}" rel="sponsored nofollow noopener" target="_blank" data-shop="{esc(o["shop"])}" data-placement="product_offer" aria-label="Do obchodu {esc(sh.get("name", o["shop"]))}, otevře se v novém okně">Do obchodu {icon("arrow-right")}</a></td></tr>')
     offers_tbl = (f'<div class="tbl-wrap"><table class="offers"><caption>Nabídky seřazené od nejlevnější (zastaralé a nedostupné až na konci)</caption>'
                   f'<thead><tr><th scope="col">Obchod</th><th scope="col">Cena</th><th scope="col">Za {esc(v.get("ulabel") or "jednotku")}</th>'
                   f'<th scope="col">Dostupnost</th><th scope="col">Doprava</th><th scope="col">Aktualizováno</th><th scope="col"><span class="sr">Odkaz</span></th></tr></thead>'
@@ -224,14 +225,14 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
     if v["category"] in T.FOOD_CATS and not v["food_type"]:
         notes.append('<p class="note">Obchod neuvádí, zda jde o kompletní, nebo doplňkové krmivo. Ověřte to na obalu.</p>')
     calc = ""
-    best = elig[0] if elig else None
     if v["category"] in FOOD_G and v["size"] and v["size"]["unit"] == "g" and best:
         calc = (f'<section class="calc js-only" data-calc data-price-at="{esc(best["at"])}" data-price="{best["p"]}" data-pack="{v["size"]["total"]}" data-slug="{esc(v["slug"])}" aria-labelledby="calc-h">'
                 f'<h2 id="calc-h">Kolik vás krmení stojí</h2>'
                 f'<p class="hint">Počítáme z ceny {czk(best["p"])} za {esc(size_txt(v["size"]))}, zaznamenané {local_time(best["at"])}. Denní dávku zadáváte vy, podle obalu nebo podle toho, kolik zvíře opravdu sní.</p>'
-                f'<label for="calc-g">Denní dávka v gramech</label><input id="calc-g" type="number" inputmode="decimal" min="1" max="5000" step="1">'
+                f'<div class="field calc-field"><label for="calc-g">Denní dávka v gramech</label>'
+                f'<div class="calc-input-wrap"><input id="calc-g" type="number" inputmode="decimal" min="1" max="5000" step="1" aria-describedby="calc-help"><span class="calc-unit" aria-hidden="true">g</span></div></div>'
                 f'<output class="calc-out" for="calc-g" aria-live="polite"></output>'
-                f'<p class="hint">Výpočet ze zadané spotřeby. Stejné gramy dvou různých krmiv neznamenají stejnou výživu.</p></section>')
+                f'<p class="hint" id="calc-help">Výpočet ze zadané spotřeby. Stejné gramy dvou různých krmiv neznamenají stejnou výživu.</p></section>')
     hist = ""
     if features.get("price_history_chart"):
         if len(v["history"]) >= limits["history_min_points"]:
@@ -274,12 +275,32 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
             ld["gtin14"] = v["gtin"]
         head = jsonld(ld)
     stale_banner = "" if elig else '<p class="warn">Žádná nabídka teď není aktuální (obchod produkt nemá skladem, nebo jsme ceny dlouho neobnovili). Neuvádíme proto nejnižší cenu.</p>'
-    price_line = (f'<p class="big-price">od <b>{czk(v["min_h"])}</b> <span class="unit">{unit_txt(v)}</span></p>'
-                  f'<p class="muted small">Nejnižší zaznamenaná cena ze {len(elig)} nabídek. Nejstarší zahrnutá data z {local_time(min(o["at"] for o in elig))}. Platí cena v obchodě.</p>') if elig else stale_banner
+    all_offers = f'<a class="purchase-all text-link" href="#nabidky">Všechny nabídky ({len(v["offers"])}) {icon("arrow-right")}</a>'
+    purchase_dock = ""
+    if best:
+        sh = shops.get(best["shop"], {})
+        shop_name = sh.get("name", best["shop"])
+        price_line = f'<p class="big-price"><b>{czk(best["p"])}</b> <span class="unit">{unit_txt(v)}</span></p>'
+        go_attrs = (f'href="{esc(best["go"])}" rel="sponsored nofollow noopener" target="_blank" '
+                    f'data-shop="{esc(best["shop"])}" aria-label="Do obchodu {esc(shop_name)}, otevře se v novém okně"')
+        purchase = (f'<section class="purchase-panel" data-primary-offer data-price-at="{esc(best["at"])}" aria-label="Nabídka obchodu">'
+                    f'<p class="purchase-label">Nejnižší cena produktu</p>'
+                    f'<div class="purchase-shop">{shop_logo(sh)}<span>{esc(shop_name)}</span></div>'
+                    f'<div class="product-price" data-offer-price>{price_line}</div>'
+                    f'<p class="purchase-note" data-offer-status>Cena bez dopravy. Zaznamenáno {local_time(best["at"])}. Aktuální cenu a dostupnost ověříte v obchodě.</p>'
+                    f'<div class="purchase-actions"><a class="btn go purchase-primary" {go_attrs} data-placement="product_primary">Do obchodu {esc(shop_name)} {icon("arrow-right")}</a>'
+                    f'{all_offers}</div></section>')
+        purchase_dock = (f'<aside class="purchase-dock js-only" data-purchase-dock data-primary-offer data-price-at="{esc(best["at"])}" hidden aria-label="Nabídka produktu">'
+                         f'<div class="purchase-dock-info"><strong data-offer-price>{czk(best["p"])}</strong><span>{esc(shop_name)} · bez dopravy</span></div>'
+                         f'<a class="btn go" {go_attrs} data-placement="product_sticky">Do obchodu {icon("arrow-right")}</a></aside>')
+    else:
+        purchase = f'<div class="purchase-panel">{stale_banner}{all_offers}</div>'
     sp = v["species"]
     crumbs = [("Úvod", "/")]
     if sp in SPECIES_SLUG and (species_live is None or sp in species_live):
         crumbs.append((T.SPECIES_LABEL[sp], f'/{SPECIES_SLUG[sp]}/'))
+        if v["category"] and category_paths is not None and (sp, v["category"]) in category_paths:
+            crumbs.append((L.category_title(sp, v["category"]), f'/{SPECIES_SLUG[sp]}/{CAT_SLUG[v["category"]]}/'))
     crumbs.append((v["title"], f'/produkt/{v["slug"]}/'))
     quick_facts = [T.SPECIES_LABEL.get(sp), v.get("brand")]
     if v.get("size"):
@@ -287,18 +308,18 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
     quick_html = ''.join(f'<li>{esc(value)}</li>' for value in quick_facts if value)
     body = (f'<article class="product" data-slug="{esc(v["slug"])}"><div class="p-top"><div class="p-img">{img_tag(v, 480, "pimg-l", eager=True)}</div>'
             f'<div class="p-main" data-price-at="{esc(best["at"] if best else "")}"><p class="eyebrow">Porovnání cen</p><h1>{esc(v["title"])}</h1>'
-            f'<ul class="product-tags">{quick_html}</ul><div class="product-price">{price_line}</div>'
-            f'<a class="btn offer-jump" href="#nabidky">Zobrazit nabídky obchodů {icon("arrow-right")}</a>'
+            f'<ul class="product-tags">{quick_html}</ul>{purchase}'
             f'<div class="acts js-only"><button type="button" class="btn-s" data-compare="{esc(v["slug"])}">Porovnat</button>'
-            f'<button type="button" class="btn-s" data-list="{esc(v["slug"])}">Přidat do seznamu</button>'
+            f'<button type="button" class="btn-s" data-list="{esc(v["slug"])}">Přidat do seznamu</button></div>'
+            f'<details class="product-more js-only"><summary>Další možnosti</summary><div class="acts">'
             f'<button type="button" class="btn-s" data-watch="{esc(v["slug"])}">Hlídat cenu</button>'
-            f'<button type="button" class="btn-s" data-note="{esc(v["slug"])}">Moje zkušenost</button></div>'
+            f'<button type="button" class="btn-s" data-note="{esc(v["slug"])}">Moje zkušenost</button></div></details>'
             f'<p class="product-reassurance">{icon("shield")} Řazení podle ceny. Nákup přímo u obchodu.</p>'
             f'<a class="text-link" href="#parametry">Prohlédnout parametry produktu {icon("arrow-right")}</a>{"".join(notes)}</div></div>'
             f'<section id="nabidky" class="product-offers"><div class="section-heading"><div><p class="eyebrow">Vyberte si obchod</p><h2>Kde koupit</h2></div></div>{offers_tbl}<p class="muted small">Dopravu ani podmínky dopravy zdarma zatím neověřujeme; před objednáním je zkontrolujte v obchodě. '
             f'Nabídky starší než {limits["stale_after_hours"]} hodin označujeme jako zastaralé a nepočítáme je do nejnižší ceny.</p></section>'
             f'<section id="parametry" class="product-spec"><h2>Parametry produktu</h2><table class="spec">{facts_html}</table></section>'
-            f'{calc}{sib_html}{hist}{alternatives}{desc}</article>')
+            f'{calc}{sib_html}{hist}{alternatives}{desc}</article>{purchase_dock}')
     title = f'{v["title"]} – srovnání cen' + (f' od {czk(v["min_h"])}' if elig else "")
     descr = (f'{v["title"]}: {len(elig)} zaznamenaných nabídek od {czk(v["min_h"])}' + (f', {unit_txt(v)}' if v.get("u_min") else "") + '. Porovnání ceny, parametrů a dostupnosti v obchodech.') if elig \
         else f'{v["title"]}: přehled nabídek. Aktuální cenu teď neznáme.'
@@ -381,7 +402,7 @@ def text_page(site, path, title, desc, inner, crumbs_title, index=True, cls="pg-
 def app_page(site, path, title, desc, h1, lead, app, crumbs_title, noscript):
     body = (f'<h1>{esc(h1)}</h1><p class="lead">{lead}</p><div id="app" data-app="{esc(app)}"><p class="js-only" role="status">Načítáme nástroj…</p></div>'
             f'<noscript><p class="warn">{noscript}</p></noscript>')
-    return site.layout(path, title, desc, body, crumbs=[("Úvod", "/"), (crumbs_title, path)], index=app in ("calc", "guide"), page_class=f"pg-app pg-{app}")
+    return site.layout(path, title, desc, body, crumbs=[("Úvod", "/"), ("Nástroje", "/nastroje/"), (crumbs_title, path)], index=app in ("calc", "guide"), page_class=f"pg-app pg-{app}")
 
 
 def main():
@@ -426,7 +447,7 @@ def main():
 
     # product pages
     for v in variants:
-        out.page(f'/produkt/{v["slug"]}/', product_page(site, v, shops, limits, features, by_slug, built_iso, species_live), index=v["fresh"])
+        out.page(f'/produkt/{v["slug"]}/', product_page(site, v, shops, limits, features, by_slug, built_iso, species_live, lists), index=v["fresh"])
 
     # Species hubs, stable parent URLs and finite useful subcategories.
     category_report = {}
@@ -526,15 +547,15 @@ def main():
         f'<p class="hero-note">{icon("check")} Zdarma a bez registrace <span>·</span> Nákup přímo u obchodu</p></div>'
         '<div class="hero-visual"><img src="/img/brand/hero-pets.webp" width="1448" height="1086" alt="Ilustrace psa a kočky vedle sebe" fetchpriority="high" decoding="async">'
         f'<div class="hero-label">{icon("heart")}<span>Malí i velcí.<strong>Všichni naši.</strong></span></div></div></section>'
+        '<section id="druhy" class="home-section"><div class="section-heading"><div><p class="eyebrow">Každý parťák je jiný</p>'
+        '<h2>Pro koho dnes vybíráte?</h2></div><span class="section-hint">Začněte svým zvířetem</span></div>'
+        f'<ul class="species-grid">{hubs}</ul></section>'
         '<section class="returning" data-returning hidden aria-label="Vaše uložené věci"></section>'
         '<ul class="benefits" aria-label="Proč vybírat u nás">'
         f'<li>{icon("bag")}<div><b>České obchody na jednom místě</b><span>Zapojené e-shopy: {n_shops}. Ceny s datem načtení.</span></div></li>'
         f'<li>{icon("calculator")}<div><b>Malé balení, nebo velký pytel?</b><span>Porovnejte cenu za kg i náklady na krmení.</span></div></li>'
         f'<li>{icon("shield")}<div><b>Výběr, kterému rozumíte</b><span>Pořadí cenových nabídek neovlivňuje provize.</span></div></li></ul>'
-        f'{logo_strip}'
-        '<section id="druhy" class="home-section"><div class="section-heading"><div><p class="eyebrow">Každý parťák je jiný</p>'
-        '<h2>Pro koho dnes vybíráte?</h2></div><span class="section-hint">Začněte svým zvířetem</span></div>'
-        f'<ul class="species-grid">{hubs}</ul></section>'
+        f'{logo_strip}{home_products}'
         '<section class="home-section"><div class="section-heading"><div><p class="eyebrow">O něco méně starostí</p>'
         '<h2>Co právě potřebujete vyřešit?</h2></div></div><ul class="journey-grid">'
         f'<li><a class="journey-card" href="/vybava/"><span class="journey-icon">{icon("paw")}</span><h3>Doma bude nový mazlíček</h3>'
@@ -543,7 +564,6 @@ def main():
         f'<p>Z ceny balení a vaší denní dávky spočítejte náklady na den i měsíc.</p><span class="text-link">Spočítat náklady {icon("arrow-right")}</span></a></li>'
         f'<li><a class="journey-card" href="/seznam/"><span class="journey-icon">{icon("list")}</span><h3>Chci koupit to osvědčené</h3>'
         f'<p>Uložte oblíbené produkty. Při dalším nákupu se k nim snadno vrátíte.</p><span class="text-link">Můj nákupní seznam {icon("arrow-right")}</span></a></li></ul></section>'
-        + home_products +
         '<section class="care-banner"><div><p class="eyebrow">Váš malý chovatelský pomocník</p><h2>Pamatujte si hezké chvíle.<br>Ostatní si poznamenejte.</h2>'
         '<p>Profily mazlíčků, výdaje, vlastní termíny a zkušenosti s produkty. Vše přehledně a bez účtu.</p>'
         f'<a class="btn" href="/nastroje/">Objevit všechny nástroje {icon("arrow-right")}</a></div>'
@@ -603,7 +623,7 @@ def main():
                                              "Kalkulačka krmení", "Cena balení, jeho hmotnost a denní dávka stačí na výpočet ceny za den, 30 dní a rok. Produkt můžete vybrat z našeho srovnání, nebo údaje zadat ručně.",
                                              "calc", "Kalkulačka krmení", "Kalkulačka potřebuje zapnutý JavaScript. Vzorec: cena za den = cena balení ÷ hmotnost balení v gramech × denní dávka v gramech."), index=True)
     out.page("/pruvodce/", app_page(site, "/pruvodce/", "Průvodce výběrem krmiva a steliva", "Pár otázek a užší výběr krmiv a steliv podle druhu zvířete, fáze života a rozpočtu. Vysvětlíme, proč produkt odpovídá a co o něm nevíme.",
-                                    "Průvodce výběrem", "Odpovězte na pár otázek. Výběr dělají pevná pravidla nad údaji obchodů, žádné skóre ani odhad. U každého produktu vysvětlíme, v čem odpovídá a co chybí.",
+                                    "Průvodce výběrem", "Vyberte zvíře, krmivo nebo stelivo a svůj rozpočet. Ukážeme odpovídající produkty, ceny za kilogram či litr a nabídky obchodů.",
                                     "guide", "Průvodce výběrem", "Průvodce potřebuje zapnutý JavaScript."), index=True)
     out.page("/porovnat/", app_page(site, "/porovnat/", "Porovnání produktů", "Porovnání až čtyř vybraných produktů.", "Porovnání produktů",
                                     "Vedle sebe až čtyři produkty: balení, cena za jednotku, typ krmiva a dlouhodobé náklady při vaší dávce. Výběr se ukládá jen ve vašem prohlížeči.",

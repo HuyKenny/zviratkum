@@ -237,6 +237,47 @@ test("merchant links only accept expected CJ click hosts and this site's publish
   for (const bad of ["javascript:alert(1)", "https://evil.example/click-101951839-123", "https://www.anrdoezrs.net.evil.example/click-101951839-123", "https://www.anrdoezrs.net/click-999-123", "http://www.anrdoezrs.net/click-101951839-123", "https://x@www.anrdoezrs.net/click-101951839-123", "https://www.anrdoezrs.net/click-101951839-123abc"]) assert.equal(L.cjUrl(bad), null);
 });
 
+test("purchase actions skip unapproved, stale, unavailable and invalid partner links", () => {
+  const link = "https://www.anrdoezrs.net/click-101951839-1234567";
+  const current = { ...off("current", 50000), g: link };
+  const product = { o: [
+    { ...off("old", 5000, "in_stock", "2026-12-01T12:00:00Z"), g: link },
+    { ...off("unapproved", 6000), e: false, g: link },
+    { ...off("foreign", 7000), g: "https://www.anrdoezrs.net/click-999-1234567" },
+    { ...off("unavailable", 8000, "out_of_stock"), g: link },
+    { ...off("invalid", -100), g: link }, current,
+  ] };
+  assert.equal(L.partnerOffer(product, null, NOW), current);
+  assert.equal(L.partnerOffer(product, "foreign", NOW), null);
+  assert.equal(L.partnerOffer(product, null, NOW + 73 * 3600000), null);
+  assert.equal(L.partnerOffer(null, null, NOW), null);
+});
+
+test("shop events expose only the public shop key and an allowlisted placement", () => {
+  assert.deepEqual(L.shopClickParams("super-zoo", "product_primary"), { shop: "super-zoo", placement: "product_primary" });
+  assert.deepEqual(L.shopClickParams("micka@example.cz", "Pet Micka, 4 kg"), {});
+  assert.deepEqual(L.shopClickParams("shop", "https://example.cz/?query=personal"), { shop: "shop" });
+  assert.deepEqual(L.shopClickParams(null, "calculator"), { placement: "calculator" });
+});
+
+test("filters keep every matching product across batches and sort on fresh prices", () => {
+  const rows = Array.from({ length: 157 }, (_, i) => ({
+    s: "product-" + i, b: i < 145 ? "Brand" : "Other", ls: "dospely", z: { unit: "g", total: 1000 },
+    o: [off("old", 100, "in_stock", "2026-12-01T12:00:00Z"), off("current", (157 - i) * 100)],
+  }));
+  rows.push({ s: "expired", b: "Brand", ls: "dospely", o: [off("old", 100, "in_stock", "2026-12-01T12:00:00Z")] });
+  const filters = { b: "Brand", l: "dospely", s: "p", f: "1" };
+  const result = L.listingResults(rows, filters, NOW);
+  assert.equal(result.length, 145, "no hidden cap at 120 products");
+  const batches = Array.from({ length: Math.ceil(result.length / 24) }, (_, index) => result.slice(index * 24, (index + 1) * 24));
+  assert.equal(new Set(batches.flat().map((row) => row.s)).size, 145);
+  assert.equal(result[0].s, "product-144");
+  assert.equal(result[0].m, 1300, "expired low prices cannot affect ordering");
+  assert.deepEqual(filters, { b: "Brand", l: "dospely", s: "p", f: "1" }, "paging does not consume filters");
+  assert.equal(rows[0].m, undefined, "catalogue input remains unchanged");
+  assert.equal(L.listingResults(rows, filters, NOW + 73 * 3600000).length, 0);
+});
+
 test("watch readiness needs a fresh in-stock offer and a met price target", () => {
   const rule = { slug: "brit", targetH: 48000, stock: true };
   const status = L.watchStatus(rule, P.brit, NOW);
