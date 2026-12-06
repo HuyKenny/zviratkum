@@ -119,6 +119,27 @@ function initNavigation() {
   top.classList.add("nav-ready");
 }
 
+function initShopStrip() {
+  const strip = $(".shop-strip"), button = $(".shop-strip-toggle", strip || document);
+  if (!strip || !button) return;
+  const compact = matchMedia("(max-width: 640px)");
+  const label = $("[data-shop-toggle-label]", button);
+  const count = $$(".shop-strip-logos > li", strip).length;
+  let expanded = false;
+  const update = () => {
+    const collapsed = compact.matches && !expanded;
+    strip.classList.toggle("is-collapsed", collapsed);
+    button.hidden = !compact.matches;
+    button.setAttribute("aria-expanded", String(!collapsed));
+    label.textContent = collapsed ? `Zobrazit všech ${count} obchodů` : "Skrýt další obchody";
+    if (button.hidden && document.activeElement === button) $("a", strip)?.focus({ preventScroll: true });
+  };
+  button.addEventListener("click", () => { expanded = !expanded; update(); });
+  compact.addEventListener("change", update);
+  // Hide the extra logos only after the control works. Without JS every shop stays visible.
+  update();
+}
+
 function renderReturning(d) {
   const box = $("[data-returning]"); if (!box) return;
   const links = [
@@ -1093,6 +1114,7 @@ document.addEventListener("error", (e) => {
 }, true);
 counters();
 initNavigation();
+initShopStrip();
 initHeaderSearch();
 initCalcWidget();
 initFilters();
