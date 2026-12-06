@@ -1,38 +1,62 @@
 {
-  "version": 1,
-  "reviewed": "2026-12-06",
+  "version": 2,
+  "reviewed": "2026-12-07",
   "sources": {},
   "profiles": {
     "demand_food_dry_brand": {
-      "intro": "Uvnitř jedné značky vybírejte konkrétní řadu a recepturu. Cenové srovnání stejného pytle a výběr jiného krmiva jsou dva různé kroky.",
+      "lead": "Při výběru granulí konkrétní značky začněte rozlišením jejích produktových řad.",
+      "intro": "Při výběru granulí konkrétní značky začněte rozlišením jejích produktových řad. Značka může současně nabízet běžná krmiva, růstové receptury, velikostní varianty i diety se zvláštním určením. Smysluplné cenové srovnání začíná až u přesně pojmenovaného výrobku.",
       "criteria": [
         {
-          "label": "Značka, řada a receptura",
-          "why": "Shodná značka ani příchuť samy neprokazují stejný výrobek.",
-          "check": "Celý název řady, věkové určení a složení konkrétní varianty."
+          "label": "Značka a řada",
+          "why": "Jméno výrobce obvykle zahrnuje více rozdílných receptur.",
+          "check": "Celý název řady, příchuť a formu krmiva."
         },
         {
-          "label": "Gramáž a počet pytlů",
-          "why": "Levnější nabídka může obsahovat menší pytel nebo jiný počet balení.",
-          "check": "Čistou hmotnost, počet kusů a cenu za kilogram."
+          "label": "Vhodné určení",
+          "why": "Stejná značka není důvodem k záměně věkové či velikostní varianty.",
+          "check": "Druh zvířete, životní fázi a další podmínky použití."
         },
         {
-          "label": "Cena stejné varianty",
-          "why": "Obchody mohou stejný výrobek pojmenovat odlišně.",
-          "check": "V detailu porovnávanou gramáž, recepturu, dostupnost a dopravu."
+          "label": "Shodná nabídka",
+          "why": "Podobná fotografie může patřit jiné gramáži nebo vícebalení.",
+          "check": "Hmotnost, počet pytlů, produktový kód a dopravu."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Jak číst více názvů na jednom pytli",
+          "paragraphs": [
+            "Značka označuje širší sortiment, řada určitou skupinu a další část názvu konkrétní recepturu. Při hledání náhrady spotřebovaného krmiva potřebujete všechny tyto údaje. Zkrácený popis kuřecí granule může vynechat věk, velikost nebo jinou podstatnou část.",
+            "Nejdřív si uložte celý název a etiketu používaného výrobku. Pokud vybíráte nově, porovnejte několik vhodně určených receptur uvnitř značky. Obchodní názvy Premium či Holistic nepovažujte za číselnou stupnici kvality; smysl získávají až společně s konkrétními údaji."
+          ]
+        },
+        {
+          "heading": "Kdy porovnávat balení a kdy receptury",
+          "paragraphs": [
+            "U shodné receptury je hlavní cenovou jednotkou kilogram a celá objednávka včetně dopravy. Při porovnávání rozdílných receptur přidejte určení, dostupný energetický údaj a množství podávané za den. Dva stejně těžké pytle nemusí vystačit na stejnou dobu.",
+            "Při změně obalu porovnejte gramáž i složení. Pokud jde o novou variantu, nejdřív zvažte menší balení a vhodný přechod. Nabídka několika pytlů je užitečná až tehdy, když víte, že krmivo odpovídá zvířeti a že zásobu včas využijete."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Je všechno od jedné značky stejné krmivo?",
-          "answer": "Ne. Značka může zastřešovat různé řady a varianty. Pro shodný nákup porovnejte celý název i balení."
+          "question": "Je nejdražší řada značky automaticky nejlepší volba?",
+          "answer": "Cena ani označení řady nenahradí vhodnost pro konkrétní zvíře. Nejdřív určete potřebu a vyberte odpovídající recepturu. Teprve mezi vhodnými výrobky řešte cenu a balení."
         },
         {
-          "question": "Mám vybírat jen podle nejlevnějšího pytle?",
-          "answer": "Nejdřív zvolte konkrétní krmivo. Pak porovnejte stejnou variantu mezi obchody a jiné gramáže pomocí ceny za kilogram."
+          "question": "Jak poznat změnu receptury?",
+          "answer": "Porovnejte úplné složení, analytické údaje a produktový popis se starým obalem. Nový design nemusí znamenat změnu, ale ani ji nevylučuje. Nejasnost řešte podle konkrétní dodávané varianty."
+        },
+        {
+          "question": "Má smysl porovnávat různé příchutě jedné řady?",
+          "answer": "Ano, pokud rozlišujete cenu od vhodnosti. Příchutě mohou mít rozdílné suroviny a podávané množství. Neberte je automaticky jako totožný výrobek, který se liší pouze vůní."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_wsava",
+        "food_label_guide"
+      ],
       "links": [
         {
           "path": "/kalkulacka-krmeni/",
@@ -41,35 +65,59 @@
       ]
     },
     "demand_food_dry_line": {
-      "intro": "Název produktové řady ještě neoznačuje jedinou recepturu. U vybrané řady rozlište životní fázi, případné velikostní určení a hmotnost balení.",
+      "lead": "Granule vybrané produktové řady porovnávejte na úrovni jednotlivých receptur.",
+      "intro": "Granule vybrané produktové řady porovnávejte na úrovni jednotlivých receptur. Společný název řady může zahrnovat více druhů masa, životních fází i velikostí granulí. Pro konečný výběr potřebujete konkrétní etiketu, nikoli pouze popis celé značky.",
       "criteria": [
         {
-          "label": "Celé označení varianty",
-          "why": "Část názvu za řadou může označovat odlišné určení nebo recepturu.",
-          "check": "Název na pytli, životní fázi a složení."
+          "label": "Rodina a konkrétní varianta",
+          "why": "Jedna řada nemusí mít jednotné složení pro všechny výrobky.",
+          "check": "Celý podnázev, příchuť a případné doplňující označení."
         },
         {
-          "label": "Velikost balení",
-          "why": "Stejná řada se může prodávat jako jeden pytel i více balení.",
-          "check": "Počet pytlů, jednotlivé gramáže a cenu za kilogram."
+          "label": "Věk a velikost",
+          "why": "Puppy, Adult nebo Mini mohou označovat samostatné receptury uvnitř řady.",
+          "check": "Věkové vymezení a odpovídající velikostní skupinu."
         },
         {
-          "label": "Vlastní spotřeba",
-          "why": "Cena kilogramu neříká cenu skutečné denní dávky.",
-          "check": "Používané množství a pokyny pro uchování otevřeného pytle."
+          "label": "Balení stejného výrobku",
+          "why": "Rozdíl v ceně může vznikat jinou gramáží nebo sestavou nabídky.",
+          "check": "Hmotnost pytle, počet kusů a podmínky dopravy."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Společná řada neznamená stejné suroviny",
+          "paragraphs": [
+            "Při orientaci pomáhá přečíst název od obecného ke konkrétnímu: značka, řada, určení a receptura. Pokud některá část chybí, není ještě jasné, co skutečně porovnáváte. Obzvlášť název příchuti může být shodný u několika věkových nebo velikostních variant.",
+            "Řada s obecně vymezeným zaměřením může obsahovat rozdílné rostlinné i živočišné suroviny. Tvrzení o jedné receptuře proto nepřenášejte na celý sortiment. Při potřebě vyloučit určitou složku prohlédněte plnou etiketu každého kandidáta."
+          ]
+        },
+        {
+          "heading": "Jak postupovat při náhradě nedostupné varianty",
+          "paragraphs": [
+            "Nejdřív si ujasněte, co má zůstat stejné: druh zvířete, životní fáze, omezení receptury či velikost granulí. Jiná varianta ze stejné řady nemusí splnit všechny podmínky. Pokud používáte konkrétní dietní plán, podobný název nestačí jako podklad pro změnu.",
+            "U nové alternativy porovnejte také dávkování a velikost prvního balení. Pro zásobní nákup známého krmiva využijte cenu kilogramu včetně dopravy. Zkontrolujte, zda akční nabídka obsahuje jeden velký pytel nebo několik samostatných, které lze otevírat postupně."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Stačí při porovnání shodný název řady?",
-          "answer": "Přidejte recepturu, věkové či velikostní určení a gramáž. Podobný název neznamená přesnou shodu."
+          "question": "Mohu mezi recepturami jedné řady libovolně přecházet?",
+          "answer": "Záleží na jejich určení a návodu. Společný název sám nepotvrzuje shodné složení ani porci. Při změně si ověřte konkrétní etikety a doporučený postup pro dané výrobky."
         },
         {
-          "question": "Platí vlastnosti jedné receptury pro celou řadu?",
-          "answer": "Ověřte údaje na konkrétním výrobku. Zařazení do řady samo nedokládá stejné složení ani určení."
+          "question": "Je příchuť jediný rozdíl mezi variantami?",
+          "answer": "Nemusí být. Lišit se mohou také další suroviny, analytické údaje, velikost granulí a cílová skupina. Podrobné srovnání proto začíná úplným názvem a nekončí obrázkem masa."
+        },
+        {
+          "question": "Co když obchod používá zkrácený název?",
+          "answer": "Najděte produktový kód nebo čitelnou etiketu a potvrďte gramáž i konkrétní variantu. Dokud tyto údaje chybějí, není jisté, že nižší cena označuje stejné zboží."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_label_guide",
+        "food_wsava"
+      ],
       "links": [
         {
           "path": "/kalkulacka-krmeni/",
@@ -78,35 +126,59 @@
       ]
     },
     "demand_food_puppy_line": {
-      "intro": "U konkrétní řady pro štěňata vybírejte podle věkového a velikostního určení výrobce. Štěněcí řada může obsahovat více různě označených variant.",
+      "lead": "V rámci štěněcí řady vybírejte konkrétní recepturu podle věku a očekávané dospělé velikosti psa.",
+      "intro": "V rámci štěněcí řady vybírejte konkrétní recepturu podle věku a očekávané dospělé velikosti psa. Stejné slovo Puppy může být na několika odlišných pytlích. Před zásobním nákupem si potvrďte délku použití a navazující krmivo pro další období růstu.",
       "criteria": [
         {
-          "label": "Věk a velikost psa",
-          "why": "Samotné puppy nebo junior nepopisuje celé určení.",
-          "check": "Věkové vymezení a případnou velikostní kategorii."
+          "label": "Růstová fáze",
+          "why": "Řada může rozlišovat počáteční krmení, Puppy a Junior.",
+          "check": "Věk uvedený u konkrétní varianty."
         },
         {
-          "label": "Receptura v řadě",
-          "why": "Podobné pytle mohou mít jiný název, složení i návod.",
-          "check": "Celou variantu a dávkovací tabulku na jejím obalu."
+          "label": "Budoucí velikost",
+          "why": "Velikostní určení neodpovídá pouze současné váze štěněte.",
+          "check": "Očekávanou dospělou hmotnost a význam záhlaví tabulky."
         },
         {
-          "label": "Aktuální spotřeba",
-          "why": "Délka používání pytle závisí na skutečně podávaném množství.",
-          "check": "Gramáž, cenu za kilogram a svou aktuální dávku."
+          "label": "Obsah nabídky",
+          "why": "Startovací sada může obsahovat menší pytel i další výrobky.",
+          "check": "Hmotnost skutečného krmiva a položky celé sady."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Podobné štěněcí pytle mohou mít jiný účel",
+          "paragraphs": [
+            "Název značky a slovo Puppy ještě nevymezují celou recepturu. Doplňte velikostní skupinu, případný podtyp a konkrétní složení. U velkých a obřích plemen může výrobce rozdělit růst do více etap; vybraný pytel má odpovídat té současné.",
+            "Tabulku čtěte včetně poznámek. Pokud používá očekávanou dospělou hmotnost, nelze ji nahradit aktuální váhou štěněte. Při nejistotě u křížence si hmotnostní odhad vyjasněte, aby výběr velikostní varianty nevznikl náhodou."
+          ]
+        },
+        {
+          "heading": "Zásoba má odpovídat období růstu",
+          "paragraphs": [
+            "Při první objednávce si zjistěte, jaké krmivo štěně dosud dostávalo. Pokud měníte recepturu, potřebujete vhodný postup a prostor sledovat přijímání. Menší pytel může být praktičtější než výhodné vícebalení, které budete používat dlouho.",
+            "U navazujících nákupů propočítejte spotřebu podle aktuálního množství a zohledněte, že porce se může měnit. Do denního přehledu zahrňte také tréninkové odměny. U startovacích sad porovnávejte skutečnou hmotnost granulí odděleně od hodnoty přidaného příslušenství."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Mohu převzít dávkování z jiné puppy receptury?",
-          "answer": "Použijte návod výrobku, který skutečně kupujete. Název puppy není společná dávkovací tabulka."
+          "question": "Je Puppy Kit stejné balení jako pytel Puppy?",
+          "answer": "Nemusí být. Kit označuje sestavu výrobků a může obsahovat odměny nebo další vybavení. Pro cenu krmiva si zjistěte hmotnost přiloženého pytle a jeho přesnou recepturu."
         },
         {
-          "question": "Jak srovnat dvě gramáže stejné řady?",
-          "answer": "Ověřte i shodnou recepturu a velikostní určení, pak cenu za kilogram a dopravu."
+          "question": "Mohu koupit několik pytlů na celý růst?",
+          "answer": "Až po ověření určení a reálné spotřeby. S věkem se může změnit vhodná varianta i množství. Zkontrolujte konec doporučeného období a neplánujte nákup jen podle nejnižší ceny kilogramu."
+        },
+        {
+          "question": "Je štěněcí receptura vhodná pro každou velikost psa?",
+          "answer": "Pouze pokud to výslovně odpovídá určení výrobce. Velikost kousků a cílová dospělá velikost jsou samostatné parametry. Sledujte oba a přidejte věkové vymezení."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_rc_puppy",
+        "food_fediaf_complete"
+      ],
       "links": [
         {
           "path": "/kalkulacka-krmeni/",
@@ -115,35 +187,59 @@
       ]
     },
     "demand_food_brand_pouches": {
-      "intro": "U kapsiček vybrané značky rozhoduje konkrétní receptura a obsah celého multipacku. Značka na hlavní fotografii neříká počet porcí ani skladbu příchutí.",
+      "lead": "U kapsiček konkrétní značky porovnávejte přesnou řadu, strukturu a úlohu krmiva.",
+      "intro": "U kapsiček konkrétní značky porovnávejte přesnou řadu, strukturu a úlohu krmiva. Stejná značka může prodávat kompletní porce i doplňkové filety nebo polévky. Počet kapsiček v krabici vždy čtěte společně s gramáží a skladbou příchutí.",
       "criteria": [
         {
-          "label": "Receptura a určení",
-          "why": "Pod jednou značkou se mohou nabízet různé řady i typy krmiva.",
-          "check": "Celý název a označení kompletní či doplňkové."
+          "label": "Řada a kompletnost",
+          "why": "Podobně vypadající kapsičky mohou mít jiný účel.",
+          "check": "Kompletní nebo doplňkové určení a životní fázi."
         },
         {
-          "label": "Skladba multipacku",
-          "why": "Mix může obsahovat jiné příchutě, než ukazuje první obrázek.",
-          "check": "Počet kusů od každé varianty a hmotnost kapsičky."
+          "label": "Struktura a příchutě",
+          "why": "Omáčka, želé a vývar mohou ovlivnit skutečné přijímání.",
+          "check": "Texturu a přesné zastoupení receptur v mixu."
         },
         {
-          "label": "Cena celé objednávky",
-          "why": "Jednotlivý kus a velký balík mají jiné celkové množství.",
-          "check": "Součet čistých gramů, cenu za kilogram a dopravu."
+          "label": "Celkové množství",
+          "why": "Počet kusů bez hmotnosti může vytvářet zavádějící cenový dojem.",
+          "check": "Gramy v kapsičce, počet kusů a celkovou cenu s dopravou."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "V jedné značce hledejte konkrétní produkt",
+          "paragraphs": [
+            "Nejdřív rozlište, zda kupujete běžné mokré krmivo nebo doplnění hlavní stravy. Druhý krok je věkové určení a textura. Teprve mezi odpovídajícími výrobky rozhodujte podle příchuti a balení; samotné logo na krabici všechny rozdíly nevyřeší.",
+            "Pokud kočka přijímá oblíbenou příchuť pouze v určité konzistenci, zapisujte si i tuto část názvu. Při náhradě nedostupného produktu zkontrolujte složení celé varianty. Jedna příchuť nemusí obsahovat jediný živočišný zdroj."
+          ]
+        },
+        {
+          "heading": "Multipack, který se opravdu spotřebuje",
+          "paragraphs": [
+            "Před velkým mixem vyzkoušejte jednotlivé receptury. Pokud některá opakovaně zůstává, může být menší jednorecepturové balení ekonomičtější než levná krabice s nevyužitou částí. U mixu různých gramáží sčítejte skutečnou hmotnost.",
+            "Podávané množství propojte s ostatním krmením podle svého plánu. Kapsička není univerzální denní porce a její obal neurčuje, kolik má kočka dostat. Načatý obsah používejte podle etikety; při malých porcích porovnejte i menší sáčky."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Je cena za kapsičku vždy srovnatelná?",
-          "answer": "Jen při stejné hmotnosti a odpovídající receptuře. Jinak porovnejte i cenu za kilogram."
+          "question": "Znamená stejné logo stejnou recepturu?",
+          "answer": "Ne. Značka může mít několik řad a každá více samostatných variant. Pro cenové porovnání potřebujete celý název, gramáž a strukturu, případně produktový kód."
         },
         {
-          "question": "Znamená zařazení značky, že je zboží v akci?",
-          "answer": "Ne. Stránka porovnává dostupné nabídky. Konkrétní cenu, množství a případnou akci ověřte u obchodu."
+          "question": "Je dobré připlatit za menší porci?",
+          "answer": "Pokud se tím omezí nevyužité zbytky, může to dávat praktický smysl. Porovnejte cenu skutečně podaného množství, ne pouze jednu kapsičku. Důležité jsou také pokyny pro načatý obal."
+        },
+        {
+          "question": "Co udělat při změně gramáže výrobku?",
+          "answer": "Přepočítejte celkovou hmotnost krabice a cenu kilogramu. Zkontrolujte i návod a recepturu; původní počet sáčků nemusí odpovídat stejnému množství potravy jako dříve."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_label_guide",
+        "food_storage"
+      ],
       "links": [
         {
           "path": "/kalkulacka-krmeni/",
@@ -152,35 +248,59 @@
       ]
     },
     "demand_food_brand_cans": {
-      "intro": "Konzervy stejné značky porovnávejte podle přesné receptury, gramáže a počtu kusů. Velká plechovka nemusí vyhovovat spotřebě po otevření.",
+      "lead": "Konzervy vybrané značky porovnávejte podle produktové řady, celého složení a čisté hmotnosti.",
+      "intro": "Konzervy vybrané značky porovnávejte podle produktové řady, celého složení a čisté hmotnosti. Jedna značka může nabízet různé struktury i kombinace masa. Při nákupu je důležité, zda konzerva tvoří základ jídelníčku a kolik jejího obsahu skutečně využijete po otevření.",
       "criteria": [
         {
-          "label": "Řada a receptura",
-          "why": "Stejná značka může prodávat rozdílně určené konzervy.",
-          "check": "Celý název a kompletní či doplňkové označení."
+          "label": "Konkrétní řada",
+          "why": "Stejná příchuť může patřit masové směsi, paštice i jiné variantě.",
+          "check": "Celý název a popis obsahu."
         },
         {
-          "label": "Kus a multipack",
-          "why": "Obchodní fotografie může zastupovat několik velikostí balení.",
-          "check": "Gramáž jedné konzervy a počet kusů."
+          "label": "Úloha v krmení",
+          "why": "Obal neprokazuje, zda jde o kompletní nebo doplňkové krmivo.",
+          "check": "Výslovné označení, věk a druh zvířete."
         },
         {
-          "label": "Po otevření",
-          "why": "Cenu velké konzervy posuzujte společně se svou spotřebou.",
-          "check": "Návod pro uchování a použití otevřeného balení."
+          "label": "Hmotnost a sada",
+          "why": "Jednotlivý kus a balík konzerv mohou být prezentované podobnou fotografií.",
+          "check": "Gramáž plechovky, počet kusů a příchutě."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Příchuť nepopisuje celé masové složení",
+          "paragraphs": [
+            "Název hovězí, krůtí či jiného masa čtěte spolu se seznamem surovin. Receptura může obsahovat více živočišných složek. Jestli hledáte omezené složení, posuzujte každou variantu zvlášť a nezaměňujte různé řady stejné značky podle hlavního obrázku.",
+            "Struktura rozhoduje o snadném porcování i přijímání. Jemná paštika a směs s viditelnými kusy se mohou při podávání chovat jinak. Před zásobním balením proto vyzkoušejte menší počet konzerv přesně té varianty, kterou zamýšlíte kupovat pravidelně."
+          ]
+        },
+        {
+          "heading": "Cena plechovky v kontextu spotřeby",
+          "paragraphs": [
+            "Velká konzerva nemusí být nejlevnější při malé denní spotřebě, pokud část obsahu nevyužijete. Před objednávkou spojte gramáž s pokynem po otevření. Pro více zvířat se stejnou vhodnou stravou může větší obal dávat větší smysl.",
+            "U sady vypočítejte celkovou hmotnost a cenu dopravy. Přidaná pochoutka nebo jiná konzerva má hodnotu jen tehdy, když ji využijete. Po doručení zkontrolujte konkrétní gramáž, receptury a stav obalů a ponechte si údaje o šarži."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Je jedna velká konzerva stejné srovnání jako sada malých?",
-          "answer": "Porovnejte celkovou hmotnost shodné receptury a způsob spotřeby jednotlivých porcí."
+          "question": "Je monoproteinová konzerva zároveň kompletní?",
+          "answer": "Jde o dvě různé informace. Monoproteinové označení popisuje určitý aspekt složení, kompletnost vymezuje úlohu v jídelníčku. Pro konečný výběr zkontrolujte obě tvrzení na konkrétním výrobku."
         },
         {
-          "question": "Zahrnuje nejnižší cena také dopravu?",
-          "answer": "Zkontrolujte konečné podmínky objednávky v obchodě; cena samotného výrobku nemusí zahrnovat poštovné."
+          "question": "Jak porovnat sadu různých příchutí?",
+          "answer": "Zjistěte počet kusů od každé receptury a jejich gramáž. Pokud jednu variantu nevyužijete, počítejte i tuto ztrátu. Nejnižší cena kilogramu celé sady nemusí být nejnižší cena použitého krmiva."
+        },
+        {
+          "question": "Mohu převzít pokyny po otevření z jiné konzervy značky?",
+          "answer": "Použijte návod kupovaného výrobku. Různé receptury nebo balení nemusejí mít stejná doporučení. Změnu gramáže i grafiky berte jako příležitost etiketu znovu přečíst."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_label_guide",
+        "food_storage"
+      ],
       "links": [
         {
           "path": "/kalkulacka-krmeni/",
@@ -189,35 +309,60 @@
       ]
     },
     "demand_food_grain_free": {
-      "intro": "U granulí bez obilovin kontrolujte výslovné označení a přesné složení dané receptury. Podobný název řady ani samotný údaj bez lepku tuto vlastnost nenahrazují.",
+      "lead": "Granule bez obilovin vybírejte podle určení pro psa a celého složení.",
+      "intro": "Granule bez obilovin vybírejte podle určení pro psa a celého složení. Grain Free znamená určitou podobu receptury, nikoli automaticky vhodnější výživu nebo řešení alergie. Vedle chybějících obilovin sledujte, jaké živočišné a rostlinné suroviny výrobek skutečně obsahuje.",
       "criteria": [
         {
-          "label": "Výslovná deklarace",
-          "why": "Označení bez obilovin a bez lepku nejsou stejný výběrový údaj.",
-          "check": "Deklaraci bez obilovin nebo grain free na konkrétním obalu."
+          "label": "Životní fáze a velikost",
+          "why": "Bezobilná receptura může být určená štěňatům, dospělým i seniorům.",
+          "check": "Věk, velikostní skupinu a kompletnost dané varianty."
         },
         {
-          "label": "Celá receptura",
-          "why": "Výběr jedné vlastnosti nepopisuje všechny složky ani určení.",
-          "check": "Složení, kompletní či doplňkové označení a životní fázi."
+          "label": "Celý seznam surovin",
+          "why": "Vynechání obilovin neznamená nepřítomnost jiných rostlinných složek.",
+          "check": "Použité bílkovinné zdroje, luštěniny, brambory a další suroviny."
         },
         {
-          "label": "Přesná varianta",
-          "why": "Podobně nazvané pytle mohou mít jiné složení.",
-          "check": "Celý název, gramáž a cenu za kilogram."
+          "label": "Důvod omezení",
+          "why": "Obecný nápis na obalu neurčí, kterou složku má konkrétní pes vynechat.",
+          "check": "Zda hledáte preferovanou recepturu, nebo dodržujete přesně stanovený dietní plán."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Bez obilovin není totéž co bez všech možných alergenů",
+          "paragraphs": [
+            "Z bezobilného označení nevyplývá, že výrobek obsahuje jediný druh masa nebo je vhodný při konkrétní potravní reakci. Kuřecí, rybí či jiná bílkovina může být obsažená i v receptuře s odlišným hlavním názvem. Při omezení suroviny čtěte úplné složení.",
+            "Rozlišujte také Grain Free, bez pšenice a bez lepku. Výrobek bez pšenice může obsahovat jiné obiloviny a bezlepková receptura může obsahovat například rýži. Pokud potřebujete přesně vymezený jídelníček, obchodní označení nahraďte kontrolou konkrétních surovin."
+          ]
+        },
+        {
+          "heading": "Jak vybírat mezi bezobilnými recepturami",
+          "paragraphs": [
+            "Porovnejte výživové určení, dostupný energetický údaj, dávkování i strukturu granulí. Nejvyšší procento masa nebo bílkovin samo o sobě neurčuje nejlepší volbu. Pro praktické používání je důležité, zda receptura odpovídá psovi a zda máte spolehlivě dostupné informace o výrobku.",
+            "Při změně nejprve zvolte menší balení a postupujte podle doporučení k přechodu. Až u vhodné receptury porovnávejte zásobní pytle a cenu denní spotřeby. Levnější kilogram jiné bezobilné řady není stejná nabídka, pokud se liší určení nebo podávané množství."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Zařazujete krmivo podle odhadu ze seznamu surovin?",
-          "answer": "Ne. Tato volba vyžaduje výslovné označení v názvu nabídky; aktuální složení ověřte na obalu."
+          "question": "Jsou bezobilné granule automaticky hypoalergenní?",
+          "answer": "Ne. Absence obilovin nevylučuje reakci na jinou složku a neprokazuje vhodnost pro eliminační dietu. Při podezření na alergii potřebujete plán založený na konkrétní situaci psa."
         },
         {
-          "question": "Znamená bez obilovin automaticky hypoalergenní?",
-          "answer": "Jedno označení nedokládá druhé. Vyhodnocujte deklarace jednotlivě a nepřenášejte vlastnosti mezi recepturami."
+          "question": "Obsahují bezobilné granule sacharidy?",
+          "answer": "Mohou obsahovat různé rostlinné suroviny, například brambory nebo luštěniny. Nápis Grain Free neznamená bez sacharidů. O receptuře rozhoduje skutečné složení a analytické údaje."
+        },
+        {
+          "question": "Jak porovnat dvě balení označená Grain Free?",
+          "answer": "Nejdřív ověřte shodnou řadu, příchuť a určení. Pokud jde o různé receptury, posuďte celý výrobek. Teprve poté přepočítejte cenu na kilogram a na skutečně používané denní množství."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_wsava",
+        "food_allergy",
+        "food_label_guide"
+      ],
       "links": [
         {
           "path": "/kalkulacka-krmeni/",
@@ -226,35 +371,60 @@
       ]
     },
     "demand_food_hypoallergenic": {
-      "intro": "Tato nabídka sdružuje granule výslovně označené jako hypoalergenní. Jde o označení konkrétního výrobku, nikoli o určení příčiny potíží nebo potvrzení vhodnosti pro každé zvíře.",
+      "lead": "Hypoalergenní granule porovnávejte podle přesného účelu, použitých bílkovin a případného dietního plánu.",
+      "intro": "Hypoalergenní granule porovnávejte podle přesného účelu, použitých bílkovin a případného dietního plánu. Samotné označení Hypoallergenic neříká, zda jde o běžnou recepturu s omezeným složením, nebo dietetické krmivo s konkrétním určením. Tyto výrobky nelze automaticky zaměňovat.",
       "criteria": [
         {
-          "label": "Přesné označení",
-          "why": "Sensitive, monoprotein a hypoalergenní nejsou stejná slova na obalu.",
-          "check": "Výslovnou deklaraci konkrétní receptury."
+          "label": "Účel konkrétního výrobku",
+          "why": "Podobný název mohou nést rozdílně sestavené receptury.",
+          "check": "Úplný popis použití, dietetické určení a návod."
         },
         {
-          "label": "Složení a určení",
-          "why": "Podobná příchuť neprokazuje shodné složení či zamýšlené použití.",
-          "check": "Úplnou etiketu, věkové určení a návod výrobce."
+          "label": "Zdroje bílkovin",
+          "why": "Jeden hlavní druh masa v názvu neznamená vždy jediný zdroj ve složení.",
+          "check": "Veškeré uvedené živočišné i rostlinné bílkoviny a jejich úpravu."
         },
         {
-          "label": "Shodný nákup",
-          "why": "Srovnání cen má význam pro přesně zvolenou variantu.",
-          "check": "Celý název, gramáž a počet balení."
+          "label": "Soulad celého krmení",
+          "why": "Účel omezeného jídelníčku mohou změnit i drobné odměny nebo pasty.",
+          "check": "Základní krmivo, pamlsky, doplňky a pokyny pro konkrétní dietu."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Omezená receptura a hydrolyzované bílkoviny",
+          "paragraphs": [
+            "Některá krmiva pracují s vybraným bílkovinným zdrojem, jiná s hydrolyzovanými bílkovinami. Název kategorie tyto postupy nerozlišuje dostatečně. Hledejte přesnou etiketu a nepředpokládejte, že jeden podobně označený pytel nahradí druhý.",
+            "Při veterinářem vedeném řešení potravní alergie se vhodnost odvíjí také od dosavadního krmení a konkrétního plánu. Nový druh masa nemusí být nový právě pro vaše zvíře. Bezobilná receptura navíc řeší jiné vymezení než výběr konkrétních bílkovin."
+          ]
+        },
+        {
+          "heading": "Cena má smysl až u vhodně vybraného výrobku",
+          "paragraphs": [
+            "Pokud máte doporučenou konkrétní dietu, hledejte nejprve přesně její název a variantu. Dále můžete porovnat velikost pytle, cenu kilogramu, dostupnost a dopravu. Náhrada jinou recepturou pouze kvůli slevě nemusí zachovat podmínky, které měl původní výběr splnit.",
+            "Při nákupu zásoby si potvrďte plánovanou dobu používání a skutečnou spotřebu. Uchovejte etiketu i šarži a při změně obalu porovnejte složení. Potravní potíže nevyhodnocujte podle jedné pochoutky nebo několika střídajících se pytlů bez jasného postupu."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Patří sem každé sensitive krmivo?",
-          "answer": "Samotný výraz sensitive k tomuto zařazení nestačí. Hledejte výslovné hypoalergenní označení."
+          "question": "Znamená hypoalergenní, že reakce nemůže nastat?",
+          "answer": "Nejde o univerzální záruku pro všechna zvířata. Rozhoduje konkrétní receptura a důvod omezení. Pokud řešíte přetrvávající potíže, vhodnost a postup posuďte s veterinářem."
         },
         {
-          "question": "Je označení zárukou, že receptura bude vhodná pro moje zvíře?",
-          "answer": "Samotné zařazení takovou záruku neposkytuje. Nezaměňujte cenové porovnání s individuálním výběrem při zdravotních potížích."
+          "question": "Mohu během eliminační diety dávat běžné pamlsky?",
+          "answer": "Řiďte se stanoveným plánem, který zahrnuje vše podané ústy, včetně odměn a ochucených přípravků. Nahodilé přidávání dalších surovin může ztížit vyhodnocení dietního postupu."
+        },
+        {
+          "question": "Stačí zvolit granule bez kuřete?",
+          "answer": "Jen pokud právě takové omezení odpovídá zamýšlenému použití. Název hlavní příchuti nepokrývá celé složení a podobné řady mohou obsahovat další živočišné složky. Pro konkrétní dietu kontrolujte celé označení."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_allergy",
+        "food_wsava",
+        "food_label_guide"
+      ],
       "links": [
         {
           "path": "/kalkulacka-krmeni/",
@@ -263,35 +433,60 @@
       ]
     },
     "demand_food_soft": {
-      "intro": "Měkké a poloměkké granule vybírejte podle výslovného označení konzistence. Měkkost, životní fáze a kompletnost krmiva jsou samostatné údaje.",
+      "lead": "Měkké granule pro psy vybírejte podle skutečné konzistence a deklarovaného použití.",
+      "intro": "Měkké granule pro psy vybírejte podle skutečné konzistence a deklarovaného použití. Označení Soft, Semi Moist nebo poloměkké nebývá u všech výrobců stejné. Vedle snadného porcování zkontrolujte kompletnost, životní fázi a pokyny pro používání načatého obalu.",
       "criteria": [
         {
-          "label": "Konzistence",
-          "why": "Soft nebo poloměkké označuje konkrétní variantu, ne automaticky celou značku.",
-          "check": "Deklaraci měkkosti na obalu."
+          "label": "Skutečná struktura",
+          "why": "Měkkost je popis vlastnosti, nikoli jednotná velikost nebo receptura.",
+          "check": "Popis výrobce, rozměry a případně menší zkušební balení."
         },
         {
-          "label": "Typ výrobku",
-          "why": "Měkká odměna není totéž co granule určené ke krmení.",
-          "check": "Kategorii výrobku a kompletní či doplňkové označení."
+          "label": "Krmivo versus odměna",
+          "why": "Měkké kousky mohou být kompletní granule i doplňkový pamlsek.",
+          "check": "Označení, věkové určení a dávkovací návod."
         },
         {
-          "label": "Otevřené balení",
-          "why": "Způsob uzavření a skladování ovlivní praktickou volbu velikosti pytle.",
-          "check": "Pokyny výrobce a svou spotřebu."
+          "label": "Vlhkost a skladování",
+          "why": "Odlišná konzistence může znamenat jiné zacházení po otevření.",
+          "check": "Deklarovanou vlhkost, uzavírání a konkrétní dobu použití."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Co od měkkých granulí očekávat",
+          "paragraphs": [
+            "Pružnější nebo snadno dělitelné kousky mohou být praktické při porcování a odměňování. Ne všechny výrobky označené Soft však mají stejnou tvrdost. Pokud je právě konzistence hlavním důvodem nákupu, začněte malým balením a zkontrolujte rozměr granulí.",
+            "Měkkost neříká, pro který věk je receptura určená. Také náhlá neochota kousat obvyklé krmivo není jen nákupní preference. Pokud se příjem potravy změnil nebo působí bolestivě, vyjasněte příčinu s veterinářem a teprve podle potřeby vybírejte podobu krmení."
+          ]
+        },
+        {
+          "heading": "Jak srovnat cenu a použitelnost",
+          "paragraphs": [
+            "U měkkých a běžných suchých granulí může být rozdílné množství vody i podávaná porce. Proto se neomezujte na jeden kilogram. Pro náklady použijte doporučené a skutečně podávané množství konkrétního výrobku, včetně kousků využitých při tréninku.",
+            "Skladujte podle etikety, ne podle zvyku od jiné značky. Zjistěte, zda je větší sada tvořená několika samostatně uzavřenými sáčky; to může usnadnit postupné otevírání. Uzávěr a vhodné místo na skladování jsou při pravidelném používání stejně praktické údaje jako velikost balení."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Je každé soft krmivo určeno seniorům?",
-          "answer": "Měkkost sama neurčuje životní fázi. Ověřte věkové určení konkrétního výrobku."
+          "question": "Jsou poloměkké granule totéž co mokré krmivo?",
+          "answer": "Ne. Název popisuje konzistenci, ale konkrétní výrobky se liší vlhkostí i recepturou. Pro porovnání použijte etiketu a návod, nikoli předpoklad, že všechny měkké výrobky mají stejnou denní porci."
         },
         {
-          "question": "Lze měkkost poznat z názvu značky?",
-          "answer": "Nespoléhejte na značku ani na fotografii. Použijte výslovný údaj výrobce pro danou variantu."
+          "question": "Mohu kompletní měkké granule používat jako odměny?",
+          "answer": "Pokud jejich určení odpovídá psovi, lze potřebné kousky započítat do běžné dávky. Hlídáte tak celkové množství. Při speciálním krmném plánu ověřte soulad i tohoto způsobu podávání."
+        },
+        {
+          "question": "Jsou vhodné pro každého seniora?",
+          "answer": "Samotný věk neříká, že pes potřebuje měkčí krmivo. Dále rozhoduje životní fáze, celé složení a konkrétní potřeby. Texturu neposuzujte jako náhradu výživového ani zdravotního určení."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_platinum",
+        "food_wsava",
+        "food_storage"
+      ],
       "links": [
         {
           "path": "/kalkulacka-krmeni/",
@@ -300,35 +495,60 @@
       ]
     },
     "demand_food_cold_pressed": {
-      "intro": "U granulí lisovaných za studena porovnávejte přesnou recepturu a výslovně uvedený způsob výroby. Technologie sama nepopisuje složení ani životní fázi.",
+      "lead": "Granule lisované za studena porovnávejte podle přesného určení a složení, ne pouze podle výrobní metody.",
+      "intro": "Granule lisované za studena porovnávejte podle přesného určení a složení, ne pouze podle výrobní metody. Lisování popisuje způsob zpracování; receptury se stále liší surovinami, rozměrem i návodem. Pro první nákup je důležitá skutečná spotřeba a podmínky skladování.",
       "criteria": [
         {
-          "label": "Deklarace výroby",
-          "why": "Název značky není sám dokladem technologie konkrétního pytle.",
-          "check": "Označení lisované za studena nebo cold pressed."
+          "label": "Určení receptury",
+          "why": "Stejná metoda může být použita u různých věkových a velikostních variant.",
+          "check": "Kompletnost, věk, velikost psa a případné další podmínky."
         },
         {
-          "label": "Receptura",
-          "why": "Shodná technologie neznamená stejné suroviny a určení.",
-          "check": "Složení a údaje na etiketě."
+          "label": "Podoba a měření",
+          "why": "Lisované částice mohou mít jiný tvar a hmotnost na objem než předchozí krmivo.",
+          "check": "Velikost, dělitelnost a porci ověřenou vážením."
         },
         {
-          "label": "Spotřeba a skladování",
-          "why": "Cena za kilogram neukazuje počet použitelných porcí.",
-          "check": "Dávku podle svého výrobku a pokyny pro uchování."
+          "label": "Výrobní tvrzení a návod",
+          "why": "Obecný název metody nenahrazuje údaje o konkrétním výrobku.",
+          "check": "Podrobnosti zpracování, přechod na krmivo a skladování po otevření."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Co výrobní metoda vysvětlí a co zůstává na etiketě",
+          "paragraphs": [
+            "Označení lisované za studena nevypovídá samo o sobě o celém nutričním profilu. I v této skupině porovnávejte kompletnost, použité suroviny a životní fázi. Neodvozujte z metody automatickou vhodnost při alergii ani slib určitého zdravotního výsledku.",
+            "U vysokých procent masa si přečtěte, zda jde o podíl surovin před zpracováním nebo jinak definovaný údaj. Takové číslo není totožné s procentem bílkovin v hotových granulích. Pro přehledné srovnání oddělte deklaraci surovin od analytických složek."
+          ]
+        },
+        {
+          "heading": "První balení a přechod z jiné receptury",
+          "paragraphs": [
+            "Používejte návod konkrétního výrobce pro podávání i změnu krmiva. Obecné rady pro jednu značku nepřenášejte bez kontroly na všechny lisované výrobky. Při odměřování zvažte porci na váze, protože stejná odměrka nemusí obsahovat stejnou hmotnost jako u předchozích granulí.",
+            "Před zásobním nákupem vyzkoušejte přiměřeně malé balení a zjistěte skutečnou spotřebu. Potom porovnejte cenu kilogramu i cenu dne. Zohledněte doporučené uchování a to, zda vícebalení obsahuje oddělené sáčky, které budete otevírat postupně."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Znamená lisované za studena také bez obilovin?",
-          "answer": "Technologie výroby sama nedokládá složení receptury. Oba údaje kontrolujte odděleně."
+          "question": "Jsou lisované granule syrová strava?",
+          "answer": "Samotný název lisování to neříká. Výrobek má konkrétní zpracování a výživové určení, které je potřeba přečíst. Nesrovnávejte ho se syrovým jídelníčkem jen podle marketingové podobnosti."
         },
         {
-          "question": "Jsou stejné gramy dvou receptur stejné krmení?",
-          "answer": "Z pouhé hmotnosti to nelze určit. Pro rozpočet použijte vlastní dávku, pro určení návod konkrétního výrobku."
+          "question": "Mohu zachovat stejný počet odměrek?",
+          "answer": "Nejdřív zkontrolujte gramy a nový návod. Tvar i hustota granulí mohou měnit hmotnost v odměrce. Převzetí objemové porce bez vážení může zkreslit spotřebu i výpočet ceny."
+        },
+        {
+          "question": "Je stejná metoda důvodem pro stejnou cenu?",
+          "answer": "Cena odráží také recepturu, velikost balení a obchodní nabídku. Porovnávejte shodné určení a dostupné parametry. Samotný nápis lisované za studena nedělá z různých pytlů zaměnitelné výrobky."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_yoggies_dog",
+        "food_wsava",
+        "food_label_guide"
+      ],
       "links": [
         {
           "path": "/kalkulacka-krmeni/",
@@ -337,35 +557,60 @@
       ]
     },
     "demand_food_lamb": {
-      "intro": "U jehněčích granulí porovnávejte celé složení, ne pouze surovinu v názvu. Příchuť sama neříká, zda receptura obsahuje i jiné živočišné složky.",
+      "lead": "Jehněčí granule pro psy vybírejte podle celé receptury, věku a velikostního určení.",
+      "intro": "Jehněčí granule pro psy vybírejte podle celé receptury, věku a velikostního určení. Jehněčí v názvu může označovat jednu z více surovin, nikoli jediný živočišný zdroj. Při výběru proto rozlišujte hlavní příchuť, úplné složení a případné monoproteinové označení.",
       "criteria": [
         {
-          "label": "Surovina v názvu",
-          "why": "Jehněčí označení nepopisuje všechny složky krmiva.",
-          "check": "Úplný seznam surovin a jejich uvedený podíl."
+          "label": "Úplné živočišné složky",
+          "why": "Jehněčí receptura může obsahovat i drůbež, rybu nebo jiné složky.",
+          "check": "Celý seznam surovin včetně tuků, proteinů a ochucujících složek."
         },
         {
-          "label": "Určení receptury",
-          "why": "Stejná surovina se může objevit v různě určených řadách.",
-          "check": "Životní fázi a další označení konkrétního pytle."
+          "label": "Věk a velikost psa",
+          "why": "Jehněčí řady existují pro různé životní fáze a skupiny psů.",
+          "check": "Puppy, Junior, Adult nebo Senior a velikostní vymezení."
         },
         {
-          "label": "Porovnávaná varianta",
-          "why": "Stejné slovo lamb neprokazuje totožný výrobek.",
-          "check": "Značku, řadu, hmotnost a počet balení."
+          "label": "Další základ receptury",
+          "why": "Jehněčí s rýží a bezobilná jehněčí receptura nejsou stejná nabídka.",
+          "check": "Rostlinné suroviny, analytické údaje a dávkování."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Jehněčí neznamená automaticky jediné maso",
+          "paragraphs": [
+            "Pokud hledáte jehněčí kvůli chuťové preferenci, porovnejte vhodné kompletní receptury a začněte menším balením. Jestli potřebujete přesně omezený jídelníček, samotný název nestačí. Zkontrolujte i další uvedené zdroje bílkovin a konkrétní význam tvrzení výrobce.",
+            "Termíny Lamb & Rice, jehněčí s rýží nebo jehněčí bez obilovin popisují odlišné kombinace. Rýže je obilovina, zatímco bezobilná receptura může používat jiné rostlinné suroviny. Z tohoto rozdílu samotného neplyne pořadí vhodnosti pro každého psa."
+          ]
+        },
+        {
+          "heading": "Srovnání pro opakovaný nákup",
+          "paragraphs": [
+            "U stejné značky může existovat několik jehněčích řad. Zapište si celý název včetně velikostního určení a životní fáze. U nové grafiky pytle překontrolujte také složení a gramáž, abyste neporovnávali pouze podobné fotografie.",
+            "Cena kilogramu pomůže mezi baleními stejného výrobku. Pokud měníte recepturu, přidejte do porovnání podávané množství a délku spotřeby pytle. Při nákupu na zkoušku může být důležitější rozumná velikost balení než nejnižší jednotková cena."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Znamená jehněčí automaticky jediný živočišný zdroj?",
-          "answer": "Neodvozujte to z příchuti. Zkontrolujte všechny deklarované složky."
+          "question": "Jsou jehněčí granule vždy hypoalergenní?",
+          "answer": "Ne. Jehněčí je konkrétní surovina, nikoli univerzální záruka snášenlivosti. Při řešení potravní reakce záleží na celé receptuře, dosavadním krmení a stanoveném postupu."
         },
         {
-          "question": "Mohu srovnávat všechna lamb krmiva jako stejná?",
-          "answer": "Pro cenové porovnání stejného výrobku potřebujete také shodnou značku, řadu a gramáž."
+          "question": "Co přesně znamená monoprotein?",
+          "answer": "Výrobce tím obvykle popisuje omezení bílkovinných zdrojů, ale pro konkrétní nákup čtěte jeho vysvětlení i celé složení. U dietního použití nestačí samotné slovo na přední straně obalu."
+        },
+        {
+          "question": "Jak poznám stejné jehněčí krmivo u různých obchodů?",
+          "answer": "Porovnejte značku, název řady, všechny části receptury, životní fázi a hmotnost. U multipacku navíc ověřte počet pytlů. Pokud popis uvádí jen jehněčí granule, požádejte o přesné označení výrobku."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_allergy",
+        "food_label_guide",
+        "food_wsava"
+      ],
       "links": [
         {
           "path": "/kalkulacka-krmeni/",
@@ -374,35 +619,60 @@
       ]
     },
     "demand_food_neutered_dog": {
-      "intro": "U granulí pro kastrované psy ověřte výslovné určení výrobce i životní fázi. Označení sterilised není úplný popis receptury ani dávkovacího návodu.",
+      "lead": "Granule pro kastrované psy vybírejte podle velikosti, věku, kondice a celého denního krmení.",
+      "intro": "Granule pro kastrované psy vybírejte podle velikosti, věku, kondice a celého denního krmení. Označení Sterilised nebo Neutered nepopisuje jednu univerzální recepturu. Při srovnání potřebujete vedle názvu také energetický údaj, doporučené množství a podmínky použití konkrétní řady.",
       "criteria": [
         {
-          "label": "Určení na obalu",
-          "why": "Light či jiný název řady sám neříká určení pro kastrované psy.",
-          "check": "Výslovné označení a věkové vymezení."
+          "label": "Kastrace a další určení",
+          "why": "Receptura může mít vymezený věk i velikost psa.",
+          "check": "Dospělost, hmotnostní skupinu a kompletnost krmiva."
         },
         {
-          "label": "Přesná receptura",
-          "why": "Varianty jedné značky mohou mít jiné složení.",
-          "check": "Celý název a etiketu zvoleného výrobku."
+          "label": "Celková denní energie",
+          "why": "Označení řady nenahradí přehled o porcích a odměnách.",
+          "check": "Energetický údaj, podávané množství a všechny další složky jídelníčku."
         },
         {
-          "label": "Množství a cena",
-          "why": "Cena pytle nepopisuje skutečný denní náklad.",
-          "check": "Gramáž a svou dávku podle používaného krmiva."
+          "label": "Srovnatelná nabídka",
+          "why": "Podobně pojmenované Light, Weight Control a Sterilised nemusí mít stejné použití.",
+          "check": "Přesný účel, složení a cenu konkrétního balení."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Nevybírejte pouze podle jednoho slova",
+          "paragraphs": [
+            "Kastrace je jedna informace o psovi; vedle ní zůstává důležitý věk, aktivita a kondice. Výběr proto nezačínejte nejnižším procentem tuku. Porovnejte celý výrobek včetně jeho určení a tabulky, která odpovídá velikosti vašeho psa.",
+            "Běžné krmivo pro kastrované psy není automatickou náhradou veterinární diety pro regulaci hmotnosti nebo jiné potíže. Pokud má pes stanovený plán, držte se jeho podmínek. U výrazné změny hmotnosti vyjasněte další postup, místo abyste jen střídali různá marketingová označení."
+          ]
+        },
+        {
+          "heading": "Přesný rozpočet vychází z celého krmení",
+          "paragraphs": [
+            "Při výpočtu denní ceny započítejte granule, mokré krmivo, tréninkové odměny i žvýkací pochoutky. Odměrku od předchozí receptury překontrolujte vážením. Stejná miska ani stejná hrst nejsou přesná jednotka mezi rozdílnými granulemi.",
+            "Velikost pytle volte podle aktuální spotřeby a skladování. Při nové receptuře se vyplatí nejprve ověřit přijímání menším balením. Teprve potom má cenu objednat několik pytlů v akci; zkontrolujte, že všechny patří ke stejné vhodné velikostní a věkové variantě."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Patří sem automaticky každé light krmivo?",
-          "answer": "Ne. Zařazení vyžaduje explicitní určení pro kastrované psy."
+          "question": "Musí každý kastrovaný pes dostávat speciální řadu?",
+          "answer": "Samotný zákrok neurčuje konkrétní značku ani recepturu. Rozhoduje vhodná kompletní strava, přiměřené množství a kondice psa. Případnou změnu řešte podle jeho skutečných potřeb."
         },
         {
-          "question": "Je návod stejný jako u jiné řady stejné značky?",
-          "answer": "Použijte údaje konkrétního výrobku; nepřenášejte dávkování jen podle značky."
+          "question": "Je Light stejné jako Sterilised?",
+          "answer": "Názvy se mohou v nabídce překrývat, ale neznamenají automaticky stejné složení nebo účel. Porovnejte konkrétní etiketu, velikostní určení a návod, ne jen podobný slib na pytli."
+        },
+        {
+          "question": "Mohu nižší cenu dne použít jako výživové doporučení?",
+          "answer": "Ne. Cenový propočet pouze zpracuje zvolené množství. Porci neurčujte tak, aby rozpočet vyšel levněji; musí odpovídat konkrétnímu krmivu a krmnému plánu psa."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_wsava",
+        "labels",
+        "food_fediaf_complete"
+      ],
       "links": [
         {
           "path": "/kalkulacka-krmeni/",
@@ -411,35 +681,58 @@
       ]
     },
     "demand_food_parrot": {
-      "intro": "Krmivo pro papoušky vybírejte podle konkrétního druhu nebo skupiny uvedené výrobcem. Obecné označení papoušek samo neříká velikost částic ani přesné určení směsi.",
+      "lead": "Krmivo pro papoušky vybírejte podle konkrétního druhu ptáka a úlohy v jídelníčku.",
+      "intro": "Krmivo pro papoušky vybírejte podle konkrétního druhu ptáka a úlohy v jídelníčku. Velikost zobáku, způsob přijímání potravy a dosavadní krmení jsou praktičtější vodítka než obrázek velkého papouška na pytli. Semenná směs, kompletní pelety a doplňková pochoutka nejsou stejné výrobky.",
       "criteria": [
         {
-          "label": "Druh či skupina",
-          "why": "Výrobek může být určen jen některým papouškům.",
-          "check": "Přesné určení na obalu."
+          "label": "Konkrétní druh",
+          "why": "Papoušci mají rozdílné potravní potřeby a některé skupiny vyžadují zvláštní stravu.",
+          "check": "Určení pro chovaný druh a velikost pelet či semen."
         },
         {
-          "label": "Forma krmiva",
-          "why": "Směs semen, granule a jiné formy se odlišně podávají.",
-          "check": "Typ produktu a velikost částic."
+          "label": "Úloha krmiva",
+          "why": "Směs oblíbených semen nemusí sama pokrývat celý jídelníček.",
+          "check": "Kompletnost, návod a zamýšlený podíl vedle čerstvé potravy."
         },
         {
-          "label": "Hmotnost balení",
-          "why": "Objem nádoby není čistá hmotnost krmiva.",
-          "check": "Gramy či kilogramy a návod ke skladování."
+          "label": "Přijímání nové potravy",
+          "why": "Nabídnuté krmivo není totéž co skutečně snědené.",
+          "check": "Dosavadní návyk, plán postupného přechodu a vhodnou velikost prvního balení."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Druh ptáka je důležitější než obecný nápis",
+          "paragraphs": [
+            "Pro běžně chované papoušky RSPCA doporučuje vhodné nutričně kompletní pelety doplněné pestrou čerstvou potravou. U loriů a dalších nektarožravých druhů však nelze stejný postup přenést bez úpravy. Nejdřív si proto potvrďte potřeby svého konkrétního druhu.",
+            "U semenných směsí sledujte, co pták skutečně vybírá. Může pravidelně konzumovat jen některé složky, takže složení celé směsi neodpovídá snědené porci. Barevnost a rozmanitost obsahu sáčku samy o sobě nezaručují vyvážený příjem."
+          ]
+        },
+        {
+          "heading": "Nákup pro postupnou změnu a pravidelnou kontrolu",
+          "paragraphs": [
+            "Pták zvyklý na semena nemusí nové pelety hned přijmout jako potravu. Přechod vyžaduje postup a kontrolu skutečného příjmu; neřešte ho pouhým odebráním všeho známého. Při nejistotě si nechte pomoci veterinářem se zkušeností s ptáky.",
+            "Pro první nákup je vhodné menší balení správné velikosti pelet. Při opakování porovnejte čistou hmotnost a skladování. U směsí kontrolujte čerstvost, neporušenost obalu a čisté suché uchování. Do rozpočtu zahrňte i vhodnou čerstvou složku, pokud je součástí plánovaného jídelníčku."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Je směs pro papoušky automaticky pro každý druh?",
-          "answer": "Neodvozujte to z názvu kategorie. Ověřte konkrétní určení výrobce."
+          "question": "Je krmivo pro velké papoušky vhodné pro všechny druhy?",
+          "answer": "Ne. Velikostní označení je jen hrubé vodítko. Rozhoduje konkrétní druh, složení a způsob přijímání potravy. Zvláštní skupiny, například loriové, potřebují odpovídající specializované krmení."
         },
         {
-          "question": "Jak porovnat sáček s velkou dózou?",
-          "answer": "Použijte čistou hmotnost shodné směsi, nikoli vnější velikost obalu."
+          "question": "Jak poznám, že pták nové pelety jí?",
+          "answer": "Sledujte skutečnou spotřebu a chování při krmení, ne pouze jejich přítomnost v misce. Rozdrobené kousky mohou zkreslit odhad. Při přechodu má být postup předem jasný a průběžně kontrolovaný."
+        },
+        {
+          "question": "Vyplatí se velký pytel směsi?",
+          "answer": "Až když víte, že odpovídá vašim ptákům a skutečné spotřebě. U malého chovu zvažte dobu otevření a suché skladování. Rozhodující není nejnižší cena kilogramu, pokud část směsi pravidelně zůstává."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_bird_welfare"
+      ],
       "links": [
         {
           "path": "/ptaci/krmivo/pro-korely/",
@@ -452,35 +745,58 @@
       ]
     },
     "demand_food_rat": {
-      "intro": "Krmivo pro potkany porovnávejte podle výslovného určení a typu výrobku. Granule, směs a pochoutka nemají automaticky stejné použití.",
+      "lead": "Krmivo pro potkany vybírejte výslovně pro tento druh.",
+      "intro": "Krmivo pro potkany vybírejte výslovně pro tento druh. Potkan je všežravec a směs pro býložravé drobné savce není automatickou náhradou. Při srovnání rozlišujte kompletní granule, pestré směsi a doplňkové pochoutky a sledujte také to, co zvířata skutečně snědí.",
       "criteria": [
         {
-          "label": "Určený druh",
-          "why": "Obecný nápis pro hlodavce nemusí potkany výslovně zahrnovat.",
-          "check": "Určení na etiketě."
+          "label": "Potkan v textovém určení",
+          "why": "Obrázek několika hlodavců neprokazuje vhodnost jejich společného krmiva.",
+          "check": "Označení potkan nebo rat a popis celého použití."
         },
         {
-          "label": "Typ a složení",
-          "why": "Název příchuti nepopisuje kompletní složení.",
-          "check": "Kompletní či doplňkové označení a seznam surovin."
+          "label": "Jednotné granule či směs",
+          "why": "U směsí se může skutečná snědená skladba lišit od obsahu sáčku.",
+          "check": "Kompletnost a množství složek, které pravidelně zůstávají."
         },
         {
-          "label": "Balení a dávka",
-          "why": "Cena pytle neříká délku používání.",
-          "check": "Čistou hmotnost a návod konkrétního krmiva."
+          "label": "Počet zvířat a dostupnost",
+          "why": "Ve skupině nemusí mít každý potkan stejný přístup k potravě.",
+          "check": "Způsob podávání, rozdělení míst a skutečnou spotřebu celé skupiny."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Proč se soustředit na druhově určené krmivo",
+          "paragraphs": [
+            "RSPCA doporučuje krmivo určené přímo potkanům a upozorňuje, že granule pro králíky či jiné býložravce jejich potřeby nepokrývají. Při výběru proto začněte textem etikety. Široká kategorie pro hlodavce je pro konečné rozhodnutí příliš obecná.",
+            "Jednotlivé doplňkové složky a odměny počítejte do celého jídelníčku. Pestrost neznamená neomezené přidávání energeticky vydatných pochoutek. Pokud vybíráte směs, kontrolujte, zda nezůstávají stále stejné části, zatímco oblíbené položky okamžitě mizí."
+          ]
+        },
+        {
+          "heading": "Krmivo může sloužit i k hledání potravy",
+          "paragraphs": [
+            "Část vhodné denní potravy lze využít při bezpečném hledání a manipulaci s předměty. V chovu více potkanů rozložte možnosti přístupu tak, aby nepřipadly jen nejrychlejšímu zvířeti. Odměny při těchto aktivitách berte ze stejného přehledu krmení.",
+            "Velikost balení odvoďte od počtu zvířat a obvyklé spotřeby. Sáček uchovávejte suchý a kontrolujte zbytky čerstvého krmiva v ubikaci. U nové receptury začněte rozumnou gramáží a pro cenové srovnání si ponechte celý název výrobku, ne jen značku."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Je každá směs kompletní krmivo?",
-          "answer": "Rozhoduje údaj na obalu, nikoli slovo směs v názvu."
+          "question": "Lze potkanům podávat králičí granule?",
+          "answer": "Jako běžnou náhradu druhově určeného krmiva je nevybírejte. Potkani mají jiné potravní potřeby. Rozhodující je výslovné určení výrobce a vhodná skladba celého jídelníčku."
         },
         {
-          "question": "Mohu přebírat dávku z jiné receptury?",
-          "answer": "Použijte návod výrobku, který skutečně kupujete."
+          "question": "Jsou barevné směsi lepší než jednotné granule?",
+          "answer": "Barva ani počet různých tvarů neurčují výživovou hodnotu. U směsí sledujte selektivní vybírání a u všech výrobků kompletnost i návod. Prakticky se rozhoduje podle skutečné konzumace."
+        },
+        {
+          "question": "Jak porovnat cenu pro celou skupinu?",
+          "answer": "Použijte reálnou spotřebu všech zvířat, cenu kilogramu a dobu použitelnosti otevřeného sáčku. Zahrňte i doplňky jídelníčku. Nízká cena velkého balení nemá smysl, pokud se nestihne spotřebovat nebo špatně skladuje."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_rat_welfare"
+      ],
       "links": [
         {
           "path": "/hlodavci/krmivo/",
@@ -489,35 +805,59 @@
       ]
     },
     "demand_food_dwarf_rabbit": {
-      "intro": "U krmiva pro zakrslé králíky rozlišujte velikostní označení a věkové určení. Zakrslý neznamená automaticky mladý; konkrétní variantu ověřte na obalu.",
+      "lead": "Krmivo pro zakrslé králíky vybírejte s vědomím, že základem jídelníčku je kvalitní seno a vhodná čerstvá potrava.",
+      "intro": "Krmivo pro zakrslé králíky vybírejte s vědomím, že základem jídelníčku je kvalitní seno a vhodná čerstvá potrava. Granule tvoří jen jeho část. Slovo zakrslý na obalu neznamená samostatný důvod pro pestrou sladkou směs ani pro neomezenou misku granulí.",
       "criteria": [
         {
-          "label": "Velikost a věk",
-          "why": "Oba údaje mohou být v názvu uvedeny samostatně.",
-          "check": "Určení pro zakrslé králíky a životní fázi."
+          "label": "Seno jako základ nákupu",
+          "why": "Balení granulí nepokrývá veškerou potřebnou potravu králíka.",
+          "check": "Zásobu vhodného sena a úlohu granulí v celém jídelníčku."
         },
         {
-          "label": "Úloha výrobku",
-          "why": "Granule, směs a doplňková pochoutka se porovnávají odděleně.",
-          "check": "Typ krmiva a jeho návod."
+          "label": "Věk a konkrétní určení",
+          "why": "Mladý a dospělý králík mohou mít jinak určené receptury.",
+          "check": "Věkové vymezení, složení a návod výrobce."
         },
         {
-          "label": "Čisté množství",
-          "why": "Malý a velký pytel mohou mít odlišnou cenu za kilogram.",
-          "check": "Hmotnost, cenu a uchování po otevření."
+          "label": "Forma doplňkového krmení",
+          "why": "Ze směsi může králík vybírat jen oblíbené části.",
+          "check": "Jednotné granule nebo skutečnou spotřebu jednotlivých složek směsi."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Zakrslá velikost nemění základ králičího jídelníčku",
+          "paragraphs": [
+            "RSPCA staví králičí stravu především na senu a trávě, doplněných vhodnou listovou zelení a menším množstvím granulí. Při sestavení objednávky proto nehodnoťte jen sáček s nápisem pro zakrslé králíky. Myslete také na každodenní dostupnost kvalitního sena a vody.",
+            "Kompletní označení směsi si přečtěte spolu s návodem pro chov králíka. Nevysvětluje samo o sobě, že můžete vynechat seno. Různé sušené pochoutky nebo ovoce neberte jako náhradu běžného základu, i když se prodávají vedle granulí."
+          ]
+        },
+        {
+          "heading": "Praktický výběr granulí a velikosti balení",
+          "paragraphs": [
+            "Jednotné granule usnadňují přehled o tom, co králík snědl. U pestré směsi kontrolujte zbytky, ne jen prázdnější misku. Pokud některé části zůstávají dlouhodobě, obsah nabídnutého sáčku neodpovídá skutečnému příjmu.",
+            "Pro malou spotřebu zvažte menší dobře uzavíratelný sáček. Cenu počítejte z používaného množství granulí a samostatně ze spotřeby sena. U nové receptury respektujte postup přechodu a nepřipravujte velkou zásobu předem. K nákupu se hodí uchovat etiketu s přesným věkovým určením."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Je krmivo pro zakrslé králíky vždy junior?",
-          "answer": "Ne. Velikostní a věkové označení ověřujte odděleně."
+          "question": "Potřebuje zakrslý králík speciálně malé granule?",
+          "answer": "Velikost částic je praktický parametr, ale důležitější je vhodné složení a věkové určení. Název zakrslý nenahrazuje posouzení celé stravy ani dostatek sena."
         },
         {
-          "question": "Patří sem každé krmivo pro králíky?",
-          "answer": "Tato užší nabídka vyžaduje výslovné označení pro zakrslé králíky. Obecnější nabídku najdete v samostatném výběru krmiv pro králíky."
+          "question": "Mohu dát více granulí, když králík nechce seno?",
+          "answer": "Nízký příjem sena neřešte automatickým navyšováním granulí. Zkontrolujte kvalitu a nabídku sena a při změně příjmu potravy vyhledejte veterináře. Příčina nemusí být v oblíbenosti příchuti."
+        },
+        {
+          "question": "Jak porovnat dvě cenově odlišné směsi?",
+          "answer": "Nejdřív zjistěte, zda mají stejné použití a odpovídají věku králíka. Potom srovnejte cenu kilogramu, skutečnou spotřebu a nevyužité složky. Celkový rozpočet krmení zahrnuje také seno a vhodnou čerstvou potravu."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_rabbit_welfare",
+        "rabbit"
+      ],
       "links": [
         {
           "path": "/hlodavci/krmivo/pro-kraliky/",
@@ -530,35 +870,59 @@
       ]
     },
     "demand_food_hen": {
-      "intro": "Krmivo pro slepice vybírejte podle určení a fáze chovu uvedené výrobcem. U velkých pytlů započítejte dopravu celé objednávky.",
+      "lead": "Krmivo pro slepice vybírejte podle věku a fáze chovu: odchov kuřat a krmení dospělých nosnic nejsou stejný úkol.",
+      "intro": "Krmivo pro slepice vybírejte podle věku a fáze chovu: odchov kuřat a krmení dospělých nosnic nejsou stejný úkol. Rozlišujte kompletní směs, samotné obilí a doplňkové výrobky. Pro běžný provoz je důležitá také forma krmiva a jeho ztráty v krmítku.",
       "criteria": [
         {
-          "label": "Fáze a určení",
-          "why": "Směs pro nosnice nemusí mít stejné použití jako jiný výrobek pro drůbež.",
-          "check": "Přesné určení a návod."
+          "label": "Fáze chovu",
+          "why": "Starter, odchovná směs a krmivo pro nosnice mají rozdílné určení.",
+          "check": "Věk, zaměření chovu a přesný přechod podle návodu dané řady."
         },
         {
-          "label": "Forma směsi",
-          "why": "Sypké a granulované varianty mohou mít jiné provedení.",
-          "check": "Formu, velikost částic a složení."
+          "label": "Kompletní směs či surovina",
+          "why": "Pytel pšenice neplní stejnou úlohu jako sestavená krmná směs.",
+          "check": "Druh výrobku, návod a případné požadované kombinování."
         },
         {
-          "label": "Celá dodávka",
-          "why": "Více těžkých pytlů může změnit cenu přepravy.",
-          "check": "Hmotnost, počet pytlů a dopravu."
+          "label": "Forma a skladování",
+          "why": "Šrot, drobenka a pelety se liší manipulací i rozptylem v krmítku.",
+          "check": "Velikost částic, vhodnost krmítka a suché zabezpečené místo."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Určení je důležitější než velikost pytle",
+          "paragraphs": [
+            "Před nákupem si napište, které skupině slepic krmivo slouží. Dospělé nosnice a rostoucí kuřata nemají mít automaticky stejný výrobek. U kombinovaných chovů posuzujte každou skupinu a nenechte výběr řídit jen nejvýhodnějším velkoobjemovým balením.",
+            "RSPCA doporučuje pro běžné krmení vhodné kompletní směsi a zdůrazňuje čistou vodu i správné skladování. Obilí, pochoutky a další přídavky mají jinou úlohu. Pokud je přidáváte, promýšlejte jejich podíl v celém krmení, aby nenahradily zamýšlenou skladbu základní směsi."
+          ]
+        },
+        {
+          "heading": "Drobenka, pelety a náklady na ztráty",
+          "paragraphs": [
+            "Zvolte podobu, kterou zvířata přijímají a kterou vaše krmítko zbytečně nerozhazuje. U jemného materiálu sledujte zbytky a vlhnutí; u pelet zase velikost odpovídající chované skupině. Nejlevnější kilogram může být méně výhodný, pokud velká část skončí mimo krmítko.",
+            "Pytle chraňte před vlhkostí a přístupem dalších zvířat. Objednávku odvoďte od skutečné spotřeby hejna, ne jen od počtu slepic. Krmný grit a minerální doplňky rozlišujte podle účelu; podobné názvy na obalech neznamenají vzájemnou zaměnitelnost."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Je každá směs pro drůbež určena nosnicím?",
-          "answer": "Ověřte uvedený druh a fázi chovu konkrétního výrobku."
+          "question": "Je směs zrnin totéž co kompletní krmivo pro nosnice?",
+          "answer": "Ne. Jednotlivé obiloviny ani jejich směs samy neprokazují sestavení všech potřebných složek. Hledejte přesné označení výrobku a jeho návod. Při vlastním míchání potřebujete odpovídající recepturu."
         },
         {
-          "question": "Jak porovnat dva a jeden pytel?",
-          "answer": "Použijte celkovou čistou hmotnost stejné směsi a konečnou cenu objednávky."
+          "question": "Mohu kuřatům koupit běžné krmivo pro nosnice?",
+          "answer": "Vyberte výrobek výslovně určený pro jejich věk a období odchovu. Dospělá nosnice má jiné určení krmiva. Přechod mezi řadami se řídí konkrétním programem výrobce."
+        },
+        {
+          "question": "Co započítat do ceny velkého pytle?",
+          "answer": "Dopravu, možnost přenášení a reálnou využitelnost obsahu. Zvažte skladovací prostor, trvanlivost a ztráty při podávání. Pokud nejste schopni pytel dobře chránit před vlhkostí, menší balení může být praktičtější."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_hen_welfare",
+        "food_quail_versele"
+      ],
       "links": [
         {
           "path": "/drubez-a-hospodarska-zvirata/misky/krmitka/",
@@ -567,35 +931,58 @@
       ]
     },
     "demand_food_horse_hay": {
-      "intro": "Seno pro koně porovnávejte podle uvedeného typu, čisté hmotnosti a formy dodávky. Velikost balíku sama není údaj o jeho hmotnosti.",
+      "lead": "Seno pro koně porovnávejte především podle hygienické kvality, původu konkrétní šarže a způsobu dodání.",
+      "intro": "Seno pro koně porovnávejte především podle hygienické kvality, původu konkrétní šarže a způsobu dodání. Cena balíku bez hmotnosti nestačí. Při větší objednávce potřebujete znát také možnosti uskladnění, manipulace a využití sena ve skutečném krmném plánu koní.",
       "criteria": [
         {
-          "label": "Typ a složení",
-          "why": "Luční seno a výrobek s přidanými složkami nejsou totožná nabídka.",
-          "check": "Popis obsahu a původu, pokud je uveden."
+          "label": "Kvalita konkrétní dodávky",
+          "why": "Název luční seno sám neříká nic o prašnosti, plísni nebo podmínkách sklizně.",
+          "check": "Vzorek či možnost prohlídky, původ a stav celé šarže."
         },
         {
-          "label": "Množství",
-          "why": "Lisovaný objem nebo počet balíků neříká přesnou hmotnost.",
-          "check": "Hmotnost celé dodávky."
+          "label": "Hmotnost a forma balíku",
+          "why": "Malý hranatý balík a velký kulatý balík nelze porovnávat jen cenou kusu.",
+          "check": "Přibližnou hmotnost, rozměry a vybavení potřebné k manipulaci."
         },
         {
-          "label": "Doprava a uložení",
-          "why": "Rozměrná dodávka má jiné nároky než malý sáček.",
-          "check": "Přepravu, rozměry a pokyny pro skladování."
+          "label": "Celkové náklady",
+          "why": "Doprava a ztráty při skladování mohou převážit rozdíl v ceně sena.",
+          "check": "Vykládku, vzdálenost, suché místo a očekávanou spotřebu."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Výživová a hygienická kvalita jsou dvě otázky",
+          "paragraphs": [
+            "World Horse Welfare upozorňuje, že krmivo včetně píce musí mít vhodnou hygienickou kvalitu a plesnivé krmivo se nepodává. Při nákupu proto nehodnoťte jen zelenou barvu fotografie. Zajímejte se o prašnost, cizí příměsi, vlhkost a reálný stav dodávaných balíků.",
+            "Pro přesnější posouzení výživové hodnoty konkrétní dodávky slouží rozbor. Samotná barva, vůně nebo označení první seč neukážou všechny důležité údaje. Má-li kůň specifický krmný plán, vybírejte šarži podle potřebných informací a ne podle obecné pověsti určitého typu sena."
+          ]
+        },
+        {
+          "heading": "Domluvte dodání dřív, než porovnáte cenu",
+          "paragraphs": [
+            "Ujasněte si, zda cena zahrnuje dopravu, vykládku a manipulaci na vašem místě. Velké balíky mohou vyžadovat techniku, zatímco menší se lépe rozdělují v omezeném prostoru. V obou případech potřebujete vhodné suché skladování a přístup k postupně používané zásobě.",
+            "Rozpočet počítejte na využitelnou hmotnost a skutečnou spotřebu stáje. Před velkou objednávkou od nového dodavatele pomůže vzorek nebo menší odběr. Při změně dodávky sledujte její vlastnosti a nezařazujte seno jen podle toho, že další balík vypadá podobně jako předchozí."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Znamená stejně velký balík stejné množství sena?",
-          "answer": "Neodvozujte hmotnost z rozměru. Použijte údaj obchodu nebo výrobce."
+          "question": "Stačí porovnat cenu jednoho balíku?",
+          "answer": "Ne. Zjistěte alespoň přibližnou hmotnost a zahrnuté služby. Dva stejně vypadající balíky nemusí mít stejné množství sena. Pro poctivé srovnání připočítejte dopravu a případné nevyužitelné části."
         },
         {
-          "question": "Je síť na seno součástí tohoto nákupu?",
-          "answer": "Seno a pomůcka k jeho podávání jsou různé položky. Zkontrolujte přesný obsah nabídky."
+          "question": "Lze kvalitu poznat pouze z fotografie?",
+          "answer": "Fotografie může ukázat formu balení, ale nenahradí kontrolu konkrétní šarže ani výživový rozbor. U zásobního nákupu si domluvte informace o původu, podmínkách uchování a možnost ověřit skutečný stav."
+        },
+        {
+          "question": "Jsou seno a senáž zaměnitelné v ceně kilogramu?",
+          "answer": "Liší se mimo jiné podílem vody a způsobem skladování. Bez těchto údajů samotný kilogram nevytvoří srovnatelnou denní porci. Jejich zařazení posuzujte v celém krmném plánu a podle konkrétního výrobku."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_horse_forage"
+      ],
       "links": [
         {
           "path": "/kone/krmivo/",
@@ -604,35 +991,58 @@
       ]
     },
     "demand_food_pond_fish": {
-      "intro": "Krmivo pro jezírkové ryby porovnávejte podle určení, formy a jednotky balení. Litry kbelíku a kilogramy jeho obsahu nelze považovat za stejný údaj.",
+      "lead": "Krmivo pro jezírkové ryby vybírejte podle chovaných druhů, velikosti tlamky a teploty vody.",
+      "intro": "Krmivo pro jezírkové ryby vybírejte podle chovaných druhů, velikosti tlamky a teploty vody. Plovoucí tyčinky, pelety a klesající krmiva mají různé použití. Při srovnání velkých nádob sledujte čistou hmotnost, protože stejné litry nemusí znamenat stejné množství potravy.",
       "criteria": [
         {
-          "label": "Určení výrobku",
-          "why": "Směsi mohou mít konkrétně vymezené použití.",
-          "check": "Druhy ryb a případná omezení na obalu."
+          "label": "Druh ryb a poloha krmiva",
+          "why": "Ryby mohou přijímat potravu na hladině, ve sloupci nebo u dna.",
+          "check": "Určení pro konkrétní obsádku a plovoucí či klesající provedení."
         },
         {
-          "label": "Forma a částice",
-          "why": "Tyčinky, vločky a granule nejsou stejná varianta.",
-          "check": "Formu a velikost částic."
+          "label": "Sezóna podle vody",
+          "why": "Jarní nebo zimní název sám nenahradí teplotní návod.",
+          "check": "Aktuální teplotu jezírka a rozsah použití dané receptury."
         },
         {
-          "label": "Objem a hmotnost",
-          "why": "Velký kbelík nemusí obsahovat více kilogramů než jiný výrobek.",
-          "check": "Čistou hmotnost nebo shodnou objemovou jednotku."
+          "label": "Velikost a čisté množství",
+          "why": "Rozdílné pelety mají jinou velikost, hustotu i hmotnost na objem.",
+          "check": "Rozměr krmiva, gramy v obalu a skladování otevřené zásoby."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Přizpůsobte krmivo skutečné obsádce",
+          "paragraphs": [
+            "Zkontrolujte, pro které ryby výrobce krmivo určuje. Obecný nápis Pond není dostatečný pro každou kombinaci druhů. Ve smíšeném jezírku sledujte, zda se krmivo dostane k příslušným rybám a zda velikost částic odpovídá i menším jedincům.",
+            "Plovoucí krmivo usnadní sledování příjmu na hladině, zatímco pro ryby přijímající potravu u dna potřebujete odpovídající provedení. Nevybírejte proto pouze podle velikosti kbelíku. Důležité je, co obsádka skutečně sní a kolik zůstává bez využití."
+          ]
+        },
+        {
+          "heading": "Teplotní určení a sezónní zásoby",
+          "paragraphs": [
+            "Některé receptury jsou určené pro chladnější vodu, například výrobce Tetra uvádí zvláštní použití řady Wheatgerm. Pokyn jednoho produktu však nepřenášejte jako univerzální teplotní hranici na všechny druhy ryb a všechna krmiva. Rozhoduje konkrétní návod a podmínky jezírka.",
+            "Velké balení kupujte podle spotřeby v odpovídající části sezóny. Obsah chraňte před vlhkostí a nabírejte suchou pomůckou. Zbytky a rychlost přijímání sledujte při podávání; další porci neodvozujte jen od toho, že ryby připluly k hladině."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Mohu přímo přepočítat litry na kilogramy?",
-          "answer": "Bez hmotnosti konkrétního výrobku ne. Porovnávejte shodné jednotky."
+          "question": "Jak porovnat litrové a kilogramové balení?",
+          "answer": "Najděte čistou hmotnost uvedenou výrobcem. Objem různých tyčinek či pelet se na kilogramy nepřevádí jedním společným koeficientem. Pokud hmotnost chybí, porovnávejte pouze shodný výrobek ve stejné jednotce."
         },
         {
-          "question": "Je každé jezírkové krmivo pro stejné použití?",
-          "answer": "Přečtěte přesné určení a pokyny na etiketě, nikoli pouze název kategorie."
+          "question": "Je krmivo pro koi vhodné i pro jiné ryby?",
+          "answer": "Řiďte se uvedenými cílovými druhy a způsobem přijímání potravy. Obchodní kategorie jezírkové ryby zahrnuje různé potřeby. Ve smíšené obsádce může být nutné více vhodně určených forem krmiva."
+        },
+        {
+          "question": "Kdy přejít na sezónní recepturu?",
+          "answer": "Podle teploty vody a návodu konkrétního výrobku pro chované druhy, nikoli pouze podle měsíce v kalendáři. Před koncem sezóny také zvažte, kolik otevřeného balení ještě využijete."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_pond_tetra"
+      ],
       "links": [
         {
           "path": "/akvaristika/krmivo/",
@@ -641,35 +1051,58 @@
       ]
     },
     "demand_food_ferret": {
-      "intro": "Krmivo pro fretky vybírejte podle výslovného určení. Podobný tvar granulí nebo obal jiného krmiva neprokazuje, že jde o stejný výrobek.",
+      "lead": "Krmivo pro fretky vybírejte podle výslovného určení a kompletnosti.",
+      "intro": "Krmivo pro fretky vybírejte podle výslovného určení a kompletnosti. Fretka není býložravý hlodavec, přestože bývá ve stejné obchodní sekci. Při porovnání sledujte věk, doporučené podávání a dostupnost běžného krmiva během dne, ne pouze velikost sáčku.",
       "criteria": [
         {
-          "label": "Určení pro fretky",
-          "why": "Obecný název krmiva nemusí fretky zahrnovat.",
-          "check": "Etiketu a návod výrobce."
+          "label": "Výslovné určení fretkám",
+          "why": "Společná fotografie drobných savců neznamená shodné potravní potřeby.",
+          "check": "Označení fretka či ferret a kompletní krmivo."
         },
         {
-          "label": "Receptura",
-          "why": "Shodná příchuť neříká stejné složení.",
-          "check": "Celý název, složení a analytické údaje."
+          "label": "Věk a způsob krmení",
+          "why": "Výběr souvisí také s aktivitou a životním obdobím.",
+          "check": "Určení receptury, návod a zvolený režim podávání."
         },
         {
-          "label": "Balení",
-          "why": "Malé a velké pytle porovnávejte v přepočtu.",
-          "check": "Čistou hmotnost a cenu za kilogram."
+          "label": "Průběžná dostupnost a zásoba",
+          "why": "Krmivo je třeba plánovat jako běžnou stravu, ne občasnou pochoutku.",
+          "check": "Spotřebu, rezervu na další objednávku a správné skladování."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Začněte krmivem, které je určené fretkám",
+          "paragraphs": [
+            "RSPCA doporučuje výběr vhodného kompletního komerčního krmiva pro fretky a zdůrazňuje jejich potřebu přijímat menší množství potravy průběžně. Pro nákup proto není dobrým vodítkem univerzální směs pro hlodavce. Jednotlivé druhy v této obchodní skupině mají velmi rozdílné jídelníčky.",
+            "Při výběru čtěte celé složení a návod. Masová pochoutka ani sušený kus nejsou automaticky náhradou kompletní stravy. Pokud zvažujete výrobek určený jinému druhu, jeho vhodnost si nejprve vyjasněte; podobná příchuť a velikost granulí nestačí."
+          ]
+        },
+        {
+          "heading": "Pravidelný nákup a postupná změna",
+          "paragraphs": [
+            "Při změně krmiva si ponechte rezervu původní receptury a postupujte pozvolna podle vhodného plánu. Frekvence nákupů by neměla nutit k náhodnému střídání všeho, co je právě skladem. Před velkým balením nové varianty si ověřte, že ji fretka skutečně přijímá.",
+            "Ve skupině sledujte přístup všech zvířat k potravě i vodě. Do nákladů zahrňte skutečnou spotřebu a případné odměny. Velký pytel porovnávejte s dobou používání a podmínkami uchování; nejnižší kilogramová cena nepomůže, pokud zásobu nemůžete vhodně skladovat."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Mohu vhodnost odvodit z podobnosti s kočičími granulemi?",
-          "answer": "Používejte výslovné určení výrobce, ne vzhled krmiva."
+          "question": "Mohu fretce koupit směs pro králíky nebo morčata?",
+          "answer": "Nevolte ji jako náhradu druhově určené stravy. Fretka má odlišné potravní potřeby. Začněte kompletním krmivem výslovně určeným pro fretky a řešte jeho vhodnost pro konkrétní věk."
         },
         {
-          "question": "Jak poznat doplňkové krmivo?",
-          "answer": "Rozhoduje označení na obalu konkrétního výrobku."
+          "question": "Stačí fretce jen masové pamlsky?",
+          "answer": "Pamlsky mají jinou úlohu než kompletní krmivo. Podávejte je v odpovídajícím množství jako součást celého jídelníčku. Samotné maso v názvu nepotvrzuje vyváženost běžné stravy."
+        },
+        {
+          "question": "Jak vybírat velikost balení?",
+          "answer": "Vycházejte z počtu fretek, jejich skutečné spotřeby a pokynů pro otevřený pytel. Pro novou recepturu zvolte menší zásobu. Zajistěte, aby navazující objednávka dorazila včas a nedošlo k neplánované změně krmení."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_ferret_welfare"
+      ],
       "links": [
         {
           "path": "/hlodavci/krmivo/",
@@ -678,35 +1111,58 @@
       ]
     },
     "demand_food_quail": {
-      "intro": "Krmivo pro křepelky porovnávejte podle konkrétního určení a fáze chovu. Označení pro drůbež samo nepopisuje, pro které ptáky je směs určena.",
+      "lead": "Krmivo pro křepelky vybírejte podle věku a účelu chovu.",
+      "intro": "Krmivo pro křepelky vybírejte podle věku a účelu chovu. Startovací drobenka pro mláďata, odchovná směs a krmivo pro nosné křepelky nejsou vzájemně totožné. Prakticky rozhoduje i velikost částic, která musí odpovídat malému ptákovi a použitému krmítku.",
       "criteria": [
         {
-          "label": "Druh a fáze chovu",
-          "why": "Výrobce může rozlišovat různé účely směsi.",
-          "check": "Výslovné určení pro křepelky a příslušný návod."
+          "label": "Cílový druh a fáze",
+          "why": "Obecné krmivo pro drůbež může mít užší nebo odlišné určení.",
+          "check": "Křepelky v textu, věk a odchov či snáškové použití."
         },
         {
-          "label": "Forma",
-          "why": "Stejná značka může nabízet více podob krmiva.",
-          "check": "Sypkou či granulovanou formu a velikost částic."
+          "label": "Částice a podávání",
+          "why": "Příliš velká nebo nevhodně jemná forma ztěžuje pravidelný příjem.",
+          "check": "Drobenku, pelety či sypkou směs a návod pro dané stáří."
         },
         {
-          "label": "Hmotnost a dodání",
-          "why": "K ceně pytle se může přidat doprava podle hmotnosti.",
-          "check": "Čisté kilogramy a konečnou cenu."
+          "label": "Kompletnost a etiketa",
+          "why": "Samotné obilí nebo doplněk nenahrazují sestavenou směs.",
+          "check": "Označení, úplné pokyny a případná omezení konkrétního výrobku."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Přechod mezi fázemi patří k výběru směsi",
+          "paragraphs": [
+            "Výrobci mohou mít samostatný starter nebo společnou startovací a odchovnou směs. Například Versele-Laga u SHOW 1&2 uvádí křepelky mezi cílovými druhy. Z tohoto příkladu však nelze odvodit, že jakýkoliv krmný program pro jiné ptáky odpovídá vašemu chovu.",
+            "Před nákupem si poznamenejte věk a účel skupiny a zkontrolujte navazující krmivo. U směsí pro mláďata čtěte celé podmínky použití včetně případných omezení na etiketě. Krmivo pro dospělé nosné ptáky vybírejte podle jeho výslovného určení."
+          ]
+        },
+        {
+          "heading": "Velikost balení podle spotřeby a ztrát",
+          "paragraphs": [
+            "U malého hejna může velký pytel vydržet dlouho. Spočítejte orientační dobu používání a zvažte, zda se během ní nezmění věková fáze zvířat. Zásoba startovacího krmiva se nevyplatí, pokud její většinu nevyužijete v určeném období.",
+            "Při podávání sledujte skutečnou konzumaci i rozsypané zbytky. Vhodně zvolená forma a krmítko mohou ovlivnit ekonomiku více než malý rozdíl v ceně kilogramu. Směs chraňte před vlhkostí a skladujte ji tak, abyste měli stále přístup k původní etiketě a šarži."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Patří sem každá směs pro slepice?",
-          "answer": "Ne. Tato nabídka vyžaduje výslovné křepelčí určení v názvu."
+          "question": "Mohu použít běžné pelety pro slepice?",
+          "answer": "Pouze pokud výrobce výslovně uvádí odpovídající použití pro vaše křepelky a jejich fázi chovu. Velikost pelet a určení směsi kontrolujte samostatně. Obecný nápis drůbež není dostatečně přesný."
         },
         {
-          "question": "Jak porovnat menší a velké balení?",
-          "answer": "U stejné směsi přepočtěte cenu za kilogram a zkontrolujte náklady na dopravu."
+          "question": "Je drobenka vždy krmivem pro mláďata?",
+          "answer": "Forma sama účel neurčuje. Může se používat u různých receptur. Rozhoduje název, druhové a věkové určení i kompletní návod na obalu konkrétní směsi."
+        },
+        {
+          "question": "Co porovnávat u cenové nabídky?",
+          "answer": "Shodnou recepturu, čistou hmotnost a dopravu. Připočítejte reálné ztráty při podávání a část zásoby, kterou nestihnete využít v určeném období. Levnější velký pytel nemusí být nejúspornější pro malý odchov."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_quail_versele"
+      ],
       "links": [
         {
           "path": "/drubez-a-hospodarska-zvirata/misky/krmitka/",
@@ -715,35 +1171,58 @@
       ]
     },
     "demand_food_chinchilla": {
-      "intro": "U krmiva pro činčily oddělte základní krmivo od doplňkové směsi či pochoutky. Nákupní cenu srovnávejte u stejného typu výrobku.",
+      "lead": "Krmivo pro činčily vybírejte jako součást stravy založené na kvalitním senu.",
+      "intro": "Krmivo pro činčily vybírejte jako součást stravy založené na kvalitním senu. Granule mají tuto skladbu doplnit, ne nahradit. Při srovnání dávejte přednost jasnému druhovému určení a sledujte, zda se za lákavou směsí neskrývá množství složek, které činčila selektivně vybírá.",
       "criteria": [
         {
-          "label": "Úloha v krmení",
-          "why": "Název směs ani fotografie granulí neprokazují kompletnost.",
-          "check": "Označení kompletní či doplňkové."
+          "label": "Seno a granule společně",
+          "why": "Cena sáčku granulí nepokrývá celý běžný jídelníček činčily.",
+          "check": "Trvalou zásobu kvalitního sena a vhodné druhové granule."
         },
         {
-          "label": "Druh a složení",
-          "why": "Obecné označení pro hlodavce není úplná etiketa.",
-          "check": "Výslovné určení pro činčily a složení."
+          "label": "Jednotnost a složení",
+          "why": "Směs semen a různých kousků umožňuje vybírat jen oblíbené části.",
+          "check": "Úplnou recepturu, podobu krmiva a jeho skutečnou konzumaci."
         },
         {
-          "label": "Množství",
-          "why": "Podobný sáček může mít jinou čistou hmotnost.",
-          "check": "Gramy, cenu za kilogram a skladování."
+          "label": "Malá spotřeba",
+          "why": "Velké balení může zůstat otevřené dlouho.",
+          "check": "Gramáž, uzavírání, skladování a datum minimální trvanlivosti."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Proč nezačínat nákup jen granulemi",
+          "paragraphs": [
+            "PDSA uvádí seno jako hlavní součást krmení činčil a granule jako menší doplnění. Při výběru zásoby proto zvažte obě položky. Seno vybírejte kvalitní a málo prašné; samotný barevný obrázek louky na obalu o konkrétním obsahu mnoho neřekne.",
+            "U krmiva hledejte výslovné určení činčilám. Univerzální směs pro hlodavce může obsahovat jiné kombinace, než které potřebujete. Pestré směsi navíc usnadňují vybírání oblíbených částí, takže celý seznam surovin na sáčku nemusí odpovídat tomu, co zvíře skutečně sní."
+          ]
+        },
+        {
+          "heading": "Stálá receptura a kontrola zbytků",
+          "paragraphs": [
+            "Při změně krmení postupujte pozvolna a s přehledem o celém jídelníčku. Nové granule nejprve pořiďte v přiměřeně malém balení. Příjem sena a granulí sledujte samostatně, aby menší spotřeba jedné části nezůstala skrytá za rychle mizející pochoutkou.",
+            "Pro náklady počítejte používané množství granulí i sena. Větší sáček porovnejte s možností čistého suchého skladování. Pamlsky nejsou povinnou položkou každé porce a jejich vhodnost nelze odvodit jen z fotografie činčily. Při výrazné změně příjmu potravy řešte příčinu s veterinářem."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Je bylinná směs totéž co kompletní krmivo?",
-          "answer": "Rozhoduje přesné označení výrobce a určený způsob podávání."
+          "question": "Mohu seno nahradit větším množstvím granulí?",
+          "answer": "Seno má v běžném jídelníčku činčily zásadní úlohu. Výběr granulí neberte jako náhradu jeho dostupnosti. Pokud činčila přestane seno nebo jinou obvyklou potravu přijímat, je potřeba zjistit důvod."
         },
         {
-          "question": "Stačí shodná značka pro cenové porovnání?",
-          "answer": "Potřebujete také stejný typ, recepturu a hmotnost."
+          "question": "Jsou ořechy a semena vhodným základem směsi?",
+          "answer": "Činčile vybírejte druhově určené krmivo v odpovídajícím jídelníčku. PDSA doporučuje vyhnout se směsím umožňujícím vybírání jednotlivých částí. Oblíbenost tučných pochoutek neprokazuje vhodnost jejich pravidelného podávání."
+        },
+        {
+          "question": "Jak velký sáček se vyplatí?",
+          "answer": "Podle skutečně podávaného množství a doby otevření. Pro jednu či dvě činčily může být menší balení praktičtější. U shodné receptury porovnejte kilogramovou cenu, dopravu a podmínky skladování."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_chinchilla_welfare"
+      ],
       "links": [
         {
           "path": "/hlodavci/krmivo/",
@@ -752,35 +1231,59 @@
       ]
     },
     "demand_food_shrimp": {
-      "intro": "Krmivo pro krevetky vybírejte podle výslovného určení. Krevety mohou být také surovinou krmiva pro jiné zvíře, proto se neřiďte pouze obrázkem na obalu.",
+      "lead": "Krmivo pro krevetky vybírejte podle chovaného druhu a způsobu příjmu potravy.",
+      "intro": "Krmivo pro krevetky vybírejte podle chovaného druhu a způsobu příjmu potravy. Potápivé tyčinky pro trpasličí krevetky, jemné krmivo pro mláďata a produkty pro filtrující druhy nejsou totéž. Vedle ceny sledujte, jak snadno se dá malá porce odměřit a odstranit nesnědený zbytek.",
       "criteria": [
         {
-          "label": "Určený živočich",
-          "why": "Složka krevety není totéž co určení pro krevetky.",
-          "check": "Cílový druh a návod výrobce."
+          "label": "Druh krevet a účel",
+          "why": "Nabídka obsahuje základní, doplňková i specializovaná krmiva.",
+          "check": "Určení pro trpasličí či filtrující druhy a konkrétní věkovou skupinu."
         },
         {
-          "label": "Forma a rozměr",
-          "why": "Tablety, granule a tyčinky se liší provedením.",
-          "check": "Velikost kusů a způsob podávání."
+          "label": "Forma a stabilita ve vodě",
+          "why": "Tyčinka, prášek a listová potrava se chovají při podávání rozdílně.",
+          "check": "Potápivost, velikost porce a návod k práci se zbytky."
         },
         {
-          "label": "Čisté množství",
-          "why": "Mililitry dózy nejsou přímo gramy krmiva.",
-          "check": "Hmotnost a cenu stejné jednotky."
+          "label": "Skutečné množství v sáčku",
+          "why": "U velmi malé spotřeby nerozhoduje jen nízká cena kilogramu.",
+          "check": "Čisté gramy, uzavření a možnost přesného dávkování."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Základní krmivo a specializované doplňky",
+          "paragraphs": [
+            "Výrobci mohou samostatně nabízet běžné kompletní krmivo, proteinové či minerální doplňky a jemné směsi pro mladé krevetky. Například Dennerle tyto účely rozlišuje v samostatných výrobcích. Název Shrimp proto ještě neříká, jak má konkrétní položka v chovu fungovat.",
+            "U filtrujících druhů posuzujte odlišný způsob získávání potravy. Tableta určená ke sbírání na dně nemusí splnit stejné použití. Před nákupem si napište přesný druh a vybírejte podle jeho potřeb, ne podle obecné fotografie krevetky."
+          ]
+        },
+        {
+          "heading": "Malá porce je při nákupu praktický parametr",
+          "paragraphs": [
+            "Krevetky využívají také potravu dostupnou v prostředí akvária. Množství kupovaného krmiva proto neposuzujte jen podle velikosti nádrže. Sledujte příjem i zbytky a dodržujte pokyn konkrétního výrobce pro jejich odstranění. Rychlejší rozpad výrobku neznamená automaticky, že byl sněden.",
+            "U malé skupiny se často lépe používá menší dobře uzavíratelný sáček. Jemné prášky vyžadují zvlášť pečlivé odměření. Cena jedné běžné porce může být praktičtější než porovnání velkých zásob, které budou dlouho vystavené vlhkosti při každém otevření."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Znamená příchuť krevety, že je krmivo pro krevetky?",
-          "answer": "Ne. Hledejte výslovné určení pro krevetky."
+          "question": "Je krmivo pro ryby automaticky vhodné i pro krevetky?",
+          "answer": "Nespoléhejte na to jako na univerzální náhradu. Posuzujte konkrétní druh, složení a určení výrobku. To, že krevetka sbírá zbytky, neříká, jak má být sestaveno její pravidelné krmení."
         },
         {
-          "question": "Jak srovnat tablety a drobné granule?",
-          "answer": "Nejdřív posuďte určení a formu; hmotnost a cena samy jejich použití nesjednocují."
+          "question": "Mám přidávat krmivo, když se krevetky hned neseběhnou?",
+          "answer": "Neodvozujte další porci pouze z okamžité reakce. Mohou využívat potravu v nádrži. Sledujte podmínky chovu, spotřebu a zbytky a vycházejte z návodu pro daný výrobek."
+        },
+        {
+          "question": "Jak porovnat tyčinky a prášek?",
+          "answer": "Nejdřív jejich účel a druh krevet, potom čistou hmotnost a přesnost dávkování. Mohou být určené pro jiné použití. Přepočet kilogramové ceny sám o sobě neudělá z různých forem srovnatelné výrobky."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_shrimp_dennerle",
+        "food_shrimp_types"
+      ],
       "links": [
         {
           "path": "/akvaristika/krmivo/",
@@ -793,35 +1296,58 @@
       ]
     },
     "demand_food_cockatiel": {
-      "intro": "Krmivo pro korely porovnávejte podle určení a přesného složení směsi. Výrobek určený více druhům může korely zahrnovat, musí je však výslovně uvádět.",
+      "lead": "Krmivo pro korely vybírejte podle výslovného určení a plánované skladby celé stravy.",
+      "intro": "Krmivo pro korely vybírejte podle výslovného určení a plánované skladby celé stravy. Semenná směs, vhodné pelety a doplňkové krmivo nejsou zaměnitelné položky. Důležitá je i velikost částic a dosavadní návyk korely, zejména při změně typu potravy.",
       "criteria": [
         {
-          "label": "Určení druhu",
-          "why": "Samotné označení pro ptáky je příliš obecné.",
-          "check": "Korely mezi uvedenými cílovými druhy."
+          "label": "Korela v cílové skupině",
+          "why": "Název pro papoušky zahrnuje velmi různá zvířata.",
+          "check": "Korely nebo odpovídající skupinu menších papoušků v textu výrobce."
         },
         {
-          "label": "Forma a obsah",
-          "why": "Směs semen a jiná forma krmiva se mohou lišit použitím.",
-          "check": "Úplné složení a návod."
+          "label": "Semena a pelety",
+          "why": "Rozdílná forma mění způsob příjmu i možnost selektivního vybírání.",
+          "check": "Kompletnost a doporučenou úlohu každé části jídelníčku."
         },
         {
-          "label": "Balení",
-          "why": "Jeden sáček a více kusů mohou vypadat podobně.",
-          "check": "Počet balení a celkovou hmotnost."
+          "label": "Kontrola skutečného příjmu",
+          "why": "Miska se slupkami může vypadat plná, přestože většina semen už chybí.",
+          "check": "Obsah misky, zbytky a přijímání nové potravy."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Oblíbená semena nejsou celý výběr",
+          "paragraphs": [
+            "RSPCA u menších papoušků včetně korel počítá s vhodnými peletami, čerstvou potravou i omezeným podílem semen. Konkrétní skladbu vybírejte podle druhu a chovu, ne podle toho, jak rychle mizí nejoblíbenější semeno ze směsi.",
+            "Pokud korela vybírá stále stejné části, etiketa celé směsi nepopisuje přesně její skutečné krmení. Semenné obaly v misce navíc mohou zakrývat úbytek použitelné potravy. Při běžné kontrole proto prohlédněte obsah, ne jen výšku vrstvy."
+          ]
+        },
+        {
+          "heading": "Přechod na jinou formu si připravte",
+          "paragraphs": [
+            "Nové pelety nemusí korela hned rozpoznat jako potravu. Nezačínejte změnu náhlým odebráním všeho známého. Potřebujete postup a průběžné ověřování příjmu; při nejistotě si nechte pomoci odborníkem na výživu ptáků nebo veterinářem.",
+            "Zkušební balení vybírejte v odpovídající velikosti částic. U pravidelných zásob porovnávejte čistou hmotnost, skutečnou spotřebu a suché uchování. Směs pro velké papoušky nekupujte jen kvůli výhodné ceně, pokud její určení a velikost neodpovídají korele."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Je každá směs pro papoušky také pro korely?",
-          "answer": "Ověřte konkrétní druhy uvedené výrobcem."
+          "question": "Může korela dostávat jen své oblíbené semeno?",
+          "answer": "Obliba jedné složky neznamená vyvážený jídelníček. Výběr krmiva posuzujte v celkové skladbě a sledujte selektivní příjem. Vhodný podíl různých částí potřebuje odpovídat druhu ptáka."
         },
         {
-          "question": "Jak porovnat multipack?",
-          "answer": "Sečtěte čistou hmotnost všech sáčků stejné směsi a přidejte dopravu."
+          "question": "Jsou všechny malé pelety vhodné pro korely?",
+          "answer": "Velikost je praktická, ale sama nestačí. Rozhoduje i složení a cílové určení výrobce. Nezaměňujte granule různých druhů zvířat jen podle podobných rozměrů."
+        },
+        {
+          "question": "Jaké balení pořídit pro jednu korelu?",
+          "answer": "Vycházejte ze skutečné spotřeby a podmínek po otevření. U nové formy zvolte menší zásobu a připravte přechod. Pro cenové srovnání oddělte základní krmivo, semennou část a pochoutky podle jejich úlohy."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_bird_welfare"
+      ],
       "links": [
         {
           "path": "/ptaci/krmivo/pro-papousky/",
@@ -834,35 +1360,58 @@
       ]
     },
     "demand_food_degu": {
-      "intro": "U krmiva pro osmáky ověřte přesné určení, které může být uvedené i názvem degu. Společná fotografie drobných zvířat nenahrazuje etiketu.",
+      "lead": "Krmivo pro osmáky vybírejte s důrazem na seno, druhově vhodné granule a jednoduchý přehled o složení.",
+      "intro": "Krmivo pro osmáky vybírejte s důrazem na seno, druhově vhodné granule a jednoduchý přehled o složení. Osmák není vhodný příjemce každé barevné směsi pro hlodavce. Při nákupu sledujte především sladké přísady, sušené ovoce a skutečnou úlohu jednotlivých výrobků.",
       "criteria": [
         {
-          "label": "Určení osmák nebo degu",
-          "why": "Název pro hlodavce nemusí popisovat konkrétní cílový druh.",
-          "check": "Údaje výrobce pro osmáky."
+          "label": "Seno jako základ",
+          "why": "Granule mají v běžné stravě osmáka doplňující úlohu.",
+          "check": "Kvalitní seno a jeho stálou dostupnost spolu s vodou."
         },
         {
-          "label": "Typ výrobku",
-          "why": "Granule, doplňková směs a odměna se používají odlišně.",
-          "check": "Kompletní či doplňkové označení a složení."
+          "label": "Vhodnost pro osmáky",
+          "why": "Směsi pro jiné drobné savce mohou obsahovat nevhodné kombinace.",
+          "check": "Výslovné druhové určení a celé složení."
         },
         {
-          "label": "Hmotnost a spotřeba",
-          "why": "Cena malého sáčku není přímo srovnatelná s pytlem.",
-          "check": "Čistou hmotnost a návod k podávání."
+          "label": "Cukerné složky",
+          "why": "Lákavá ovocná směs nemusí odpovídat potřebám osmáka.",
+          "check": "Sušené ovoce, melasu a další sladké přísady, nikoli jen nápis na obalu."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Proč nestačí označení pro hlodavce",
+          "paragraphs": [
+            "RSPCA u osmáků doporučuje stravu s vysokým podílem vlákniny, založenou především na senu, a upozorňuje na potřebu omezovat cukr a tuk. Ovocné směsi ani běžné sladké pochoutky proto nejsou vhodné vodítko k běžnému nákupu.",
+            "Základ vybírejte podle výslovného určení. Pokud zvažujete náhradní krmivo, nestačí společná fotografie činčily nebo morčete; potřebujete odpovídající složení a návod. Bez přidaného cukru také neznamená, že se výrobek hodí v libovolném množství."
+          ]
+        },
+        {
+          "heading": "Jednotné granule a práce s malou porcí",
+          "paragraphs": [
+            "U pestré směsi sledujte, zda osmák nevybírá jen určité části. Jednotná forma usnadňuje přehled o snědeném krmivu. Část vhodné porce lze nabídnout způsobem podporujícím hledání potravy, ale stále ji započítejte do stejného denního krmení.",
+            "Při změně postupujte pozvolna a zásobu odvoďte od reálné spotřeby. Pro jednu menší skupinu nemusí být největší pytel nejvýhodnější. Seno a granule uchovávejte suché a čisté; rozpočet rozdělujte podle obou skutečně používaných položek."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Je degu jiné nákupní určení než osmák?",
-          "answer": "V názvech nabídek sledujte obě označení a ověřte přesný cílový druh na obalu."
+          "question": "Jsou sušené ovocné kousky vhodnou běžnou odměnou?",
+          "answer": "U osmáků vybírejte odměny podle jejich specifické potřeby omezeného cukru. RSPCA před ovocem a příliš sladkými produkty varuje. Fotografie osmáka na obalu sama vhodnost celé receptury nepotvrzuje."
         },
         {
-          "question": "Mohu vybírat jen podle obrázku zvířete?",
-          "answer": "Rozhodující je textové určení a návod výrobce."
+          "question": "Mohu přestat kupovat seno, když granule obsahují vlákninu?",
+          "answer": "Neberte obsah vlákniny v granulích jako náhradu sena. Seno zůstává hlavní součástí běžného jídelníčku. Při nízkém příjmu potravy se zaměřte na příčinu, ne jen na další příchuť."
+        },
+        {
+          "question": "Co při srovnání dvou směsí sledovat nejdřív?",
+          "answer": "Určení pro osmáky, úplné složení a formu výrobku. Až potom cenu kilogramu. Zvažte, kolik směsi skutečně využijete bez vybírání jednotlivých složek a jak dlouho bude balení otevřené."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_degu_welfare"
+      ],
       "links": [
         {
           "path": "/hlodavci/krmivo/",
@@ -871,35 +1420,58 @@
       ]
     },
     "demand_food_aquatic_turtle": {
-      "intro": "Krmivo pro vodní želvy vybírejte podle výslovného určení a typu výrobku. Sušená potrava, granule a doplněk nejsou automaticky stejné nákupní varianty.",
+      "lead": "Krmivo pro vodní želvy vybírejte podle přesného druhu, věku a podílu v celém jídelníčku.",
+      "intro": "Krmivo pro vodní želvy vybírejte podle přesného druhu, věku a podílu v celém jídelníčku. Granule, sušení korýši a další potrava neplní automaticky stejný účel. Obecný obrázek želvy na dóze nestačí k určení vhodné skladby krmení.",
       "criteria": [
         {
-          "label": "Výslovné určení",
-          "why": "Obecný název pro želvy neodlišuje všechny výrobky.",
-          "check": "Určení pro vodní želvy a případné další podmínky."
+          "label": "Konkrétní druh a věk",
+          "why": "Obchodní skupina vodních želv zahrnuje různé potřeby.",
+          "check": "Určení výrobku pro chovaný druh a případnou věkovou fázi."
         },
         {
-          "label": "Forma a úloha",
-          "why": "Doplňková potrava může mít jiný způsob podávání.",
-          "check": "Formu, složení a kompletní či doplňkové označení."
+          "label": "Úloha potravy",
+          "why": "Jedna sušená surovina není totéž jako sestavená krmná směs.",
+          "check": "Kompletní, doplňkové či jednotlivé krmivo a návod."
         },
         {
-          "label": "Jednotka balení",
-          "why": "Objem dózy a čistá hmotnost jsou různé veličiny.",
-          "check": "Hmotnost nebo shodnou objemovou jednotku."
+          "label": "Podávání ve vodě",
+          "why": "Velikost kusů a nesnědené zbytky mají význam pro používání i údržbu.",
+          "check": "Rozměry, způsob příjmu a pokyny pro odstranění zbytků."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Dóza korýšů není celý jídelníček",
+          "paragraphs": [
+            "Sušení korýši nebo jiná jednotlivá složka mohou patřit do nabídky pro želvy, ale jejich přítomnost v kategorii neznamená vhodnost jako jediné potravy. Sledujte označení konkrétního výrobku. RSPCA u běžně chovaných vodních želv zdůrazňuje pestrou, promyšlenou skladbu odpovídající druhu.",
+            "Nákup rostlinné a živočišné části odvozujte od konkrétní želvy, ne od obecné představy, že všechny vodní druhy jedí stejně. Také návod pro jeden druh nelze přenášet na všechny věkové skupiny. Při sestavení celého plánu pomůže veterinář se zkušeností s plazy."
+          ]
+        },
+        {
+          "heading": "Velikost porce a čistá hmotnost balení",
+          "paragraphs": [
+            "Granule vybírejte tak, aby rozměr odpovídal zvířeti a doporučenému způsobu podávání. Sledujte skutečnou konzumaci a nesnědenou potravu odstraňujte podle návodu a režimu chovu. Zmizelý kus ve vodě nemusí být důkazem, že jej želva snědla.",
+            "U velkých dóz porovnávejte čistou hmotnost, nejen litry. Sušení korýši a hustší granule mají odlišný objem na gram. Menší balení může být praktičtější při doplňkovém použití. Udržujte krmivo suché a nabírejte je pomůckou, která nebyla právě ve vodě."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Patří sem každý výrobek označený pro želvy?",
-          "answer": "Tato užší nabídka vyžaduje výslovné vodní určení."
+          "question": "Mohu koupit libovolné krmivo označené pro želvy?",
+          "answer": "Zkontrolujte výslovné určení pro chovaný vodní druh. Krmiva pro suchozemské želvy mohou mít zásadně jiné složení. Ani obecné označení vodní želvy samo neřeší celou skladbu stravy."
         },
         {
-          "question": "Lze cenu srovnat pouze podle velikosti dózy?",
-          "answer": "Porovnejte čisté množství a stejný typ potravy."
+          "question": "Jsou sušené krevety a granule srovnatelné podle ceny kilogramu?",
+          "answer": "Nejdřív porovnejte jejich úlohu. Jednotlivá surovina a sestavená směs nejsou automaticky alternativy pro stejné použití. Cenový přepočet má smysl až mezi odpovídajícími výrobky."
+        },
+        {
+          "question": "Je potřeba automaticky přidat další vitaminy?",
+          "answer": "Výběr doplňků posuzujte spolu s celou stravou a podmínkami chovu včetně osvětlení. Samotný nákup granulí neurčuje potřebu dalších přípravků. Postup a konkrétní použití řešte podle daného zvířete."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_turtle_welfare"
+      ],
       "links": [
         {
           "path": "/teraristika/krmivo/",
@@ -908,35 +1480,58 @@
       ]
     },
     "demand_food_land_turtle": {
-      "intro": "Krmivo pro suchozemské želvy porovnávejte podle konkrétního druhu a výslovného určení výrobce. Samotné slovo želva na obalu není úplný popis použití.",
+      "lead": "Krmivo pro suchozemské želvy vybírejte podle konkrétního druhu a jeho přirozeného způsobu krmení.",
+      "intro": "Krmivo pro suchozemské želvy vybírejte podle konkrétního druhu a jeho přirozeného způsobu krmení. Středomořské, pastevní a některé tropické druhy nemají totožný jídelníček. Sušené byliny, granule i doplňky proto posuzujte podle přesného účelu, ne pouze podle obrázku želvy.",
       "criteria": [
         {
-          "label": "Druh a určení",
-          "why": "Jednotlivé výrobky mohou mít užší vymezení než celá kategorie.",
-          "check": "Cílový druh a návod výrobce."
+          "label": "Přesný druh želvy",
+          "why": "Obecné označení suchozemská želva spojuje různé potravní skupiny.",
+          "check": "Druhové určení a potřeby konkrétního chovaného zvířete."
         },
         {
-          "label": "Složení a forma",
-          "why": "Směs, granule a doplňkový výrobek mohou plnit jinou úlohu.",
-          "check": "Celou etiketu a způsob podávání."
+          "label": "Skladba a úloha výrobku",
+          "why": "Sušená rostlina, směs granulí a minerální přípravek mají odlišné použití.",
+          "check": "Složení, kompletnost a pokyny ke kombinaci s další potravou."
         },
         {
-          "label": "Balení a uchování",
-          "why": "Velké balení posuzujte podle své spotřeby.",
-          "check": "Čistou hmotnost a skladování po otevření."
+          "label": "Způsob přípravy",
+          "why": "Některé výrobky se mohou podávat jinak než přímo ze sáčku.",
+          "check": "Pokyny k případnému namáčení, porcování a odstraňování zbytků."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Jedna receptura pro všechny druhy nestačí",
+          "paragraphs": [
+            "The Tortoise Table rozlišuje středomořské druhy, druhy živící se převážně trávami a tropické deštné druhy. Rozdíly jsou důležité i při nákupu doplňkového krmiva. Obecné tvrzení, že všechny suchozemské želvy potřebují stejný podíl ovoce nebo stejnou rostlinnou směs, proto není vhodné vodítko.",
+            "Před porovnáním výrobků si ujasněte běžnou skladbu potravy svého druhu. Hotové krmivo vybírejte podle role, kterou má v této skladbě plnit. Slovo přírodní nebo obrázek květů nepotvrzuje, že směs odpovídá každému zvířeti."
+          ]
+        },
+        {
+          "heading": "Sušené směsi a granule v domácím provozu",
+          "paragraphs": [
+            "U bylinných směsí sledujte přesné rostliny a formu, u granulí navíc způsob podávání. Pokyn jednoho výrobku k namáčení nepřenášejte na jiný. Navlhčená porce se používá jinak než suchá zásoba a zbytky potřebují pravidelnou kontrolu.",
+            "Velikost sáčku volte podle skutečného doplňkového použití a počtu želv. U objemných sušených rostlin porovnávejte gramy, ne rozměry obalu. Výběr minerálních přípravků řešte spolu s celým jídelníčkem a podmínkami chovu, aby nevznikala nahodilá kombinace několika podobných doplňků."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Mohu výrobek vybrat jen podle názvu pro želvy?",
-          "answer": "Zkontrolujte výslovné suchozemské určení a konkrétní druhy."
+          "question": "Lze suchozemské želvě nabídnout krmivo pro vodní želvy?",
+          "answer": "Nevybírejte ho podle společného názvu želva. Složení a způsob výživy mohou být zcela odlišné. Základem nákupu je výslovné určení pro chovaný druh a jeho krmný plán."
         },
         {
-          "question": "Je větší balení automaticky výhodnější?",
-          "answer": "Srovnejte stejnou recepturu na kilogram a zvažte uchování i dopravu."
+          "question": "Je ovoce vhodné pro každou suchozemskou želvu?",
+          "answer": "Ne. Potravní skupiny se liší a některé tropické druhy mají jiné potřeby než středomořské nebo pastevní želvy. Výběr receptury s ovocem posuzujte druhově, nikoli podle lákavého názvu."
+        },
+        {
+          "question": "Mohou granule nahradit všechny rostliny?",
+          "answer": "Odpověď závisí na konkrétním výrobku, druhu a sestaveném jídelníčku. Nepředpokládejte úplnou náhradu jen podle tvaru granulí. Přečtěte přesné určení a doporučenou úlohu v celé stravě."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_tortoise_types"
+      ],
       "links": [
         {
           "path": "/teraristika/krmivo/",
@@ -945,35 +1540,59 @@
       ]
     },
     "demand_food_canary": {
-      "intro": "Krmivo pro kanárky porovnávejte podle určení směsi a jejího účelu. Základní krmivo a doplňková směs mohou mít podobně velké obaly.",
+      "lead": "Krmivo pro kanárky porovnávejte podle účelu: běžná výživa, odchov a doplňkové směsi nejsou stejné nákupní varianty.",
+      "intro": "Krmivo pro kanárky porovnávejte podle účelu: běžná výživa, odchov a doplňkové směsi nejsou stejné nákupní varianty. Vedle semenných směsí existují také pelety určené přímo kanárům. Při výběru sledujte skutečný příjem, velikost částic a zbytky slupek v krmítku.",
       "criteria": [
         {
-          "label": "Určení kanárkům",
-          "why": "Obecná ptačí směs nemusí uvádět stejné použití.",
-          "check": "Konkrétní cílový druh na etiketě."
+          "label": "Kanár a fáze chovu",
+          "why": "Udržovací a chovné krmivo mohou mít jiné určení.",
+          "check": "Cílový druh a konkrétní účel na etiketě."
         },
         {
-          "label": "Úloha směsi",
-          "why": "Přídavná směs nemusí být označena jako kompletní krmivo.",
-          "check": "Typ výrobku a návod k podávání."
+          "label": "Semenná směs či pelety",
+          "why": "Forma ovlivňuje selektivní vybírání a způsob příjmu.",
+          "check": "Kompletnost, velikost částic a plánované doplnění stravy."
         },
         {
-          "label": "Čistá hmotnost",
-          "why": "Cena sáčku závisí na skutečném množství.",
-          "check": "Gramy, počet kusů a skladování."
+          "label": "Přehled o spotřebě",
+          "why": "Slupky mohou vytvářet dojem dostatku potravy.",
+          "check": "Skutečně použitelný obsah krmítka a spotřebu jednotlivých ptáků."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Co může označení směsi vynechat",
+          "paragraphs": [
+            "Při výběru oddělte základní krmivo od doplňků, jako jsou některé vaječné nebo jinak obohacené směsi. Podobná velikost balení ani společná fotografie kanára neříká, zda se výrobky používají stejně. Přečtěte jejich přesný účel a dobu použití.",
+            "Pro kanáry jsou dostupné také druhově určené pelety, například udržovací NutriBird C15. Jde o jinou formu krmení než volná semena. Rozhodujte podle vhodné skladby jídelníčku a dosavadního návyku ptáka, ne pouze podle počtu různých semen v sáčku."
+          ]
+        },
+        {
+          "heading": "Změna formy a každodenní kontrola",
+          "paragraphs": [
+            "U semenné směsi prohlížejte zbytky a slupky. Pokud kanár stále vybírá jen část, složení sáčku nepopisuje přesně jeho skutečný příjem. Obvyklý způsob doplnění krmítka přizpůsobte tomu, co v něm zbývá, ne pouze výšce vrstvy.",
+            "Přechod na pelety připravte postupně a ověřujte, že je pták opravdu jí. Pro první nákup je vhodné menší balení. U pravidelných zásob porovnávejte čistou hmotnost, uzávěr a suché skladování. Krmivo pro volně žijící ptáky neberte jako automatickou náhradu vhodné receptury pro kanára."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Je každá semenná směs kompletní krmivo?",
-          "answer": "Rozhoduje označení výrobce na konkrétním obalu."
+          "question": "Je semenná směs vždy kompletním krmivem?",
+          "answer": "Rozhoduje konkrétní označení a doporučený způsob podávání. Směs semen může mít jinou úlohu než sestavené kompletní krmivo. Do posouzení patří i vhodná čerstvá složka a skutečné vybírání jednotlivých semen."
         },
         {
-          "question": "Co ověřit u vícebalení?",
-          "answer": "Zda všechny sáčky obsahují stejnou směs a jaká je jejich celková hmotnost."
+          "question": "Mohu podávat odchovnou směs po celý rok?",
+          "answer": "Nejdřív zkontrolujte její přesný účel a návod. Běžné udržovací krmení a krmení při chovu mláďat jsou odlišné situace. Podobný obrázek ptáka na dvou obalech je nerozlišuje."
+        },
+        {
+          "question": "Jaké balení koupit pro jednoho kanára?",
+          "answer": "Takové, které odpovídá skutečné spotřebě a podmínkám uchování. U nové formy zvolte menší zásobu. Velké vícebalení se vyplatí až tehdy, když znáte recepturu, přijímání i dobu otevření jednotlivých sáčků."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_canary_pellets",
+        "food_bird_welfare"
+      ],
       "links": [
         {
           "path": "/ptaci/misky/krmitka/",
@@ -982,35 +1601,58 @@
       ]
     },
     "demand_food_gerbil": {
-      "intro": "Krmivo pro pískomily vybírejte podle textového určení, v nabídkách také pod označením gerbil. Směs pro více druhů musí pískomily výslovně zahrnovat.",
+      "lead": "Krmivo pro pískomily vybírejte podle výslovného určení, v nabídkách také pod názvem Gerbil.",
+      "intro": "Krmivo pro pískomily vybírejte podle výslovného určení, v nabídkách také pod názvem Gerbil. Směs pro více druhů musí odpovídat i pískomilům. Při používání sledujte nejen misku, ale také zásoby ukryté v ubikaci, které mohou zkreslit odhad skutečné spotřeby.",
       "criteria": [
         {
-          "label": "Druh v určení",
-          "why": "Fotografie drobných savců neříká celý seznam cílových druhů.",
-          "check": "Označení pískomil nebo gerbil."
+          "label": "Druhové určení",
+          "why": "Obecné označení hlodavec neznamená stejnou vhodnost pro všechny druhy.",
+          "check": "Pískomila nebo Gerbil v textovém určení výrobce."
         },
         {
-          "label": "Typ a receptura",
-          "why": "Směsi mohou mít různé složení a použití.",
-          "check": "Kompletní či doplňkové označení a seznam surovin."
+          "label": "Forma a celé složení",
+          "why": "Jednotné granule a směsi semen mohou mít odlišné používání.",
+          "check": "Kompletnost, vybrané suroviny a nevyužité části směsi."
         },
         {
-          "label": "Množství",
-          "why": "Podobný objem obalu nemusí znamenat stejnou hmotnost.",
-          "check": "Čisté gramy a cenu za kilogram."
+          "label": "Zásoby v ubikaci",
+          "why": "Prázdnější miska nemusí znamenat, že všechno bylo snědeno.",
+          "check": "Ukryté krmivo, čerstvost zásob a spotřebu celé skupiny."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Sestavené krmivo a doplňkové odměny",
+          "paragraphs": [
+            "RSPCA doporučuje vhodné vyvážené krmivo určené pískomilům, ať už ve formě granulí nebo odpovídající směsi. Při nákupu proto začněte druhem a úplným návodem. Králičí nebo jiná směs není automaticky vhodná náhrada jen díky společnému umístění v obchodě.",
+            "Pochoutky a jednotlivá semena mají být součástí celého krmení. Oblíbenost tučnějších složek neznamená, že mají tvořit většinu jídelníčku. U směsí sledujte, zda pískomil některé části soustavně vynechává a jiné odnáší do zásob."
+          ]
+        },
+        {
+          "heading": "Hledání potravy a rozumná velikost sáčku",
+          "paragraphs": [
+            "Vhodné krmivo lze nabídnout také k přirozenému hledání, ne pouze na jednom místě. Ve skupině rozmístění pomáhá sledovat přístup jednotlivých zvířat. Průběžně kontrolujte ukryté zbytky, zejména pokud součástí podávání byla čerstvá potrava.",
+            "Novou recepturu zavádějte postupně a pořiďte nejdřív menší balení. Při opakovaném nákupu porovnejte gramy a cenu kilogramu stejné směsi. Pro malý chov je důležité uzavření a suché skladování; velký pytel nemusí být úsporný, pokud se používá nepřiměřeně dlouho."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Stačí označení pro hlodavce?",
-          "answer": "Pro konkrétní výběr ověřte, že výrobce uvádí pískomily."
+          "question": "Stačí pískomilovi běžná směs pro křečky?",
+          "answer": "Zkontrolujte, zda výrobce výslovně zahrnuje i pískomily a zda směs odpovídá jejich potřebám. Podobná velikost zvířat sama není podkladem pro zaměnitelnost krmiva."
         },
         {
-          "question": "Mohu porovnat dva sáčky jen podle ceny?",
-          "answer": "Přidejte hmotnost a přesné složení nebo název stejné receptury."
+          "question": "Proč mizí jídlo rychleji, než očekávám?",
+          "answer": "Pískomil může část ukládat do zásob. Při hodnocení spotřeby proto zohledněte i bezpečně kontrolovatelné úkryty a zbytky, ne pouze prázdnou misku. Pravidelné změny příjmu sledujte v kontextu celého chovu."
+        },
+        {
+          "question": "Je vhodnější směs, nebo jednotné granule?",
+          "answer": "Rozhoduje vhodná receptura a skutečná konzumace. U směsi se více zaměřte na vybírání jednotlivých částí. Jednotná forma může usnadnit přehled, ale ani u ní nevynechávejte kontrolu určení a návodu."
         }
       ],
-      "sources": [],
+      "sources": [
+        "food_gerbil_welfare"
+      ],
       "links": [
         {
           "path": "/hlodavci/krmivo/",
@@ -1020,62 +1662,62 @@
     }
   },
   "children": {
-    "pes/granule/brit": "demand_food_dry_brand",
-    "pes/granule/brit-care": "demand_food_dry_line",
-    "pes/granule/calibra": "demand_food_dry_brand",
-    "pes/granule/carnilove": "demand_food_dry_brand",
-    "pes/granule/ontario": "demand_food_dry_brand",
-    "pes/granule/royal-canin": "demand_food_dry_brand",
-    "pes/granule/yoggies": "demand_food_dry_brand",
-    "pes/granule/ruf-ruf": "demand_food_dry_brand",
-    "pes/granule/fitmin": "demand_food_dry_brand",
-    "pes/granule/acana": "demand_food_dry_brand",
-    "pes/granule/hills": "demand_food_dry_brand",
-    "pes/granule/marp": "demand_food_dry_brand",
-    "pes/granule/n-d": "demand_food_dry_line",
-    "pes/granule/josera": "demand_food_dry_brand",
-    "pes/granule/primordial": "demand_food_dry_brand",
-    "pes/granule/platinum": "demand_food_dry_brand",
-    "pes/granule/eukanuba": "demand_food_dry_brand",
-    "pes/granule/eminent": "demand_food_dry_brand",
-    "pes/granule/orijen": "demand_food_dry_brand",
-    "pes/granule/wolfsblut": "demand_food_dry_brand",
-    "pes/granule/happy-dog": "demand_food_dry_brand",
-    "pes/granule/purina-pro-plan": "demand_food_dry_line",
-    "pes/granule/sam-s-field": "demand_food_dry_brand",
-    "pes/granule/belcando": "demand_food_dry_brand",
-    "kocka/granule/brit": "demand_food_dry_brand",
-    "kocka/granule/brit-care": "demand_food_dry_line",
-    "kocka/granule/calibra": "demand_food_dry_brand",
-    "kocka/granule/carnilove": "demand_food_dry_brand",
-    "kocka/granule/ontario": "demand_food_dry_brand",
-    "kocka/granule/royal-canin": "demand_food_dry_brand",
-    "kocka/granule/whiskas": "demand_food_dry_brand",
-    "kocka/granule/purina-one": "demand_food_dry_line",
-    "kocka/granule/applaws": "demand_food_dry_brand",
-    "kocka/granule/fitmin": "demand_food_dry_brand",
-    "kocka/granule/n-d": "demand_food_dry_line",
-    "kocka/granule/josera": "demand_food_dry_brand",
-    "kocka/granule/hills": "demand_food_dry_brand",
-    "kocka/granule/orijen": "demand_food_dry_brand",
-    "kocka/granule/friskies": "demand_food_dry_line",
-    "kocka/granule/shelma": "demand_food_dry_brand",
-    "kocka/granule/happy-cat": "demand_food_dry_brand",
-    "kocka/granule/purina": "demand_food_dry_brand",
-    "pes/granule/brit-care-puppy": "demand_food_puppy_line",
-    "pes/granule/royal-canin-puppy": "demand_food_puppy_line",
-    "kocka/mokre-krmivo/felix-kapsicky": "demand_food_brand_pouches",
-    "kocka/mokre-krmivo/whiskas-kapsicky": "demand_food_brand_pouches",
-    "kocka/mokre-krmivo/sheba-kapsicky": "demand_food_brand_pouches",
-    "kocka/mokre-krmivo/shelma-kapsicky": "demand_food_brand_pouches",
-    "kocka/mokre-krmivo/purina-one-kapsicky": "demand_food_brand_pouches",
-    "kocka/mokre-krmivo/applaws-kapsicky": "demand_food_brand_pouches",
-    "kocka/mokre-krmivo/gourmet-kapsicky": "demand_food_brand_pouches",
-    "kocka/mokre-krmivo/ontario-kapsicky": "demand_food_brand_pouches",
-    "kocka/mokre-krmivo/carnilove-kapsicky": "demand_food_brand_pouches",
-    "kocka/mokre-krmivo/brit-kapsicky": "demand_food_brand_pouches",
-    "pes/mokre-krmivo/brit-konzervy": "demand_food_brand_cans",
-    "pes/mokre-krmivo/carnilove-konzervy": "demand_food_brand_cans",
+    "pes/granule/brit": "food_brand_dog_brit",
+    "pes/granule/brit-care": "food_line_dog_brit_care",
+    "pes/granule/calibra": "food_brand_dog_calibra",
+    "pes/granule/carnilove": "food_brand_dog_carnilove",
+    "pes/granule/ontario": "food_brand_dog_ontario",
+    "pes/granule/royal-canin": "food_brand_dog_royal_canin",
+    "pes/granule/yoggies": "food_brand_dog_yoggies",
+    "pes/granule/ruf-ruf": "food_brand_dog_ruf_ruf",
+    "pes/granule/fitmin": "food_brand_dog_fitmin",
+    "pes/granule/acana": "food_brand_dog_acana",
+    "pes/granule/hills": "food_brand_dog_hills",
+    "pes/granule/marp": "food_brand_dog_marp",
+    "pes/granule/n-d": "food_line_dog_nd",
+    "pes/granule/josera": "food_brand_dog_josera",
+    "pes/granule/primordial": "food_brand_dog_primordial",
+    "pes/granule/platinum": "food_brand_dog_platinum",
+    "pes/granule/eukanuba": "food_brand_dog_eukanuba",
+    "pes/granule/eminent": "food_brand_dog_eminent",
+    "pes/granule/orijen": "food_brand_dog_orijen",
+    "pes/granule/wolfsblut": "food_brand_dog_wolfsblut",
+    "pes/granule/happy-dog": "food_brand_dog_happy_dog",
+    "pes/granule/purina-pro-plan": "food_line_dog_purina_pro_plan",
+    "pes/granule/sam-s-field": "food_brand_dog_sams_field",
+    "pes/granule/belcando": "food_brand_dog_belcando",
+    "kocka/granule/brit": "food_brand_cat_brit",
+    "kocka/granule/brit-care": "food_brand_cat_brit_care",
+    "kocka/granule/calibra": "food_brand_cat_calibra",
+    "kocka/granule/carnilove": "food_brand_cat_carnilove",
+    "kocka/granule/ontario": "food_brand_cat_ontario",
+    "kocka/granule/royal-canin": "food_brand_cat_royal_canin",
+    "kocka/granule/whiskas": "food_brand_cat_whiskas",
+    "kocka/granule/purina-one": "food_brand_cat_purina_one",
+    "kocka/granule/applaws": "food_brand_cat_applaws",
+    "kocka/granule/fitmin": "food_brand_cat_fitmin",
+    "kocka/granule/n-d": "food_brand_cat_n_d",
+    "kocka/granule/josera": "food_brand_cat_josera",
+    "kocka/granule/hills": "food_brand_cat_hills",
+    "kocka/granule/orijen": "food_brand_cat_orijen",
+    "kocka/granule/friskies": "food_brand_cat_friskies",
+    "kocka/granule/shelma": "food_brand_cat_shelma",
+    "kocka/granule/happy-cat": "food_brand_cat_happy_cat",
+    "kocka/granule/purina": "food_brand_cat_purina",
+    "pes/granule/brit-care-puppy": "food_line_dog_brit_care_puppy",
+    "pes/granule/royal-canin-puppy": "food_line_dog_royal_canin_puppy",
+    "kocka/mokre-krmivo/felix-kapsicky": "food_pouches_cat_felix",
+    "kocka/mokre-krmivo/whiskas-kapsicky": "food_pouches_cat_whiskas",
+    "kocka/mokre-krmivo/sheba-kapsicky": "food_pouches_cat_sheba",
+    "kocka/mokre-krmivo/shelma-kapsicky": "food_pouches_cat_shelma",
+    "kocka/mokre-krmivo/purina-one-kapsicky": "food_pouches_cat_purina_one",
+    "kocka/mokre-krmivo/applaws-kapsicky": "food_pouches_cat_applaws",
+    "kocka/mokre-krmivo/gourmet-kapsicky": "food_pouches_cat_gourmet",
+    "kocka/mokre-krmivo/ontario-kapsicky": "food_pouches_cat_ontario",
+    "kocka/mokre-krmivo/carnilove-kapsicky": "food_pouches_cat_carnilove",
+    "kocka/mokre-krmivo/brit-kapsicky": "food_pouches_cat_brit",
+    "pes/mokre-krmivo/brit-konzervy": "food_cans_dog_brit",
+    "pes/mokre-krmivo/carnilove-konzervy": "food_cans_dog_carnilove",
     "pes/granule/bez-obilovin": "demand_food_grain_free",
     "pes/granule/hypoalergenni": "demand_food_hypoallergenic",
     "kocka/granule/hypoalergenni": "demand_food_hypoallergenic",

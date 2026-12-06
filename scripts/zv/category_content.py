@@ -36,12 +36,14 @@ def load_content(path=None):
         paths.extend(sorted(FRAGMENTS.glob("*.json")))
     groups = ("sources", "profiles", "categories", "children", "hubs")
     data = {"version": 1, **{group: {} for group in groups}}
-    reviewed = []
+    reviewed, versions = [], []
     profile_dates = {}
+    profile_versions = {}
     for source_path in paths:
         document = json.loads(source_path.read_text(encoding="utf-8"))
-        if document.get("version") != 1:
+        if document.get("version") not in (1, 2):
             raise ValueError(f"unsupported category content version: {source_path.name}")
+        versions.append(document["version"])
         checked = date.fromisoformat(document["reviewed"]).isoformat()
         reviewed.append(checked)
         for group in groups:
@@ -54,6 +56,8 @@ def load_content(path=None):
             data[group].update(values)
         profile_dates.update({key: document.get("profile_dates", {}).get(key, checked)
                               for key in document.get("profiles", {})})
+        profile_versions.update({key: document["version"] for key in document.get("profiles", {})})
+    data["version"] = max(versions)
     data["reviewed"] = max(reviewed)
     data["profile_dates"] = profile_dates
     for checked in profile_dates.values():
@@ -64,8 +68,31 @@ def load_content(path=None):
     for key, profile in data["profiles"].items():
         if not isinstance(profile.get("intro"), str) or not profile["intro"].strip():
             raise ValueError(f"missing introduction: {key}")
-        if len(profile.get("criteria", [])) != 3 or len(profile.get("questions", [])) != 2:
+        if len(profile.get("criteria", [])) != 3 or not 2 <= len(profile.get("questions", [])) <= 5:
             raise ValueError(f"incomplete buying criteria or questions: {key}")
+        if profile_versions[key] >= 2 and (not profile.get("lead") or not profile.get("sections") or len(profile["questions"]) < 3):
+            raise ValueError(f"incomplete editorial guidance: {key}")
+        if "lead" in profile and (not isinstance(profile["lead"], str) or not profile["lead"].strip() or len(profile["lead"]) > 320):
+            raise ValueError(f"invalid short category lead: {key}")
+        if "sections" in profile:
+            if not isinstance(profile["sections"], list) or not 2 <= len(profile["sections"]) <= 6:
+                raise ValueError(f"invalid editorial sections: {key}")
+            for section in profile["sections"]:
+                paragraphs = section.get("paragraphs")
+                if (not isinstance(section.get("heading"), str) or not section["heading"].strip()
+                        or not isinstance(paragraphs, list) or not 1 <= len(paragraphs) <= 4
+                        or any(not isinstance(p, str) or not p.strip() for p in paragraphs)):
+                    raise ValueError(f"incomplete editorial section: {key}")
+        if "comparison" in profile:
+            table = profile["comparison"]
+            if (not isinstance(table, dict) or not isinstance(table.get("title"), str) or not table["title"].strip()
+                    or not isinstance(table.get("columns"), list) or not 2 <= len(table["columns"]) <= 4
+                    or any(not isinstance(c, str) or not c.strip() for c in table["columns"])
+                    or not isinstance(table.get("rows"), list) or not 2 <= len(table["rows"]) <= 8):
+                raise ValueError(f"invalid category comparison: {key}")
+            for row in table["rows"]:
+                if not isinstance(row, list) or len(row) != len(table["columns"]) or any(not isinstance(c, str) or not c.strip() for c in row):
+                    raise ValueError(f"incomplete category comparison row: {key}")
         for criterion in profile["criteria"]:
             if any(not isinstance(criterion.get(field), str) or not criterion[field].strip() for field in ("label", "why", "check")):
                 raise ValueError(f"incomplete criterion: {key}")
@@ -106,6 +133,28 @@ def guide_for(sp, category, child_slug=None):
     return profile
 
 
+def guide_metrics(guide):
+    """Audit authored guide copy, excluding repeated UI, products and source labels.
+
+    Word counts describe coverage; they are not a ranking target or publishing gate.
+    """
+    text = [guide["intro"]]
+    for row in guide["criteria"]:
+        text.extend(row[field] for field in ("label", "why", "check"))
+    for section in guide.get("sections", []):
+        text.extend([section["heading"], *section["paragraphs"]])
+    for row in guide["questions"]:
+        text.extend([row["question"], row["answer"]])
+    if table := guide.get("comparison"):
+        text.extend([table["title"], *table["columns"]])
+        text.extend(cell for row in table["rows"] for cell in row)
+    return {"profile_id": guide.get("profile_id", ""),
+            "words": len(" ".join(text).split()), "lead_chars": len(guide.get("lead", "")),
+            "sections": len(guide.get("sections", [])), "questions": len(guide["questions"]),
+            "tables": int(bool(guide.get("comparison"))), "sources": len(guide.get("sources", [])),
+            "reviewed": guide.get("reviewed", "")}
+
+
 def render_guide(name, sp, category, child_slug=None, published_paths=None):
     """Render crawlable, escaped guidance; internal links require a published destination."""
     guide = guide_for(sp, category, child_slug)
@@ -120,13 +169,32 @@ def render_guide(name, sp, category, child_slug=None, published_paths=None):
         f'<details class="category-question"><summary>{esc(row["question"])}</summary><p>{esc(row["answer"])}</p></details>'
         for row in guide["questions"]
     )
+    sections = ''.join(
+        f'<section class="category-editorial-section" aria-labelledby="category-topic-{i}">'
+        f'<h3 id="category-topic-{i}">{esc(section["heading"])}</h3>'
+        + ''.join(f'<p>{esc(paragraph)}</p>' for paragraph in section['paragraphs']) + '</section>'
+        for i, section in enumerate(guide.get('sections', []), 1)
+    )
+    comparison = ''
+    if table := guide.get('comparison'):
+        headings = ''.join(f'<th scope="col" role="columnheader">{esc(column)}</th>' for column in table['columns'])
+        rows = []
+        for row in table['rows']:
+            cells = f'<th scope="row" role="rowheader">{esc(row[0])}</th>'
+            cells += ''.join(f'<td role="cell" data-label="{esc(column)}">{esc(cell)}</td>'
+                             for column, cell in zip(table['columns'][1:], row[1:]))
+            rows.append(f'<tr role="row">{cells}</tr>')
+        comparison = (f'<section class="category-comparison" aria-labelledby="category-comparison-h">'
+                      f'<h3 id="category-comparison-h">{esc(table["title"])}</h3>'
+                      f'<table role="table" aria-labelledby="category-comparison-h"><thead role="rowgroup"><tr role="row">{headings}</tr></thead>'
+                      f'<tbody role="rowgroup">{"".join(rows)}</tbody></table></section>')
     published = set(published_paths or ())
     links = [link for link in guide.get("links", []) if link["path"] in published]
     more = ('<nav class="category-related" aria-label="Související rady a nástroje"><h3>Pokračujte ve výběru</h3><ul>'
             + "".join(f'<li><a href="{esc(link["path"])}">{esc(link["label"])}</a></li>' for link in links)
             + '</ul></nav>') if links else ""
     sources = "".join(
-        f'<li><a href="{esc(source["url"])}" target="_blank" rel="nofollow noopener">{esc(source["name"])}</a></li>'
+        f'<li><a href="{esc(source["url"])}" target="_blank" rel="noopener">{esc(source["name"])}</a></li>'
         for source in guide["source_records"]
     )
     reviewed = date.fromisoformat(guide["reviewed"])
@@ -138,5 +206,6 @@ def render_guide(name, sp, category, child_slug=None, published_paths=None):
                   + (f'<ul>{sources}</ul>' if sources else '') + '</details>')
     return (f'<section class="category-help category-buying-guide" id="jak-vybrat" aria-labelledby="category-guide-h">'
             f'<h2 id="category-guide-h">{esc(name)}: jak vybírat</h2><p>{esc(guide["intro"])}</p>'
-            f'<div class="category-criteria">{criteria}</div><div class="category-questions"><h3>Časté otázky při výběru</h3>'
+            f'<div class="category-criteria">{criteria}</div>{comparison}<div class="category-editorial">{sections}</div>'
+            f'<div class="category-questions"><h3>Časté otázky při výběru</h3>'
             f'{questions}</div>{more}{provenance}</section>')

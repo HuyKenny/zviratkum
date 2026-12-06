@@ -39,8 +39,16 @@ class DemandFood(unittest.TestCase):
             date.fromisoformat(demand["checked"])
             guide = G.guide_for(sp, parent, slug)
             self.assertEqual(len(guide["criteria"]), 3)
-            self.assertEqual(len(guide["questions"]), 2)
+            self.assertGreaterEqual(len(guide["questions"]), 3)
+            self.assertLessEqual(len(guide["questions"]), 5)
+            self.assertGreaterEqual(len(guide["sections"]), 2)
             self.assertNotEqual(guide["profile_id"], G.guide_for(sp, parent)["profile_id"])
+
+    def test_brand_and_line_pages_keep_their_own_editorial_guidance(self):
+        branded = [G.guide_for(*key) for key, row in RULES.items() if row.get('brands')]
+        self.assertGreater(len(branded), 40)
+        self.assertEqual(len({guide['profile_id'] for guide in branded}), len(branded))
+        self.assertEqual(len({guide['intro'] for guide in branded}), len(branded))
 
     def test_brand_rules_use_canonical_identity_and_normalized_spelling(self):
         for slug, brand, title in [

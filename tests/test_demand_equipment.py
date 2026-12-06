@@ -179,7 +179,9 @@ class EquipmentContentAndDemand(unittest.TestCase):
                 guide = guide_for(*key)
                 self.assertTrue(guide)
                 self.assertEqual(len(guide["criteria"]), 3)
-                self.assertEqual(len(guide["questions"]), 2)
+                self.assertGreaterEqual(len(guide["questions"]), 3)
+                self.assertLessEqual(len(guide["questions"]), 5)
+                self.assertGreaterEqual(len(guide["sections"]), 2)
                 self.assertEqual(len({row["label"] for row in guide["criteria"]}), 3)
 
     def test_measured_keywords_include_real_zero_without_inventing_a_positive_volume(self):

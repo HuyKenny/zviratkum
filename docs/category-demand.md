@@ -20,7 +20,7 @@ Každý nový záměr musí mít příslušného rodiče, nejméně šest produk
 
 Při zařazování používáme kanonickou značku, doložené strukturované údaje a výslovný název výrobku. Více podmínek musí platit v jednom důvěryhodném názvu, nelze je poskládat z nesouvisejících názvů různých obchodů. Bezobilovost, hypoalergenní označení, materiál ani určení nedovozujeme z neúplného popisu nebo jiné receptury stejné značky.
 
-Obsahové profily v `data/category-content/` obsahují konkrétní kritéria výběru a odpovědi na nákupní otázky. Příbuzné značkové stránky mohou sdílet odpovídající průvodce přesným porovnáním výrobků. Každá stránka zároveň uvádí své skutečné produkty, nabídky, počty obchodů a ceny. Kopie popisů konkurentů se nepoužívají.
+Obsahové profily v `data/category-content/` obsahují konkrétní kritéria výběru a odpovědi na nákupní otázky. Rozšíření z 7. 12. 2026 doplňuje tematické oddíly a samostatné texty značek a řad krmiv. Každá stránka zároveň uvádí své skutečné produkty, nabídky a ceny. Kopie popisů konkurentů se nepoužívají. Podrobnosti a přehled pokrytí texty popisuje `category-content.md`.
 
 Delší seznam podkategorií zobrazuje osm kompaktních dlaždic a zbytek v rozbalovací skupině. Značky a řady mají samostatnou abecedně řazenou skupinu. Všechny odkazy jsou už v HTML a fungují bez JavaScriptu.
 
