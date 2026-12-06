@@ -608,23 +608,23 @@ async function appPets(root) {
       const pr = P[x.slug];
       const est = L.supplyEstimate({ opened: x.opened, packG: x.packG, dailyG: x.dailyG, reserveDays: x.reserveDays });
       return `<li><b>${pr ? `<a href="/produkt/${h(x.slug)}/">${h(pr.t)}</a>` : h(x.slug)}</b>
-        <div class="row3"><div><label for="o-${p.id}-${i}">Otevřeno</label><input id="o-${p.id}-${i}" type="date" value="${h(x.opened || "")}" data-f="opened" data-p="${p.id}" data-i="${i}"></div>
+        <div class="pet-stock-fields"><div><label for="o-${p.id}-${i}">Otevřeno</label><input id="o-${p.id}-${i}" type="date" value="${h(x.opened || "")}" data-f="opened" data-p="${p.id}" data-i="${i}"></div>
         <div><label for="g-${p.id}-${i}">Balení (g)</label><input id="g-${p.id}-${i}" type="number" min="1" value="${h(x.packG ?? "")}" data-f="packG" data-p="${p.id}" data-i="${i}"></div>
-        <div><label for="d-${p.id}-${i}">Denně (g)</label><input id="d-${p.id}-${i}" type="number" min="0.1" step="1" value="${h(x.dailyG ?? "")}" data-f="dailyG" data-p="${p.id}" data-i="${i}"></div>
+        <div><label for="d-${p.id}-${i}">Denní dávka (g)</label><input id="d-${p.id}-${i}" type="number" min="0.1" step="1" value="${h(x.dailyG ?? "")}" data-f="dailyG" data-p="${p.id}" data-i="${i}"></div>
         <div><label for="r-${p.id}-${i}">Rezerva na doručení (dny)</label><input id="r-${p.id}-${i}" type="number" min="0" max="60" value="${h(x.reserveDays ?? 3)}" data-f="reserveDays" data-p="${p.id}" data-i="${i}"></div></div>
         ${est ? `<p>Při zadané spotřebě vydrží přibližně do <b>${new Date(est.runOut).toLocaleDateString("cs-CZ")}</b> (${est.days} dní). Objednat nejpozději <b>${new Date(est.orderBy).toLocaleDateString("cs-CZ")}</b>.
-          <button type="button" class="btn-s" data-ics="${p.id}" data-i="${i}">Stáhnout připomínku (.ics)</button></p>` : '<p class="hint">Vyplňte datum otevření, velikost balení a denní dávku – spočítáme, kdy přibližně dojde.</p>'}
+          <button type="button" class="btn-s" data-ics="${p.id}" data-i="${i}">Stáhnout připomínku (.ics)</button></p>` : '<p class="hint">Vyplňte datum otevření, velikost balení a denní dávku. Spočítáme, kdy přibližně dojde.</p>'}
         <div class="row-btns">${pr ? `<a class="btn-s" href="/produkt/${h(x.slug)}/#nabidky">Objednat znovu</a>` : ""}<button type="button" class="btn-s" data-rmprod="${p.id}" data-i="${i}">Odebrat produkt</button></div></li>`;
     }).join("");
-    return `<section class="pet panel"><h2>${h(p.nick || lab("sp", p.species) || "Mazlíček")}</h2>
-      <div class="row3"><div><label for="n-${p.id}">Přezdívka (nepovinná)</label><input id="n-${p.id}" value="${h(p.nick)}" maxlength="40" data-pf="nick" data-p="${p.id}"></div>
-      <div><label for="s-${p.id}">Druh</label><select id="s-${p.id}" data-pf="species" data-p="${p.id}"><option value="">–</option>${L.SPECIES.map((s) => `<option value="${s}"${s === p.species ? " selected" : ""}>${lab("sp", s)}</option>`).join("")}</select></div>
-      <div><label for="st-${p.id}">Fáze života</label><select id="st-${p.id}" data-pf="stage" data-p="${p.id}"><option value="">–</option>${L.STAGES.map((s) => `<option value="${s}"${s === p.stage ? " selected" : ""}>${lab("ls", s)}</option>`).join("")}</select></div>
-      <div><label for="w-${p.id}">Hmotnost (kg, nepovinná)</label><input id="w-${p.id}" type="number" min="0.01" step="0.1" value="${h(p.weightKg ?? "")}" data-pf="weightKg" data-p="${p.id}"></div>
-      <div><label for="b-${p.id}">Měsíční rozpočet (Kč, nepovinný)</label><input id="b-${p.id}" type="number" min="0" step="1" value="${p.budgetH ? p.budgetH / 100 : ""}" data-pf="budgetH" data-p="${p.id}"></div></div>
-      <h3>Používané produkty</h3><ul class="pet-prods">${prods || '<li class="muted">Zatím žádný. Přidejte produkt ze seznamu níže nebo z nákupního seznamu.</li>'}</ul>
-      ${d.list.length ? `<label for="add-${p.id}">Přidat produkt z nákupního seznamu</label><select id="add-${p.id}" data-addprod="${p.id}"><option value="">–</option>${d.list.map((x) => `<option value="${h(x.slug)}">${h(x.slug)}</option>`).join("")}</select>` : ""}
-      <p><button type="button" class="btn danger" data-rmpet="${p.id}">Smazat tohoto mazlíčka</button></p></section>`;
+    return `<section class="pet panel"><h2>${h(p.nick || (p.species ? lab("sp", p.species) : "Nový mazlíček"))}</h2>
+      <div class="pet-fields"><div><label for="n-${p.id}">Jméno nebo přezdívka<span class="field-optional">Nepovinné</span></label><input id="n-${p.id}" value="${h(p.nick)}" maxlength="40" data-pf="nick" data-p="${p.id}"></div>
+      <div><label for="s-${p.id}">Druh</label><select id="s-${p.id}" data-pf="species" data-p="${p.id}"><option value="">Vyberte druh</option>${L.SPECIES.map((s) => `<option value="${s}"${s === p.species ? " selected" : ""}>${lab("sp", s)}</option>`).join("")}</select></div>
+      <div><label for="st-${p.id}">Fáze života</label><select id="st-${p.id}" data-pf="stage" data-p="${p.id}"><option value="">Vyberte fázi</option>${L.STAGES.map((s) => `<option value="${s}"${s === p.stage ? " selected" : ""}>${lab("ls", s)}</option>`).join("")}</select></div>
+      <div><label for="w-${p.id}">Hmotnost (kg)<span class="field-optional">Nepovinné</span></label><input id="w-${p.id}" type="number" min="0.01" step="0.1" value="${h(p.weightKg ?? "")}" data-pf="weightKg" data-p="${p.id}"></div>
+      <div><label for="b-${p.id}">Měsíční rozpočet (Kč)<span class="field-optional">Nepovinné</span></label><input id="b-${p.id}" type="number" min="0" step="1" value="${p.budgetH != null ? p.budgetH / 100 : ""}" data-pf="budgetH" data-p="${p.id}"></div></div>
+      <h3>Používané produkty</h3><ul class="pet-prods">${prods || `<li class="pet-products-empty"><p>${d.list.length ? 'Zatím žádný produkt. Přidejte ho z nákupního seznamu pomocí pole níže.' : 'Nejdřív si uložte produkt do nákupního seznamu. Potom ho tady přiřadíte k mazlíčkovi.'}</p>${d.list.length ? '' : '<a class="text-link" href="/#druhy">Vybrat produkty</a>'}</li>`}</ul>
+      ${d.list.length ? `<div class="pet-add-product"><label for="add-${p.id}">Přidat produkt z nákupního seznamu</label><select id="add-${p.id}" data-addprod="${p.id}"><option value="">Vyberte produkt</option>${d.list.map((x) => `<option value="${h(x.slug)}">${h(x.slug)}</option>`).join("")}</select></div>` : ""}
+      <p class="pet-actions"><button type="button" class="btn danger" data-rmpet="${p.id}">Smazat tohoto mazlíčka</button></p></section>`;
   };
   root.innerHTML = `${d.pets.map(petCard).join("") || '<p class="empty">Zatím tu nemáte žádného mazlíčka.</p>'}
     <p><button type="button" class="btn" id="pet-add">Přidat mazlíčka</button></p>
@@ -640,7 +640,12 @@ async function appPets(root) {
     if (t.dataset.pf) upd((dd) => { const p = dd.pets.find((x) => x.id === id); if (!p) return; const f = t.dataset.pf; p[f] = f === "budgetH" ? (t.value ? Math.round(+t.value * 100) : null) : f === "weightKg" ? (t.value ? +t.value : null) : t.value || null; if (f === "nick") p.nick = t.value; });
     if (t.dataset.f) upd((dd) => { const p = dd.pets.find((x) => x.id === id); const x = p?.products[+t.dataset.i]; if (!x) return; x[t.dataset.f] = t.dataset.f === "opened" ? t.value || null : t.value === "" ? null : +t.value; });
     if (t.dataset.addprod && t.value) upd((dd) => { const p = dd.pets.find((x) => x.id === t.dataset.addprod); const pr = LP[t.value]; if (p && !p.products.some((x) => x.slug === t.value)) p.products.push({ slug: t.value, packG: pr?.z?.unit === "g" ? pr.z.total : null, dailyG: null, opened: null, reserveDays: 3 }); });
-    if (t.dataset.pf === "nick") return;
+    if (t.dataset.pf === "nick") {
+      const p = load().pets.find((x) => x.id === id);
+      const heading = t.closest(".pet")?.querySelector("h2");
+      if (p && heading) heading.textContent = p.nick || (p.species ? lab("sp", p.species) : "Nový mazlíček");
+      return;
+    }
     appPets(root);
   };
   root.onclick = (e) => {

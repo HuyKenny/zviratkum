@@ -427,7 +427,7 @@ def main():
     lists = L.primary_lists(variants, MIN_LIST)
     species_live = [sp for sp, _, _ in T.SPECIES if (sp, None) in lists]
     nav = [(T.SPECIES_LABEL[sp], f'/{SPECIES_SLUG[sp]}/') for sp in species_live]
-    nav += [("Průvodce výběrem", "/pruvodce/"), ("Poradna", "/poradna/"),
+    nav += [("Průvodce výběrem", "/pruvodce/"), ("Blog a rady", "/poradna/"),
             ("Výbava", "/vybava/"), ("Plemena", "/plemena/"), ("Nástroje", "/nastroje/")]
     site = Site(env, os.environ.get("GA4_ID", ""), nav, asset_v, built_iso)
 
@@ -517,7 +517,7 @@ def main():
     out.write("/data/meta.json", json.dumps({"built": built_iso, "stale_after_hours": limits["stale_after_hours"], "shards": SHARDS}))
 
     # home
-    multi = sorted([v for v in variants if len([o for o in v["offers"] if o["eligible"]]) > 1], key=lambda v: -len(v["offers"]))[:8]
+    multi = sorted([v for v in variants if len([o for o in v["offers"] if o["eligible"]]) > 1], key=lambda v: -len(v["offers"]))[:10]
     species_icons = {"pes": "dog", "kocka": "cat", "hlodavci": "rabbit", "ptaci": "bird", "ryby": "fish", "teraristika": "reptile"}
     hubs = "".join(f'<li><a href="/{SPECIES_SLUG[sp]}/"><span class="species-symbol">{icon(species_icons[sp])}</span>'
                    f'<span class="species-name">{esc(T.SPECIES_LABEL[sp])}</span><span class="species-count">{len(lists[(sp, None)])} produktů</span>'
@@ -529,15 +529,16 @@ def main():
                   + '</ul><a class="text-link" href="/obchody/">Jak obchody vybíráme</a></section>') if live_shops else ""
 
     advice_cards = ''.join(
-        f'<li><a class="advice-card" href="/poradna/{esc(item["slug"])}/">'
-        f'<span class="advice-icon">{icon("dog" if item["species"] == "pes" else "cat")}</span>'
-        f'<span class="eyebrow">Praktický průvodce</span><h3>{esc(item["title"])}</h3>'
-        f'<p>{esc(item["summary"])}</p><span class="text-link">Přečíst průvodce {icon("arrow-right")}</span></a></li>'
+        f'<li><a class="advice-card advice-card-image" href="/poradna/{esc(item["slug"])}/">'
+        f'<img class="advice-cover" src="{esc(item.get("image", {}).get("src", "/img/brand/hero-pets.webp"))}" '
+        f'width="1200" height="800" alt="{esc(item.get("image", {}).get("alt", item["title"]))}" loading="lazy" decoding="async">'
+        f'<div class="advice-card-content"><span class="eyebrow">{"Život se psem" if item["species"] == "pes" else "Život s kočkou"}</span><h3>{esc(item["title"])}</h3>'
+        f'<p>{esc(item["summary"])}</p><span class="text-link">Přečíst článek</span></div></a></li>'
         for item in load_editorial()["guides"][:3])
     home_products = (f'<section class="home-section"><div class="section-heading"><div><p class="eyebrow">Jeden produkt, více možností</p>'
                      f'<h2>Porovnejte, kde nakoupit</h2><p>Stejná varianta produktu v nabídce několika obchodů.</p></div>'
                      f'<a class="text-link" href="#druhy">Prohlédnout kategorie {icon("arrow-right")}</a></div>'
-                     f'<ul class="grid">{"".join(card(v, shops) for v in multi)}</ul></section>') if multi else ''
+                     f'<ul class="grid home-product-grid">{"".join(card(v, shops) for v in multi)}</ul></section>') if multi else ''
     home = (
         '<section class="hero"><div class="hero-copy"><p class="eyebrow">Srovnání cen a péče o mazlíčky</p>'
         '<h1>Pro ně to pravé.<br><span>Pro vás přehledně.</span></h1>'
@@ -573,7 +574,7 @@ def main():
         f'<li><a href="/denik/">{icon("calendar")}<span><b>Deník a připomínky</b><small>Poznámky a export do kalendáře</small></span>{icon("arrow-right")}</a></li></ul></section>'
         '<section class="home-section"><div class="section-heading"><div><p class="eyebrow">Rozumět, pak vybírat</p>'
         '<h2>Rady pro každodenní život spolu</h2></div>'
-        f'<a class="text-link" href="/poradna/">Celá poradna {icon("arrow-right")}</a></div><ul class="advice-grid">{advice_cards}</ul></section>'
+        '<a class="text-link" href="/poradna/">Všechny články</a></div><ul class="advice-grid">' + advice_cards + '</ul></section>'
         '<section class="transparency"><div><p class="eyebrow">Na rovinu</p><h2>Víte, odkud naše ceny pocházejí.</h2></div>'
         f'<div><p>Ceny načítáme z partnerských feedů obchodů. U nabídek uvádíme datum aktualizace; po {limits["stale_after_hours"]} hodinách je označíme jako zastaralé. '
         'Nákup dokončíte ve vybraném e-shopu, kde si ověříte aktuální cenu i dopravu.</p>'
