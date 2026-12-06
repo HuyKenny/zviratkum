@@ -120,6 +120,12 @@ class EquipmentCategories(unittest.TestCase):
         self.assertEqual((food["category"], food["food_type"]), ("granule", "kompletni"))
         self.assertTrue(T.classify("Psi | Granule", "Veterinary Diet Renal")["vet_diet"])
 
+    def test_explicit_feed_pasta_is_not_granules_despite_shop_category(self):
+        for title_first in (False, True):
+            result = T.classify("Psi | Granule", "Akinu krmné těstoviny pro psy 8 kg", title_first=title_first)
+            self.assertEqual((result["species"], result["category"]), ("pes", "krmivo"))
+            self.assertIsNone(result["food_type"])
+
 
 if __name__ == "__main__":
     unittest.main()

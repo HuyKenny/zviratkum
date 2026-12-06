@@ -18,8 +18,9 @@ class BudgetExceeded(Exception):
 
 
 class ApiError(Exception):
-    def __init__(self, what):
+    def __init__(self, what, *, transient=False):
         super().__init__(what)       # only a status / class name, never a body
+        self.transient = transient  # permission/query/identity errors must never enable a cached verification
 
 
 def urllib_transport(url, data, headers, timeout, max_bytes):
@@ -68,13 +69,17 @@ class Client:
                 if len(body) > self.limits["max_response_bytes"]:
                     raise ApiError("response larger than max_response_bytes")
                 return body
-            if status in (400, 401, 404):
-                raise ApiError(err)            # not retryable: wrong query, wrong token, wrong id
+            ra = (hdrs or {}).get("Retry-After") or (hdrs or {}).get("retry-after")
+            rate_limited_403 = status == 403 and ra is not None and str(ra).isdigit()
+            transient = status in (0, 408, 429, 500, 502, 503, 504) or rate_limited_403
+            if not transient:
+                # A bare 403 can mean denied access. Only an explicit retry delay
+                # identifies it as throttling; never mask a rejection with cache.
+                raise ApiError(err)
             if attempt == retries:
-                raise ApiError(err + " after retries")
+                raise ApiError(err + " after retries", transient=True)
             wait = 6 * (attempt + 1)
-            if status in (403, 429):           # CJ answers 403 for ~30 s after bursts; 429 = rate limited
-                ra = (hdrs or {}).get("Retry-After") or (hdrs or {}).get("retry-after")
+            if status in (403, 429):
                 wait = int(ra) if ra and str(ra).isdigit() else 30 * (attempt + 1)
             wait = min(wait, 180)
             if self.clock() - self.started + wait > self.limits["max_import_seconds"]:

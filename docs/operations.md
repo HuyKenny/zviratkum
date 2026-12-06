@@ -31,7 +31,8 @@ Official references, reviewed 6 December 2026:
 Merges to `main` rebuild and deploy from the saved catalogue; a change to `data/keywords.json` also refreshes the catalogue
 within the same bounded import. Daily `37 1 * * *` runs also import fresh offers (02:37 CET,
 03:37 CEST). Manual `workflow_dispatch` accepts `fetch`, `quick` and `dry_run`. Quick mode skips import and browser checks;
-normal pushes run all gates. CJ website identity and current partner relationships are verified for every publishing run.
+normal pushes run all gates. Every publishing run attempts live verification of CJ website identity and partner relationships;
+the narrowly bounded outage fallback below retains the original verification time.
 The website PID must be `101951839`, an active website property in the correct publisher account with the exact website host.
 Cached offers of disabled, unjoined or inactive shops are not republished.
 
@@ -80,7 +81,20 @@ GA4 and IndexNow are optional. The project creates no new billable service and d
 
 ## CJ partner check when CJ does not answer
 
-`scripts/partners.py` has its own budget (about 110 s, 25 s per request, 2 retries). If CJ times out or keeps answering
-403, it reuses the last verified `data/state/partners.json` from the encrypted state, but only when it verified the same
-PID and is younger than 7 days; otherwise the step fails and nothing is deployed (build #6 on 6 December 2026 hung on
-this step for 5 minutes and blocked the deploy).
+`scripts/partners.py` retains its existing budget: 14 API calls, 110 seconds, 25 seconds per request and 2 retries.
+It may reuse `data/state/partners.json` restored from the encrypted state only after a timeout/network error, HTTP
+408/429/500/502/503/504, an HTTP 403 with a numeric `Retry-After` header, or exhaustion of its bounded verification
+budget. A bare HTTP 403, HTTP 400/401/404, malformed responses, GraphQL rejection and other permanent API errors fail
+the step. No raw API body, token or publisher ID is logged.
+
+The cached report must be no more than 24 hours old, matching the existing production build gate. It must not be dated
+in the future and must retain an explicitly successful verification for PID `101951839`, status `ACTIVE`, type `WEBSITE`
+and the exact `zviratkum.cz` or `www.zviratkum.cz` host. New reports also record the publisher ID inside encrypted state;
+when present, it must match the configured account. Legacy reports already verified the account live but did not store
+its ID; those remain usable only for the remainder of their original 24 hours. An explicitly negative live PID result
+immediately invalidates the local report and fails the step without calling advertiser lookup or using an older cache.
+
+Fallback does not rewrite the report or renew `checked`. The current enabled-shop allowlist still applies, and only
+advertisers explicitly marked `joined: true` and `active: true` can be published. A newly added shop absent from the
+cached report remains unverified. If the report expires during later gates, the production build still refuses to publish.
+The encrypted restore/save path, offer freshness limits and all build budgets are unchanged.

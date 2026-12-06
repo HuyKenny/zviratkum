@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 
 from . import taxonomy as T
 from .html import SITE, czk, esc, jsonld
+from .listings import SP_DAT
 
 
 APP = Path(__file__).resolve().parents[2]
@@ -197,6 +198,11 @@ def product_examples(item, variants, shops, card_fn, listing_paths, breed=False)
     note = BREED_SELECTION_NOTE if breed else item["selection_note"]
     links = category_links(item, listing_paths)
     if not products:
+        # A published species hub is a useful exit when no thematic category exists.
+        # The paths supplied by the builder contain only actual live listings.
+        base = f'/{SPECIES_SLUG[item["species"]]}/'
+        if not links and base in listing_paths:
+            links = f'<p><a class="btn alt" href="{base}">Prohlédnout nabídky pro {esc(SP_DAT[item["species"]])}</a></p>'
         return ('<section><h2>Navazující nabídky</h2><p class="empty">Pro toto téma teď nemáme vhodné aktuální nabídky. '
                 'Průvodce můžete použít samostatně při kontrole rozměrů a údajů výrobce.</p>' + links + '</section>')
     cards = "".join(card_fn(variant, shops) for variant in products)

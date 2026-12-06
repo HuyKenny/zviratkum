@@ -89,7 +89,8 @@ class ShopLogo(unittest.TestCase):
 class PartnersFallback(unittest.TestCase):
     def report(self, hours_ago, ok=True, pid="101951839"):
         checked = (datetime.now(timezone.utc) - timedelta(hours=hours_ago)).strftime("%Y-%m-%dT%H:%M:%SZ")
-        return {"checked": checked, "pid": {"id": pid, "ok": ok}, "advertisers": {}}
+        return {"checked": checked, "pid": {"id": pid, "ok": ok, "status": "ACTIVE", "type": "WEBSITE",
+                                          "website": "https://zviratkum.cz/"}, "advertisers": {}}
 
     def test_recent_verified_report_is_used_only_for_the_same_pid(self):
         with tempfile.TemporaryDirectory() as d:

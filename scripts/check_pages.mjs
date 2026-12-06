@@ -13,6 +13,7 @@ if (!["localhost", "127.0.0.1", "[::1]"].includes(baseURL.hostname) || !["http:"
 const base = baseURL.origin, outDir = process.argv[3] || "/tmp/shots";
 mkdirSync(outDir, { recursive: true });
 const searchRows = JSON.parse(readFileSync("dist/data/search.json", "utf8"));
+const catalogueMeta = JSON.parse(readFileSync("dist/data/meta.json", "utf8"));
 const prods = searchRows.slice(0, 3).map((row) => `/produkt/${row[0]}/`);
 const editorial = JSON.parse(readFileSync("data/editorial.json", "utf8"));
 const editorialPaths = [
@@ -31,6 +32,7 @@ const mandatoryPages = [
 const widths = [360, 390, 820, 1366], problems = [], scenarios = [];
 const uniqueProblems = new Set();
 let cur = { w: 0, p: "" }, pages = [...new Set(mandatoryPages)], browser;
+let purchaseJourneyProduct;
 
 function problem(issue, where = cur) {
   const entry = { w: where.w, p: where.p, issue: String(issue).slice(0, 600) };
@@ -317,6 +319,142 @@ try {
     await inspectLayout();
   });
 
+  await scenario("category to partner offer and usable feeding calculator", async () => {
+    try {
+      // Choose a food product from links the visitor can actually see in a real
+      // category. Inspect only built local HTML when choosing the representative.
+      const listingPaths = [...new Set([...categoryJourneys.flatMap(({ child, parent }) => [child, parent]), ...categories, ...hubs])];
+      let productPath;
+      for (const listing of listingPaths) {
+        await visit(listing);
+        const linked = await page.$$eval('#grid .card-a[href]', (anchors) => anchors.map((a) => a.getAttribute("href"))
+          .filter((href) => /^\/produkt\/[a-z0-9-]+\/$/.test(href)));
+        productPath = linked.find((path) => {
+          const html = readFileSync(`dist${path}index.html`, "utf8");
+          return html.includes("data-calc") && html.includes('data-placement="product_primary"') && html.includes("Při načtení skladem");
+        });
+        if (productPath) break;
+      }
+      check(productPath, "Published categories have no linked food product with a current partner offer and calculator");
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "networkidle0" }),
+        clickVisible(`#grid .card-a[href="${productPath}"]`),
+      ]);
+      cur.p = new URL(page.url()).pathname;
+      check(cur.p === productPath, "Category product link opened the wrong detail");
+      const primarySelector = '.purchase-panel[data-primary-offer] .go[data-placement="product_primary"]';
+      await page.waitForSelector(primarySelector, { visible: true });
+      await page.waitForSelector("[data-calc] #calc-g", { visible: true });
+      const offer = await page.$eval(primarySelector, (link) => {
+        const panel = link.closest(".purchase-panel");
+        const match = [...document.querySelectorAll('.offers .go[data-placement="product_offer"]')]
+          .find((a) => a.href === link.href && a.dataset.shop === link.dataset.shop);
+        const row = match?.closest("tr");
+        return { href: link.href, shop: link.dataset.shop, rel: link.rel.split(/\s+/), target: link.target,
+          title: document.querySelector("main h1")?.textContent.trim(), text: link.textContent.trim(),
+          shopName: panel.querySelector(".purchase-shop > span")?.textContent.trim(),
+          at: panel.dataset.priceAt, price: panel.querySelector(".big-price b")?.textContent.trim(),
+          rowAt: row?.dataset.offerAt, rowPrice: row?.querySelector('[data-l="Cena"] b')?.textContent.trim(),
+          rowShop: row?.querySelector(".offer-shop > span")?.textContent.trim(), rowStale: row?.classList.contains("stale") };
+      });
+      const url = new URL(offer.href), ageHours = (Date.now() - Date.parse(offer.at)) / 3600000;
+      const cjHosts = new Set(["anrdoezrs.net", "jdoqocy.com", "tkqlhce.com", "dpbolvw.net", "kqzyfj.com"]
+        .flatMap((host) => [host, `www.${host}`]));
+      check(url.protocol === "https:" && cjHosts.has(url.hostname) && !url.username && !url.password && !url.port &&
+        /^\/click-101951839-\d+(?:\/|$)/.test(url.pathname), "Primary action is not an HTTPS CJ link for PID 101951839");
+      check(["sponsored", "nofollow", "noopener"].every((rel) => offer.rel.includes(rel)) && offer.target === "_blank",
+        "Partner action lost its sponsored relationship or safe new-window attributes");
+      check(Number.isFinite(ageHours) && ageHours >= 0 && ageHours <= catalogueMeta.stale_after_hours,
+        "Primary action presents an expired or future-dated price");
+      check(offer.shopName && offer.text.includes(offer.shopName) && offer.shopName === offer.rowShop &&
+        offer.price === offer.rowPrice && offer.at === offer.rowAt && !offer.rowStale,
+        "Primary action's shop, price or timestamp disagrees with its actual offer row");
+      purchaseJourneyProduct = { ...offer, path: productPath, slug: productPath.split("/")[2] };
+
+      // Cancel native navigation in capture phase, before a target=_blank popup
+      // could be created. Both real pointer and keyboard activation are recorded
+      // locally; this test never follows an affiliate URL or calls a merchant.
+      await page.evaluate(() => {
+        window.__zvCiPartnerActivations = [];
+        document.addEventListener("click", (event) => {
+          const link = event.target.closest("a.go");
+          if (!link) return;
+          event.preventDefault();
+          window.__zvCiPartnerActivations.push({ href: link.href, shop: link.dataset.shop,
+            placement: link.dataset.placement, detail: event.detail, trusted: event.isTrusted });
+        }, true);
+      });
+      await clickVisible(primarySelector);
+      await page.focus(primarySelector);
+      await page.keyboard.press("Enter");
+      const activated = await page.evaluate(() => window.__zvCiPartnerActivations);
+      check(activated.length === 2 && activated.every((x) => x.trusted && x.href === offer.href &&
+        x.shop === offer.shop && x.placement === "product_primary") && activated[0].detail > 0 && activated[1].detail === 0,
+        "Pointer and Enter did not select the same correct primary partner offer");
+      check(new URL(page.url()).pathname === productPath, "Affiliate interception allowed external navigation");
+      await clickVisible('.purchase-all[href="#nabidky"]');
+      await page.waitForFunction(() => location.hash === "#nabidky");
+      await page.$eval('.offers', (table, href) => {
+        const link = [...table.querySelectorAll('a.go[data-placement="product_offer"]')].find((a) => a.href === href);
+        link.setAttribute("data-ci-matching-offer", "");
+      }, offer.href);
+      await clickVisible('[data-ci-matching-offer]');
+      const selectedRow = await page.evaluate(() => window.__zvCiPartnerActivations.at(-1));
+      check(selectedRow.href === offer.href && selectedRow.shop === offer.shop && selectedRow.placement === "product_offer",
+        "All-offers section did not activate the matching partner destination");
+
+      for (const width of [360, 1366]) {
+        cur.w = width;
+        await page.setViewport({ width, height: 900, isMobile: width < 800, hasTouch: width < 800 });
+        await page.$eval("#calc-g", (input) => input.scrollIntoView({ block: "center", behavior: "instant" }));
+        const gap = await page.evaluate(() => {
+          const label = document.querySelector('.calc-field label[for="calc-g"]').getBoundingClientRect();
+          const input = document.querySelector(".calc-input-wrap #calc-g").getBoundingClientRect();
+          return { vertical: input.top - label.bottom, horizontal: input.left - label.right };
+        });
+        check(gap.vertical >= 7.9 || gap.horizontal >= 11.9,
+          `Calculator label touches the input at ${width}px: vertical ${gap.vertical.toFixed(1)}px / horizontal ${gap.horizontal.toFixed(1)}px`);
+        await fill("#calc-g", "300");
+        await page.waitForSelector(".calc-out .calc-res dd", { visible: true });
+        check(await page.$eval(".calc-out", (output) => output.querySelectorAll("dd").length === 4 && /Kč/.test(output.textContent)),
+          "Daily dose did not produce the feeding cost and package-duration results");
+        await inspectLayout();
+        await page.screenshot({ path: `${outDir}/${width}_purchase_calculator.png` });
+      }
+
+      cur.w = 390;
+      await page.setViewport({ width: 390, height: 900, isMobile: true, hasTouch: true });
+      await page.evaluate(() => {
+        document.activeElement?.blur();
+        const panel = document.querySelector(".purchase-panel");
+        window.scrollTo({ top: window.scrollY + panel.getBoundingClientRect().bottom + 16, behavior: "instant" });
+      });
+      await page.waitForSelector('[data-purchase-dock]:not([hidden])', { visible: true });
+      check(await page.$eval('[data-purchase-dock] .go', (link, expected) =>
+        link.href === expected.href && link.dataset.shop === expected.shop && link.dataset.placement === "product_sticky", offer),
+        "Mobile dock points to a different partner offer");
+      await page.screenshot({ path: `${outDir}/390_purchase_dock.png` });
+      await page.focus("#calc-g");
+      await page.waitForFunction(() => document.querySelector("[data-purchase-dock]")?.hidden === true);
+
+      // A local clock shift checks expiry without waiting 72 hours or contacting CJ.
+      await page.evaluate((now) => {
+        window.__zvCiOriginalNow = Date.now;
+        Date.now = () => now;
+        document.dispatchEvent(new Event("visibilitychange"));
+      }, Date.parse(offer.at) + (catalogueMeta.stale_after_hours + 1) * 3600000);
+      await page.waitForFunction(() => {
+        const panel = document.querySelector(".purchase-panel"), link = panel.querySelector(".go");
+        return link.hidden && !link.hasAttribute("href") && panel.querySelector("[data-offer-price]").hidden &&
+          document.querySelector("[data-purchase-dock]").hidden && !!panel.querySelector('a[href="#nabidky"]');
+      });
+    } finally {
+      await page.evaluate(() => { if (window.__zvCiOriginalNow) Date.now = window.__zvCiOriginalNow; });
+      await page.setViewport({ width: 360, height: 900, isMobile: true, hasTouch: true });
+      cur.w = 360;
+    }
+  });
+
   await scenario("calculator arithmetic", async () => {
     await visit("/kalkulacka-krmeni/");
     await fill("#cf-p", "1200"); await fill("#cf-w", "12000"); await fill("#cf-d", "300");
@@ -324,6 +462,16 @@ try {
     const values = await page.$$eval("#cf-out dd", (nodes) => nodes.map((node) => node.textContent.replace(/\s/g, "")));
     check(values[0] === "30Kč" && values[1] === "900Kč" && values[3] === "40dne", "1200 Kč / 12 kg / 300 g should give 30 Kč/day and 40 days");
     await inspectLayout();
+    if (purchaseJourneyProduct) {
+      await visit(`/kalkulacka-krmeni/?p=${purchaseJourneyProduct.slug}`);
+      await page.waitForSelector('#cf-offer .comparison-offer .go[data-placement="calculator"]', { visible: true });
+      check(await page.$eval('#cf-offer .go', (link) =>
+        !!link.closest('[data-primary-offer][data-price-at]') && ["sponsored", "nofollow", "noopener"].every((r) => link.relList.contains(r))),
+        "Selected-food calculator lost its timestamped sponsored partner action");
+      await fill("#cf-q", "Nové hledání bez zvoleného krmiva");
+      check(await page.$eval("#cf-offer", (node) => node.hidden) && await page.$eval("#cf-p", (node) => node.value === ""),
+        "Changing the food query left the previous product's offer or price active");
+    }
   });
 
   await scenario("product to comparison and shopping list", async () => {
@@ -338,8 +486,13 @@ try {
     await visit("/porovnat/");
     await page.waitForSelector("table.cmp");
     check((await page.$$("table.cmp [data-rm]")).length === Math.min(2, prods.length), "Comparison did not retain selected products");
+    check(await page.$$eval("table.cmp .comparison-offer a.go", (links) => links.every((link) =>
+      link.dataset.placement === "compare" && !!link.closest('[data-primary-offer][data-price-at]') &&
+      ["sponsored", "nofollow", "noopener"].every((rel) => link.relList.contains(rel)))),
+      "Comparison partner actions lost their source placement, timestamp or sponsored relationship");
     // Horizontal table scrolling is expected here; page overflow is still a failure.
     await inspectLayout();
+    await page.screenshot({ path: `${outDir}/360_comparison_populated.png` });
     await visit("/seznam/");
     check(await page.$eval("main", (node) => !node.textContent.includes("Seznam je prázdný")), "Shopping list is empty after confirmed product additions");
     await page.waitForSelector("[data-qty]");

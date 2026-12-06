@@ -27,7 +27,22 @@ def safe_xml(body):
     head = body[:4096].lower()
     if b"<!doctype" in head or b"<!entity" in body.lower():
         raise cj.ApiError("XML with DTD/entities refused")
-    return ET.fromstring(body)
+    try:
+        return ET.fromstring(body)
+    except ET.ParseError:
+        raise cj.ApiError("invalid XML") from None
+
+
+def website_ok(website):
+    """The property must belong to this exact website, including in a cached report."""
+    if not isinstance(website, str) or not website:
+        return False
+    try:
+        parsed = urlsplit(website if "://" in website else "https://" + website)
+        return (parsed.scheme in ("http", "https") and parsed.hostname in ("zviratkum.cz", "www.zviratkum.cz")
+                and not parsed.username and not parsed.password and parsed.port in (None, 80, 443))
+    except (TypeError, ValueError):
+        return False
 
 
 def check_pid(client, cid, pid):
@@ -45,16 +60,11 @@ def check_pid(client, cid, pid):
                 continue
             detail = p.get("propertyTypeDetails") or {}
             website = detail.get("websiteUrl") or ""
-            try:
-                parsed = urlsplit(website if "://" in website else "https://" + website)
-                domain_ok = (parsed.scheme in ("http", "https") and parsed.hostname in ("zviratkum.cz", "www.zviratkum.cz")
-                             and not parsed.username and not parsed.password and parsed.port in (None, 80, 443))
-            except (TypeError, ValueError):
-                domain_ok = False
-            return {"id": str(pid), "name": str(p.get("name") or "")[:120], "status": p.get("status"),
-                    "type": detail.get("type"), "website": website[:250],
+            return {"id": str(pid), "publisherId": str(p.get("publisherId") or ""),
+                    "name": str(p.get("name") or "")[:120], "status": p.get("status"),
+                    "type": detail.get("type"), "website": website[:250] if isinstance(website, str) else "",
                     "ok": (p.get("status") == "ACTIVE" and str(p.get("publisherId")) == str(cid)
-                           and detail.get("type") == "WEBSITE" and domain_ok)}
+                           and detail.get("type") == "WEBSITE" and website_ok(website))}
         total = page.get("totalCount")
         if not rows or len(rows) < 100 or (isinstance(total, int) and offset + len(rows) >= total):
             break
@@ -67,6 +77,8 @@ def check_advertisers(client, cid, ids):
     root = safe_xml(client.request(url, accept="application/xml"))
     for ad in root.iter("advertiser"):
         aid = (ad.findtext("advertiser-id") or "").strip()
+        if aid not in ids:
+            continue
         out[aid] = {"name": (ad.findtext("advertiser-name") or "").strip()[:80],
                     "joined": (ad.findtext("relationship-status") or "").strip().lower() == "joined",
                     "active": (ad.findtext("account-status") or "").strip().lower() == "active",
@@ -76,19 +88,33 @@ def check_advertisers(client, cid, ids):
     return out
 
 
-CACHE_MAX_AGE_H = 168      # a verified report from the encrypted state stays usable for 7 days when CJ does not answer
+CACHE_MAX_AGE_H = 24      # matches build.approved_shops; a retry never renews the original verification timestamp
 
 
-def cached_report(path, pid, now=None):
-    """Last verified report (restored from the encrypted state), only if it verified THIS pid recently."""
+def cached_report(path, pid, now=None, *, cid=None):
+    """Recent, previously verified identity from the encrypted state; never extend its lifetime.
+
+    Older reports omit publisherId, but were written only after the same live account
+    check. Keep those usable for the remainder of their original 24 hours. Every new
+    live report records the account, and any recorded mismatch is rejected.
+    """
     try:
         rep = json.loads(path.read_text())
         checked = datetime.strptime(rep["checked"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     except (OSError, ValueError, KeyError, TypeError):
         return None, None
     age_h = ((now or datetime.now(timezone.utc)) - checked).total_seconds() / 3600
-    pid_rep = rep.get("pid") or {}
-    if not (0 <= age_h <= CACHE_MAX_AGE_H and pid_rep.get("ok") is True and str(pid_rep.get("id")) == str(pid)):
+    pid_rep = rep.get("pid")
+    advertisers = rep.get("advertisers")
+    if not (0 <= age_h <= CACHE_MAX_AGE_H and isinstance(pid_rep, dict) and pid_rep.get("ok") is True
+            and str(pid_rep.get("id")) == str(pid) and pid_rep.get("status") == "ACTIVE"
+            and pid_rep.get("type") == "WEBSITE" and website_ok(pid_rep.get("website"))
+            and isinstance(advertisers, dict)):
+        return None, age_h
+    if cid is not None and "publisherId" in pid_rep and str(pid_rep["publisherId"]) != str(cid):
+        return None, age_h
+    if any(not isinstance(ad, dict) or type(ad.get("joined")) is not bool or type(ad.get("active")) is not bool
+           for ad in advertisers.values()):
         return None, age_h
     return rep, age_h
 
@@ -109,9 +135,15 @@ def main():
         return 1
     try:
         rep = {"checked": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "pid": check_pid(client, cid, pid)}
-        rep["advertisers"] = check_advertisers(client, cid, [s["advertiser"] for s in shops])
+        # A live rejection is definitive. Do not call another endpoint that could
+        # fail and accidentally replace this negative result with an older cache.
+        rep["advertisers"] = (check_advertisers(client, cid, [s["advertiser"] for s in shops])
+                              if rep["pid"].get("ok") is True else {})
     except (cj.ApiError, cj.BudgetExceeded) as e:
-        rep, age_h = cached_report(out, pid)
+        if isinstance(e, cj.ApiError) and not e.transient:
+            print(f"CJ verification failed ({e}); cached report cannot override this error - refusing")
+            return 1
+        rep, age_h = cached_report(out, pid, cid=cid)
         if rep is None:
             print(f"CJ did not answer ({e}); no verified report younger than {CACHE_MAX_AGE_H} h - refusing")
             return 1

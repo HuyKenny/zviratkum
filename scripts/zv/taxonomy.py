@@ -141,6 +141,10 @@ def classify(path, title, desc="", title_first=False):
         category = _first(CATEGORIES, txt)
         if category:
             break
+    # Feed pasta can sit under a merchant's dry-food/granules branch. Its explicit
+    # product name identifies general feed, not granules or nutritional completeness.
+    if category in (None, "granule") and re.search(r"\bkrmn\w*\s+těstovin\w*\b", title, re.I):
+        category = "krmivo"
     food_type = None
     if category in FOOD_CATS:
         txt = " ".join((title, desc, path))

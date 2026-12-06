@@ -128,6 +128,16 @@ class Editorial(unittest.TestCase):
         self.assertNotIn('data-list="', guide)
         self.assertIn('content="noindex,follow"', guide)
 
+    def test_empty_examples_fall_back_only_to_an_existing_species_hub(self):
+        item = self.data["guides"][0]
+        for paths, expected in ((set(), False), ({"/kocky/"}, False), ({"/psi/"}, True),
+                                ({"/psi/", "/psi/hracky/"}, False)):
+            html = E.product_examples(item, [], {}, E.fallback_card, paths)
+            self.assertEqual('href="/psi/"' in html, expected)
+            self.assertNotIn('href="/kocky/"', html)
+            self.assertEqual('href="/psi/hracky/"' in html, "/psi/hracky/" in paths)
+            self.assertNotIn('class="card"', html)
+
     def test_checklists_have_no_presets_and_persistence_is_opt_in(self):
         html = E.render_checklist(self.data["checklists"][0], set())
         inputs = [attrs for tag, attrs in Elements(html).elements if tag == "input"]
