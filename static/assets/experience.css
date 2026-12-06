@@ -341,6 +341,7 @@ html.js .purchase-dock{display:none}
 .comparison-offer .hint{font-size:.76rem;line-height:1.6}
 .cmp .comparison-offer .row-btns{flex-direction:column;align-items:stretch;gap:8px;margin:12px 0 0}
 .comparison-offer .btn{font-size:.84rem;padding:10px 12px}
+.comparison-scroll-hint{display:none}
 .tool-return:first-child{margin-top:0;border-top:0;padding-top:0}
 .note,.warn{font-size:.9rem;border-radius:9px;padding:13px 15px}
 /* Advice and tools remain visibly part of the same website. */
@@ -538,4 +539,11 @@ html.js .purchase-dock{display:none}
  .tool-next{padding:16px}.tool-next .btn{font-size:.86rem}
  .tool-return{align-items:flex-start;flex-direction:column;gap:14px}
  .guide-actions .btn{width:100%}.calc-field{max-width:100%}
+ .comparison-scroll-hint{display:block;color:var(--muted);font-size:.8rem;margin:10px 0}
+ .cmp[data-count="1"]{--cmp-count:1}.cmp[data-count="2"]{--cmp-count:2}.cmp[data-count="3"]{--cmp-count:3}.cmp[data-count="4"]{--cmp-count:4}
+ .cmp{table-layout:fixed;min-width:0;width:calc(112px + 196px * var(--cmp-count,4))}
+ .cmp th,.cmp td{padding:12px 10px;overflow-wrap:anywhere}
+ .cmp thead td:first-child{width:112px}.cmp thead th{width:196px;min-width:0}
+ .cmp th[scope="row"],.cmp thead td:first-child{position:sticky;left:0;z-index:1;background:#f6f8f2}
+ .cmp .comparison-offer{min-width:0}.cmp .comparison-offer .btn{font-size:.8rem;padding:10px 8px}
 }

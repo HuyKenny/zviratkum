@@ -490,7 +490,8 @@ async function appCompare(root) {
     const hasFood = items.some((p) => ["granule", "mokre-krmivo", "krmivo"].includes(p.c));
     root.innerHTML = `${missing ? '<p class="warn">Část produktů se nepodařilo načíst. V porovnání je máte dál uložené; zkuste stránku později obnovit.</p>' : ""}
       <p class="tool-return"><a href="/#druhy">Přidat další produkty do porovnání</a></p>
-      <div class="tbl-wrap" data-scroll><table class="cmp"><caption class="sr">Porovnání produktů</caption><thead><tr><td></td>${items.map((p) => `<th scope="col"><a href="/produkt/${h(p.s)}/">${h(p.t)}</a><br><button type="button" class="btn-s" data-rm="${h(p.s)}">Odebrat</button></th>`).join("")}</tr></thead><tbody>
+      ${items.length > 1 ? '<p class="comparison-scroll-hint">Další produkty zobrazíte posunutím tabulky do strany.</p>' : ""}
+      <div class="tbl-wrap" data-scroll tabindex="0" role="region" aria-label="Tabulka porovnání produktů"><table class="cmp" data-count="${items.length}"><caption class="sr">Porovnání produktů</caption><thead><tr><td></td>${items.map((p) => `<th scope="col"><a href="/produkt/${h(p.s)}/">${h(p.t)}</a><br><button type="button" class="btn-s" data-rm="${h(p.s)}">Odebrat</button></th>`).join("")}</tr></thead><tbody>
       ${row("Aktuální nabídka", (p) => productOfferHTML(p, "compare"))}
       ${row("Balení", (p) => sizeTxt(p.z))}${row("Cena za jednotku", (p) => p.u ? priceValue(p, `${L.czk(p.u)}/${h(p.ul)}`) : "neuvedeno")}${row("Obchodů s aktuální nabídkou", (p) => priceValue(p, p.n))}
       ${row("Druh zvířete", (p) => lab("sp", p.sp))}${row("Kategorie", (p) => lab("c", p.c))}${row("Typ krmiva", (p) => (["granule", "mokre-krmivo", "krmivo", "pamlsky"].includes(p.c) ? lab("ft", p.ft) : "–"))}
