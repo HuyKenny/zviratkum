@@ -3,6 +3,14 @@
 
 export const STALE_HOURS_DEFAULT = 72;
 
+// New HTML must not reuse a previous build's browser-cached catalogue JSON.
+// The build timestamp also changes when only the catalogue, not the JS, changes.
+export function catalogURL(path, built = "") {
+  if (!/^\/data\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.json$/i.test(path)) throw new TypeError("Invalid catalogue data path");
+  const version = typeof built === "string" ? built.trim() : "";
+  return version ? `${path}?v=${encodeURIComponent(version)}` : path;
+}
+
 export function czk(h) {
   if (h === null || h === undefined || !Number.isFinite(h)) return "neuvedeno";
   const neg = h < 0;

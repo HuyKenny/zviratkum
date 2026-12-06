@@ -55,7 +55,14 @@ try {
   await page.setRequestInterception(true);
   page.on("request", (request) => {
     let local = false;
-    try { local = new URL(request.url()).origin === base; } catch { /* Non-HTTP resources stay local. */ }
+    try {
+      const url = new URL(request.url());
+      local = url.origin === base;
+      if (local && url.pathname.startsWith("/data/") && url.pathname.endsWith(".json") &&
+          url.searchParams.get("v") !== catalogueMeta.built) {
+        problem(`Catalogue request can reuse an older build's browser cache: ${url.pathname}`);
+      }
+    } catch { /* Non-HTTP resources stay local. */ }
     if (local || /^(data|blob):/.test(request.url())) request.continue();
     else request.respond({ status: 204, body: "" });
   });
