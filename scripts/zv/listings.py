@@ -88,6 +88,12 @@ def category_title(sp, category):
         name = "Pelíšky a škrabadla"
     if category == "pelisky" and sp == "hlodavci":
         name = "Pelíšky a domečky"
+    if category == "pelisky" and sp in {"ryby", "teraristika"}:
+        name = "Úkryty a dekorace"
+    if category == "misky":
+        name = {"hlodavci": "Misky, napáječky a seníky", "ptaci": "Krmítka a napáječky",
+                "ryby": "Krmítka a dávkovače krmiva", "teraristika": "Misky a napáječky",
+                "farma": "Krmítka a napáječky"}.get(sp, name)
     if category == "akvaria":
         name = {"ryby": "Akvária a technika", "teraristika": "Terária a technika"}.get(sp, name)
     return f"{name} pro {SP_DAT[sp]}"

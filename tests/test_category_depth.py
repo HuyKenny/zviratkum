@@ -17,6 +17,13 @@ class CategoryDepth(unittest.TestCase):
             self.assertEqual(len(specs), len({(s["parent"], s["slug"]) for s in specs}), sp)
             self.assertTrue(all("{animal}" not in s["label"] + s["intro"] for s in specs), sp)
 
+    def test_equipment_headings_name_the_actual_use_for_each_animal(self):
+        self.assertEqual(L.category_title("ryby", "pelisky"), "Úkryty a dekorace pro akvarijní ryby")
+        self.assertEqual(L.short_name("ryby", "misky"), "Krmítka a dávkovače krmiva")
+        for sp in ("ryby", "ptaci", "hlodavci", "teraristika", "farma"):
+            self.assertNotIn("fontány", L.category_title(sp, "misky"))
+        self.assertIn("fontány", L.category_title("kocka", "misky"))
+
     def test_six_fresh_products_are_required_not_one_fresh_and_five_stale(self):
         rows = [product(str(n), fresh=n < 5) for n in range(7)]
         self.assertEqual(L.primary_lists(rows), {})
