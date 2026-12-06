@@ -20,9 +20,9 @@ from zoneinfo import ZoneInfo
 APP = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(APP / "scripts"))
 from zv import catalog as C, settings as S, taxonomy as T, units as U  # noqa: E402
-from zv.html import Site, esc, czk, jsonld, SITE, OPERATOR  # noqa: E402
+from zv.html import Site, esc, czk, jsonld, icon, SITE, OPERATOR  # noqa: E402
 from zv.recommendations import comparable_products, small_food_packs  # noqa: E402
-from zv.editorial import build_editorial_pages  # noqa: E402
+from zv.editorial import build_editorial_pages, load_editorial  # noqa: E402
 
 DIST = Path(os.environ.get("ZV_DIST") or APP / "dist")
 STATE = APP / "data/state"
@@ -152,6 +152,7 @@ def card(v, shops):
     return (f'<li class="card" data-price-at="{esc(best["at"] if best else "")}"><a href="/produkt/{esc(v["slug"])}/" class="card-a">{img_tag(v)}'
             f'<span class="ttl">{esc(v["title"])}</span></a>'
             f'<span class="meta">{price}{unit}<span class="shops">{shops_txt}</span></span>'
+            f'<a class="card-offers" href="/produkt/{esc(v["slug"])}/#nabidky" aria-label="Zobrazit nabídky: {esc(v["title"])}">Zobrazit nabídky {icon("arrow-right")}</a>'
             f'<span class="acts js-only"><button type="button" class="btn-s" data-compare="{esc(v["slug"])}">Porovnat</button>'
             f'<button type="button" class="btn-s" data-list="{esc(v["slug"])}">Do seznamu</button></span></li>')
 
@@ -269,15 +270,23 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
     if sp in SPECIES_SLUG and (species_live is None or sp in species_live):
         crumbs.append((T.SPECIES_LABEL[sp], f'/{SPECIES_SLUG[sp]}/'))
     crumbs.append((v["title"], f'/produkt/{v["slug"]}/'))
+    quick_facts = [T.SPECIES_LABEL.get(sp), v.get("brand")]
+    if v.get("size"):
+        quick_facts.append(size_txt(v["size"]))
+    quick_html = ''.join(f'<li>{esc(value)}</li>' for value in quick_facts if value)
     body = (f'<article class="product" data-slug="{esc(v["slug"])}"><div class="p-top"><div class="p-img">{img_tag(v, 480, "pimg-l", eager=True)}</div>'
-            f'<div class="p-main" data-price-at="{esc(best["at"] if best else "")}"><h1>{esc(v["title"])}</h1>{price_line}'
-            f'<div class="acts js-only"><button type="button" class="btn" data-compare="{esc(v["slug"])}">Porovnat</button>'
-            f'<button type="button" class="btn alt" data-list="{esc(v["slug"])}">Přidat do seznamu</button>'
+            f'<div class="p-main" data-price-at="{esc(best["at"] if best else "")}"><p class="eyebrow">Porovnání cen</p><h1>{esc(v["title"])}</h1>'
+            f'<ul class="product-tags">{quick_html}</ul><div class="product-price">{price_line}</div>'
+            f'<a class="btn offer-jump" href="#nabidky">Zobrazit nabídky obchodů {icon("arrow-right")}</a>'
+            f'<div class="acts js-only"><button type="button" class="btn-s" data-compare="{esc(v["slug"])}">Porovnat</button>'
+            f'<button type="button" class="btn-s" data-list="{esc(v["slug"])}">Přidat do seznamu</button>'
             f'<button type="button" class="btn-s" data-watch="{esc(v["slug"])}">Hlídat cenu</button>'
             f'<button type="button" class="btn-s" data-note="{esc(v["slug"])}">Moje zkušenost</button></div>'
-            f'<table class="spec">{facts_html}</table>{"".join(notes)}</div></div>'
-            f'<section><h2>Kde koupit</h2>{offers_tbl}<p class="muted small">Dopravu ani podmínky dopravy zdarma zatím neověřujeme; před objednáním je zkontrolujte v obchodě. '
+            f'<p class="product-reassurance">{icon("shield")} Řazení podle ceny. Nákup přímo u obchodu.</p>'
+            f'<a class="text-link" href="#parametry">Prohlédnout parametry produktu {icon("arrow-right")}</a>{"".join(notes)}</div></div>'
+            f'<section id="nabidky" class="product-offers"><div class="section-heading"><div><p class="eyebrow">Vyberte si obchod</p><h2>Kde koupit</h2></div></div>{offers_tbl}<p class="muted small">Dopravu ani podmínky dopravy zdarma zatím neověřujeme; před objednáním je zkontrolujte v obchodě. '
             f'Nabídky starší než {limits["stale_after_hours"]} hodin označujeme jako zastaralé a nepočítáme je do nejnižší ceny.</p></section>'
+            f'<section id="parametry" class="product-spec"><h2>Parametry produktu</h2><table class="spec">{facts_html}</table></section>'
             f'{calc}{sib_html}{hist}{alternatives}{desc}</article>')
     title = f'{v["title"]} – srovnání cen' + (f' od {czk(v["min_h"])}' if elig else "")
     descr = (f'{v["title"]}: {len(elig)} zaznamenaných nabídek od {czk(v["min_h"])}' + (f', {unit_txt(v)}' if v.get("u_min") else "") + '. Porovnání ceny, parametrů a dostupnosti v obchodech.') if elig \
@@ -428,24 +437,62 @@ def main():
     out.write("/data/meta.json", json.dumps({"built": built_iso, "stale_after_hours": limits["stale_after_hours"], "shards": SHARDS}))
 
     # home
-    multi = sorted([v for v in variants if len([o for o in v["offers"] if o["eligible"]]) > 1], key=lambda v: -len(v["offers"]))[:12]
-    hubs = "".join(f'<li><a href="/{SPECIES_SLUG[sp]}/"><b>{esc(T.SPECIES_LABEL[sp])}</b><span>{len(lists[(sp, None)])} produktů</span></a></li>' for sp in species_live)
+    multi = sorted([v for v in variants if len([o for o in v["offers"] if o["eligible"]]) > 1], key=lambda v: -len(v["offers"]))[:8]
+    species_icons = {"pes": "dog", "kocka": "cat", "hlodavci": "rabbit", "ptaci": "bird", "ryby": "fish", "teraristika": "reptile"}
+    hubs = "".join(f'<li><a href="/{SPECIES_SLUG[sp]}/"><span class="species-symbol">{icon(species_icons[sp])}</span>'
+                   f'<span class="species-name">{esc(T.SPECIES_LABEL[sp])}</span><span class="species-count">{len(lists[(sp, None)])} produktů</span>'
+                   f'{icon("arrow-right", "icon species-arrow")}</a></li>' for sp in species_live)
     n_shops = len({o["shop"] for v in variants for o in v["offers"] if o["eligible"]})
-    home = (f'<section class="hero"><h1>Krmivo a potřeby pro zvířata za rozumnou cenu, bez zbytečného hledání</h1>'
-            f'<p class="lead">Ceny z {n_shops} českých e‑shopů přepočítané na kilogram i na den krmení. Uložte si, co vaše zvíře opravdu jí, a příště to porovnáte jedním klikem.</p></section>'
-            f'<section class="uses" aria-label="Co tu uděláte"><ol>'
-            f'<li><h2><a href="#druhy">Vybrat produkt</a></h2><p>Granule, kapsičky, steliva i misky na jedné stránce s cenami všech obchodů, se kterými spolupracujeme.</p></li>'
-            f'<li><h2><a href="/kalkulacka-krmeni/">Přepočítat cenu krmení</a></h2><p>Zadejte denní dávku a uvidíte cenu za den, měsíc a rok i to, na jak dlouho balení vystačí.</p></li>'
-            f'<li><h2><a href="/seznam/">Znovu nakoupit seznam</a></h2><p>Uložte si osvědčené produkty a zjistěte, kde máte celý nákup pohromadě a za kolik.</p></li></ol></section>'
-            f'<section id="druhy"><h2>Podle zvířete</h2><ul class="hubs">{hubs}</ul></section>'
-            f'<section><h2>Pomoc s výběrem i každodenní péčí</h2><ul class="hubs">'
-            f'<li><a href="/poradna/"><b>Co vybrat a proč</b><span>Postroje, hračky, škrabadla a stelivo</span></a></li>'
-            f'<li><a href="/vybava/"><b>Výbava nového mazlíčka</b><span>Seznam, který si postupně odškrtnete</span></a></li>'
-            f'<li><a href="/hlidani/"><b>Moje hlídané ceny</b><span>Cílová cena a kontrola při návštěvě</span></a></li>'
-            f'<li><a href="/nastroje/"><b>Výdaje, deník a EAN</b><span>Praktické nástroje bez registrace</span></a></li></ul></section>'
-            f'<section><h2>Produkty ve více obchodech</h2><p class="muted small">Produkty, které teď máme u více obchodů zároveň.</p><ul class="grid">{"".join(card(v, shops) for v in multi)}</ul></section>'
-            f'<section class="prose"><h2>Jak čteme ceny</h2><p>Ceny obnovujeme jednou denně z partnerských feedů obchodů. U každé nabídky ukazujeme, kdy jsme ji načetli; po {limits["stale_after_hours"]} hodinách ji označíme jako zastaralou. '
-            f'Řadíme podle ceny, ne podle provize. <a href="/jak-to-funguje/">Jak to funguje a z čeho žijeme</a>.</p></section>')
+    advice_cards = ''.join(
+        f'<li><a class="advice-card" href="/poradna/{esc(item["slug"])}/">'
+        f'<span class="advice-icon">{icon("dog" if item["species"] == "pes" else "cat")}</span>'
+        f'<span class="eyebrow">Praktický průvodce</span><h3>{esc(item["title"])}</h3>'
+        f'<p>{esc(item["summary"])}</p><span class="text-link">Přečíst průvodce {icon("arrow-right")}</span></a></li>'
+        for item in load_editorial()["guides"][:3])
+    home_products = (f'<section class="home-section"><div class="section-heading"><div><p class="eyebrow">Jeden produkt, více možností</p>'
+                     f'<h2>Porovnejte, kde nakoupit</h2><p>Stejná varianta produktu v nabídce několika obchodů.</p></div>'
+                     f'<a class="text-link" href="#druhy">Prohlédnout kategorie {icon("arrow-right")}</a></div>'
+                     f'<ul class="grid">{"".join(card(v, shops) for v in multi)}</ul></section>') if multi else ''
+    home = (
+        '<section class="hero"><div class="hero-copy"><p class="eyebrow">Srovnání cen a péče o mazlíčky</p>'
+        '<h1>Pro ně to pravé.<br><span>Pro vás přehledně.</span></h1>'
+        '<p class="lead">Krmivo, výbava i každodenní péče. Porovnejte ceny českých obchodů a vyberte s rozmyslem pro svého parťáka.</p>'
+        f'<div class="hero-actions"><a class="btn" href="#druhy">Vybrat podle zvířete {icon("arrow-right")}</a>'
+        '<a class="btn alt" href="/pruvodce/">Pomoci s výběrem</a></div>'
+        f'<p class="hero-note">{icon("check")} Zdarma a bez registrace <span>·</span> Nákup přímo u obchodu</p></div>'
+        '<div class="hero-visual"><img src="/img/brand/hero-pets.webp" width="1448" height="1086" alt="Ilustrace psa a kočky vedle sebe" fetchpriority="high" decoding="async">'
+        f'<div class="hero-label">{icon("heart")}<span>Malí i velcí.<strong>Všichni naši.</strong></span></div></div></section>'
+        '<section class="returning" data-returning hidden aria-label="Vaše uložené věci"></section>'
+        '<ul class="benefits" aria-label="Proč vybírat u nás">'
+        f'<li>{icon("bag")}<div><b>České obchody na jednom místě</b><span>Zapojené e-shopy: {n_shops}. Ceny s datem načtení.</span></div></li>'
+        f'<li>{icon("calculator")}<div><b>Malé balení, nebo velký pytel?</b><span>Porovnejte cenu za kg i náklady na krmení.</span></div></li>'
+        f'<li>{icon("shield")}<div><b>Výběr, kterému rozumíte</b><span>Pořadí cenových nabídek neovlivňuje provize.</span></div></li></ul>'
+        '<section id="druhy" class="home-section"><div class="section-heading"><div><p class="eyebrow">Každý parťák je jiný</p>'
+        '<h2>Pro koho dnes vybíráte?</h2></div><span class="section-hint">Začněte svým zvířetem</span></div>'
+        f'<ul class="species-grid">{hubs}</ul></section>'
+        '<section class="home-section"><div class="section-heading"><div><p class="eyebrow">O něco méně starostí</p>'
+        '<h2>Co právě potřebujete vyřešit?</h2></div></div><ul class="journey-grid">'
+        f'<li><a class="journey-card" href="/vybava/"><span class="journey-icon">{icon("paw")}</span><h3>Doma bude nový mazlíček</h3>'
+        f'<p>Připravte si výbavu a odškrtněte, co už máte. Dokupte jen to, co chybí.</p><span class="text-link">Otevřít checklist {icon("arrow-right")}</span></a></li>'
+        f'<li><a class="journey-card" href="/kalkulacka-krmeni/"><span class="journey-icon">{icon("calculator")}</span><h3>Kolik nás stojí krmení?</h3>'
+        f'<p>Z ceny balení a vaší denní dávky spočítejte náklady na den i měsíc.</p><span class="text-link">Spočítat náklady {icon("arrow-right")}</span></a></li>'
+        f'<li><a class="journey-card" href="/seznam/"><span class="journey-icon">{icon("list")}</span><h3>Chci koupit to osvědčené</h3>'
+        f'<p>Uložte oblíbené produkty. Při dalším nákupu se k nim snadno vrátíte.</p><span class="text-link">Můj nákupní seznam {icon("arrow-right")}</span></a></li></ul></section>'
+        + home_products +
+        '<section class="care-banner"><div><p class="eyebrow">Váš malý chovatelský pomocník</p><h2>Pamatujte si hezké chvíle.<br>Ostatní si poznamenejte.</h2>'
+        '<p>Profily mazlíčků, výdaje, vlastní termíny a zkušenosti s produkty. Vše přehledně a bez účtu.</p>'
+        f'<a class="btn" href="/nastroje/">Objevit všechny nástroje {icon("arrow-right")}</a></div>'
+        '<ul class="care-links">'
+        f'<li><a href="/hlidani/">{icon("bell")}<span><b>Hlídání ceny</b><small>Kontrola při další návštěvě</small></span>{icon("arrow-right")}</a></li>'
+        f'<li><a href="/vydaje/">{icon("wallet")}<span><b>Výdaje za mazlíčky</b><small>Vlastní přehled po měsících</small></span>{icon("arrow-right")}</a></li>'
+        f'<li><a href="/denik/">{icon("calendar")}<span><b>Deník a připomínky</b><small>Poznámky a export do kalendáře</small></span>{icon("arrow-right")}</a></li></ul></section>'
+        '<section class="home-section"><div class="section-heading"><div><p class="eyebrow">Rozumět, pak vybírat</p>'
+        '<h2>Rady pro každodenní život spolu</h2></div>'
+        f'<a class="text-link" href="/poradna/">Celá poradna {icon("arrow-right")}</a></div><ul class="advice-grid">{advice_cards}</ul></section>'
+        '<section class="transparency"><div><p class="eyebrow">Na rovinu</p><h2>Víte, odkud naše ceny pocházejí.</h2></div>'
+        f'<div><p>Ceny načítáme z partnerských feedů obchodů. U nabídek uvádíme datum aktualizace; po {limits["stale_after_hours"]} hodinách je označíme jako zastaralé. '
+        'Nákup dokončíte ve vybraném e-shopu, kde si ověříte aktuální cenu i dopravu.</p>'
+        f'<a class="text-link" href="/jak-to-funguje/">Jak web funguje a z čeho žije {icon("arrow-right")}</a></div></section>')
     home_ld = jsonld({"@context": "https://schema.org", "@type": "WebSite", "name": "Zvířátkům", "url": SITE + "/",
                       "potentialAction": {"@type": "SearchAction", "target": SITE + "/hledat/?q={q}", "query-input": "required name=q"}})
     out.page("/", site.layout("/", "Zvířátkům – srovnání cen krmiv a chovatelských potřeb", "Srovnání cen krmiv, steliv a potřeb pro psy a kočky z českých e‑shopů. Cena za kilogram, za den krmení a nákupní seznam pro opakovaný nákup.",
@@ -466,11 +513,14 @@ def main():
     ]
     if small_packs:
         tools.append(('/mala-baleni/', 'Malá balení krmiva', 'Kompletní krmiva pro psy a kočky do 500 g.'))
-    tools_body = ('<h1>Nástroje pro život s mazlíčky</h1><p class="lead">Vyberte produkt, spočítejte náklady a mějte své poznámky pohromadě. '
-                  'Nástroje jsou zdarma a nevyžadují účet.</p><p>Osobní záznamy se ukládají jen v tomto prohlížeči. '
+    tool_icons = {'/pruvodce/': 'search', '/kalkulacka-krmeni/': 'calculator', '/seznam/': 'list', '/moji-mazlicci/': 'paw',
+                  '/hlidani/': 'bell', '/vydaje/': 'wallet', '/denik/': 'calendar', '/skenovat/': 'barcode',
+                  '/zkusenosti/': 'heart', '/vybava/': 'bag', '/mala-baleni/': 'bowl'}
+    tools_body = ('<div class="tool-directory"><p class="eyebrow">Méně starostí. Více společného času.</p><h1>Nástroje pro život s mazlíčky</h1><p class="lead">Vyberte produkt, spočítejte náklady a mějte své poznámky pohromadě. '
+                  'Nástroje jsou zdarma a nevyžadují účet.</p><p class="directory-note">Osobní záznamy se ukládají jen v tomto prohlížeči. '
                   'Pro přenos na jiné zařízení použijte export a import. Po vymazání dat prohlížeče se bez vlastní zálohy neobnoví.</p>'
-                  '<ul class="hubs">' + ''.join(f'<li><a href="{path}"><b>{esc(label)}</b><span>{esc(desc)}</span></a></li>'
-                  for path, label, desc in tools) + '</ul>')
+                  '<ul class="hubs">' + ''.join(f'<li><a href="{path}"><span class="tool-icon">{icon(tool_icons[path])}</span><b>{esc(label)}</b><span>{esc(desc)}</span>'
+                  f'{icon("arrow-right")}</a></li>' for path, label, desc in tools) + '</ul></div>')
     out.page('/nastroje/', site.layout('/nastroje/', 'Nástroje pro majitele mazlíčků',
              'Kalkulačka krmení, nákupní seznam, hlídání cen, výdaje, deník a hledání podle EAN. Zdarma a bez registrace.',
              tools_body, crumbs=[('Úvod', '/'), ('Nástroje', '/nastroje/')]), index=True)

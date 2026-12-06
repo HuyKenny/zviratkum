@@ -19,6 +19,11 @@ def czk(h):
     return U.czk(h)
 
 
+def icon(name, cls="icon"):
+    return (f'<svg class="{esc(cls)}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+            f'<use href="/img/ui/brand-icons.svg#{esc(name)}"/></svg>')
+
+
 def jsonld(obj):
     # "</" can never close the script element
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
@@ -44,7 +49,11 @@ class Site:
             extra_head += jsonld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "name": t, "item": SITE + h} for i, (t, h) in enumerate(crumbs)]})
         cur = ' aria-current="page"'
-        nav = "".join(f'<li><a href="{esc(h)}"{cur if path.startswith(h) and h != "/" else ""}>{esc(t)}</a></li>' for t, h in self.nav)
+        nav_icons = {"/psi/": "dog", "/kocky/": "cat", "/hlodavci/": "rabbit", "/ptaci/": "bird",
+                     "/akvaristika/": "fish", "/teraristika/": "reptile"}
+        nav = "".join(f'<li class="{"nav-species" if h in nav_icons else "nav-help"}"><a href="{esc(h)}"'
+                      f'{cur if path.startswith(h) and h != "/" else ""}>'
+                      f'{icon(nav_icons[h]) if h in nav_icons else ""}{esc(t)}</a></li>' for t, h in self.nav)
         ga = f'<meta name="zv-ga" content="{esc(self.ga4)}">' if self.ga4 else ""
         return f'''<!DOCTYPE html>
 <html lang="cs">
@@ -62,33 +71,36 @@ class Site:
 <meta property="og:locale" content="cs_CZ">
 <meta name="theme-color" content="#24533f">
 <meta name="zv-built" content="{esc(self.built_iso)}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v={self.v}" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/body.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/{self.v}/site.css">
 <link rel="stylesheet" href="/assets/{self.v}/tools.css">
 <link rel="stylesheet" href="/assets/{self.v}/editorial.css">
+<link rel="stylesheet" href="/assets/{self.v}/experience.css">
 {ga}{extra_head}
 <script type="module" src="/assets/{self.v}/app.js"></script>
 </head>
 <body class="{esc(page_class)}">
 <a class="skip" href="#main">Přeskočit na obsah</a>
+<div class="service-strip"><div class="wrap"><span>{icon("heart")} Pro radost z každého společného dne</span><a href="/jak-to-funguje/">Jak porovnáváme ceny {icon("arrow-right")}</a></div></div>
 <header class="top">
  <div class="wrap top-in">
-  <a class="logo" href="/" aria-label="{BRAND} – úvod"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><use href="/img/ui/icons.svg#paw"/></svg><span>Zvířátkům</span></a>
+  <a class="logo" href="/" aria-label="{BRAND}, úvodní stránka"><img src="/img/brand/mark.svg" width="40" height="40" alt=""><span>Zvířátkům<span class="logo-cz">.cz</span></span></a>
   <form class="search" action="/hledat/" role="search">
    <label class="sr" for="q">Hledat produkt</label>
-   <input id="q" name="q" type="search" placeholder="Hledat krmivo, stelivo, misku…" autocomplete="off" aria-controls="sugg" aria-expanded="false">
-   <button type="submit">Hledat</button>
+   <input id="q" name="q" type="search" placeholder="Co váš mazlíček potřebuje?" autocomplete="off" aria-controls="sugg" aria-expanded="false">
+   <button type="submit">{icon("search")}<span>Hledat</span></button>
    <ul id="sugg" class="sugg" role="listbox" hidden></ul>
   </form>
+  <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false">{icon("menu")}<span>Menu</span></button>
   <nav class="tools" aria-label="Moje nástroje">
-   <a href="/porovnat/" class="tool"><span>Porovnat</span> <b data-count="compare">0</b></a>
-   <a href="/seznam/" class="tool"><span>Seznam</span> <b data-count="list">0</b></a>
-   <a href="/moji-mazlicci/" class="tool"><span>Mazlíčci</span></a>
+   <a href="/porovnat/" class="tool">{icon("compare")}<span>Porovnat</span> <b data-count="compare">0</b></a>
+   <a href="/seznam/" class="tool">{icon("list")}<span>Seznam</span> <b data-count="list">0</b></a>
+   <a href="/moji-mazlicci/" class="tool">{icon("paw")}<span>Mazlíčci</span></a>
   </nav>
  </div>
- <nav class="wrap cats" aria-label="Kategorie"><ul data-scroll>{nav}</ul></nav>
+ <nav id="primary-nav" class="wrap cats" aria-label="Kategorie"><ul data-scroll>{nav}</ul></nav>
 </header>
 <main id="main" class="wrap">
 {bc}
@@ -96,7 +108,7 @@ class Site:
 </main>
 <footer class="foot">
  <div class="wrap foot-in">
-  <div><p class="foot-logo">Zvířátkům</p><p>Srovnáváme ceny chovatelských potřeb v českých e‑shopech, přepočítáváme je na kilogram i na den krmení a pomáháme opakovaně nakoupit to, co se osvědčilo. Nic neprodáváme.</p></div>
+  <div class="foot-brand"><a class="foot-logo" href="/"><img src="/img/brand/mark.svg" width="38" height="38" alt="">Zvířátkům.cz</a><p class="foot-tagline">Malé radosti. Velká přátelství.</p><p>Pomáháme vybrat potřeby pro vaše zvíře, porovnat ceny českých obchodů a mít každodenní péči pod kontrolou. Nákup dokončíte přímo u vybraného obchodu.</p></div>
   <div><h2>Nástroje</h2><ul><li><a href="/nastroje/">Všechny nástroje</a></li><li><a href="/kalkulacka-krmeni/">Kalkulačka krmení</a></li><li><a href="/seznam/">Můj nákupní seznam</a></li><li><a href="/hlidani/">Hlídání ceny a dostupnosti</a></li><li><a href="/vydaje/">Výdaje za mazlíčky</a></li><li><a href="/denik/">Deník a připomínky</a></li><li><a href="/skenovat/">Hledání podle čárového kódu</a></li></ul></div>
   <div><h2>Zvířátkům</h2><ul><li><a href="/poradna/">Praktická poradna</a></li><li><a href="/vybava/">Výbava pro nového mazlíčka</a></li><li><a href="/plemena/">Průvodce plemeny</a></li><li><a href="/jak-to-funguje/">Jak to funguje a z čeho žijeme</a></li><li><a href="/obchody/">Obchody</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a></li>{'<li><button type="button" class="linkbtn" id="consent-open">Nastavení cookies</button></li>' if self.ga4 else ""}</ul></div>
  </div>

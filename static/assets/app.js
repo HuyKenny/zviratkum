@@ -42,12 +42,52 @@ function counters(d = load()) {
   $$("[data-list]").forEach((b) => { b.dataset.idleLabel ||= b.textContent; const on = d.list.some((x) => x.slug === b.dataset.list); b.setAttribute("aria-pressed", on); b.textContent = on ? "V seznamu ✓" : b.dataset.idleLabel; });
   $$("[data-watch]").forEach((b) => { b.dataset.idleLabel ||= b.textContent; const on = d.watch.some((x) => x.slug === b.dataset.watch); b.setAttribute("aria-pressed", on); b.textContent = on ? "Hlídání nastaveno ✓" : b.dataset.idleLabel; });
   $$('[data-count="watch"]').forEach((e) => (e.textContent = d.watch.length));
+  renderReturning(d);
   if (freshnessMeta) applyPriceFreshness(freshnessMeta);
 }
 let toastEl;
 function toast(msg) {
   if (!toastEl) { toastEl = document.createElement("div"); toastEl.className = "toast"; toastEl.setAttribute("role", "status"); toastEl.setAttribute("aria-live", "polite"); document.body.append(toastEl); }
   toastEl.textContent = msg; toastEl.classList.add("on"); clearTimeout(toastEl.t); toastEl.t = setTimeout(() => toastEl.classList.remove("on"), 3200);
+}
+
+// The category links remain available without JavaScript. Only collapse the
+// mobile navigation once its button and keyboard interactions are ready.
+function initNavigation() {
+  const top = $(".top"), button = $(".menu-toggle"), nav = $("#primary-nav");
+  if (!top || !button || !nav) return;
+  const mobile = matchMedia("(max-width: 900px)");
+  const setOpen = (open, returnFocus = false) => {
+    top.classList.toggle("menu-open", open);
+    button.setAttribute("aria-expanded", String(open));
+    if (returnFocus) button.focus();
+  };
+  button.addEventListener("click", () => setOpen(button.getAttribute("aria-expanded") !== "true"));
+  nav.addEventListener("click", (event) => { if (event.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && top.classList.contains("menu-open")) setOpen(false, true);
+  });
+  document.addEventListener("click", (event) => {
+    if (top.classList.contains("menu-open") && !top.contains(event.target)) setOpen(false);
+  });
+  top.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !top.contains(event.relatedTarget)) setOpen(false);
+  });
+  mobile.addEventListener("change", () => setOpen(false));
+  top.classList.add("nav-ready");
+}
+
+function renderReturning(d) {
+  const box = $("[data-returning]"); if (!box) return;
+  const links = [
+    [d.list.length, "/seznam/", "Nákupní seznam"],
+    [d.compare.length, "/porovnat/", "Porovnání"],
+    [d.watch.length, "/hlidani/", "Hlídání ceny"],
+    [d.pets.length, "/moji-mazlicci/", "Moji mazlíčci"],
+  ].filter(([count]) => count > 0);
+  if (!links.length) { box.hidden = true; box.replaceChildren(); return; }
+  box.innerHTML = `<div><p class="eyebrow">Uloženo v tomto prohlížeči</p><h2>Pokračujte tam, kde jste skončili</h2></div><div class="returning-links">${links.map(([count, href, label]) => `<a class="btn-s" href="${href}">${label} <b>${count}</b></a>`).join("")}</div>`;
+  box.hidden = false;
 }
 
 // ---------- measurement (only after consent; never profile data)
@@ -206,28 +246,98 @@ async function appCalc(root) {
 }
 
 // ---------- search
-let idxP;
-const searchIndex = () => (idxP ||= fetch("/data/search.json").then((r) => r.json()).catch(() => []));
+let idxP, searchUnavailable = false;
+const searchIndex = () => (idxP ||= fetch("/data/search.json").then((response) => {
+  if (!response.ok) throw new Error("search unavailable");
+  return response.json();
+}).then((rows) => { searchUnavailable = false; return rows; }).catch(() => {
+  searchUnavailable = true; idxP = null; return [];
+}));
 const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
 function matches(idx, q) { const ws = norm(q).split(" ").filter(Boolean); return idx.filter((r) => { const t = norm(r[1]); return ws.every((w) => t.includes(w)); }); }
 function initHeaderSearch() {
-  const q = $("#q"), box = $("#sugg"); if (!q) return;
-  q.addEventListener("input", async () => {
-    if (q.value.trim().length < 2) { box.hidden = true; q.setAttribute("aria-expanded", "false"); return; }
-    const hits = matches(await searchIndex(), q.value).slice(0, 8);
-    box.innerHTML = hits.map((r) => `<li role="option"><a href="/produkt/${h(r[0])}/">${h(r[1])}${r[2] ? ` <b>${L.czk(r[2])}</b>` : ""}</a></li>`).join("");
+  const q = $("#q"), box = $("#sugg"); if (!q || !box) return;
+  let request = 0, selected = -1;
+  q.setAttribute("role", "combobox"); q.setAttribute("aria-autocomplete", "list");
+  q.setAttribute("aria-haspopup", "listbox"); q.setAttribute("aria-controls", box.id);
+  box.setAttribute("role", "listbox"); box.setAttribute("aria-label", "Návrhy produktů");
+  const status = document.createElement("span"); status.className = "sr"; status.setAttribute("role", "status");
+  q.form?.append(status);
+  const close = () => {
+    request++; selected = -1; box.hidden = true;
+    q.setAttribute("aria-expanded", "false"); q.removeAttribute("aria-activedescendant");
+    $$("[role=option]", box).forEach((option) => option.setAttribute("aria-selected", "false"));
+  };
+  const activate = (index) => {
+    const options = $$('[role="option"]', box);
+    selected = Math.max(-1, Math.min(index, options.length - 1));
+    options.forEach((option, i) => option.setAttribute("aria-selected", String(i === selected)));
+    if (selected < 0) q.removeAttribute("aria-activedescendant");
+    else { q.setAttribute("aria-activedescendant", options[selected].id); options[selected].scrollIntoView({ block: "nearest" }); }
+  };
+  const suggest = async () => {
+    const value = q.value.trim(), token = ++request;
+    if (value.length < 2) { close(); status.textContent = ""; return; }
+    const hits = matches(await searchIndex(), value);
+    if (token !== request || q.value.trim() !== value || document.activeElement !== q) return;
+    selected = -1; q.removeAttribute("aria-activedescendant");
+    const shown = hits.slice(0, 6);
+    box.innerHTML = shown.map((row, i) => `<li role="presentation"><a id="search-option-${i}" role="option" aria-selected="false" tabindex="-1" href="/produkt/${h(row[0])}/">${h(row[1])}</a></li>`).join("") +
+      (hits.length ? `<li role="presentation"><a id="search-option-all" class="sugg-more" role="option" aria-selected="false" tabindex="-1" href="/hledat/?q=${encodeURIComponent(value)}">Zobrazit všechny výsledky (${hits.length})</a></li>` : "");
     box.hidden = !hits.length; q.setAttribute("aria-expanded", String(!!hits.length));
+    status.textContent = hits.length ? `Nalezeno ${hits.length} produktů. Návrhy vyberete šipkami, Enter je otevře.` : "Návrh nenalezen. Stiskněte Enter pro vyhledávání.";
+  };
+  q.addEventListener("input", suggest);
+  q.addEventListener("focus", suggest);
+  q.addEventListener("keydown", (event) => {
+    if (event.isComposing) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (box.hidden) { if (q.value.trim().length >= 2) { event.preventDefault(); suggest(); } return; }
+      event.preventDefault(); activate(selected + (event.key === "ArrowDown" ? 1 : -1));
+    } else if (event.key === "Enter" && !box.hidden && selected >= 0) {
+      event.preventDefault(); const target = $$('[role="option"]', box)[selected]; if (target) location.assign(target.href);
+    } else if (event.key === "Escape") {
+      // Dismiss the inner popup first; a second Escape may close an open menu.
+      if (!box.hidden) { event.preventDefault(); event.stopPropagation(); }
+      close();
+    }
+    else if (event.key === "Tab") close();
   });
-  q.addEventListener("keydown", (e) => { if (e.key === "ArrowDown" && !box.hidden) { e.preventDefault(); box.querySelector("a")?.focus(); } if (e.key === "Escape") box.hidden = true; });
-  box.addEventListener("keydown", (e) => { const a = $$("a", box), i = a.indexOf(document.activeElement); if (e.key === "ArrowDown") { e.preventDefault(); a[Math.min(i + 1, a.length - 1)]?.focus(); } if (e.key === "ArrowUp") { e.preventDefault(); (i <= 0 ? q : a[i - 1]).focus(); } if (e.key === "Escape") { box.hidden = true; q.focus(); } });
+  q.form?.addEventListener("focusout", (event) => { if (!q.form.contains(event.relatedTarget)) close(); });
+  q.form?.addEventListener("submit", close);
+  document.addEventListener("click", (event) => { if (!q.form?.contains(event.target)) close(); });
 }
 async function appSearch(root) {
-  const q = new URLSearchParams(location.search).get("q") || "";
-  $("#q") && ($("#q").value = q);
-  const hits = q.trim().length >= 2 ? matches(await searchIndex(), q) : [];
-  root.innerHTML = q ? `<p>${hits.length ? `Nalezeno ${hits.length} produktů pro „${h(q)}“.` : `Pro „${h(q)}“ jsme nic nenašli. Zkuste kratší slovo nebo jen značku.`}</p>
-    <ul class="grid">${hits.slice(0, 60).map((r) => `<li class="card"><a class="card-a" href="/produkt/${h(r[0])}/">${r[3] ? `<img class="pimg" src="${h(r[3])}" alt="" width="240" height="240" loading="lazy" referrerpolicy="no-referrer">` : '<div class="pimg noimg"></div>'}<span class="ttl">${h(r[1])}</span></a><span class="meta"><span class="price">${r[2] ? "od " + L.czk(r[2]) : "bez aktuální nabídky"}</span></span></li>`).join("")}</ul>`
-    : "<p>Napište do pole nahoře, co hledáte.</p>";
+  const query = (new URLSearchParams(location.search).get("q") || "").trim();
+  const input = $("#q"); if (input) input.value = query;
+  root.innerHTML = '<p role="status">Hledáme v katalogu…</p>';
+  const hits = query.length >= 2 ? matches(await searchIndex(), query) : [];
+  const recover = (title, copy) => `<section class="empty empty-state"><h2>${title}</h2><p>${copy}</p><div class="row-btns"><button type="button" class="btn" data-search-edit>Upravit hledání</button><a class="btn alt" href="/#druhy">Vybrat podle zvířete</a><a class="btn-s" href="/pruvodce/">Pomoc s výběrem</a></div></section>`;
+  if (!hits.length) {
+    root.innerHTML = query.length < 2
+      ? recover("Co pro svého mazlíčka hledáte?", "Napište alespoň dvě písmena. Stačí název značky, produktu nebo třeba slovo stelivo.")
+      : searchUnavailable
+        ? recover("Katalog se nepodařilo načíst", "Zkuste hledání znovu za chvíli. Kategorie a průvodce můžete procházet dál.")
+        : recover(`Pro „${h(query)}“ jsme nic nenašli`, "Zkuste kratší název nebo jen značku. Můžete také vybrat kategorii podle svého zvířete.");
+    $("[data-search-edit]", root)?.addEventListener("click", () => { input?.focus(); input?.select(); });
+    return;
+  }
+  root.innerHTML = `<p id="search-summary" role="status">Nalezeno ${hits.length} produktů pro „${h(query)}“.</p><ul class="grid" id="search-results"></ul><p class="search-more"><button type="button" class="btn alt" id="search-more">Zobrazit další produkty</button></p>`;
+  const grid = $("#search-results", root), more = $("#search-more", root), summary = $("#search-summary", root);
+  let shown = 0, loading = false;
+  const showMore = async () => {
+    if (loading) return; loading = true; more.disabled = true;
+    const batch = hits.slice(shown, shown + 24);
+    const [P, M] = await Promise.all([products(batch.map((row) => row[0])), meta()]);
+    grid.insertAdjacentHTML("beforeend", batch.map((row) => P[row[0]]
+      ? cardHTML(L.liveProductRow(P[row[0]], Date.now(), M.stale_after_hours || L.STALE_HOURS_DEFAULT))
+      : `<li class="card"><a class="card-a" href="/produkt/${h(row[0])}/">${row[3] ? `<img class="pimg" src="${h(row[3])}" alt="" width="240" height="240" loading="lazy" referrerpolicy="no-referrer">` : '<div class="pimg noimg"></div>'}<span class="ttl">${h(row[1])}</span></a><p class="hint">Aktuální nabídky najdete na detailu produktu.</p></li>`).join(""));
+    shown += batch.length; more.hidden = shown >= hits.length; more.disabled = false; loading = false;
+    summary.textContent = `Zobrazeno ${shown} z ${hits.length} produktů pro „${query}“.`;
+    counters();
+  };
+  more.addEventListener("click", showMore);
+  await showMore();
 }
 
 // ---------- listing filters (hash state = no new indexable URLs)
@@ -244,6 +354,7 @@ async function initFilters() {
     <div><label for="f-s">Řazení</label><select id="f-s"><option value="">Doporučené (obchody, cena za jednotku)</option><option value="u">Cena za kg / l / ks</option><option value="p">Cena</option></select></div>
     <div class="chk"><input id="f-f" type="checkbox"><label for="f-f">Jen s aktuální nabídkou</label></div>
     ${pets.length ? `<div><label for="f-pet">Podle mazlíčka</label><select id="f-pet"><option value="">–</option>${pets.map((p) => `<option value="${h(p.id)}">${h(p.nick || lab("sp", p.species))}</option>`).join("")}</select></div>` : ""}
+    <button type="reset" class="btn-s" id="f-clear" hidden>Zrušit filtry</button>
     <p class="fl-n" aria-live="polite"></p></form>`;
   const grid = $("#grid"), pager = $(".pager"), html0 = grid.innerHTML;
   const st = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
@@ -254,6 +365,7 @@ async function initFilters() {
     if (pet && el.l && pet.stage) el.l.value = pet.stage;
     const f = { b: el.b.value, l: el.l?.value || "", s: el.s.value, f: el.f.checked ? "1" : "" };
     const active = Object.values(f).some(Boolean);
+    $("#f-clear", box).hidden = !active && !el.pet?.value;
     history.replaceState(null, "", active ? "#" + new URLSearchParams(Object.entries(f).filter(([, v]) => v)) : location.pathname + location.search);
     if (!active) { grid.innerHTML = html0; pager && (pager.hidden = false); $(".fl-n", box).textContent = ""; counters(); return; }
     const now = Date.now(), hours = M.stale_after_hours || L.STALE_HOURS_DEFAULT;
@@ -261,11 +373,22 @@ async function initFilters() {
     if (f.s === "u") r = r.slice().sort((a, b) => (a.u ?? Infinity) - (b.u ?? Infinity));
     if (f.s === "p") r = r.slice().sort((a, b) => (a.m ?? Infinity) - (b.m ?? Infinity));
     if (!f.s) r.sort((a, b) => b.n - a.n || (a.u ?? Infinity) - (b.u ?? Infinity));
-    grid.innerHTML = r.slice(0, 120).map(cardHTML).join("") || '<li class="empty">Žádný produkt neodpovídá filtrům. Zkuste některý zrušit.</li>';
+    grid.innerHTML = r.slice(0, 120).map(cardHTML).join("") || '<li class="empty empty-state"><h2>Tahle kombinace nemá výsledek</h2><p>Zrušte některý z filtrů nebo vyberte jinou značku.</p><button type="button" class="btn-s" data-reset-filters>Zrušit všechny filtry</button></li>';
     pager && (pager.hidden = true);
     $(".fl-n", box).textContent = `${r.length} z ${rows.length} produktů` + (r.length > 120 ? " (zobrazujeme prvních 120)" : "");
     counters();
   };
+  const reset = () => {
+    for (const input of Object.values(el)) if (input) {
+      if (input.type === "checkbox") input.checked = false;
+      else input.value = "";
+    }
+    apply();
+    $(".fl-n", box).textContent = "Filtry zrušeny.";
+  };
+  $("form", box).addEventListener("reset", (event) => { event.preventDefault(); reset(); el.b.focus(); });
+  $("form", box).addEventListener("submit", (event) => event.preventDefault());
+  grid.addEventListener("click", (event) => { if (event.target.closest("[data-reset-filters]")) { reset(); el.b.focus(); } });
   box.addEventListener("change", apply);
   if (Object.keys(st).length) apply();
 }
@@ -274,14 +397,15 @@ function cardHTML(r) {
   const n = r.n;
   const at = L.offerFor(r, null, Date.now(), catalogStaleHours)?.at || "";
   return `<li class="card"${at ? ` data-price-at="${h(at)}"` : ""}><a href="/produkt/${h(r.s)}/" class="card-a">${r.i ? `<img class="pimg" src="${h(r.i)}" alt="${h(r.t)}" width="240" height="240" loading="lazy" referrerpolicy="no-referrer">` : '<div class="pimg noimg"></div>'}<span class="ttl">${h(r.t)}</span></a>
-    <span class="meta">${n ? `<span class="price">od ${L.czk(r.m)}</span>` : '<span class="price muted">bez aktuální nabídky</span>'}${n && r.u ? `<span class="unit">${L.czk(r.u)}/${h(r.ul)}</span>` : ""}<span class="shops">${n ? n + (n === 1 ? " obchod" : n < 5 ? " obchody" : " obchodů") : "nabídky zastaralé"}</span></span>
+    <span class="meta">${n ? `<span class="price">od ${L.czk(r.m)}</span>` : '<span class="price muted">bez aktuální nabídky</span>'}${n && r.u ? `<span class="unit">${L.czk(r.u)}/${h(r.ul)}</span>` : ""}<span class="shops">${n ? n + (n === 1 ? " obchod" : n < 5 ? " obchody" : " obchodů") : "Bez aktuální nabídky skladem"}</span></span>
+    <a class="card-offers" href="/produkt/${h(r.s)}/#nabidky" aria-label="Zobrazit nabídky: ${h(r.t)}">Zobrazit nabídky <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/img/ui/brand-icons.svg#arrow-right"/></svg></a>
     <span class="acts"><button type="button" class="btn-s" data-compare="${h(r.s)}">Porovnat</button><button type="button" class="btn-s" data-list="${h(r.s)}">Do seznamu</button></span></li>`;
 }
 
 // ---------- compare (max 4)
 async function appCompare(root) {
   const d = load();
-  if (!d.compare.length) { root.innerHTML = '<p class="empty">Zatím nic neporovnáváte. U produktu klikněte na „Porovnat“ (nejvýš 4).</p>'; return; }
+  if (!d.compare.length) { root.innerHTML = '<section class="empty empty-state"><h2>Vyberte si produkty vedle sebe</h2><p>U produktu klikněte na „Porovnat“. Najednou porovnáte až 4 produkty, jejich balení, ceny a náklady na krmení.</p><div class="row-btns"><a class="btn" href="/#druhy">Vybrat produkty</a><a class="btn alt" href="/pruvodce/">Pomoc s výběrem</a></div></section>'; return; }
   const [P, M] = await Promise.all([products(d.compare), meta()]);
   const items = d.compare.map((s) => P[s]).filter(Boolean).map((p) => liveRow(p, M.stale_after_hours || 72));
   const daily = d.compareDailyG || "";
@@ -312,7 +436,7 @@ async function appList(root) {
   const [P, S, M] = await Promise.all([products(d.list.map((x) => x.slug)), shops(), meta()]);
   const tools = dataTools();
   const now = Date.now(), hours = M.stale_after_hours || 72;
-  if (!d.list.length) { root.innerHTML = `<p class="empty">Seznam je prázdný. U produktu klikněte na „Přidat do seznamu“.</p>${tools}`; bindData(root, appList); return; }
+  if (!d.list.length) { root.innerHTML = `<section class="empty empty-state"><h2>Váš příští nákup začíná tady</h2><p>U produktu klikněte na „Do seznamu“. Oblíbené věci pak najdete pohromadě a uvidíte, kde je nakoupit.</p><div class="row-btns"><a class="btn" href="/#druhy">Vybrat produkty</a><a class="btn alt" href="/vybava/">Co pořídit novému mazlíčkovi</a></div></section>${tools}`; bindData(root, appList); return; }
   const pets = d.pets;
   const rows = d.list.map((it) => {
     const p = P[it.slug];
@@ -485,6 +609,13 @@ function toolError(root, message) {
   const out = $("[data-form-error]", root);
   if (out) { out.textContent = message; out.hidden = !message; if (message) out.focus(); } else toast(message);
 }
+function focusEditField(root, selector) {
+  const field = $(selector, root); if (!field) return;
+  // Editing starts from a record below the form. Bring the newly rendered
+  // field into view immediately, without an animated scroll racing the input.
+  field.focus({ preventScroll: true });
+  field.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+}
 function productPickerHTML(id, slug = "", title = "") {
   return `<div class="product-picker" data-picker><label for="${id}-q">Produkt z našeho katalogu</label><input id="${id}-q" type="search" data-product-search autocomplete="off" placeholder="Napište název a vyberte výsledek" value="${h(title)}"><input type="hidden" name="slug" value="${h(slug)}"><ul class="pick" data-product-pick aria-label="Výsledky hledání"></ul><p class="hint" data-picker-status>${slug ? "Vybraný produkt je připravený." : "Začněte alespoň dvěma písmeny názvu."}</p></div>`;
 }
@@ -529,6 +660,7 @@ async function appExpenses(root, month = today().slice(0, 7), editId = null) {
     if (t.dataset.expDelete && confirm("Smazat tento výdaj?")) { const dd = load(); dd.expenses = dd.expenses.filter((x) => x.id !== t.dataset.expDelete); if (save(dd)) appExpenses(root, month); }
   };
   bindData(root, (r) => appExpenses(r, month));
+  if (editing) focusEditField(root, "#expense-amount");
 }
 
 async function appDiary(root, editId = null) {
@@ -554,6 +686,7 @@ async function appDiary(root, editId = null) {
     if (t.dataset.diaryIcs) { const dd = load(), x = dd.diary.find((x) => x.id === t.dataset.diaryIcs); if (x) download(L.icsEvent({ date: x.date, title: x.title, description: [x.pet ? petName(dd, x.pet) : "", x.note].filter(Boolean).join(". "), uid: `${x.id}@zviratkum.cz` }), "text/calendar;charset=utf-8", "zviratkum-termin.ics"); }
   };
   bindData(root, appDiary);
+  if (editing) focusEditField(root, "#diary-title");
 }
 
 async function appWatch(root) {
@@ -607,6 +740,7 @@ async function appNotes(root, editId = null) {
     if (t.dataset.noteDelete && confirm("Smazat tuto zkušenost?")) { const dd = load(); dd.notes = dd.notes.filter((n) => n.id !== t.dataset.noteDelete); if (save(dd)) appNotes(root); }
   };
   bindData(root, appNotes);
+  if (editing) focusEditField(root, "#note-text");
 }
 
 async function appScan(root) {
@@ -743,6 +877,7 @@ document.addEventListener("error", (e) => {
   if (i.tagName === "IMG" && /\bpimg/.test(i.className)) { const d = document.createElement("div"); d.className = i.className + " noimg"; d.setAttribute("aria-hidden", "true"); i.replaceWith(d); }
 }, true);
 counters();
+initNavigation();
 initHeaderSearch();
 initCalcWidget();
 initFilters();

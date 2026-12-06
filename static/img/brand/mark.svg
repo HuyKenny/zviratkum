@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Zvířátkům</title>
+  <rect width="64" height="64" rx="19" fill="#24533f"/>
+  <g fill="#fffdf8">
+    <ellipse cx="15" cy="25" rx="5" ry="7" transform="rotate(-28 15 25)"/>
+    <ellipse cx="26" cy="17" rx="5" ry="7" transform="rotate(-9 26 17)"/>
+    <ellipse cx="38" cy="17" rx="5" ry="7" transform="rotate(9 38 17)"/>
+    <ellipse cx="49" cy="25" rx="5" ry="7" transform="rotate(28 49 25)"/>
+    <path d="M32 37c-5-9-17-5-17 3 0 6 8 12 17 17 9-5 17-11 17-17 0-8-12-12-17-3Z"/>
+  </g>
+</svg>
