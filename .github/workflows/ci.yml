@@ -56,3 +56,14 @@ jobs:
             cat /tmp/zv-ci-shots/report.json >> "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Browser preview screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: browser-preview
+          path: |
+            /tmp/zv-ci-shots/*.png
+            /tmp/zv-ci-shots/report.json
+          retention-days: 1
+          compression-level: 6
+          if-no-files-found: ignore

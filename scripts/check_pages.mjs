@@ -188,6 +188,65 @@ try {
   await visit("/");
   await page.evaluate(() => { localStorage.clear(); localStorage.setItem("zv-consent", "no"); });
 
+  await scenario("mobile navigation and no-script access", async () => {
+    await visit("/");
+    await page.waitForSelector(".menu-toggle", { visible: true });
+    check(await page.$eval(".menu-toggle", (button) => button.getAttribute("aria-expanded") === "false"), "Mobile menu must start closed");
+    await page.click(".menu-toggle");
+    await page.waitForFunction(() => document.querySelector(".menu-toggle")?.getAttribute("aria-expanded") === "true");
+    await page.waitForSelector("#primary-nav a", { visible: true });
+    await inspectLayout();
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => document.querySelector(".menu-toggle")?.getAttribute("aria-expanded") === "false" && document.activeElement?.matches(".menu-toggle"));
+    try {
+      // Category and guide links must remain usable when the browser cannot execute the app.
+      await page.setJavaScriptEnabled(false);
+      await visit("/");
+      await page.waitForSelector("#primary-nav a", { visible: true });
+      check(await page.$eval("#primary-nav", (nav) => nav.querySelectorAll('a[href^="/"]').length > 0), "No-script navigation has no useful links");
+      await inspectLayout();
+    } finally {
+      await page.setJavaScriptEnabled(true);
+      await visit("/");
+    }
+  });
+
+  await scenario("keyboard search selects a real product", async () => {
+    check(searchRows.length > 0, "Search fixture has no product");
+    await visit("/");
+    await page.focus("#q");
+    await fill("#q", searchRows[0][1]);
+    await page.waitForSelector('#sugg [role="option"]', { visible: true });
+    await page.keyboard.press("ArrowDown");
+    check(await page.$eval("#q", (input) => {
+      const active = document.getElementById(input.getAttribute("aria-activedescendant"));
+      return document.activeElement === input && input.getAttribute("aria-expanded") === "true" && active?.getAttribute("aria-selected") === "true";
+    }), "Search keyboard selection did not preserve input focus and announce its active option");
+    await page.keyboard.press("Escape");
+    check(await page.$eval("#q", (input) => input.getAttribute("aria-expanded") === "false" && !input.hasAttribute("aria-activedescendant")), "Escape left the search popup announced as open");
+    await fill("#q", searchRows[0][1]);
+    await page.waitForSelector('#sugg [role="option"]', { visible: true });
+    await page.keyboard.press("ArrowDown");
+    const target = await page.$eval("#q", (input) => document.getElementById(input.getAttribute("aria-activedescendant")).getAttribute("href"));
+    check(target.startsWith("/produkt/"), "First search option is not a product");
+    await Promise.all([page.waitForNavigation({ waitUntil: "networkidle0" }), page.keyboard.press("Enter")]);
+    cur.p = new URL(page.url()).pathname;
+    check(cur.p === target, "Enter did not open the selected product");
+    await page.waitForSelector(".p-main h1");
+    await inspectLayout();
+  });
+
+  await scenario("empty search offers a usable recovery", async () => {
+    const query = "zzvnenalezenyprodukt793628";
+    await visit(`/hledat/?q=${query}`);
+    await page.waitForSelector("[data-search-edit]", { visible: true });
+    check(await page.$eval("#q", (input, value) => input.value === value, query), "Search discarded the visitor's query");
+    await clickVisible("[data-search-edit]");
+    check(await page.$eval("#q", (input) => document.activeElement === input), "Search recovery did not focus the editable query");
+    check(await page.$eval("main", (main) => !!main.querySelector('a[href="/#druhy"]') && !!main.querySelector('a[href="/pruvodce/"]')), "Empty search has no route back to browsing or guided selection");
+    await inspectLayout();
+  });
+
   await scenario("calculator arithmetic", async () => {
     await visit("/kalkulacka-krmeni/");
     await fill("#cf-p", "1200"); await fill("#cf-w", "12000"); await fill("#cf-d", "300");
@@ -238,6 +297,9 @@ try {
       await page.click("#f-f");
       await page.waitForFunction(() => document.querySelector(".fl-n")?.textContent.includes("produktů"));
       check(await page.$eval("#grid", (node) => node.children.length > 0), "Filter rendered no result or empty-state node");
+      await clickVisible("#f-clear");
+      await page.waitForFunction(() => document.querySelector("#f-s")?.value === "" && !document.querySelector("#f-f")?.checked && !location.hash);
+      check(await page.$eval("#grid", (node) => !!node.querySelector(".card")), "Clearing filters did not restore catalogue products");
       await inspectLayout();
     });
   } else {
