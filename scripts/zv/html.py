@@ -51,9 +51,26 @@ class Site:
         cur = ' aria-current="page"'
         nav_icons = {"/psi/": "dog", "/kocky/": "cat", "/hlodavci/": "rabbit", "/ptaci/": "bird",
                      "/akvaristika/": "fish", "/teraristika/": "reptile", "/kone/": "horse", "/drubez-a-hospodarska-zvirata/": "hen"}
-        nav = "".join(f'<li class="{"nav-species" if h in nav_icons else "nav-help"}"><a href="{esc(h)}"'
-                      f'{cur if path.startswith(h) and h != "/" else ""}>'
-                      f'{icon(nav_icons[h]) if h in nav_icons else ""}{esc(t)}</a></li>' for t, h in self.nav)
+        primary_species = {"/psi/", "/kocky/", "/hlodavci/", "/ptaci/", "/akvaristika/"}
+
+        def nav_link(label, href):
+            return (f'<li class="{"nav-species" if href in nav_icons else "nav-help"}"><a href="{esc(href)}"'
+                    f'{cur if path.startswith(href) and href != "/" else ""}>'
+                    f'{icon(nav_icons[href]) if href in nav_icons else ""}{esc(label)}</a></li>')
+
+        def nav_group(entries, group_id, label, cls):
+            if not entries:
+                return ""
+            active = " is-current" if any(path.startswith(href) and href != "/" for _, href in entries) else ""
+            return (f'<li class="nav-group {cls}"><details id="{group_id}" class="nav-disclosure{active}">'
+                    f'<summary>{esc(label)}</summary><ul class="nav-links">'
+                    + "".join(nav_link(*entry) for entry in entries) + '</ul></details></li>')
+
+        nav = "".join(nav_link(t, h) for t, h in self.nav if h in primary_species)
+        nav += nav_group([(t, h) for t, h in self.nav if h in nav_icons and h not in primary_species],
+                         "nav-more-animals", "Další zvířata", "nav-species")
+        nav += nav_group([(t, h) for t, h in self.nav if h not in nav_icons],
+                         "nav-help", "Rady a nástroje", "nav-help")
         ga = f'<meta name="zv-ga" content="{esc(self.ga4)}">' if self.ga4 else ""
         image_meta = ""
         if image and image.get("src"):
@@ -108,7 +125,7 @@ class Site:
    <a href="/moji-mazlicci/" class="tool">{icon("paw")}<span>Mazlíčci</span></a>
   </nav>
  </div>
- <nav id="primary-nav" class="wrap cats" aria-label="Kategorie"><ul data-scroll>{nav}</ul></nav>
+ <nav id="primary-nav" class="wrap cats" aria-label="Kategorie"><ul class="nav-list">{nav}</ul></nav>
 </header>
 <main id="main" class="wrap">
 {bc}

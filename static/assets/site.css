@@ -32,7 +32,7 @@ h1{font-size:clamp(1.5rem,4.2vw,2.3rem);margin:.4em 0 .3em}h2{font-size:1.3rem;m
 .tool{color:#fff;text-decoration:none;padding:6px 10px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:.92rem;white-space:nowrap}
 .tool b{display:inline-block;min-width:1.4em;text-align:center;background:var(--sun);color:var(--ink);border-radius:999px;font-size:.8rem;padding:0 5px}
 .tool:hover{color:var(--ink);background:var(--sun)}
-.cats ul{display:flex;gap:4px;list-style:none;margin:0;padding:0 0 8px;overflow-x:auto;scrollbar-width:none}
+.cats>ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0 0 8px}
 .cats a{display:block;color:#fff;text-decoration:none;padding:6px 10px;border-radius:6px;white-space:nowrap;font-weight:600}
 .cats a:hover,.cats a[aria-current]{background:var(--pine-2);color:var(--sun)}
 /* crumbs */
