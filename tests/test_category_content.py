@@ -6,11 +6,13 @@ import tempfile
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from unittest.mock import patch
 
 APP = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(APP / "scripts"))
 from zv import category_content as G
 from zv import listings as L
+from zv.editorial import load_editorial
 
 
 class Elements(HTMLParser):
@@ -46,10 +48,15 @@ class CategoryContent(unittest.TestCase):
             for category in L.CATEGORY_ORDER:
                 self.assertTrue(G.guide_for(sp, category), (sp, category))
         data = G.load_content()
+        self.assertEqual(data['version'], 2)
         self.assertGreaterEqual(len(data["profiles"]), 100)
         for key, guide in data["profiles"].items():
             self.assertEqual(len(guide["criteria"]), 3, key)
-            self.assertEqual(len(guide["questions"]), 2, key)
+            self.assertGreaterEqual(len(guide["questions"]), 3, key)
+            self.assertLessEqual(len(guide["questions"]), 5, key)
+            self.assertTrue(guide["lead"].strip(), key)
+            self.assertLessEqual(len(guide["lead"]), 320, key)
+            self.assertGreaterEqual(len(guide["sections"]), 2, key)
 
     def test_species_and_adjacent_intents_do_not_receive_the_same_advice(self):
         self.assertNotEqual(G.guide_for("pes", "krmivo")["profile_id"],
@@ -97,13 +104,27 @@ class CategoryContent(unittest.TestCase):
         self.assertNotIn(f'href="{path}"', unpublished)
         self.assertNotIn(f'href="{path}"', G.render_guide("Postroje", "pes", "venceni", "postroje"))
 
+    def test_related_links_use_registered_public_routes(self):
+        routes = {f'/{slug}/' for slug in L.SPECIES_SLUG.values()}
+        routes.update(f'/{slug}/{category}/' for slug in L.SPECIES_SLUG.values() for category in L.CATEGORY_ORDER)
+        routes.update(f'/{L.SPECIES_SLUG[sp]}/{child["parent"]}/{child["slug"]}/'
+                      for sp in L.SPECIES_SLUG for child in L.selections(sp))
+        routes.update({'/kategorie/', '/pruvodce/', '/kalkulacka-krmeni/', '/seznam/', '/porovnat/', '/obchody/'})
+        for collection, route in (('guides', 'poradna'), ('checklists', 'vybava'), ('breeds', 'plemena')):
+            routes.add(f'/{route}/')
+            routes.update(f'/{route}/{item["slug"]}/' for item in load_editorial()[collection])
+        for key, guide in G.load_content()['profiles'].items():
+            for link in guide.get('links', []):
+                self.assertIn(link['path'], routes, (key, link['path']))
+
     def test_semantic_guidance_escapes_text_and_omits_ineligible_faq_schema(self):
         value = G.render_guide('<img src=x onerror="bad">', "kocka", "pece", "automaticke-toalety")
         tags = Elements(value).tags
         self.assertFalse(any(tag == "img" for tag, _ in tags))
         self.assertIn("&lt;img", value)
         self.assertEqual(sum(a.get("class") == "category-criterion" for _, a in tags), 3)
-        self.assertEqual(sum(a.get("class") == "category-question" for _, a in tags), 2)
+        self.assertGreaterEqual(sum(a.get("class") == "category-question" for _, a in tags), 3)
+        self.assertGreaterEqual(sum(a.get("class") == "category-editorial-section" for _, a in tags), 2)
         self.assertEqual(sum(a.get("id") == "jak-vybrat" for _, a in tags), 1)
         self.assertNotIn("FAQPage", value)
         self.assertNotIn('application/ld+json', value)
@@ -122,10 +143,48 @@ class CategoryContent(unittest.TestCase):
             self.assertNotIn(f'href="{dog_path}"', value)
 
     def test_authored_checklists_without_sources_do_not_claim_references(self):
-        value = G.render_guide("Sedla", "kone", "jezdectvi", "sedla")
+        guide = G.guide_for("kone", "jezdectvi", "sedla")
+        guide.update(sources=[], source_records=[])
+        with patch.object(G, "guide_for", return_value=guide):
+            value = G.render_guide("Sedla", "kone", "jezdectvi", "sedla")
         self.assertIn("Aktualizace obsahu", value)
         self.assertNotIn("Zdroje vysvětlují", value)
         self.assertIn("Obsah zkontrolován", value)
+
+    def test_editorial_sections_and_table_remain_escaped_and_semantic(self):
+        guide = G.guide_for("pes", "granule")
+        attack = '<img src=x onerror="bad">'
+        guide['sections'] = [{'heading': attack, 'paragraphs': [attack]}]
+        guide['comparison'] = {'title': attack, 'columns': ['Typ', attack],
+                               'rows': [['První', attack], ['Druhý', 'Běžný text']]}
+        with patch.object(G, "guide_for", return_value=guide):
+            value = G.render_guide("Granule", "pes", "granule")
+        tags = Elements(value).tags
+        self.assertFalse(any(tag == 'img' for tag, _ in tags))
+        self.assertIn('&lt;img', value)
+        self.assertEqual(sum(a.get('scope') == 'col' for _, a in tags), 2)
+        self.assertEqual(sum(a.get('scope') == 'row' for _, a in tags), 2)
+        self.assertEqual(sum(a.get('data-label') == attack for tag, a in tags if tag == 'td'), 2)
+
+    def test_incomplete_editorial_content_fails_before_publication(self):
+        data = G.load_content()
+        for field in ('lead', 'sections', 'questions', 'comparison'):
+            value = copy.deepcopy(data)
+            guide = next(iter(value['profiles'].values()))
+            if field == 'lead':
+                guide['lead'] = 'x' * 321
+            elif field == 'sections':
+                guide['sections'] = [{'heading': 'Téma', 'paragraphs': []}]
+            elif field == 'questions':
+                guide['questions'] = guide['questions'][:2]
+            else:
+                guide['comparison'] = {'title': 'Srovnání', 'columns': ['Typ', 'Výběr'],
+                                       'rows': [['Chybí buňka'], ['Druhý', 'V pořádku']]}
+            with tempfile.TemporaryDirectory() as temp:
+                path = Path(temp) / 'content.json'
+                path.write_text(json.dumps(value), encoding='utf-8')
+                with self.assertRaises(ValueError, msg=field):
+                    G.load_content(path)
 
     def test_unsafe_source_or_internal_link_fails_before_publication(self):
         data = G.load_content()

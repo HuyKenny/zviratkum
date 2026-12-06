@@ -558,8 +558,11 @@ try {
         const guide = await page.$eval(".category-buying-guide#jak-vybrat", (node) => {
           const criteria = [...node.querySelectorAll(".category-criteria > .category-criterion")];
           const questions = [...node.querySelectorAll(".category-questions > .category-question")];
+          const sections = [...node.querySelectorAll(".category-editorial-section")];
           return {
             criteria: criteria.length, questions: questions.length,
+            usefulSections: sections.length >= 2 && sections.every((section) => section.querySelector("h3")?.textContent.trim() &&
+              [...section.querySelectorAll("p")].some((paragraph) => paragraph.textContent.trim())),
             usefulCriteria: criteria.every((criterion) => criterion.querySelector("h3")?.textContent.trim() &&
               criterion.querySelectorAll("p").length >= 2 && criterion.querySelector("strong")?.textContent.includes("Ověřte")),
             usefulQuestions: questions.every((question) => question.querySelector("summary")?.textContent.trim() &&
@@ -567,8 +570,14 @@ try {
             childSpecific: /štěň|štěn|puppy|junior/i.test(node.textContent),
           };
         });
-        check(guide.criteria === 3 && guide.questions === 2 && guide.usefulCriteria && guide.usefulQuestions && guide.childSpecific,
-          "Child buying guide lacks three specific criteria and two answered questions");
+        check(guide.criteria === 3 && guide.questions >= 3 && guide.questions <= 5 && guide.usefulCriteria &&
+          guide.usefulSections && guide.usefulQuestions && guide.childSpecific,
+          "Child buying guide lacks specific criteria, editorial sections or answered questions");
+        check(await page.$eval(".category-buying-guide", (node) =>
+          node.getBoundingClientRect().top >= document.querySelector("#grid").getBoundingClientRect().bottom),
+          "Long category copy must follow the product grid");
+        check(await page.$eval(".catalog-header .lead", (node) => node.textContent.trim().length <= 320),
+          "Category opening copy must stay short above products");
         check((await page.$$(".category-stats")).length === 0,
           "Category statistics must not separate the category heading from its products");
         await inspectLayout();
@@ -595,6 +604,15 @@ try {
         check(cur.p === parent, "Child parent link opened the wrong destination");
         await page.waitForSelector("#produkty");
         await inspectLayout();
+        await page.waitForSelector(".category-comparison table");
+        check(await page.$eval(".category-comparison table", (table) =>
+          table.querySelectorAll('th[scope="col"]').length >= 2 &&
+          table.querySelectorAll('th[scope="row"]').length >= 2 &&
+          [...table.querySelectorAll('td')].every((cell) => cell.dataset.label && cell.textContent.trim())),
+          "Category comparison must keep headings and mobile cell labels");
+        await page.$eval(".category-comparison", (node) => node.scrollIntoView({ block: "center" }));
+        await inspectLayout();
+        await page.screenshot({ path: `${outDir}/category-editorial-comparison-${width}.png` });
       }
     } finally {
       await page.setJavaScriptEnabled(true);

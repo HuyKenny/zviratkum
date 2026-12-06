@@ -39,7 +39,7 @@ The taxonomy is adapted to our actual products and comparison use case. Partner 
 
 Guides are rendered on the first listing page. Page titles, descriptions, canonicals, breadcrumbs and ordinary HTML links are built on the server. Links to related advice are emitted only when their destination is known to be published. `/kategorie/` exposes the full tree with native expandable groups that also work without JavaScript.
 
-Measured facts above the product grid report current products, participating shops and products available from multiple shops. The price example block compares current eligible offers for the exact same product variant, with a direct route to its offers. It never turns the cheapest and most expensive unrelated items in a category into a claimed saving. Prices in this block exclude delivery; delivery conditions and quote dates remain available in the product detail.
+The opening copy stays short and category statistics are not inserted above products. The longer buying guide follows the product grid. The price example block compares current eligible offers for the exact same product variant, with a direct route to its offers. It never turns the cheapest and most expensive unrelated items in a category into a claimed saving. Prices in this block exclude delivery; delivery conditions and quote dates remain available in the product detail. The expanded editorial structure and audit export are documented in `category-content.md`.
 
 ## Catalogue and hosting constraints
 

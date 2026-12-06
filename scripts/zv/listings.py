@@ -416,10 +416,12 @@ def category_navigation(entries, heading, heading_id="categories-h", *, max_visi
 
 
 def intro(sp, category):
-    if (sp, category) in SPECIES_INTROS:
-        return SPECIES_INTROS[(sp, category)]
     from .category_content import guide_for
     guide = guide_for(sp, category)
+    if guide.get("lead"):
+        return guide["lead"]
+    if (sp, category) in SPECIES_INTROS:
+        return SPECIES_INTROS[(sp, category)]
     return guide.get("intro") or CATEGORY_INTROS[category]
 
 
@@ -490,6 +492,9 @@ def category_help(sp, category, items, children, published_paths=None):
 
 
 def hub_intro(sp):
+    from .category_content import guide_for
+    if lead := guide_for(sp, None).get("lead"):
+        return lead
     what = {"pes": "Granule, konzervy, pamlsky, hračky, pelíšky, obojky i postroje pro psy",
             "kocka": "Granule, kapsičky, stelivo, škrabadla, hračky i fontány pro kočky",
             "kone": "Uzdečky, sedla, deky, ohlávky, krmiva a péče o koně",

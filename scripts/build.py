@@ -17,6 +17,7 @@ import shutil
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from statistics import median
 from zoneinfo import ZoneInfo
 
 APP = Path(__file__).resolve().parent.parent
@@ -24,7 +25,7 @@ sys.path.insert(0, str(APP / "scripts"))
 from zv import catalog as C, settings as S, taxonomy as T, units as U  # noqa: E402
 from zv import listings as L, feeds as FD, offers as OF  # noqa: E402
 from zv import shipping as SH  # noqa: E402
-from zv.category_content import render_guide, guide_for  # noqa: E402
+from zv.category_content import render_guide, guide_for, guide_metrics  # noqa: E402
 from zv.html import Site, esc, czk, jsonld, icon, SITE, OPERATOR  # noqa: E402
 from zv.recommendations import comparable_products, small_food_packs  # noqa: E402
 from zv.editorial import build_editorial_pages, load_editorial  # noqa: E402
@@ -492,13 +493,24 @@ def main():
         published_paths.add(f'/{route}/')
         published_paths.update(f'/{route}/{item["slug"]}/' for item in load_editorial()[collection])
     # Incomplete guides must not silently turn an otherwise valid page into thin content.
+    category_texts = []
     for sp, category in lists:
-        if not guide_for(sp, category):
+        guide = guide_for(sp, category)
+        if not guide:
             raise ValueError(f'no reviewed buying guide for {sp}/{category}')
+        path = f'/{SPECIES_SLUG[sp]}/' + (f'{category}/' if category else '')
+        category_texts.append({'path': path, 'canonical': L.canonical_parent(sp, category, lists) or path,
+                               'species': T.SPECIES_LABEL[sp], 'level': 'Kategorie' if category else 'Hlavní přehled',
+                               'title': L.category_title(sp, category) if category else L.HUB_H1[sp],
+                               **guide_metrics(guide)})
     for sp, children in children_by_species.items():
         for child in children:
-            if not guide_for(sp, child['parent'], child['slug']):
+            guide = guide_for(sp, child['parent'], child['slug'])
+            if not guide:
                 raise ValueError(f'no reviewed buying guide for {child["path"]}')
+            category_texts.append({'path': child['path'], 'canonical': child['path'],
+                                   'species': T.SPECIES_LABEL[sp], 'level': 'Podkategorie',
+                                   'title': child['label'], **guide_metrics(guide)})
     nav = [(T.SPECIES_LABEL[sp], f'/{SPECIES_SLUG[sp]}/') for sp in species_live]
     nav += [("Všechny kategorie", "/kategorie/"), ("Průvodce výběrem", "/pruvodce/"), ("Blog a rady", "/poradna/"),
             ("Výbava", "/vybava/"), ("Plemena", "/plemena/"), ("Nástroje", "/nastroje/")]
@@ -553,7 +565,8 @@ def main():
         for child in children:
             parent = child["parent"]
             back = f'<p class="category-back"><a href="{base}{parent}/">Všechny: {esc(L.category_title(sp, parent))}</a></p>'
-            listing_pages(site, out, child["path"], child["label"], child["intro"], child["items"], shops,
+            child_lead = guide_for(sp, parent, child['slug']).get('lead') or child['intro']
+            listing_pages(site, out, child["path"], child["label"], child_lead, child["items"], shops,
                           [("Úvod", "/"), (L.HUB_H1[sp], base), (L.category_title(sp, parent), f'{base}{parent}/'), (child["label"], child["path"])],
                           f'{SPECIES_SLUG[sp]}-{parent}-{child["slug"]}', description=L.description(sp, parent, child["label"], f=L.facts(child["items"])),
                           title=L.page_title(child["label"], L.facts(child["items"])), navigation=back,
@@ -594,6 +607,24 @@ def main():
                              demand.get('volume', ''), demand.get('checked', ''),
                              SITE + row['duplicate_of'] if row.get('duplicate_of') else ''])
     out.write('/data/category-demand.csv', '\ufeff' + export.getvalue())
+    text_export = io.StringIO(newline='')
+    text_writer = csv.writer(text_export, delimiter=';')
+    text_writer.writerow(['Zvíře', 'Úroveň', 'Kategorie', 'URL', 'Kanonická URL', 'Obsahový profil',
+                          'Slova průvodce', 'Znaky krátkého úvodu', 'Tematické oddíly', 'Zodpovězené otázky',
+                          'Srovnávací tabulky', 'Podkladové zdroje', 'Datum kontroly'])
+    for row in sorted(category_texts, key=lambda row: row['path']):
+        text_writer.writerow([row['species'], row['level'], row['title'], SITE + row['path'], SITE + row['canonical'],
+                              row['profile_id'], row['words'], row['lead_chars'], row['sections'], row['questions'],
+                              row['tables'], row['sources'], row['reviewed']])
+    out.write('/data/category-texts.csv', '\ufeff' + text_export.getvalue())
+    print('category text summary: ' + json.dumps({
+        'pages': len(category_texts), 'profiles': len({row['profile_id'] for row in category_texts}),
+        'words_min': min((row['words'] for row in category_texts), default=0),
+        'words_median': median(row['words'] for row in category_texts) if category_texts else 0,
+        'words_max': max((row['words'] for row in category_texts), default=0),
+        'pages_with_sections': sum(row['sections'] >= 2 for row in category_texts),
+        'pages_with_short_lead': sum(0 < row['lead_chars'] <= 320 for row in category_texts)
+    }, separators=(',', ':')))
     print('category publication summary: ' + json.dumps({k: v for k, v in coverage.items() if k != 'species'}, separators=(',', ':')))
     if not synthetic:
         print('unpublished category selections: ' + json.dumps(

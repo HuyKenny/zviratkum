@@ -1,10 +1,10 @@
 {
-  "version": 1,
-  "reviewed": "2026-12-06",
+  "version": 2,
+  "reviewed": "2026-12-07",
   "sources": {},
   "profiles": {
     "demand_equipment_pes_pelisky_schudky": {
-      "intro": "Schůdky pro psy porovnejte podle celkové výšky a rozměrů jednotlivých stupňů. Před nákupem změřte místo u postele nebo pohovky i prostor pro rozložení.",
+      "intro": "Schůdky pro psa vybírejte podle výšky cílového místa, hloubky stupňů a stability. Počet stupňů sám neříká, jak snadno se budou používat. Stejnou celkovou výšku může překonávat krátká strmá konstrukce i delší sestava s jiným rozložením nášlapů.",
       "criteria": [
         {
           "label": "Výška nástupu",
@@ -30,13 +30,32 @@
         {
           "question": "Je textilní potah součástí schůdků?",
           "answer": "Zkontrolujte obsah balení. Samostatný náhradní potah neobsahuje konstrukci."
+        },
+        {
+          "question": "Jsou schůdky lepší než rampa?",
+          "answer": "Záleží na prostoru, cílové výšce a tom, co pes zvládá a přijímá. Schůdky rozdělují cestu do stupňů, rampa tvoří souvislou plochu s určitým sklonem. Porovnejte rozměry obou řešení přímo v místě, kde je chcete používat."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "lead": "Schůdky pro psa vybírejte podle výšky cílového místa, hloubky stupňů a stability.",
+      "sections": [
+        {
+          "heading": "Rozměry přeneste do místnosti",
+          "paragraphs": [
+            "Změřte výšku pohovky či jiného místa od podlahy a porovnejte ji s výškou posledního stupně. Zajímá vás také zbývající přechod nahoře. Půdorys schůdků vyznačte na podlaze, aby nepřekážely průchodu a zůstával prostor pro přístup psa. U jednotlivých stupňů si zjistěte výšku i hloubku, nikoli jen celkový rozměr. Měkké pěnové a pevné skládací schůdky mohou při došlapu působit odlišně. Vybírejte konstrukci podle konkrétního psa a použití, zdravotní důvody řešte individuálně s veterinářem."
+          ]
+        },
+        {
+          "heading": "Povrch, podklad a ukládání",
+          "paragraphs": [
+            "Protiskluzový nášlap a spodní strana mají odlišné úkoly. Prohlédněte obojí i způsob připevnění potahu. Zjistěte, zda se textilie pere samostatně a zda je dostupná náhrada. U skládacího modelu porovnejte zajištění rozložené polohy, hmotnost a sbalené rozměry. Pokud budete schůdky přesouvat každý večer, jejich hmotnost může být důležitější než dekorativní vzhled. Nosnost posuzujte podle návodu pro konkrétní sestavení. Nákup nepokládejte za automatický příslib používání; pes může potřebovat čas, aby si na nový povrch a cestu zvykl."
+          ]
+        }
+      ]
     },
     "demand_equipment_pes_hracky_bazeny": {
-      "intro": "Bazény pro psy vybírejte podle průměru, výšky stěny a potřebné plochy. Porovnejte způsob složení, vypouštění a opravy materiálu podle údajů výrobce.",
+      "intro": "Bazén pro psa vybírejte podle vnitřního průměru, výšky okraje a místa pro naplnění i vypuštění. Na fotografii může vypadat prostorněji než ve skutečnosti. Skládání, podklad a údržba mají pro pravidelné používání stejný význam jako samotná velikost.",
       "criteria": [
         {
           "label": "Plocha a vstup",
@@ -62,13 +81,32 @@
         {
           "question": "Jak porovnat dva stejně velké bazény?",
           "answer": "Porovnejte i výšku stěny, konstrukci dna, způsob vypouštění a přepravní rozměry."
+        },
+        {
+          "question": "Je větší bazén vždy lepší?",
+          "answer": "Větší plocha přidává prostor, ale také vodu, místo a práci při úklidu. Vyberte rozměr podle psa a zamýšlené činnosti. Pokud má sloužit hlavně pro krátké pobývání ve vodě, nemusíte kupovat největší variantu jen kvůli dostupnosti."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "lead": "Bazén pro psa vybírejte podle vnitřního průměru, výšky okraje a místa pro naplnění i vypuštění.",
+      "sections": [
+        {
+          "heading": "Rozměry a místo na zahradě",
+          "paragraphs": [
+            "Vyznačte si půdorys a zvažte, odkud bude pes přistupovat. Výška stěny ovlivňuje vstup, zatímco vnější průměr může zahrnovat tloušťku konstrukce. Pevnější skládací stěny a nafukovací provedení mají jiný postup přípravy. Podklad musí odpovídat návodu konkrétního výrobku; nerovnost nebo nevhodný povrch nevyřeší pouhé napuštění menšího množství. Zjistěte také, zda potřebujete příslušenství navíc, například vhodnou podložku. Při rozhodování myslete na dostupnost vody a místo, kam bude odtékat při pravidelném vypouštění."
+          ]
+        },
+        {
+          "heading": "Vypouštění a skladování",
+          "paragraphs": [
+            "Poloha výpusti určuje, kolik vody zůstane na dně a jak bude nutné bazén naklánět. Prohlédněte uzávěr, možnost připojení hadice, pokud ji výrobek nabízí, a přístup do rohů při mytí. Skládací model má vlastní rozměr a hmotnost po sbalení; před uložením potřebuje vyčistit a usušit podle pokynů. Odolnost povrchu neodvozujte ze slova nezničitelný. Při používání sledujte stav dna a stěn a mějte psa pod dohledem. Bazén je pomůcka pro konkrétní aktivitu, ne univerzální záruka ochlazení bez ohledu na počasí nebo reakci psa."
+          ]
+        }
+      ]
     },
     "demand_equipment_pes_pelisky_chladici_podlozky": {
-      "intro": "Chladicí podložky porovnejte podle rozměrů, konstrukce a způsobu přípravy. Ověřte pokyny výrobce pro používání, čištění a skladování konkrétního modelu.",
+      "intro": "Chladicí podložku vybírejte podle rozměru, principu používání a odolnosti obalu. Různé modely mohou vyžadovat jinou přípravu nebo přestávku mezi použitími. Z fotografie a slova chladicí nelze vyčíst délku ani intenzitu účinku v konkrétních podmínkách.",
       "criteria": [
         {
           "label": "Využitelná plocha",
@@ -94,13 +132,32 @@
         {
           "question": "Mohu podložku dát do pračky?",
           "answer": "Použijte pouze způsob čištění povolený pro konkrétní výrobek."
+        },
+        {
+          "question": "Mohu podložku vložit do mrazáku?",
+          "answer": "Pouze pokud to připouští návod přesného výrobku. Různé výplně a obaly mohou mít jiné určení. Pokud výrobce chlazení nepopisuje, nezkoušejte je odvozovat z podobné podložky jiné značky; vyberte model se způsobem přípravy, který potřebujete."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "lead": "Chladicí podložku vybírejte podle rozměru, principu používání a odolnosti obalu.",
+      "sections": [
+        {
+          "heading": "Plocha a způsob aktivace",
+          "paragraphs": [
+            "Porovnejte využitelnou plochu s obvyklou polohou psa nebo kočky. Úzká podložka může podložit jen část těla, i když její délka vypadá dostatečně. Přečtěte princip uvedený u modelu: zda se připravuje chlazením, plněním, nebo jinak podle návodu. Nepřenášejte postup z jiného výrobku. U skládací konstrukce zjistěte, jak se mění plocha a kam se ukládá složená. Podložku nabídněte tak, aby zvíře mohlo místo opustit a zvolit si jiný povrch; výběr velikosti proto souvisí i s dostupným prostorem kolem."
+          ]
+        },
+        {
+          "heading": "Obal a péče po použití",
+          "paragraphs": [
+            "Zkontrolujte materiál povrchu, švy a pravidla mytí. Neporušený obal je důležitý zejména u výplňových modelů; poškozenou podložku dál nepoužívejte. Pokud má zvíře sklon podložky okusovat, zvažte vhodnost této konstrukce, nikoli jen silnější obchodní přívlastek. U náhradního potahu zjistěte, zda ho výrobce připouští a jak mění používání. Výkon porovnávejte pouze s uvedenými podmínkami. Podložka je doplňkem odpočinkového místa a nemá být důvodem k přehlížení horka nebo zhoršeného stavu zvířete. Zdravotní potíže nejsou otázkou volby většího modelu."
+          ]
+        }
+      ]
     },
     "demand_equipment_pes_pelisky_ortopedicke": {
-      "intro": "V tomto výběru jsou pelíšky v názvu nabídky výslovně označené jako ortopedické. Porovnejte skutečnou výplň, její tloušťku a využitelné rozměry.",
+      "intro": "Ortopedický pelíšek vybírejte podle popsané skladby výplně, využitelné plochy a přístupu psa na lůžko. Označení ortopedický samo neříká, z kolika vrstev se pelíšek skládá ani jak se pod konkrétním psem stlačí. Zdravotní vhodnost nelze určit pouze podle názvu.",
       "criteria": [
         {
           "label": "Materiál výplně",
@@ -126,13 +183,32 @@
         {
           "question": "Je paměťová pěna v celém pelíšku?",
           "answer": "Ověřte skladbu a tloušťku jednotlivých vrstev u přesné varianty."
+        },
+        {
+          "question": "Stačí hledat paměťovou pěnu?",
+          "answer": "Ne. Potřebujete vědět, jak velkou část jádra tvoří, co je pod ní a jakou plochu pes používá. Záleží také na vstupu a údržbě. Dva výrobky se stejným názvem výplně mohou mít podstatně odlišnou konstrukci i životnost jednotlivých částí."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "lead": "Ortopedický pelíšek vybírejte podle popsané skladby výplně, využitelné plochy a přístupu psa na lůžko.",
+      "sections": [
+        {
+          "heading": "Ptejte se na celé jádro",
+          "paragraphs": [
+            "Paměťová vrstva může tvořit celé jádro nebo jen jeho část. Porovnejte tloušťku jednotlivých vrstev a podklad, pokud jsou uvedeny. Celková výška pelíšku může zahrnovat okraj a potah, proto ji nezaměňujte s výškou matrace pod tělem. Změřte plochu, kterou pes využívá v obvyklé poloze, a také místo pro hlavu a nohy při natažení. U zvýšených okrajů řešte šířku a výšku vstupu. Pohodlné nastoupení a možnost měnit polohu jsou konkrétnější kritéria než univerzální příslib, že určitá pěna vyhovuje každému psovi."
+          ]
+        },
+        {
+          "heading": "Potah a dlouhodobá použitelnost",
+          "paragraphs": [
+            "Zajímejte se o snímání potahu, samostatný vnitřní obal a postup čištění jádra. Nepropustná ochranná vrstva a běžný povrchový potah mají jiné úkoly; nabídka je nemusí obsahovat obě. Dlouhý zip může usnadnit vracení výplně po praní, náhradní potah zase střídání během sušení. Pokud pelíšek kupujete kvůli bolesti nebo omezenému pohybu, výběr konstrukce proberte s veterinářem. Výrobek není náhradou vyšetření a označení ortopedický není důkaz léčebného účinku. Cenu porovnávejte podle skutečné velikosti a skladby, včetně dostupnosti náhradních částí."
+          ]
+        }
+      ]
     },
     "demand_equipment_pes_pelisky_xxl": {
-      "intro": "Pelíšky s označením XXL porovnejte podle skutečných rozměrů v centimetrech. Velikostní označení se mezi výrobci liší a samo neurčuje využitelnou plochu.",
+      "intro": "Pelíšek XXL vybírejte podle vnitřní plochy, nikoli podle velikostního označení. U velkého psa je rozdíl mezi vnějším půdorysem a místem na ležení zvlášť podstatný. Silný lem může ubrat mnoho prostoru, i když celý pelíšek zabere velkou část pokoje.",
       "criteria": [
         {
           "label": "Vnější a vnitřní rozměry",
@@ -158,13 +234,32 @@
         {
           "question": "Zařazujete sem každý velký pelíšek?",
           "answer": "Výběr vychází z výslovného označení XXL v názvu, nikoli z odhadu podle fotografie."
+        },
+        {
+          "question": "Je XXXL mezi značkami větší než XXL?",
+          "answer": "Není to spolehlivý společný rozměrový standard. Porovnávejte centimetry vnitřního dna a celkové konstrukce. U atypických tvarů chtějte rozměry plochy na ležení, protože nejdelší rozměr z fotografie nemusí odpovídat prostoru, který pes skutečně využije."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "lead": "Pelíšek XXL vybírejte podle vnitřní plochy, nikoli podle velikostního označení.",
+      "sections": [
+        {
+          "heading": "Měřte psa v obvyklé poloze",
+          "paragraphs": [
+            "Pozorujte odpočinek a zaznamenejte délku i šířku prostoru včetně hlavy a nohou. Stočená poloha sama nestačí, pokud se pes během spánku často natáhne. U oválné nebo kulaté konstrukce zjistěte vnitřní rozměr dna v obou směrech. Nízká matrace může nabídnout více souvislé plochy než stejně velký pelíšek s okraji. Potom přidejte požadavek na místo v pokoji, aby zůstával pohodlný přístup. Rozměr dveří či schodiště může být důležitý také při přenášení velkého neskládacího jádra."
+          ]
+        },
+        {
+          "heading": "Výplň a praní velkých dílů",
+          "paragraphs": [
+            "U velkého pelíšku zjistěte, zda výplň tvoří jeden blok, několik komor nebo volný materiál. Potah by měl jít sundat bez obtížného stlačování celého jádra. Porovnejte rozměry a objem pratelných součástí s vlastní pračkou; údaj pratelné neříká, zda se tam konkrétní díl vejde. Vnitřní obal může zjednodušit manipulaci s výplní a náhradní potah umožní pokračovat v používání. Při srovnání ceny si hlídejte variantu XXL v košíku, protože hlavní nabídka obchodu může zobrazovat cenu nejmenší velikosti stejné řady."
+          ]
+        }
+      ]
     },
     "demand_equipment_pes_pelisky_pratelne": {
-      "intro": "Pratelné pelíšky vybírejte podle toho, která část se skutečně smí prát. Porovnejte praní celého výrobku s modelem, u něhož je pratelný pouze potah.",
+      "intro": "Pratelný pelíšek vybírejte podle toho, které části lze opravdu vyprat. Snímatelný potah, samostatný polštář a celý pelíšek jsou tři různé možnosti. Rozhodující je také velikost dílů, sušení a snadné složení zpět po údržbě.",
       "criteria": [
         {
           "label": "Pratelná část",
@@ -190,13 +285,32 @@
         {
           "question": "Mohu pelíšek sušit v sušičce?",
           "answer": "Rozhoduje označení údržby konkrétního výrobku."
+        },
+        {
+          "question": "Znamená omyvatelný také pratelný v pračce?",
+          "answer": "Ne. Omyvatelnost může označovat pouze otření povrchu. Praní v pračce musí být uvedeno v pokynech pro konkrétní součást. Před nákupem si napište, které díly potřebujete pravidelně prát, a porovnejte jejich údržbu jednotlivě."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "lead": "Pratelný pelíšek vybírejte podle toho, které části lze opravdu vyprat.",
+      "sections": [
+        {
+          "heading": "Prací pokyny čtěte po součástech",
+          "paragraphs": [
+            "Rozdělte si výrobek na vnější potah, vnitřní polštář, okraje a spodní vrstvu. Každá může mít jiný postup. U kompletně pratelného modelu porovnejte objem s vlastní pračkou a místo pro vysušení. Silná výplň může být rozměrná i po stlačení, takže samotná délka pelíšku neříká vše. U potahu prohlédněte délku zipu a tvar otvoru. Složitý obrys nebo několik oddělených výplní může zvýšit čas potřebný k rozebrání a sestavení. Právě tato rutina rozhodne, jak pohodlné bude časté praní."
+          ]
+        },
+        {
+          "heading": "Odolnost a náhradní textilie",
+          "paragraphs": [
+            "Hledejte pokyny pro teplotu, prací prostředky a sušičku u přesné varianty. Omyvatelný povrch, vodoodpudivá úprava a praní v pračce nejsou totožné vlastnosti. Spodní protiskluzová vrstva může vyžadovat odlišné zacházení než zbytek textilu. Náhradní potah je praktický, pokud chcete pelíšek používat během sušení původního. Zjistěte ale jeho přesné označení, rozměry a dostupnost samostatně. Při porovnání cen připočítejte případnou ochrannou vložku jen tehdy, když ji skutečně potřebujete. Dva levnější snadno střídatelné potahy mohou být užitečnější než komplikovaný komplet s mnoha dekorativními částmi."
+          ]
+        }
+      ]
     },
     "demand_equipment_pes_klece_klece": {
-      "intro": "Klece pro psy porovnejte podle vnitřních rozměrů, otevírání a konstrukce podlahy. Rozlište kompletní klec od samostatné vany, potahu nebo náhradních dílů.",
+      "intro": "Domácí klec pro psa vybírejte podle vnitřního prostoru, umístění a způsobu používání. Může tvořit odpočinkové místo při vhodném seznamování, ale její rozměry ani pevnost samy neřeší chování psa. Pro automobilovou přepravu potřebujete samostatně určený výrobek a instalaci.",
       "criteria": [
         {
           "label": "Vnitřní prostor",
@@ -222,13 +336,34 @@
         {
           "question": "Jak poznám nabídku samostatného potahu?",
           "answer": "V názvu a obsahu nabídky ověřte, zda je součástí i konstrukce klece."
+        },
+        {
+          "question": "Je domácí kovová klec vhodná do auta?",
+          "answer": "Pouze pokud má konkrétní model odpovídající přepravní určení a popsané upevnění. Skládací konstrukce a kovový materiál samy nic takového nepotvrzují. Pro auto posuzujte vedle prostoru pro psa také rozměry vozidla, ukotvení a případně doložené zkoušky."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "eq_dog_crate"
+      ],
+      "links": [],
+      "lead": "Domácí klec pro psa vybírejte podle vnitřního prostoru, umístění a způsobu používání.",
+      "sections": [
+        {
+          "heading": "Vnitřek a prostor před dvířky",
+          "paragraphs": [
+            "Blue Cross doporučuje dost místa pro otočení, protažení a pohodlné posazení bez dotyku se stropem. Měřte tedy výšku i půdorys a připočítejte místo, které zabere podložka a vybavení. U klece s přepážkou zjistěte způsob jejího přemístění a skutečné využitelné rozměry. Jedny či dvoje dveře mění možnosti umístění v pokoji. Před nákupem si vyznačte prostor při jejich úplném otevření, nejen zavřený půdorys. Dvířka, která narážejí do nábytku, mohou komplikovat každodenní úklid a klidný přístup psa."
+          ]
+        },
+        {
+          "heading": "Skládání a vhodné používání",
+          "paragraphs": [
+            "Prohlédněte zámky, spoje panelů, zakončení drátů a možnost vyjmout spodní vanu. U textilní konstrukce sledujte její určení a reakci psa na látkové plochy. Skládací provedení posuzujte podle hmotnosti i tloušťky po složení, pokud jej budete převážet. Blue Cross upozorňuje, že klec nemá být trestem ani místem pro dlouhodobé zavření; seznamování má být postupné. Nákup proto plánujte spolu se způsobem péče a odpočinku. Při cenovém srovnání rozlišujte samotnou klec od sady s podložkou, přepážkou a dalšími částmi, které mohou být pouze na fotografii."
+          ]
+        }
+      ]
     },
     "demand_equipment_pes_klece_ohradky": {
-      "intro": "Ohrádky pro psy vybírejte podle rozměrů po sestavení, počtu dílů a určeného prostředí. Ověřte konstrukci vstupu a způsob spojování panelů.",
+      "intro": "Ohrádku pro psa vybírejte podle využitelné plochy, výšky a způsobu zajištění panelů. Počet dílů v balení neříká, jak velký prostor vznikne po sestavení. Před nákupem potřebujete znát zamýšlený tvar a podmínky umístění doma nebo venku.",
       "criteria": [
         {
           "label": "Plocha sestavy",
@@ -254,13 +389,32 @@
         {
           "question": "Je ohrádka dodávána se dnem?",
           "answer": "Spodní podložka a kryt mohou být samostatným příslušenstvím; zkontrolujte obsah nabídky."
+        },
+        {
+          "question": "Mohu ohrádku později zvětšit?",
+          "answer": "Pokud výrobce nabízí kompatibilní rozšíření a dovoluje plánovaný způsob sestavení. Zjistěte typ spojů a limity konfigurace už při prvním nákupu. Samostatný panel stejné výšky může patřit do jiného systému, takže rozměr není jediným údajem."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "lead": "Ohrádku pro psa vybírejte podle využitelné plochy, výšky a způsobu zajištění panelů.",
+      "sections": [
+        {
+          "heading": "Tvar sestavy mění půdorys",
+          "paragraphs": [
+            "Stejný počet panelů může vytvořit různé obrysy. Porovnejte jejich šířku, povolené uspořádání a plochu, která zbude po vložení potřebného vybavení. Dvířka jsou praktičtější jen tehdy, když mají dostatečnou šířku a otevírají se do volného místa. U štěněte či malého psa sledujte rozestupy a provedení spojů podle určení výrobku. Otevřený vršek a kryté provedení mají jiné možnosti používání; samotná výška nepředpovídá reakci každého psa. Pokud chcete ohrádku opírat o stěnu, musí takovou konfiguraci podporovat její konstrukce."
+          ]
+        },
+        {
+          "heading": "Podklad, údržba a skladování",
+          "paragraphs": [
+            "Interiérový panelový systém a zahradní ohrádka mohou vyžadovat jiné upevnění. Zjistěte, které kotvicí díly se dodávají a pro jaký podklad jsou určené. Textilní skládací model zase potřebuje popis údržby dna a stěn. Ohrádka není samostatným řešením dlouhodobé péče ani náhradou kontaktu a vhodného pohybu, proto plánujte také její konkrétní účel. Pro srovnání ceny zahrňte podlahu, případný vršek a potřebná rozšíření. U dodatečných panelů požadujte kompatibilní spojovací systém, protože shodná výška neznamená, že je dokážete bezpečně sestavit dohromady."
+          ]
+        }
+      ]
     },
     "demand_equipment_pes_dvirka_zabrany": {
-      "intro": "Zábrany pro psy porovnejte podle šířky průchodu a způsobu montáže. Před nákupem změřte otvor v místě, kde bude zábrana upevněná.",
+      "intro": "Zábranu pro psa vybírejte podle šířky otvoru, montážního podkladu a výšky celé konstrukce. Rozpěrné, šroubované a volně stojící modely mají odlišné podmínky použití. Název univerzální neznamená, že budou fungovat stejně v každém průchodu.",
       "criteria": [
         {
           "label": "Rozsah šířky",
@@ -286,13 +440,32 @@
         {
           "question": "Lze zábranu použít v každém otvoru?",
           "answer": "Porovnejte rozměry a montážní podmínky konkrétního modelu."
+        },
+        {
+          "question": "Mohu použít dětskou zábranu pro psa?",
+          "answer": "Záleží na určení a konkrétní konstrukci, výšce i rozestupech. Podobný tvar neprokazuje vhodnost pro vaše zvíře nebo umístění. Vyberte model s doloženým zamýšleným použitím a dodržte jeho montážní postup, zejména v blízkosti schodů."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "lead": "Zábranu pro psa vybírejte podle šířky otvoru, montážního podkladu a výšky celé konstrukce.",
+      "sections": [
+        {
+          "heading": "Změřte místo v několika výškách",
+          "paragraphs": [
+            "Šířka u podlahy se může lišit od místa horního uchycení, zejména kvůli lištám nebo tvaru zárubně. Porovnejte rozsah montáže a to, zda uvedená šířka zahrnuje rozšíření. U branky zkontrolujte skutečný průchozí otvor a spodní práh. Celková výška zábrany i vzdálenosti mezi prvky musí odpovídat konkrétnímu určení a psovi. Při umístění u schodiště potřebujete výslovně vhodný model a instalaci; běžná zábrana mezi místnostmi není automaticky stejným řešením. Vzhled na produktové fotografii tyto montážní rozdíly neukáže."
+          ]
+        },
+        {
+          "heading": "Otevírání a každodenní průchod",
+          "paragraphs": [
+            "Zvažte směr otevírání a to, zda potřebujete brankou procházet s nákupem nebo dítětem v náručí. Ovládání jednou rukou posuzujte podle konkrétního mechanismu, nikoli jen marketingového označení. Volně stojící konstrukce potřebuje odpovídající půdorys a neslouží stejně jako pevně připevněná branka. U ceny rozlišujte základní kus, nástavce a kotvicí příslušenství. Případná kočičí dvířka jsou další průchod s vlastním rozměrem, nikoli univerzální řešení oddělení všech zvířat. Po sestavení má význam pravidelná kontrola uchycení podle návodu, zvlášť pokud zábranu často přesouváte."
+          ]
+        }
+      ]
     },
     "demand_equipment_pes_dvirka_dvirka": {
-      "intro": "Průchodová dvířka vybírejte podle velikosti otvoru a materiálu, do kterého se montují. Rozměry výřezu, rámu a samotného průchodu porovnávejte odděleně.",
+      "intro": "Dvířka pro psa nebo kočku vybírejte podle skutečného průchodu a montážního místa. Vnější rám, otvor pro instalaci a otvor pro zvíře jsou různé rozměry. Při výměně starých dvířek proto nestačí, že nový rám přibližně překryje původní místo.",
       "criteria": [
         {
           "label": "Průchozí otvor",
@@ -318,13 +491,35 @@
         {
           "question": "Je montážní tunel v balení?",
           "answer": "Délku tunelu i přiložené díly ověřte u konkrétní sady."
+        },
+        {
+          "question": "Lze vyměnit jen průhlednou klapku?",
+          "answer": "U některých systémů ano, ale potřebujete přesný model a rozměr náhradního dílu. Podobný vzhled neprokazuje stejné závěsy ani zámek. Pokud výměnu očekáváte, zjistěte dostupnost klapky a dalších opotřebitelných částí už při nákupu kompletních dvířek."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "eq_chip_install",
+        "eq_flap_glass"
+      ],
+      "links": [],
+      "lead": "Dvířka pro psa nebo kočku vybírejte podle skutečného průchodu a montážního místa.",
+      "sections": [
+        {
+          "heading": "Průchod a tloušťka podkladu",
+          "paragraphs": [
+            "Změřte zvíře i plánovanou výšku osazení podle pokynů modelu. Rám může skrývat menší otvor, než jaký naznačuje přední fotografie. U tlustých dveří nebo stěny potřebujete délku tunelu a kompatibilní prodloužení. Dřevěné dveře, kovové části a prosklení mohou vyžadovat jiné adaptéry a postupy. Sure Petcare u montáže do skla počítá s odborně připraveným otvorem a vhodným adaptérem. Náklady proto sestavte ještě před objednávkou samotných dvířek. Nízká cena základního rámu nemusí představovat kompletní instalaci ve vašem místě."
+          ]
+        },
+        {
+          "heading": "Směry uzavření a běžná obsluha",
+          "paragraphs": [
+            "Mechanický zámek může umožňovat různé kombinace vstupu a výstupu, ale jejich počet i ovládání se liší podle výrobku. Přečtěte přesný popis režimů a zjistěte, zda lze klapku vyjmout či zajistit podle návodu při seznamování zvířete. Porovnejte přístup pro čištění průchodu a dostupnost náhradní klapky. U elektronického provedení přidejte napájení a kompatibilitu identifikátoru; stejné vnější rozměry nemusejí znamenat stejnou funkci. Při přechodu na nový model si promyslete, jak zachováte zvířeti srozumitelnou cestu a čas na osvojení nového mechanismu."
+          ]
+        }
+      ]
     },
     "demand_equipment_pes_venceni_znamky": {
-      "intro": "Psí známky a adresáře porovnejte podle rozměrů, materiálu a způsobu připevnění. U gravírovaných modelů zkontrolujte, zda cena zahrnuje také zvolený text.",
+      "intro": "Psí známku vybírejte podle čitelnosti kontaktu, velikosti a způsobu připevnění. Dekorativní tvar by neměl zmenšit místo pro údaje, které chcete uvést. U personalizované nabídky si před objednáním zkontrolujte skutečný rozsah gravírování a obsah ceny.",
       "criteria": [
         {
           "label": "Provedení údaje",
@@ -350,13 +545,32 @@
         {
           "question": "Je adresář totéž co GPS přívěsek?",
           "answer": "Adresář slouží k uložení údajů. Funkce sledování vyžaduje výslovně popsané zařízení."
+        },
+        {
+          "question": "Stačí jméno psa bez kontaktu?",
+          "answer": "Pro člověka, který potřebuje oslovit majitele, je použitelný kontakt praktičtější než samotné jméno. Vyberte čitelný rozsah údajů, který chcete zveřejnit. Před potvrzením personalizace znovu zkontrolujte překlepy a čísla, protože vzhled materiálu chybný údaj nevyřeší."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "lead": "Psí známku vybírejte podle čitelnosti kontaktu, velikosti a způsobu připevnění.",
+      "sections": [
+        {
+          "heading": "Co bude možné přečíst",
+          "paragraphs": [
+            "Porovnejte využitelnou plochu, počet stran a omezení délky textu. Krátký kontakt může být čitelnější než mnoho drobných řádků. Náhled personalizace si zkontrolujte včetně telefonního čísla a způsobu jeho zápisu. U QR známky zjistěte, co se zobrazí po načtení, jak upravíte údaje a zda služba vyžaduje další platbu nebo registraci. Tištěný symbol bez funkčního cíle nenahradí snadno dostupný kontakt. Pokud údaje zůstávají jen online, zvažte také možnost přečtení základní informace bez telefonu a připojení."
+          ]
+        },
+        {
+          "heading": "Uchycení a běžné nošení",
+          "paragraphs": [
+            "Závěsná známka potřebuje vhodné očko, nasouvací model správnou šířku obojku. Porovnejte velikost, hmotnost a polohu vůči přezce. Více přívěsků může vytvářet hluk a ztěžovat čtení, proto má smysl jednoduché uspořádání. U náhradního kroužku zjistěte, zda je v ceně a jak se nasazuje. Povrchové provedení posuzujte podle podmínek používání a možnosti znovu přečíst opotřebený text. Známka je praktický způsob předání kontaktu, nikoli důvod považovat ostatní identifikační postupy za vyřešené. Cenové srovnání dělejte včetně požadovaného gravírování a případné online služby."
+          ]
+        }
+      ]
     },
     "demand_equipment_pes_pece_zubni_pasty": {
-      "intro": "Zubní pasty vybírejte s výslovným určením pro dané zvíře. Porovnejte obsah tuby, složení uvedené výrobcem a způsob aplikace podle návodu.",
+      "intro": "Zubní pastu pro psa nebo kočku vybírejte s výslovným určením pro daný druh. Důležité jsou forma, způsob aplikace a přijatelnost při pravidelné péči. Velká tuba ani výrazná příchuť samy neříkají, jak dobře bude výrobek vyhovovat vašemu zvířeti.",
       "criteria": [
         {
           "label": "Určení výrobku",
@@ -382,13 +596,35 @@
         {
           "question": "Lze pastu použít bez kartáčku?",
           "answer": "Způsob aplikace se řídí návodem konkrétního výrobku."
+        },
+        {
+          "question": "Může jednu pastu používat pes i kočka?",
+          "answer": "Pouze pokud výrobce uvádí oba druhy a odpovídající použití. Společná domácnost ani podobný obal nejsou důvodem k záměně. Každé zvíře také potřebuje vhodnou pomůcku a postup, který přijímá; velikost tuby tuto část výběru nenahrazuje."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "eq_dental_home",
+        "eq_dental_brush"
+      ],
+      "links": [],
+      "lead": "Zubní pastu pro psa nebo kočku vybírejte s výslovným určením pro daný druh.",
+      "sections": [
+        {
+          "heading": "Pasta a způsob čištění tvoří celek",
+          "paragraphs": [
+            "Na obalu rozlišujte pastu určenou ke kartáčku, gel a další přípravky s odlišným návodem. Nepředpokládejte, že všechny označené dentální výrobky nahrazují stejný úkon. Animal Trust doporučuje zubní pastu určenou zvířatům a upozorňuje, aby se nepoužívala lidská. U výrobku pro psy zkontrolujte také výslovné určení pro kočky, pokud ho chcete použít u kočky. Příchuť může usnadnit přijetí, ale reakce je individuální. Při začátku péče má menší balení praktickou hodnotu, dokud nevíte, že vám vyhovuje konzistence i způsob aplikace."
+          ]
+        },
+        {
+          "heading": "Co lze porovnat na obalu",
+          "paragraphs": [
+            "Zapište množství, určení, použití po otevření a obsah případné sady. Kartáček v balení posuzujte podle velikosti hlavice, nikoli jako automatický bonus vhodný pro každé zvíře. U tvrzení o účinku hledejte konkrétní podklad vztahující se k přesnému výrobku; výraz enzymatický sám neříká, jaký přínos je doložen. Domácí péče nenahrazuje veterinární vyšetření či ošetření již vzniklých potíží. Pokud je tlama bolestivá, krvácí nebo zvíře mění způsob jídla, neřešte situaci pouhou změnou příchuti. Způsob a vhodnost péče posoudí veterinář."
+          ]
+        }
+      ]
     },
     "demand_equipment_pes_pece_zubni_kartacky": {
-      "intro": "Zubní kartáčky porovnejte podle velikosti hlavice a způsobu držení. U sad ověřte počet kusů a případné přiložené náhradní části.",
+      "intro": "Zubní kartáček pro psa nebo kočku vybírejte podle velikosti hlavice a přístupu k zubům. Dlouhá rukojeť, prstový návlek a vícehlavý model se drží jinak. Počet čisticích ploch sám neříká, zda se s pomůckou dostanete na potřebné místo.",
       "criteria": [
         {
           "label": "Tvar hlavice",
@@ -414,13 +650,35 @@
         {
           "question": "Obsahuje balení i pastu?",
           "answer": "Zkontrolujte přesný obsah sady a velikost případné tuby."
+        },
+        {
+          "question": "Je vícehlavý kartáček vždy lepší?",
+          "answer": "Ne. Záleží na přístupu k zubům, velikosti tlamy a způsobu použití. Komplexnější hlavice může vyžadovat jinou manipulaci než jednoduchý malý kartáček. Vybírejte pomůcku, se kterou dokážete pravidelně pracovat podle vhodného postupu, nikoli jen podle počtu kartáčků na jednom držadle."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "eq_dental_brush",
+        "eq_dental_home"
+      ],
+      "links": [],
+      "lead": "Zubní kartáček pro psa nebo kočku vybírejte podle velikosti hlavice a přístupu k zubům.",
+      "sections": [
+        {
+          "heading": "Velikost pracovní části rozhoduje",
+          "paragraphs": [
+            "Porovnejte délku a šířku hlavice, délku rukojeti a tvar jejího zakončení. U kočky nebo malého psa může být výrazně menší hlavice praktičtější než univerzální model z velké sady. Návlek na prst zase potřebuje sedět na ruce a umožnit přehlednou manipulaci. Štětiny, silikonový povrch a textilní návlek představují odlišné konstrukce. VOHC upozorňuje, že výsledek čištění závisí také na technice a způsobu používání, takže samotná výměna kartáčku nezaručuje stejný výsledek u každého zvířete. Vhodný postup si nechte ukázat podle konkrétní situace."
+          ]
+        },
+        {
+          "heading": "Každodenní péče a výměna",
+          "paragraphs": [
+            "Zkontrolujte určení pro druh zvířete a pravidla mytí po použití. Výrobek má jít snadno opláchnout a uložit tak, aby bylo možné sledovat stav pracovní části. U dvojhlavého kartáčku může každá strana sloužit jiné velikosti plochy; porovnávejte obě. Sada s pastou je výhodná pouze tehdy, když vyhovuje pasta i kartáček. U elektrického provedení přidejte otázku náhradních hlavic, napájení a přijatelnosti manipulace. Pokud má zvíře bolestivou tlamu nebo jiné potíže, další pokusy s ostřejším či větším nástrojem nenahrazují vyšetření veterinářem."
+          ]
+        }
+      ]
     },
     "demand_equipment_pes_pece_strihaci_strojky": {
-      "intro": "Stříhací strojky pro psy porovnejte podle určení pro srst a přiložených hlavic. Ověřte napájení, délku střihu a dostupnost náhradních dílů.",
+      "intro": "Stříhací strojek pro psa vybírejte podle určení pro srst, systému hlavic a způsobu napájení. Počet nástavců v sadě nemusí odpovídat počtu délek, které budete potřebovat. Zjistěte také dostupnost samostatného ostří a příslušenství pro údržbu.",
       "criteria": [
         {
           "label": "Určení a hlavice",
@@ -446,13 +704,32 @@
         {
           "question": "Musím dokoupit nástavce?",
           "answer": "Ověřte délky v základní sadě a cenu potřebného příslušenství."
+        },
+        {
+          "question": "Je náhradní hlavice samostatný strojek?",
+          "answer": "Ne. Nabídky mohou používat podobnou fotografii nebo název řady. Zkontrolujte, zda kupujete celé tělo s napájením, nebo pouze stříhací díl. U kompletu si vypište zahrnuté délky a doplňky, které budete pro plánovanou práci skutečně potřebovat."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "lead": "Stříhací strojek pro psa vybírejte podle určení pro srst, systému hlavic a způsobu napájení.",
+      "sections": [
+        {
+          "heading": "Hlavice a nástavce nejsou totéž",
+          "paragraphs": [
+            "Základní stříhací hlavice určuje vlastní délku střihu, nasazovací nástavec ji může měnit v rámci konkrétního systému. Porovnejte označení hlavic, kompatibilitu a skutečné délky, ne jen čísla vytištěná na barevných nástavcích. Strojek pro detailní úpravy nemusí být vhodný pro práci s celým osrstěním. Důležitá je také šířka pracovní části a možnost dostat se do menších míst. Pokud plánujete úplnou úpravu poprvé, nejprve si ujasněte potřebný postup pro konkrétní srst s odborníkem; výkon motoru tento výběr sám nevyřeší."
+          ]
+        },
+        {
+          "heading": "Provoz a servis po nákupu",
+          "paragraphs": [
+            "U akumulátoru porovnejte udávanou dobu provozu, dobíjení a možnost či nemožnost práce při připojení. Síťový model zase potřebuje vhodnou délku kabelu a pohodlnou manipulaci. Hmotnost a tvar těla mají význam při delší práci. Zkontrolujte návod k čištění a péči o hlavici, včetně toho, co obsahuje základní balení. Náhradní hlavice, nástavce a další spotřební díly vybírejte podle přesné kompatibility. Nízká pořizovací cena může být méně výhodná, pokud potřebnou délku získáte až dokoupením drahé součásti nebo ji vůbec nelze dodat."
+          ]
+        }
+      ]
     },
     "demand_equipment_pes_pece_nuzky_na_srst": {
-      "intro": "Nůžky na srst vybírejte podle délky a provedení ostří. Rozlište rovné, zahnuté a efilační modely podle deklarovaného použití.",
+      "intro": "Nůžky na srst vybírejte podle konkrétní úpravy, délky pracovní části a úchopu. Rovné, zahnuté a efilační provedení mají odlišnou funkci. Jedna velká sada proto nemusí být vhodnější než dobře zvolený jednotlivý nástroj.",
       "criteria": [
         {
           "label": "Tvar ostří",
@@ -478,13 +755,32 @@
         {
           "question": "Je pouzdro součástí ceny?",
           "answer": "Zkontrolujte obsah balení i to, zda nabídka obsahuje jeden nástroj nebo sadu."
+        },
+        {
+          "question": "Má začátečník kupovat efilační nůžky?",
+          "answer": "Nejdříve je potřeba vědět, k jaké konkrétní úpravě mají sloužit a jak se používají na dané srsti. Složitější nástroj není automaticky snazší. Při prvním výběru má větší hodnotu doporučení správného typu a předvedení práce než vysoký počet kusů v sadě."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "lead": "Nůžky na srst vybírejte podle konkrétní úpravy, délky pracovní části a úchopu.",
+      "sections": [
+        {
+          "heading": "Ostří a pracovní prostor",
+          "paragraphs": [
+            "Celková délka nůžek zahrnuje držadla, takže pro práci potřebujete znát také délku ostří. Kratší pracovní část se jinak ovládá v detailech než dlouhé nůžky pro souvislou linii. Zahnutí mění přístup k tvarované ploše, ale samo nenahrazuje zkušenost s konkrétní úpravou. U efilačních nůžek porovnejte provedení zubů a popsaný účel; počet zubů není univerzální hodnocení výsledku. Pokud si nejste jisti postupem na konkrétní srsti, nechte si vybrat vhodný typ zkušeným střihačem a začněte u jasně vymezeného úkonu."
+          ]
+        },
+        {
+          "heading": "Ruka, nastavení a ukládání",
+          "paragraphs": [
+            "Prohlédněte velikost oček, možnost vyjmutí vložek a určení pro pravou nebo levou ruku, pokud se liší. Spojovací šroub může být nastavitelný, ale jeho obsluha má vycházet z návodu. Zakončení ostří je jedna konstrukční vlastnost; samo nezaručuje správné používání kolem citlivých míst. Pro dlouhodobý výběr zvažte údržbu, možnost odborného servisu a ochranné pouzdro. U cenových sad oddělte skutečně potřebné nástroje od dekorativních doplňků. Nůžky na drápky, srst a jiné účely neposuzujte jako zaměnitelné jen podle podobných držadel."
+          ]
+        }
+      ]
     },
     "demand_equipment_pes_pece_kartace_pro_dlouhou_srst": {
-      "intro": "Kartáče a hřebeny v tomto výběru mají v názvu uvedenou dlouhou srst. Porovnejte provedení zubů, pracovní šířku a konkrétní určení výrobce.",
+      "intro": "Kartáč pro dlouhou srst vybírejte podle její struktury, podsady a míst, která potřebujete upravovat. Dlouhá hladká srst a husté osrstění s podsadou nejsou stejný úkol. Samotný nápis pro dlouhou srst proto berte jako začátek výběru.",
       "criteria": [
         {
           "label": "Délka a rozteč zubů",
@@ -510,13 +806,32 @@
         {
           "question": "Je v nabídce kartáč nebo náhradní hlavice?",
           "answer": "Rozhoduje obsah balení u přesné varianty."
+        },
+        {
+          "question": "Může stačit jeden kartáč?",
+          "answer": "Ano, pokud odpovídá konkrétní srsti a úkonům, které potřebujete. Někdy však má smysl doplnění vhodným hřebenem pro kontrolu nebo detailní práci. Rozhodujte podle funkce jednotlivých nástrojů, nikoli podle představy, že každá dlouhá srst potřebuje stejnou sadu."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "lead": "Kartáč pro dlouhou srst vybírejte podle její struktury, podsady a míst, která potřebujete upravovat.",
+      "sections": [
+        {
+          "heading": "Dosah zubů a přístup ke srsti",
+          "paragraphs": [
+            "Porovnejte délku a rozestupy zubů, jejich zakončení a hustotu celé pracovní plochy. Kartáč s krátkými štětinami může upravovat povrch jinak než delší hřeben, který má jiné určení. Oboustranný nástroj dává smysl, pokud využijete oba rozestupy pro konkrétní práci. U menších oblastí těla je důležitá šířka hlavice a ovladatelnost, nikoli jen snaha zabrat co největší plochu najednou. Prohlédněte také pružnost základny a tvar rukojeti. Vzhled husté srsti na produktové fotografii neprokazuje vhodnost nástroje pro všechny dlouhosrsté psy."
+          ]
+        },
+        {
+          "heading": "Údržba nástroje a návaznost úkonů",
+          "paragraphs": [
+            "Zvažte, jak budete odstraňovat zachycené chlupy mezi zuby a u jejich základny. Samočisticí mechanismus může zjednodušit jeden krok, ale přidává další části ke kontrole. Výměnná hlavice potřebuje přesné označení a dostupnost samostatného dílu. Při volbě sady si ujasněte, co dělá kartáč a co následný hřeben; několik podobných kartáčů nemusí pokrýt celou potřebnou práci. Výrazné zacuchání nebo nejistotu ohledně vhodného nástroje řešte se zkušeným odborníkem podle konkrétní srsti. Hledání nejostřejšího či nejhustšího provedení není univerzálním řešením obtížného rozčesávání."
+          ]
+        }
+      ]
     },
     "demand_equipment_pes_misky_keramicke": {
-      "intro": "Keramické misky porovnejte podle využitelného objemu a průměru. U dekorovaných modelů ověřte pokyny pro mytí a přesné provedení povrchu.",
+      "intro": "Keramická miska pro psa může být příjemně těžká a snadno zapadne do interiéru. Při nákupu však sledujte hlavně využitelný vnitřek, kvalitu povrchu a manipulaci při mytí. Stejný vnější průměr může patřit malé hluboké misce i širší nádobě na větší porci.",
       "criteria": [
         {
           "label": "Objem a okraj",
@@ -542,13 +857,32 @@
         {
           "question": "Je cena za dvě misky na fotografii?",
           "answer": "Ověřte počet kusů v názvu a obsahu balení."
+        },
+        {
+          "question": "Potřebuji pod keramickou misku podložku?",
+          "answer": "Rozhodněte podle povrchu podlahy, spodní strany misky a místa krmení. Podložka může usnadnit zachycení vody a drobků, ale přidává další plochu k čištění. Před nákupem porovnejte její půdorys s miskou i s prostorem pro přístup psa."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "sections": [
+        {
+          "heading": "Hmotnost, tvar a zvedání",
+          "paragraphs": [
+            "Těžší miska se při obsluze chová jinak než lehká nerezová nádoba. Promyslete si, jak ji budete zvedat z podlahy, přenášet plnou a ukládat do dřezu. Velký okraj může usnadnit úchop, současně ubírá místo uvnitř. Pokud misku pořizujete do stojanu, porovnejte dosedací rozměr a výšku dna, aby nádoba skutečně seděla. Dvě misky se stejnou kapacitou proto nemusejí být vzájemně zaměnitelné ani pohodlné při stejné každodenní obsluze."
+          ]
+        },
+        {
+          "heading": "Povrch a obsah objednávky",
+          "paragraphs": [
+            "Prohlédněte fotografie vnitřku i spodní strany. Reliéf a hluboké zdobení uvnitř mohou přidat místa k dočištění. Povolení myčky hledejte u konkrétní povrchové úpravy. Při převzetí zkontrolujte okraj a celistvost povrchu; poškozený kus řešte s prodejcem před použitím. U produktové fotografie s párem misek rozlišujte sadu od jediné nádoby a u stojánků spočítejte, co je zahrnuto v ceně. Pro dlouhodobé použití pomůže, když lze samostatně dokoupit stejnou velikost místo celé sestavy."
+          ]
+        }
+      ],
+      "lead": "Keramická miska pro psa může být příjemně těžká a snadno zapadne do interiéru."
     },
     "demand_equipment_pes_misky_skladaci": {
-      "intro": "Skládací misky porovnejte podle rozloženého objemu a rozměrů při sbalení. Zkontrolujte provedení okraje, zavěšení a pokyny pro čištění.",
+      "intro": "Skládací miska pro psa je užitečná tam, kde záleží na objemu v batohu. Porovnávejte však také tvar po rozložení, stabilitu na zemi a možnost vysušení před uložením. Nejmenší složená varianta nemusí být nejpohodlnější při samotném napájení.",
       "criteria": [
         {
           "label": "Objem při použití",
@@ -574,13 +908,32 @@
         {
           "question": "Je karabina zahrnutá v ceně?",
           "answer": "Zkontrolujte konkrétní sadu; fotografie může zobrazovat volitelné příslušenství."
+        },
+        {
+          "question": "Hodí se skládací miska i na krmivo?",
+          "answer": "Rozhoduje určení a čistitelnost konkrétního provedení. Pro mokré krmivo si zvlášť prohlédněte švy a členité dno. Pokud má miska sloužit střídavě na vodu a jídlo, zvažte dvě nádoby, aby při cestování zůstalo podávání přehledné."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "sections": [
+        {
+          "heading": "Dvě velikosti jedné misky",
+          "paragraphs": [
+            "Zapište si rozměr ve složeném i rozloženém stavu. Plochý skládací model může zůstat poměrně široký, textilní se zase může vejít do malého pouzdra, ale při používání potřebuje pečlivější postavení. Porovnejte objem s tím, kolik vody obvykle naléváte najednou. Pokud výrobek umožňuje několik výšek rozložení, zjistěte, zda je stabilní v každé z nich. Horní pevný lem usnadňuje přenášení, zároveň může zvětšovat rozměr, který se už nedá složit."
+          ]
+        },
+        {
+          "heading": "Údržba na cestě i doma",
+          "paragraphs": [
+            "Prohlédněte záhyby a švy: právě tam se při balení může držet voda nebo zbytky krmiva. Přemýšlejte, kde misku během výletu necháte odkapat a jak ji po návratu umyjete. Karabina na zavěšení je praktický doplněk, ale její přítomnost neříká nic o kapacitě nádoby. Porovnejte, zda dostáváte jednu misku, dvojitou sestavu, nebo pouze pouzdro. U cestovní lahve s integrovanou miskou navíc zjistěte, které díly se rozeberou a zda lze misku používat samostatně."
+          ]
+        }
+      ],
+      "lead": "Skládací miska pro psa je užitečná tam, kde záleží na objemu v batohu."
     },
     "demand_equipment_pes_misky_vyvysene": {
-      "intro": "Vyvýšené misky a misky ve stojanu porovnejte podle skutečné výšky a objemu. U nastavitelných sestav ověřte rozsah poloh i obsah balení.",
+      "intro": "Vyvýšená miska nebo stojan mění výšku, ve které pes jí a pije. Vybírejte konkrétní rozměry a praktické uspořádání. Samotné zvýšení není univerzální zdravotní přínos; pro doporučení související s potížemi psa je potřeba individuální posouzení.",
       "criteria": [
         {
           "label": "Výška sestavy",
@@ -606,13 +959,32 @@
         {
           "question": "Je každá vyvýšená miska nastavitelná?",
           "answer": "Nastavení musí být výslovně uvedeno v parametrech modelu."
+        },
+        {
+          "question": "Jak vybrat výšku bez předchozí zkušenosti?",
+          "answer": "Pomůže sledovat psa u dosavadního místa krmení a porovnat přesné rozměry dostupných stojanů. Neodvozujte výšku pouze z názvu plemene. Pokud má změna řešit bolest, polykání nebo jiné zdravotní obtíže, nejprve ji proberte s veterinářem."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "sections": [
+        {
+          "heading": "Výška okraje a prostor kolem",
+          "paragraphs": [
+            "Při porovnání výšky zjistěte, zda obchod uvádí horní hranu misky, rám nebo celou konstrukci. Nastavitelný stojan může mít několik pevných poloh nebo plynulé nastavení. Prohlédněte jejich zajištění i to, kolik místa zbývá pod nádobou. U dvojitého stojanu počítejte s celkovou šířkou a dosahem psa k oběma miskám. Velká podstava může omezit umístění u stěny, byť samotné nádoby mají rozumný objem. Rozměry je užitečné vyznačit přímo na zamýšleném místě."
+          ]
+        },
+        {
+          "heading": "Vyjímatelné nádoby a náhradní kusy",
+          "paragraphs": [
+            "Misky budete pravděpodobně mýt častěji než stojan, proto má význam snadné vyjmutí bez rozebírání rámu. Zkontrolujte, zda nádobu uchopíte za okraj, když je plná. Pro náhradu si zjistěte průměr sedla a výšku, protože objem není dostatečný údaj. U dřevěného či kovového stojanu čtěte pravidla údržby odděleně od pravidel pro misky. Cena kompletu může zahrnovat jednu nebo dvě nádoby, případně pouze rám; porovnávejte stejný rozsah vybavení a rozsah nastavení."
+          ]
+        }
+      ],
+      "lead": "Vyvýšená miska nebo stojan mění výšku, ve které pes jí a pije."
     },
     "demand_equipment_pes_boudy_kotce_boudy": {
-      "intro": "Psí boudy porovnejte podle vnitřního prostoru, otvoru a provedení střechy. U rozměrných výrobků ověřte dodání, montáž a případné doplňky.",
+      "intro": "Boudu pro psa vybírejte podle vnitřního prostoru, vstupu a podmínek umístění. Rozměr střechy včetně přesahu není rozměrem podlahy. Před porovnáním cen proto potřebujete půdorys uvnitř, výšku a seznam všech dodávaných vrstev a dílů.",
       "criteria": [
         {
           "label": "Vnitřní rozměry",
@@ -638,13 +1010,32 @@
         {
           "question": "Přijde bouda sestavená?",
           "answer": "Zkontrolujte způsob dodání, rozměry balení a montážní pokyny."
+        },
+        {
+          "question": "Je lepší bouda s předsíní?",
+          "answer": "Předsíň mění členění prostoru a vstup, ale ubírá část celkového půdorysu hlavnímu lůžku. Porovnejte rozměry obou částí a přístup při čištění. Výhodnost závisí na konkrétním umístění a psovi, nikoli pouze na počtu oddílů."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "lead": "Boudu pro psa vybírejte podle vnitřního prostoru, vstupu a podmínek umístění.",
+      "sections": [
+        {
+          "heading": "Rozměry a přístup dovnitř",
+          "paragraphs": [
+            "Porovnejte vnitřní délku a šířku s místem, které pes běžně využívá při odpočinku. Vstup může být posunutý, chráněný předsíní nebo osazený clonou; každá varianta mění použitelnou plochu a přístup při úklidu. U šikmé střechy zjistěte výšku v nejnižší části, nejen v hřebeni. Otevíratelná střecha nebo vyjímatelné části usnadní kontrolu celého vnitřku. Změřte také místo na zahradě včetně prostoru pro otevření a obsluhu. Velká bouda přisunutá těsně ke stěně může znemožnit úkon, který její konstrukce jinak nabízí."
+          ]
+        },
+        {
+          "heading": "Skladba a kompletní dodání",
+          "paragraphs": [
+            "Dřevo, plast a vícevrstvá konstrukce potřebují jiné údaje o údržbě a umístění. U zateplené varianty hledejte popis jednotlivých stěn, podlahy a střechy, ne pouze obecné přídavné jméno. Vhodnost pro podmínky konkrétního psa neodvozujte ze sloganu celoroční. Zjistěte požadavky na podklad, případné oddělení od země a potřebnou údržbu povrchu. Cena může nezahrnovat clonu, vnitřní vložku, dopravu rozměrného zboží nebo montáž. Porovnávejte hotovou zamýšlenou sestavu a způsob, jakým se dostane na místo, včetně hmotnosti jednotlivých dílů a přístupové cesty."
+          ]
+        }
+      ]
     },
     "demand_equipment_pes_boudy_kotce_kotce": {
-      "intro": "Kotce pro psy porovnejte podle využitelné plochy a sestavy panelů. Ověřte podklad, kotvení a to, které části dodávka skutečně obsahuje.",
+      "intro": "Kotec pro psa vybírejte podle celkové využitelné plochy, vybavení a podmínek montáže. Samotné kovové panely ještě netvoří kompletní řešení. Před nákupem si nakreslete uspořádání s boudou, průchodem, místem pro vodu a přístupem k úklidu.",
       "criteria": [
         {
           "label": "Půdorys a výška",
@@ -670,13 +1061,32 @@
         {
           "question": "Mohu později přidat další panel?",
           "answer": "Ověřte kompatibilitu systému a povolené rozšíření u výrobce."
+        },
+        {
+          "question": "Mohu kotec sestavit z libovolných panelů?",
+          "answer": "Jen pokud jde o kompatibilní systém a výrobce umožňuje zamýšlenou konfiguraci. Stejná výška nezaručuje správné spoje ani podmínky upevnění. Při rozšiřování si zapište přesné označení původních dílů a požadované části včetně branky a zastřešení."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "lead": "Kotec pro psa vybírejte podle celkové využitelné plochy, vybavení a podmínek montáže.",
+      "sections": [
+        {
+          "heading": "Půdorys se mění po vybavení",
+          "paragraphs": [
+            "Vnější rozměr panelové sestavy nemusí přesně odpovídat vnitřní ploše. Bouda, předsazené části a další vybavení z ní ukrojí další místo. Porovnejte také výšku a šířku branky, směr otevírání a možnost pohodlně vejít při úklidu. Při výběru rozestupů a konstrukce vycházejte z určení pro konkrétní velikost psa. Výška sama nepopisuje všechny možnosti uzavření prostoru. Kotec není náhradou vhodného denního režimu, pohybu a kontaktu, takže velikost objednávky řešte současně s účelem, pro který ho pořizujete."
+          ]
+        },
+        {
+          "heading": "Podklad, zakrytí a konečná cena",
+          "paragraphs": [
+            "Zkontrolujte, co systém vyžaduje od podkladu a kotvení. Střecha, podlaha, krycí stěny a spojovací díly mohou být součástí různých balíčků. U zastřešení potřebujete znát konstrukci a podmínky montáže, nikoli jen fotografii s krytem. Pro úklid zvažte přístup ke všem rohům a způsob zacházení s povrchem. U budoucího rozšíření hledejte kompatibilní rozměry a spoje panelů. Doprava dlouhých dílů a montáž mohou být významnou částí nákupu, proto srovnávejte nabídky až po zjištění celkového obsahu a způsobu dodání na skutečné místo."
+          ]
+        }
+      ]
     },
     "demand_equipment_pes_cestovani_klece_do_auta": {
-      "intro": "Klece do auta porovnejte podle skutečných rozměrů zavazadlového prostoru a způsobu upevnění. Ověřte také prostor potřebný k otevření dvířek po vložení klece.",
+      "intro": "Klec do auta vybírejte současně pro psa i pro konkrétní zavazadlový prostor. Vnitřní rozměry musí vyhovovat psovi, vnější konstrukce musí projít otvorem a umožnit otevření dvířek. Shoda jediného rozměru s kufrem proto k nákupu nestačí.",
       "criteria": [
         {
           "label": "Rozměry auta",
@@ -702,13 +1112,32 @@
         {
           "question": "Je univerzální klec vhodná do každého auta?",
           "answer": "Rozhodují konkrétní rozměry a montážní podmínky; označení univerzální je nenahrazuje."
+        },
+        {
+          "question": "Je kovová klec automaticky testovaná pro náraz?",
+          "answer": "Ne. Materiál ani robustní vzhled nejsou dokladem zkoušky. Hledejte konkrétní podklady pro přesný model a instalaci, pokud je pro vás tato vlastnost důležitá. Běžnou domácí klec nepovažujte za totožnou nabídku jen podle podobných rozměrů."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "lead": "Klec do auta vybírejte současně pro psa i pro konkrétní zavazadlový prostor.",
+      "sections": [
+        {
+          "heading": "Měřte otvor i prostor uvnitř vozu",
+          "paragraphs": [
+            "Zapište šířku mezi podběhy, hloubku podlahy, výšku pod střechou a tvar zadní části auta. Zkosená klec může využít prostor jinak než pravoúhlý box. Přidejte místo pro otevření vlastních dvířek a uzavření víka kufru. U dělené konstrukce potřebujete rozměr obou oddílů, ne pouze celkovou šířku. Podložka a přepážka mohou ubrat využitelný prostor. Při porovnání pro více psů proto nepředpokládejte, že rozdělíte vnější rozměr prostě napůl. Praktické je pracovat s rozměrovým nákresem konkrétní varianty."
+          ]
+        },
+        {
+          "heading": "Upevnění a doložené vlastnosti",
+          "paragraphs": [
+            "Přečtěte předepsanou montáž a způsob ukotvení. Madla, rám a zavírání dvířek nemusejí zároveň sloužit jako kotevní body. Pokud se uvádějí zkoušky, potřebujete vědět, k jakému přesnému modelu a sestavení se vztahují; neodvozujte je z podobnosti s jinou klecí. Pro běžnou obsluhu zvažte hmotnost, přístup při mytí a možnost vyjmout podlahovou vložku. U skládání rozlišujte pravidelné složení od montáže, kterou výrobce zamýšlí jen při prvním sestavení. Cena může zahrnovat různé přepážky, podložky a upevňovací díly, proto srovnávejte skutečný komplet."
+          ]
+        }
+      ]
     },
     "demand_equipment_kocka_pelisky_skrabadla_xxl": {
-      "intro": "Škrabadla označená XXL porovnejte podle rozměrů konstrukce a jednotlivých odpočívadel. Velikostní označení nenahrazuje údaje o základně, sloupcích a nosnosti.",
+      "intro": "Škrabadlo XXL pro kočku posuzujte podle velikosti každého použitelného místa a stability celé sestavy. Vysoká konstrukce může mít malá lůžka nebo krátké sloupky. Pro velkou kočku proto samotná výška a nápis XXL neposkytují dost informací.",
       "criteria": [
         {
           "label": "Základna a výška",
@@ -734,13 +1163,34 @@
         {
           "question": "Je fotografie celého škrabadla důkazem obsahu nabídky?",
           "answer": "Ověřte seznam dodaných dílů a případné samostatně prodávané příslušenství."
+        },
+        {
+          "question": "Stačí u velké kočky vysoká nosnost?",
+          "answer": "Nosnost je důležitý údaj, ale neříká, zda se kočka vejde do lůžka nebo pohodlně projde mezi patry. Posuzujte ji společně s vnitřními rozměry a montážními podmínkami. Velká nosnost nemění malé odpočívadlo na velké."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "scratching"
+      ],
+      "links": [],
+      "lead": "Škrabadlo XXL pro kočku posuzujte podle velikosti každého použitelného místa a stability celé sestavy.",
+      "sections": [
+        {
+          "heading": "Velká kočka potřebuje skutečně velké díly",
+          "paragraphs": [
+            "Zapište si vnitřní průměr košíků, rozměr horních plošin a vstupy do domečků. Prohlédněte také vzdálenosti mezi patry a přístupovou cestu. Škrabací délku měřte mezi překážkami: několik sloupků nad sebou nemusí vytvořit jednu souvislou plochu. Pokud má sestava sloužit více kočkám, rozlišujte údaj o nosnosti celku a nosnosti jednotlivých odpočívadel. Neodvozujte rozložení zatížení z počtu koček na reklamním obrázku. Půdorys si vyznačte doma i s prostorem, ze kterého budou kočky na sestavu nastupovat."
+          ]
+        },
+        {
+          "heading": "Montáž a opravy se vyplatí řešit předem",
+          "paragraphs": [
+            "Velká sestava potřebuje správně sestavenou základnu a dodržení předepsaného upevnění. Zjistěte, zda je nutná stěna a jaký podklad montáž předpokládá. U náhradních sloupků si zaznamenejte rozměr i spojovací závit. Vyjímatelný polštář, samostatný košík nebo vyměnitelný sloupek mohou výrazně zjednodušit údržbu nejpoužívanějších míst. Porovnávejte kompletní obsah balení a možnost dokoupit díly, ne jen cenu velkého celku. Před nákupem zvažte také přístup při vysávání a čištění domečků; hluboký uzavřený prostor může být obtížně dosažitelný i ve velmi velké konstrukci."
+          ]
+        }
+      ]
     },
     "demand_equipment_kocka_pelisky_skrabadla_na_zed": {
-      "intro": "Nástěnná škrabadla vybírejte podle rozměrů a způsobu montáže na konkrétní podklad. Před nákupem ověřte, které upevňovací díly jsou součástí sady.",
+      "intro": "Nástěnné škrabadlo vybírejte podle použitelné plochy a způsobu montáže na konkrétní stěnu. Může být samostatným panelem nebo součástí větší kočičí sestavy. Před nákupem potřebujete znát nejen rozměr výrobku, ale také místo, odkud k němu kočka přistupuje.",
       "criteria": [
         {
           "label": "Montážní podklad",
@@ -766,13 +1216,34 @@
         {
           "question": "Lze nahradit opotřebený povrch?",
           "answer": "Možnost výměny ověřte u konkrétní konstrukce a rozměru."
+        },
+        {
+          "question": "Mohu nástěnné škrabadlo připevnit na skříň?",
+          "answer": "Pouze pokud takové použití odpovídá konstrukci, návodu a nosnosti konkrétního podkladu. Tenká nábytková deska není automaticky rovnocenná stěně. Před výběrem si ujasněte skutečné místo montáže a kupte model určený pro jeho podmínky."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "scratching"
+      ],
+      "links": [],
+      "lead": "Nástěnné škrabadlo vybírejte podle použitelné plochy a způsobu montáže na konkrétní stěnu.",
+      "sections": [
+        {
+          "heading": "Výška montáže a směr škrábání",
+          "paragraphs": [
+            "Pozorujte, v jaké poloze kočka škrábe, a podle toho plánujte plochu. U svislého panelu porovnejte délku materiálu bez rámu. Pokud je připojen k plošině, prohlédněte přístup a rozměr místa pro oporu. Dekorativní panel se může tvářit velký, přitom značnou část tvoří neškrabací okraje. Rozvrhněte umístění ještě před vrtáním a porovnejte ho s nábytkem v okolí. Celková výška na stěně není totéž co délka, kterou kočka využije při protažení nebo pohybu podél povrchu."
+          ]
+        },
+        {
+          "heading": "Spoje, podklad a výměna povrchu",
+          "paragraphs": [
+            "Montážní návod musí odpovídat typu stěny. Přiložené vruty či hmoždinky nemusí být vhodné pro každý podklad, proto obsah balení není univerzálním řešením instalace. U zavěšovaného panelu zkontrolujte, jak se zajišťuje proti posunu při používání. Porovnejte možnost vyměnit samotný potah nebo vložku bez demontáže celé sestavy. U modulárních systémů potřebujete rozteče a kompatibilitu spojů, pokud chcete později doplňovat police. Do celkové ceny zahrňte montážní prvky a potřebné další díly. Samostatný škrabací návlek není stejný produkt jako celý panel s nosnou konstrukcí."
+          ]
+        }
+      ]
     },
     "demand_equipment_kocka_pelisky_zavesne": {
-      "intro": "Závěsné pelíšky pro kočky porovnejte podle způsobu uchycení a využitelné plochy. Ověřte kompatibilitu s místem instalace i deklarovanou nosnost.",
+      "intro": "Závěsný pelíšek pro kočku vybírejte podle místa uchycení a plochy pod tělem. Model na radiátor, okno nebo do rámu potřebuje jiné montážní podmínky. Nosnost posuzujte společně s podkladem a návodem, nikoli odděleně jako jediné číslo.",
       "criteria": [
         {
           "label": "Místo uchycení",
@@ -798,13 +1269,32 @@
         {
           "question": "Je náhradní látka celým pelíškem?",
           "answer": "Ověřte, zda nabídka obsahuje také rám a montážní díly."
+        },
+        {
+          "question": "Je závěsný pelíšek vhodný pro každé okno?",
+          "answer": "Ne. Záleží na konstrukci, povrchu, rozměrech a způsobu upevnění. U přísavek je potřeba dodržet podmínky výrobce včetně pravidelné kontroly. Pokud pro vaše okno vhodnost není doložená, vybírejte jiný způsob umístění, například odpovídající samostatné odpočívadlo."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "lead": "Závěsný pelíšek pro kočku vybírejte podle místa uchycení a plochy pod tělem.",
+      "sections": [
+        {
+          "heading": "Uchycení musí sedět konkrétnímu místu",
+          "paragraphs": [
+            "U radiátoru zjistěte tvar a rozsah závěsů, vzdálenost mezi nimi a požadovanou hloubku. U okna potřebujete vhodný povrch a podmínky použití přísavek podle výrobce. Zkontrolujte prostor kolem pro nástup i seskok a běžné otevírání okna či obsluhu radiátoru. Plochu pelíšku měřte uvnitř rámu, protože kovové trubky nebo napnuté okraje mohou zmenšit místo na ležení. Pokud má textilie průvěs, její nominální rozměr sám nevystihuje tvar, který bude mít pod kočkou při odpočinku."
+          ]
+        },
+        {
+          "heading": "Kontrola spojů a údržba látky",
+          "paragraphs": [
+            "Zjistěte, zda je potah snímatelný a jak se po praní napíná zpět. U zavěšení prohlédněte všechny spojovací body a možnost jejich pravidelné kontroly. Přísavka, závěs nebo textilie mohou být samostatně vyměnitelné, ale potřebujete správný typ a rozměr. Při srovnání ceny proto oddělte celý pelíšek od náhradního návleku. Předepsanou nosnost nepřevádějte automaticky na počet koček: význam má konkrétní montáž a způsob používání. Pokud kočka ráda odpočívá ve výšce, vybírejte zároveň takové umístění, které jí dává přehlednou a pohodlnou přístupovou cestu."
+          ]
+        }
+      ]
     },
     "demand_equipment_kocka_klece_klece": {
-      "intro": "Klece pro kočky porovnejte podle vnitřního uspořádání, rozměrů vstupu a deklarovaného použití. Ověřte, zda cena zahrnuje patra, vanu a další vyobrazené díly.",
+      "intro": "Kočičí klec vybírejte pro jasně vymezený účel a dobu používání. Vnitřní plocha, přístup k vybavení a rozmístění pater jsou důležitější než počet fotografovaných doplňků. Potřeba klidového režimu po zákroku se řídí pokyny veterináře, nikoli pouze velikostí zakoupené klece.",
       "criteria": [
         {
           "label": "Vnitřní uspořádání",
@@ -830,13 +1320,32 @@
         {
           "question": "Je klec dodávána smontovaná?",
           "answer": "Zkontrolujte způsob dopravy a montážní pokyny konkrétní nabídky."
+        },
+        {
+          "question": "Jsou patra vhodná pro každou situaci?",
+          "answer": "Ne automaticky. Rozhoduje důvod používání a schopnosti konkrétní kočky. Pokud jde o doporučený klidový režim, uspořádání a povolený pohyb určuje veterinář. Pro jiný účel porovnejte dostupnost plošin a možnost upravit jejich výšku či je vyjmout."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "lead": "Kočičí klec vybírejte pro jasně vymezený účel a dobu používání.",
+      "sections": [
+        {
+          "heading": "Vnitřní plán před počtem pater",
+          "paragraphs": [
+            "Nakreslete si umístění lůžka, vody, krmiva a toalety, pokud je pro daný účel potřebujete. Vnější výška sama neříká, jak velké budou jednotlivé plošiny a rozestupy mezi nimi. Prohlédněte přístup z jednoho patra na další a možnost změnit uspořádání. U dvířek potřebujete dostatečný otvor nejen pro kočku, ale také pro vyjmutí nádoby a podložek. Zjistěte, které patrové díly jsou v ceně a jak se upevňují. Klec pro konkrétní dočasnou situaci neposuzujte jako automatickou náhradu běžně vybaveného prostoru pro život kočky."
+          ]
+        },
+        {
+          "heading": "Obsluha a rozdíl proti přepravce",
+          "paragraphs": [
+            "Posuvná vana, vyjímatelná patra a velké přední dveře poskytují různý přístup při úklidu. Zkontrolujte, zda nádobu vytáhnete bez rozebírání okolních dílů a zda se dostanete ke spojům. Kolečka mohou usnadnit přesun, ale potřebujete znát jejich zajištění a podmínky používání. Skládání doma nebo převoz prázdné konstrukce neznamená, že je klec určena k přepravě kočky v autě. Pro cestování vybírejte odpovídající přepravní výrobek. Při srovnání ceny zahrňte vnitřní vybavení a náhradní díly, které budete potřebovat pro zvolený účel, ne jen nejvyšší dostupnou konstrukci."
+          ]
+        }
+      ]
     },
     "demand_equipment_kocka_klece_voliery": {
-      "intro": "Kočičí voliéry a výběhy porovnejte podle kompletního půdorysu a způsobu napojení na okolí. Zkontrolujte montáž, vstupy a dodávané zakrytí.",
+      "intro": "Voliéru nebo výběh pro kočku vybírejte jako celý prostor včetně napojení na dům, střechy a podlahy. Rozměr jednotlivého panelu neříká, zda bude výsledná sestava odpovídat vašemu místu. Důležité je i to, jak se do ní dostanete při úklidu.",
       "criteria": [
         {
           "label": "Rozměry sestavy",
@@ -862,13 +1371,34 @@
         {
           "question": "Lze sestavu prodloužit tunelem?",
           "answer": "Ověřte kompatibilní rozšíření a rozměry spojovacích otvorů."
+        },
+        {
+          "question": "Je balkonová síť totéž co voliéra?",
+          "answer": "Ne. Síť a pevná panelová sestava představují jiné konstrukce a způsob instalace. Vyberte řešení podle konkrétního prostoru a montážních podmínek. Označení pro kočky samo nepotvrzuje vhodnost libovolného výrobku pro každý balkon nebo zahradní výběh."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "eq_catio"
+      ],
+      "links": [],
+      "lead": "Voliéru nebo výběh pro kočku vybírejte jako celý prostor včetně napojení na dům, střechy a podlahy.",
+      "sections": [
+        {
+          "heading": "Trasa z domu a vybavení uvnitř",
+          "paragraphs": [
+            "Promyslete, kudy kočka přichází, kde odpočívá a jak se může vrátit dovnitř. Cats Protection u venkovního výběhu zdůrazňuje zabezpečení prostoru a možnost přístupu do domu. Připojovací tunel může být mimo základní půdorys a vyžadovat další díly. Uvnitř počítejte s místem pro plošiny, úkryty a další vhodné vybavení, ne jen s prázdným objemem. Velký počet polic nepomůže, pokud jsou malé nebo špatně dostupné. Změřte šířku dveří pro člověka a možnost vyjmout všechny používané nádoby a podložky."
+          ]
+        },
+        {
+          "heading": "Podklad a kompletní sestava",
+          "paragraphs": [
+            "Zahradní, terasové a balkonové umístění mohou mít jiné podmínky. Potřebujete přesný montážní návod, požadovaný podklad a způsob upevnění celého systému. Prohlédněte uzavření všech stran včetně spodku, střechy a napojení na okolní konstrukci. Není dostatečné posoudit pouze pevnost pletiva. Zjistěte také údržbu povrchů a dostupnost spojů či náhradních panelů. Do ceny započítejte tunel, stříšku, plošiny a montáž, pokud nejsou v základu. Výběh plánujte jako doplnění vhodně vybaveného domácího prostředí, nikoli jako důvod omezit péči o potřeby kočky uvnitř."
+          ]
+        }
+      ]
     },
     "demand_equipment_kocka_venceni_obojky": {
-      "intro": "Běžné obojky pro kočky porovnejte podle nastavitelného obvodu a provedení zapínání. U každého modelu ověřte jeho určení a přiložené doplňky.",
+      "intro": "Kočičí obojek vybírejte podle nastavitelného obvodu a bezpečnostního rozepínání. Není zmenšenou kopií psího obojku na vodítko. Cats Protection doporučuje pro kočky rychle rozepínací zapínání; pro vedení na vodítku se používá vhodný kočičí postroj.",
       "criteria": [
         {
           "label": "Rozsah obvodu",
@@ -888,19 +1418,41 @@
       ],
       "questions": [
         {
-          "question": "Je každý kočičí obojek určený k vodítku?",
-          "answer": "Tento účel ověřte u konkrétního modelu; název obojek jej sám nepotvrzuje."
+          "question": "Připíná se vodítko ke kočičímu obojku?",
+          "answer": "Pro vedení na vodítku použijte vhodný kočičí postroj. Cats Protection výslovně doporučuje připojení k postroji, nikoli k obojku. Bezpečnostní rozepínání obojku slouží jinému účelu."
         },
         {
           "question": "Jsou zde antiparazitní obojky?",
           "answer": "Tato kategorie vybírá běžné obojky; typ a určení výrobku vždy zkontrolujte u obchodu."
+        },
+        {
+          "question": "Mohu kočce koupit malý psí obojek?",
+          "answer": "Vybírejte obojek určený pro kočku s odpovídajícím rozepínáním a rozměry. Malý psí obojek může mít pevnou sponu s jinou funkcí. Pokud hledáte vybavení na vedení kočky, potřebujete kočičí postroj, nikoli pevněji zapnutý obojek."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "eq_cat_collar",
+        "eq_cat_harness"
+      ],
+      "links": [],
+      "lead": "Kočičí obojek vybírejte podle nastavitelného obvodu a bezpečnostního rozepínání.",
+      "sections": [
+        {
+          "heading": "Zapínání a rozměr jsou první filtr",
+          "paragraphs": [
+            "V popisu hledejte konkrétní mechanismus uvolnění, ne pouze slovo bezpečný. Zacvakávací vzhled spony sám neříká, zda se jedná o kočičí rozepínací provedení. Obvod porovnejte s měřicím postupem a rozsahem nastavení. U kotěte sledujte i hmotnost a velikost spony; široké rozmezí na obalu nemusí znamenat pohodlné usazení v každé krajní poloze. Zkontrolujte, jak se ukládá přebytečný konec a zda drží v poutku. Po nasazení znovu ověřte, že obojek sedí správně, protože poloha srsti a pohyb mohou první dojem změnit."
+          ]
+        },
+        {
+          "heading": "Doplňky přidávají další rozhodování",
+          "paragraphs": [
+            "Rolnička, známka nebo ozdoba mohou být součástí sady, ale zjistěte, zda je lze odejmout. Posuzujte je spolu s celým obojkem a možností zachycení o okolí. Reflexní provedení je jiná vlastnost než vlastní světlo s baterií; pokud chcete svíticí model, přidává se otázka hmotnosti a nabíjení. Obojek nenahrazuje vhodný způsob identifikace a není bodem pro připojení vodítka. V kategorii také oddělte běžné vybavení od přípravků s antiparazitním účelem, které mají jiné určení a pravidla použití. Cena se proto nedá porovnávat pouze podle podobného pásku."
+          ]
+        }
+      ]
     },
     "demand_equipment_kocka_venceni_postroje": {
-      "intro": "Postroje pro kočky porovnejte podle nastavitelného obvodu a konstrukce popruhů. Velikost vybírejte podle tabulky přesného výrobce a modelu.",
+      "intro": "Postroj pro kočku vybírejte podle konkrétních obvodů a konstrukce, kterou kočka přijímá. Hmotnost ani písmeno velikosti nevystihují tvar těla. Součástí rozhodnutí je také možnost klidného seznamování doma; ne každé kočce pobyt na vodítku vyhovuje.",
       "criteria": [
         {
           "label": "Míry a nastavení",
@@ -926,13 +1478,34 @@
         {
           "question": "Je přiložené vodítko stejně dlouhé u všech velikostí?",
           "answer": "Ověřte délku u konkrétní varianty sady."
+        },
+        {
+          "question": "Je označení proti vyvléknutí zárukou?",
+          "answer": "Není to náhrada správného střihu, velikosti a nastavení. Porovnejte skutečnou konstrukci a měřicí tabulku. Usazení zkontrolujte při klidném pohybu doma a respektujte reakci kočky. Žádné marketingové označení nepřenáší odpovědnost za vhodné používání na samotný výrobek."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "eq_cat_harness"
+      ],
+      "links": [],
+      "lead": "Postroj pro kočku vybírejte podle konkrétních obvodů a konstrukce, kterou kočka přijímá.",
+      "sections": [
+        {
+          "heading": "Pásky, vesta a možnosti nastavení",
+          "paragraphs": [
+            "Páskový postroj nabízí jiné krytí než vestové provedení. Prohlédněte, kde vede kolem krku a za předními nohami, jak se obléká a které části se upravují samostatně. Měřte podle návodu konkrétního modelu a zkontrolujte oba krajní rozměry. Příliš velká rezerva pro budoucnost není dobrý důvod k nákupu špatně padnoucího kusu. Zjistěte také hmotnost kování a velikost přezek. Fotografie na jiné kočce neukáže, jak bude střih sedět vašemu zvířeti při chůzi, otáčení nebo zastavení."
+          ]
+        },
+        {
+          "heading": "Zkušenost kočky je součástí výběru",
+          "paragraphs": [
+            "Cats Protection doporučuje kočičí postroj a postupné seznamování v domácím prostředí. Pokud kočka vybavení nepřijímá, další přezka či vyšší cena samy její reakci nevyřeší. Vybírejte model, který dokážete snadno nasadit a správně upravit bez složité manipulace. Po návratu se postroj sundává; nejde o běžný celodenní doplněk. U sady s vodítkem zkontrolujte i jeho délku a velikost karabiny. Levná sada může být výhodná pouze tehdy, když obě části odpovídají potřebě, nikoli pokud kupujete správný postroj s nepoužitelným vodítkem."
+          ]
+        }
+      ]
     },
     "demand_equipment_kocka_venceni_voditka": {
-      "intro": "Vodítka pro kočky porovnejte podle délky, materiálu a připojovacího prvku. U kombinovaných sad zkontrolujte i rozměry přiloženého postroje.",
+      "intro": "Vodítko pro kočku vybírejte k dobře padnoucímu kočičímu postroji. Rozhoduje hmotnost karabiny, délka a způsob držení. Vedení kočky není stejná činnost jako běžná procházka se psem, proto samotné označení pro malá zvířata k výběru nestačí.",
       "criteria": [
         {
           "label": "Délka a šířka",
@@ -956,15 +1529,36 @@
           "answer": "Zkontrolujte název a popis nabídky; obojí může být prodáváno samostatně."
         },
         {
-          "question": "Lze vodítko připnout ke každému obojku?",
-          "answer": "Ověřte určení obou výrobků a jejich způsob použití."
+          "question": "Lze vodítko připnout ke kočičímu obojku?",
+          "answer": "Pro vedení kočky se používá vhodný kočičí postroj. Obojek, zvlášť bezpečnostní rozepínací provedení, tuto funkci nenahrazuje. Připojení k postroji doporučuje také Cats Protection."
+        },
+        {
+          "question": "Mohu použít vodítko, které už mám pro malého psa?",
+          "answer": "Posuďte hmotnost, rozměr karabiny, délku i určení výrobku. Podobná velikost zvířat automaticky neznamená vhodnost stejné sestavy. Základní podmínkou je dobře padnoucí kočičí postroj a spojení, které se správně zavírá a vyhovuje konkrétnímu způsobu používání."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "eq_cat_harness"
+      ],
+      "links": [],
+      "lead": "Vodítko pro kočku vybírejte k dobře padnoucímu kočičímu postroji.",
+      "sections": [
+        {
+          "heading": "Lehkost a vhodné spojení",
+          "paragraphs": [
+            "Prohlédněte rozměr karabiny a kroužku na postroji. Spoj musí jít úplně zavřít a neměl by být zbytečně těžký vzhledem k celé sestavě. Šířku pásku a délku vyberte podle toho, jak budete držet volnou část. Velmi dlouhé vodítko přidává materiál k manipulaci i v klidném prostředí. U pružných částí zjistěte, zda uvedená délka platí v klidu nebo po natažení. Pokud porovnáváte samonavíjecí provedení, zvažte také jeho mechanismus a určení, ne pouze nízké hmotnostní označení na pouzdru."
+          ]
+        },
+        {
+          "heading": "Sada, postroj a postupné seznamování",
+          "paragraphs": [
+            "U produktové fotografie často bývá vodítko spolu s postrojem. Přesný obsah balení zkontrolujte, aby nedošlo k záměně ceny jedné součásti a kompletu. Při výběru sady musí sedět postroj podle obvodů, zatímco délka vodítka se posuzuje zvlášť. Cats Protection doporučuje připínat vodítko k postroji a seznamovat kočku s vybavením postupně doma. Pokud kočka reaguje nepohodou, není řešením prostě použít delší nebo pevnější vodítko. Výběr vybavení má respektovat její reakci a možnost pohybovat se v prostředí, které pro ni zůstává zvládnutelné."
+          ]
+        }
+      ]
     },
     "demand_equipment_kocka_dvirka_na_cip": {
-      "intro": "Dvířka na čip porovnejte podle podporované identifikace a velikosti průchodu. Ověřte napájení, počet uložených identifikátorů a požadované montážní díly.",
+      "intro": "Kočičí dvířka na čip vybírejte podle podporované identifikace, řízení jednotlivých směrů a montážního místa. Dvířka čtoucí čip nejsou automaticky připojená k telefonu. Výběr proto začíná tím, koho chcete pouštět dovnitř a jak chcete ovládat odchod ven.",
       "criteria": [
         {
           "label": "Podporovaný identifikátor",
@@ -990,13 +1584,36 @@
         {
           "question": "Je připojení k telefonu nutné?",
           "answer": "Zkontrolujte, které funkce jsou dostupné přímo na dvířkách a které vyžadují další zařízení."
+        },
+        {
+          "question": "Potřebuji model s aplikací?",
+          "answer": "Pokud využijete jeho konkrétní vzdálené funkce nebo přehledy. Pro jednoduché rozpoznání vlastní kočky může postačit jiná varianta s místním ovládáním. Sepište potřebné režimy a porovnejte kompletní cenu včetně zařízení nutných pro spojení s telefonem."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "eq_chip_install",
+        "eq_chip_connect",
+        "eq_flap_glass"
+      ],
+      "links": [],
+      "lead": "Kočičí dvířka na čip vybírejte podle podporované identifikace, řízení jednotlivých směrů a montážního místa.",
+      "sections": [
+        {
+          "heading": "Identifikace a skutečné režimy",
+          "paragraphs": [
+            "Porovnejte kompatibilitu implantovaného čipu, případně přívěsku, pokud jej systém nabízí. Sure Petcare u příslušných modelů umožňuje ověřit čip podle jeho čísla. U domácnosti s více kočkami zjistěte počet uložených identifikátorů a možnost odlišných pravidel. Rozlišujte rozpoznávání při vstupu a při výstupu; některé požadované funkce mohou být dostupné jen u konkrétní varianty. Časové uzavření a individuální oprávnění nejsou totéž. Pokud chcete ovládání na dálku, zkontrolujte potřebné další zařízení, aplikaci a rozsah funkcí dostupných bez připojení."
+          ]
+        },
+        {
+          "heading": "Montáž a provozní náklady",
+          "paragraphs": [
+            "Změřte průchozí otvor, montážní výřez a tloušťku podkladu. U stěny může být potřeba prodloužení tunelu, u skla adaptér a odborně připravený otvor. Kovové části montážního místa mohou vyžadovat specifický postup uvedený v návodu, proto nezačínejte instalaci jen podle vnější velikosti rámu. Zjistěte typ napájení, signalizaci jeho stavu a možnost ručního ovládání. Do ceny připočítejte potřebné adaptéry, příslušenství a případnou bránu pro vzdálené funkce. Náhradní klapka či kryt baterií musí odpovídat přesné generaci výrobku, ne pouze značce."
+          ]
+        }
+      ]
     },
     "demand_equipment_kocka_misky_vyhrivane": {
-      "intro": "Vyhřívané misky porovnejte podle objemu, způsobu napájení a deklarovaného prostředí použití. Ověřte, které části lze vyjmout a jak se výrobek čistí.",
+      "intro": "Vyhřívanou misku pro kočku vybírejte pro konkrétní místo a způsob použití. Vedle objemu potřebujete znát povolené prostředí, napájení, vedení kabelu a přístup při mytí. Slovo vyhřívaná samo neříká, při jakých podmínkách výrobek udržuje vodu v požadovaném stavu.",
       "criteria": [
         {
           "label": "Napájení",
@@ -1022,13 +1639,32 @@
         {
           "question": "Lze celou vyhřívanou misku ponořit do vody?",
           "answer": "Postup čištění musí odpovídat návodu konkrétního výrobku."
+        },
+        {
+          "question": "Udrží každá vyhřívaná miska vodu nezamrzlou?",
+          "answer": "Takový závěr nelze udělat pouze z názvu. Hledejte podmínky a omezení uvedené u konkrétního modelu, včetně prostředí a objemu náplně. Pokud tyto údaje chybějí, není možné porovnat slíbený výkon s podmínkami vašeho stanoviště."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [],
+      "sections": [
+        {
+          "heading": "Umístění rozhodne před nákupem",
+          "paragraphs": [
+            "Nejprve porovnejte podmínky zamýšleného stanoviště s návodem. Venkovní a vnitřní modely nejsou automaticky zaměnitelné. Změřte cestu kabelu, prostor kolem nádoby a možnost jejího pravidelného doplňování. U napájecího adaptéru zkontrolujte, zda je v ceně a pro jaké umístění je určen. Údaj o příkonu slouží k porovnání parametrů, ale sám neříká denní spotřebu, pokud přístroj střídá provozní režimy nebo používá regulaci. Rozhodují podmínky popsané pro konkrétní výrobek."
+          ]
+        },
+        {
+          "heading": "Miska, kterou budete také umývat",
+          "paragraphs": [
+            "Vyjímatelná vnitřní nádoba může zjednodušit doplňování a úklid, je však třeba znát postup oddělení od napájené části. Ponoření nebo myčku nepředpokládejte podle materiálu samotného okraje. Prohlédněte, zda se dá dosáhnout do všech míst, kde zůstává voda. U sady zjistěte dostupnost náhradní nádoby a příslušenství se správným označením. Misku vybírejte také podle běžného přístupu kočky k pití; elektronická funkce nevyřeší nevhodně umístěné nebo obtížně přístupné krmné místo."
+          ]
+        }
+      ],
+      "lead": "Vyhřívanou misku pro kočku vybírejte pro konkrétní místo a způsob použití."
     },
     "demand_equipment_hlodavci_klece_pro_kraliky": {
-      "intro": "Klece označené pro králíky porovnejte podle vnitřní plochy, vstupů a přiloženého vybavení. U kompletních sad ověřte, kolik prostoru zabírá domek, miska a další části.",
+      "intro": "Klec pro králíka posuzujte jako součást většího bydlení s prostorem pro pohyb. Zajímá vás především využitelná podlaha, pohodlný výstup a přístup k čištění. Označení pro králíky ani přibalený seník nezaručují vhodný trvalý domov.",
       "criteria": [
         {
           "label": "Vnitřní půdorys",
@@ -1054,13 +1690,43 @@
         {
           "question": "Je seník v každém balení?",
           "answer": "Obsah sady ověřte u konkrétní varianty."
+        },
+        {
+          "question": "Je dvoupatrová klec řešením nedostatku podlahové plochy?",
+          "answer": "Patro může přidat další místo, ale nenahrazuje odpovídající plochu pro pohyb. U králičího bydlení hodnotíte celý trvale dostupný prostor a jeho využitelnost, nikoli součet rozměrů plošin."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_rwaf_home"
+      ],
+      "links": [
+        {
+          "path": "/hlodavci/klece/vybehy-a-ohradky/",
+          "label": "Výběhy a ohrádky"
+        },
+        {
+          "path": "/hlodavci/pelisky/pro-kraliky/",
+          "label": "Úkryty pro králíky"
+        }
+      ],
+      "lead": "Klec pro králíka posuzujte jako součást většího bydlení s prostorem pro pohyb.",
+      "sections": [
+        {
+          "heading": "Jak zapojit klec do celého prostoru",
+          "paragraphs": [
+            "Králík potřebuje průběžně dostupný prostor k pohybu; samotná malá klec tuto potřebu neřeší. Při výběru proto načrtněte i navazující výběh nebo bezpečně upravenou část místnosti. Důležitá je podlaha, po které se může skutečně pohybovat. Další patro s rampou není rovnocennou náhradou souvislé plochy. U venkovního bydlení promyslete také ochranu spodního okraje, střechu a spojení s chráněným úkrytem."
+          ]
+        },
+        {
+          "heading": "Vstup, vybavení a úklid v praxi",
+          "paragraphs": [
+            "Zkontrolujte výšku prahu a konstrukci otevřených dvířek. Výstup nesmí být posuzován jen podle fotografie zavřené klece. Vnitřní půdorys přeměřte po umístění toalety, domku a misek; velká sestava příslušenství někdy zabere podstatnou část dna. Při úklidu oceníte otevření, kterým vytáhnete celou toaletu. Předem ověřte, zda můžete vanu umýt v prostoru, který máte doma k dispozici, a jak se klec oddělí od připojené ohrádky."
+          ]
+        }
+      ]
     },
     "demand_equipment_hlodavci_klece_pro_morcata": {
-      "intro": "Klece pro morčata porovnejte podle půdorysu a přístupu k vnitřnímu vybavení. Zvlášť sledujte rozměry podlahy, výšku vany a způsob jejího vyjmutí.",
+      "intro": "U klece pro morčata začněte podlahou a rozmístěním úkrytů. Dlouhá nízká ubikace a úzká vysoká klec nabízejí odlišný prostor, i když působí podobně velké. Porovnávejte bydlení pro celou skupinu a počítejte s místem pro běžný pohyb.",
       "criteria": [
         {
           "label": "Podlaha",
@@ -1086,13 +1752,43 @@
         {
           "question": "Obsahuje dvoupatrová klec i propojení pater?",
           "answer": "Zkontrolujte dodané plošiny, spojovací prvky a montážní návod."
+        },
+        {
+          "question": "Jak srovnat dvě klece stejné délky?",
+          "answer": "Přidejte vnitřní šířku, půdorys ve spodní části vany, rozmístění vybavení a prostor k otevření. Stejná délka může skrývat významný rozdíl v použitelné podlaze."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_guinea_home"
+      ],
+      "links": [
+        {
+          "path": "/hlodavci/pelisky/pro-morcata/",
+          "label": "Pelíšky a úkryty pro morčata"
+        },
+        {
+          "path": "/hlodavci/stelivo/",
+          "label": "Podestýlky"
+        }
+      ],
+      "lead": "U klece pro morčata začněte podlahou a rozmístěním úkrytů.",
+      "sections": [
+        {
+          "heading": "Podlaha a přístup mezi jednotlivými místy",
+          "paragraphs": [
+            "RSPCA u morčat zdůrazňuje pevnou podlahu a dostupné úkryty. Při nákupu tedy ověřte provedení dna a rozložení domků, krmení a odpočinku. U modulárních ohrádek lze dobře přizpůsobit tvar místnosti, přesto je potřeba zkontrolovat pevnost spojů a ochranu okolní podlahy. Pokud výrobek obsahuje patro, posuďte zvlášť rampu a její prostorové nároky; samotný údaj o počtu pater není hlavním vodítkem."
+          ]
+        },
+        {
+          "heading": "Čištění nemá vyžadovat rozebrání všeho",
+          "paragraphs": [
+            "Zvažte, odkud budete vybírat znečištěnou podestýlku a jak vyjmete jednotlivé úkryty. Celoplošné otevření může být při údržbě praktičtější než malé horní dvířko. U velké vany ověřte rozměr při přenášení a případně dostupnost náhradního dna. Rozpočet sestavy zahrnuje také podklad a úkryty pro více zvířat. Přibalený malý domek nepovažujte za využitelnou výbavu, dokud neznáte jeho vnitřní rozměry a velikost vstupů."
+          ]
+        }
+      ]
     },
     "demand_equipment_hlodavci_klece_pro_krecky": {
-      "intro": "Klece pro křečky porovnejte podle vnitřního půdorysu a rozteče mříží. Před nákupem ověřte také prostor pro podestýlku a rozměry dodaného vybavení.",
+      "intro": "Ubikaci pro křečka vybírejte podle podlahy, prostoru pro hrabání a bezpečného uzavření. Sestava s mnoha barevnými trubkami nemusí nabídnout dostatek využitelného místa. Nejdříve ověřte, zda dovnitř umístíte vhodný úkryt a kolotoč bez přeplnění prostoru.",
       "criteria": [
         {
           "label": "Půdorys a vana",
@@ -1118,13 +1814,44 @@
         {
           "question": "Lze připojit tunely jiné značky?",
           "answer": "Kompatibilitu spojů a průměry ověřte pro konkrétní systém."
+        },
+        {
+          "question": "Mám vybrat ubikaci podle počtu přibalených hraček?",
+          "answer": "Důležitější je možnost umístit odpovídající vybavení a zachovat volný prostor. Přiložený kolotoč či domek má hodnotu jen tehdy, odpovídá-li konkrétnímu zvířeti a uspořádání."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_hamster_home",
+        "other_hamster_play"
+      ],
+      "links": [
+        {
+          "path": "/hlodavci/hracky/kolotoce/",
+          "label": "Běhací kola a kolotoče"
+        },
+        {
+          "path": "/hlodavci/pelisky/domecky/",
+          "label": "Domečky pro malá zvířata"
+        }
+      ],
+      "lead": "Ubikaci pro křečka vybírejte podle podlahy, prostoru pro hrabání a bezpečného uzavření.",
+      "sections": [
+        {
+          "heading": "Hloubka dna mění využitelnost ubikace",
+          "paragraphs": [
+            "RSPCA uvádí možnost hrabání v podestýlce jako důležitou součást prostředí křečka. Zajímejte se proto o výšku plné spodní části a polohu otvorů, kterými může náplň vypadávat. U nádrže s víkem řešte také větrání a způsob zajištění. Vysoké prázdné patro nenahrazuje podlahu s vhodným substrátem. Ještě před objednávkou ověřte celkovou vnitřní výšku po započtení plánované vrstvy podestýlky."
+          ]
+        },
+        {
+          "heading": "Tunely, kolotoč a přístup při čištění",
+          "paragraphs": [
+            "Rozměry propojek posuzujte podle dospělého křečka. Zjistěte, zda lze trubky rozdělit a vyčistit i v ohybech; složitá síť zvyšuje počet dílů, které budete obsluhovat. Kolotoč potřebuje místo pro celý průměr a stabilní montáž. U domku pomůže přístupná střecha. Prohlédněte zámek víka, mezery kolem příslušenství a průchodky. Zabezpečení posuzujte po kompletním sestavení, protože připojené díly mohou vytvořit nové mezery."
+          ]
+        }
+      ]
     },
     "demand_equipment_hlodavci_klece_pro_potkany": {
-      "intro": "Klece pro potkany porovnejte podle rozměrů, přístupu do pater a provedení mříží. Zkontrolujte dodaná patra a možnosti vyjmutí vybavení při úklidu.",
+      "intro": "Klec pro potkany musí spojit podlahový prostor s promyšleným členěním do výšky. Posuzujte rozteč mříží, široké vstupy a upevnění plošin, tunelů či hamak. Výška samotná není výhodou, pokud k jednotlivým místům nevede použitelná cesta.",
       "criteria": [
         {
           "label": "Prostor a patra",
@@ -1150,13 +1877,43 @@
         {
           "question": "Dá se vyjmout celá spodní vana?",
           "answer": "Postup rozebrání zjistěte v návodu konkrétního modelu."
+        },
+        {
+          "question": "Je vhodná úzká vysoká klec bez plošin?",
+          "answer": "Výšku je potřeba využít bezpečným a přístupným uspořádáním. Porovnejte i podlahový půdorys a možnosti montáže vybavení; prázdný vysoký prostor sám neříká, jak bude klec fungovat."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_rat_home"
+      ],
+      "links": [
+        {
+          "path": "/hlodavci/pelisky/hamaky/",
+          "label": "Hamaky pro odpočinek"
+        },
+        {
+          "path": "/hlodavci/hracky/tunely/",
+          "label": "Tunely a průlezky"
+        }
+      ],
+      "lead": "Klec pro potkany musí spojit podlahový prostor s promyšleným členěním do výšky.",
+      "sections": [
+        {
+          "heading": "Členění klece a možnost pohybu",
+          "paragraphs": [
+            "Potkani využívají šplhání a prozkoumávání, ale vybavení nemá zaplnit všechen prostor. Rozkreslete si proto plošiny, cesty a místa odpočinku ještě před nákupem. Zvažte, zda lze uspořádání upravit s věkem zvířat nebo při změně jejich pohyblivosti. Všímejte si také konstrukce podlahy. Prostorná ubikace nenahrazuje příležitost k aktivitě mimo klec v bezpečně upraveném prostředí pod dohledem."
+          ]
+        },
+        {
+          "heading": "Rozteč, dveře a servis",
+          "paragraphs": [
+            "Únikové mezery neposuzujte jen uprostřed mříže; prověřte také rohy, okolí dvířek a spoje panelů. Zejména při výběru pro mladá zvířata nespoléhejte na fotografii dospělého potkana. Celoplošně otevíraná přední část usnadní výměnu hamak i úklid vzdálených rohů. Předem zjistěte způsob uchycení polic a dostupnost jejich náhrad. Vysouvací dno porovnejte s tím, co zůstává pod ním a zda při vytažení vzniká otvor."
+          ]
+        }
+      ]
     },
     "demand_equipment_hlodavci_klece_pro_cincily": {
-      "intro": "Klece pro činčily porovnejte podle vnitřního prostoru a rozmístění plošin. Ověřte materiály jednotlivých částí i přístup pro úklid.",
+      "intro": "Klec pro činčily posuzujte podle pevnosti konstrukce, rozmístění plošin a možnosti umístit koupací nádobu. Potřebná je využitelná šířka i výška. Vysoký model bez promyšleného vnitřního uspořádání není automaticky lepší než nižší vhodně členěná ubikace.",
       "criteria": [
         {
           "label": "Vnitřní uspořádání",
@@ -1182,13 +1939,43 @@
         {
           "question": "Lze přemístit všechna patra?",
           "answer": "Ověřte, které díly jsou nastavitelné a jaké polohy výrobce povoluje."
+        },
+        {
+          "question": "Stačí porovnat počet pater v nabídce?",
+          "answer": "Porovnejte jejich plochu, povrch, cestu mezi nimi a možnost změnit rozestupy. Počet pater bez rozměrů a pohledu dovnitř může být zavádějící."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_chinchilla_home"
+      ],
+      "links": [
+        {
+          "path": "/hlodavci/pelisky/domecky/",
+          "label": "Domečky a úkryty"
+        },
+        {
+          "path": "/hlodavci/pece/",
+          "label": "Péče o malá zvířata"
+        }
+      ],
+      "lead": "Klec pro činčily posuzujte podle pevnosti konstrukce, rozmístění plošin a možnosti umístit koupací nádobu.",
+      "sections": [
+        {
+          "heading": "Plošiny a cesty mezi nimi",
+          "paragraphs": [
+            "Činčily využívají prostor vodorovně i svisle. RSPCA doporučuje pevné plošiny a řešení, které omezuje nepřerušené pády z výšky. Při nákupu tedy sledujte nejen počet polic, ale jejich rozměr, upevnění a možnost přestavby. Úzká plošina podél celé stěny se používá jinak než velká odpočinková plocha. Vnější výšku měřte bez stojanu a oddělte ji od vnitřního prostoru."
+          ]
+        },
+        {
+          "heading": "Materiál, koupání a úklid",
+          "paragraphs": [
+            "Zkontrolujte díly dostupné k okusování a vhodnost jejich materiálu pro činčily. Ověřte, zda hlavním vstupem protáhnete koupací nádobu i domek. U vysouvacího dna prohlédněte plochu, po které se zvíře skutečně pohybuje; snadný sběr nečistot není jediné kritérium. Počítejte s obsluhou polic a spojů. Praktické jsou samostatně vyměnitelné součásti, aby opotřebená police neznamenala konec celé klece. Ověřte také prostor před klecí, aby se dvířka mohla plně otevřít i při vložené koupací nádobě."
+          ]
+        }
+      ]
     },
     "demand_equipment_hlodavci_klece_pro_fretky": {
-      "intro": "Klece pro fretky porovnejte podle prostoru v patrech a možnosti přístupu při obsluze. Sledujte rozměry vstupů, konstrukci dna a uchycení vybavení.",
+      "intro": "Klec pro fretky vybírejte s důrazem na pevné zavírání, odpočinková místa a snadný přístup k toaletě. Fretka potřebuje také prostor k aktivitě mimo samotnou klec. Rozměr posuzujte po osazení pelechy, policemi a další výbavou.",
       "criteria": [
         {
           "label": "Patra a spojení",
@@ -1214,13 +2001,43 @@
         {
           "question": "Jsou kolečka pod klecí v základní ceně?",
           "answer": "Porovnejte kompletní balení a parametry podstavce."
+        },
+        {
+          "question": "Může dobře vybavená klec nahradit ostatní prostor pro fretku?",
+          "answer": "Plánujte také bezpečný prostor pro zkoumání a aktivitu mimo klec. Jeho zabezpečení musí počítat s okusováním předmětů a s mezerami, kterými se může fretka protáhnout."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_ferret_home"
+      ],
+      "links": [
+        {
+          "path": "/hlodavci/pelisky/hamaky/",
+          "label": "Hamaky a závěsné pelíšky"
+        },
+        {
+          "path": "/hlodavci/pece/toalety/",
+          "label": "Toalety pro malá zvířata"
+        }
+      ],
+      "lead": "Klec pro fretky vybírejte s důrazem na pevné zavírání, odpočinková místa a snadný přístup k toaletě.",
+      "sections": [
+        {
+          "heading": "Oddělené funkce uvnitř klece",
+          "paragraphs": [
+            "Navrhněte místo pro odpočinek, krmení a toaletu tak, aby se navzájem zbytečně nekřížily. Hamaka nebo spací vak potřebují vhodné závěsné body a přístup. Rozmístění polic by mělo umožnit změny podle schopností zvířete. RSPCA popisuje potřebu prostoru pro zkoumání i bezpečného odpočinku; velký počet doplňků proto nepovažujte za náhradu dostatečně využitelného místa."
+          ]
+        },
+        {
+          "heading": "Uzávěry a velké vstupy",
+          "paragraphs": [
+            "Při kontrole konstrukce se zaměřte na spoje panelů, dvířka a místa kolem vysouvací vany. U předního otevření ověřte, zda vyjmete toaletu bez otáčení a vysypání obsahu. Zajímejte se také o snadné praní textilních dílů a čištění ploch pod nimi. Klec na kolečkách porovnávejte včetně celkové šířky základny, možnosti zajištění a prostoru pro přesun; praktická manipulace je součástí každodenního provozu. Při vybírání toalety posuzujte i její naplněnou hmotnost a pohodlné uchopení."
+          ]
+        }
+      ]
     },
     "demand_equipment_hlodavci_klece_vybehy_a_ohradky": {
-      "intro": "Výběhy a ohrádky porovnejte podle sestavené plochy, výšky a určeného prostředí. Ověřte materiál, způsob spojování a případnou dodávku dna nebo zakrytí.",
+      "intro": "Výběh a ohrádku vybírejte podle zvířete, místa použití a způsobu zabezpečení. Délka jednotlivých panelů neříká, jak velkou plochu sestavíte. Spočítejte výsledný půdorys a promyslete vstup, podklad i případné spojení s úkrytem.",
       "criteria": [
         {
           "label": "Rozměry sestavy",
@@ -1246,13 +2063,44 @@
         {
           "question": "Mohu ohrádku rozšířit dalším balením?",
           "answer": "Ověřte kompatibilitu spojů a povolenou konfiguraci výrobce."
+        },
+        {
+          "question": "Je každá ohrádka vhodná k pobytu bez dozoru?",
+          "answer": "Z označení ohrádka to nelze určit. Rozhoduje konstrukce, druh zvířete, zajištění shora i zdola a prostředí. Přenosný otevřený model neposuzujte jako plně zabezpečené bydlení."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_rabbit_home",
+        "other_rwaf_home"
+      ],
+      "links": [
+        {
+          "path": "/hlodavci/klece/pro-kraliky/",
+          "label": "Bydlení pro králíky"
+        },
+        {
+          "path": "/hlodavci/pelisky/domecky/",
+          "label": "Domečky do výběhu"
+        }
+      ],
+      "lead": "Výběh a ohrádku vybírejte podle zvířete, místa použití a způsobu zabezpečení.",
+      "sections": [
+        {
+          "heading": "Vnitřní a venkovní sestava",
+          "paragraphs": [
+            "V bytě řešíte ochranu podlahy, nábytku a kabelů, venku navíc podhrabání, ukotvení a ochranu shora. Nízká přenosná ohrádka může mít zcela jiný účel než trvalý zabezpečený výběh. Ověřte, zda kryt pouze stíní, nebo tvoří skutečnou uzavřenou část konstrukce. Pro spojení s klecí potřebujete odpovídající průchod, který nevytvoří volnou mezeru ani obtížnou překážku."
+          ]
+        },
+        {
+          "heading": "Tvar, obsluha a rozšiřování",
+          "paragraphs": [
+            "Počet panelů bez jejich délky a způsobu propojení není užitečné srovnání. Rozkreslete několik možných tvarů a zvolte ten, který poskytne využitelnou plochu v připraveném místě. Přidejte prostor pro otevření branky i úklid. U stavebnic ověřte kompatibilitu dokupovaných panelů a spojek. Zvažte také stabilitu při opření o stěnu a to, zda lze panel snadno vyjmout, když potřebujete přenést větší domek nebo toaletu. Na nerovném podkladu zkontrolujte spodní mezery u každého panelu zvlášť."
+          ]
+        }
+      ]
     },
     "demand_equipment_hlodavci_hracky_kolotoce": {
-      "intro": "Kolečka a kolotoče porovnejte podle vnitřního průměru a šířky běhací plochy. Ověřte deklarované určení a způsob instalace do dostupného prostoru.",
+      "intro": "Kolotoč nebo běhací kolo vybírejte podle velikosti zvířete, konstrukce běhací plochy a místa v ubikaci. Důležitý je použitelný vnitřní průměr. Označení malý, střední či velký nemá mezi výrobci jednotný význam.",
       "criteria": [
         {
           "label": "Využitelný rozměr",
@@ -1278,13 +2126,43 @@
         {
           "question": "Lze kolečko namontovat na každou klec?",
           "answer": "Porovnejte uchycení a potřebný prostor s konkrétní klecí."
+        },
+        {
+          "question": "Mám porovnávat vodorovný talíř se svislým kolem jen podle průměru?",
+          "answer": "Ne. Mají odlišný tvar i prostorové nároky. Ověřte určení pro zvíře a skutečně použitelnou běhací plochu každého provedení."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_hamster_play"
+      ],
+      "links": [
+        {
+          "path": "/hlodavci/klece/pro-krecky/",
+          "label": "Ubikace pro křečky"
+        },
+        {
+          "path": "/hlodavci/hracky/tunely/",
+          "label": "Tunely a další vybavení"
+        }
+      ],
+      "lead": "Kolotoč nebo běhací kolo vybírejte podle velikosti zvířete, konstrukce běhací plochy a místa v ubikaci.",
+      "sections": [
+        {
+          "heading": "Průměr a běhací plocha",
+          "paragraphs": [
+            "U křečků RSPCA doporučuje dostatečně velké pevné kolo s plnou konstrukcí bez středové osy v běhacím prostoru. Při porovnání rozlišujte rozměr vnitřní dráhy a celkovou výšku včetně stojanu. Kolotoč musí do ubikace vejít i po nasypání podestýlky. Výběr pro jeden druh nepřenášejte automaticky na jiné malé zvíře; u každého ověřte samotnou vhodnost této aktivity."
+          ]
+        },
+        {
+          "heading": "Stojan, závěs a údržba",
+          "paragraphs": [
+            "Kolo na stojanu potřebuje stabilní podklad, model zavěšený na mříži zase odpovídající upevnění. Prohlédněte přístup ke spojům a ložisku a zjistěte, jak se čistí běhací plocha. Zajímejte se o dostupnost náhradní osy či stojanu. Označení tichý porovnávejte s konstrukcí a možností správně jej usadit; hlučnost může ovlivnit také kontakt s okolními díly. Kolo doplňuje další vybavení a nenahrazuje celou pestrost prostředí."
+          ]
+        }
+      ]
     },
     "demand_equipment_hlodavci_hracky_tunely": {
-      "intro": "Tunely pro drobné savce porovnejte podle vnitřního průměru a délky. Zkontrolujte materiál, tvar spojení a deklarované určení výrobce.",
+      "intro": "Tunel pro malé zvíře vybírejte od nejužšího průchodu, nikoli od celkové délky. Zkontrolujte vnitřní průměr, ohyby a možnosti čištění. Tunel pro králíka, křečka nebo potkana se liší rozměrem i způsobem použití.",
       "criteria": [
         {
           "label": "Průchozí rozměr",
@@ -1310,13 +2188,44 @@
         {
           "question": "Je spojovací koleno celým tunelem?",
           "answer": "Zkontrolujte počet a typ dílů v nabídce."
+        },
+        {
+          "question": "Kdy je užitečný další otvor v tunelu?",
+          "answer": "Může usnadnit kontrolu a nabídnout další cestu, pokud odpovídá druhu a rozměrům zvířete. Posuďte také hrany a možnost zachycení u každého otvoru."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_rabbit_home",
+        "other_rat_home"
+      ],
+      "links": [
+        {
+          "path": "/hlodavci/pelisky/domecky/",
+          "label": "Domečky a úkryty"
+        },
+        {
+          "path": "/hlodavci/klece/vybehy-a-ohradky/",
+          "label": "Výběhy a ohrádky"
+        }
+      ],
+      "lead": "Tunel pro malé zvíře vybírejte od nejužšího průchodu, nikoli od celkové délky.",
+      "sections": [
+        {
+          "heading": "Průchodnost po celé délce",
+          "paragraphs": [
+            "Vstup může být širší než střed nebo spojovací manžeta. U více dílů potřebujete rozměr každého průchodu a jistotu, že se díly nerozpojí při používání. Rozměry vztahujte k dospělému zvířeti. Průhledné trubky umožňují pohled dovnitř, avšak samy neřeší potřebu klidného úkrytu. Větvená soustava také zabere jiný půdorys než stejná délka rovné trubky."
+          ]
+        },
+        {
+          "heading": "Materiál a umístění",
+          "paragraphs": [
+            "Kartonový, pevný plastový a textilní tunel posuzujte podle určení pro konkrétní druh a chování zvířete. U textilie kontrolujte přístupné švy a výztuhy, u pevných dílů hrany a spojky. Předem ověřte, zda tunel rozložíte a vyčistíte včetně ohybů. Při položení nesmí samovolně klouzat a při zavěšení potřebuje odpovídající oporu. Venkovní nebo zemní propojení vyžaduje jiné řešení než volně položená hračka v bytě. Skládací tunel porovnávejte v roztaženém stavu; přepravní rozměr nepopisuje jeho skutečnou délku při používání."
+          ]
+        }
+      ]
     },
     "demand_equipment_hlodavci_pelisky_hamaky": {
-      "intro": "Hamaky porovnejte podle velikosti plochy a rozteče závěsných bodů. Ověřte obsah balení, nosnost a pokyny pro praní.",
+      "intro": "Hamaku vybírejte podle druhu zvířete, místa zavěšení a skutečné plochy pro odpočinek. Rozměr napnuté látky neříká, jak velké lůžko vznikne po zavěšení. Ověřte také délku závěsů a obsah upevňovací sady.",
       "criteria": [
         {
           "label": "Plocha a tvar",
@@ -1342,13 +2251,44 @@
         {
           "question": "Lze hamaku použít bez klece?",
           "answer": "Možnost jiného zavěšení musí vycházet z montážních podmínek výrobce."
+        },
+        {
+          "question": "Stačí nosnost zavěšení k posouzení vhodnosti?",
+          "answer": "Nosnost je jen jeden parametr. Potřebujete i dostatečnou plochu, vhodný vstup, správné závěsné body a materiál odpovídající chování zvířete."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_rat_home",
+        "other_ferret_home"
+      ],
+      "links": [
+        {
+          "path": "/hlodavci/klece/pro-potkany/",
+          "label": "Klece pro potkany"
+        },
+        {
+          "path": "/hlodavci/klece/pro-fretky/",
+          "label": "Klece pro fretky"
+        }
+      ],
+      "lead": "Hamaku vybírejte podle druhu zvířete, místa zavěšení a skutečné plochy pro odpočinek.",
+      "sections": [
+        {
+          "heading": "Ploché lůžko nebo závěsný úkryt",
+          "paragraphs": [
+            "Jednovrstvá hamaka, kapsa a tunelový pelíšek poskytují jinou míru zakrytí i jiný vstup. Zvažte, zda se má uvnitř uložit více zvířat, a nechte prostor pro pohodlný nástup. Zavěšení plánujte spolu s plošinami a dalšími cestami v kleci. Výrobek určený pro fretky nebo potkany nevybírejte automaticky pro ostatní drobné savce jen proto, že jsou menší."
+          ]
+        },
+        {
+          "heading": "Švy, závěsy a praní",
+          "paragraphs": [
+            "Zkontrolujte pevnost švů, způsob připnutí a to, zda háčky odpovídají mříži. Po zavěšení se změní tah i poloha jednotlivých rohů, proto porovnejte skutečný tvar lůžka. U textilu zjistěte povolený způsob praní a dobu schnutí ve vašich podmínkách. Náhradní kus usnadní střídání během údržby. Materiál průběžně prohlížejte; vytahané nitě, přístupná výplň či poškozené závěsy jsou důvodem k výměně nebo vyřazení podle stavu. U vícepatrové hamaky si vyžádejte rozměr každé vrstvy, nikoli pouze největšího vnějšího čtverce."
+          ]
+        }
+      ]
     },
     "demand_equipment_hlodavci_pelisky_pro_kraliky": {
-      "intro": "Pelíšky pro králíky porovnejte podle vnitřní plochy a provedení okrajů. Ověřte určení, materiál a možnosti vyjmutí nebo praní jednotlivých částí.",
+      "intro": "Pelíšek pro králíka vybírejte podle způsobu odpočinku, velikosti a možnosti údržby. Otevřená podložka a krytý domek se mohou doplňovat. Zkontrolujte plochu uvnitř, výšku vstupu a materiály, ke kterým se králík dostane.",
       "criteria": [
         {
           "label": "Plocha pro ležení",
@@ -1374,13 +2314,43 @@
         {
           "question": "Patří do výběru i domečky?",
           "answer": "Domečky mají vlastní podkategorii; zde hledejte výrobek výslovně označený jako pelíšek nebo lehátko."
+        },
+        {
+          "question": "Mám koupit největší pelíšek, který se do klece vejde?",
+          "answer": "Zohledněte také volnou podlahu kolem něj a celkové bydlení. Velký pelíšek zabírající téměř všechen prostor nevyřeší potřebu pohybu ani dalších míst k odpočinku."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_rabbit_home"
+      ],
+      "links": [
+        {
+          "path": "/hlodavci/klece/vybehy-a-ohradky/",
+          "label": "Výběhy pro králíky"
+        },
+        {
+          "path": "/hlodavci/pelisky/domecky/",
+          "label": "Domečky a pevné úkryty"
+        }
+      ],
+      "lead": "Pelíšek pro králíka vybírejte podle způsobu odpočinku, velikosti a možnosti údržby.",
+      "sections": [
+        {
+          "heading": "Místo k ležení a možnost schovat se",
+          "paragraphs": [
+            "U měkkého pelíšku měřte prostor mezi bočnicemi, nikoli jejich vnější přesah. U domku přidejte výšku a šířku otvorů. Králík musí mít možnost zvolit si klidné místo; v sestavě proto plánujte také chráněné úkryty. Samotná podložka se zvýšeným okrajem má jinou funkci než zastřešené místo. Pro více králíků zvažte rozmístění několika možností odpočinku a snadný průchod mezi nimi."
+          ]
+        },
+        {
+          "heading": "Okusování a každodenní obsluha",
+          "paragraphs": [
+            "Textilní pelíšek posuzujte podle přístupných švů a výplně. Sledujte, jak s ním váš králík zachází, a poškozený výrobek nenechávejte bez kontroly. Pratelný potah je praktický jen tehdy, pokud ho snadno sejmete a dokážete vysušit. U pevného úkrytu zase řešte přístup do rohů. Pelíšek umístěte tak, aby neblokoval cestu k vodě nebo toaletě a šel vyjmout bez rozebrání celé ubikace."
+          ]
+        }
+      ]
     },
     "demand_equipment_hlodavci_pelisky_pro_morcata": {
-      "intro": "Pelíšky pro morčata porovnejte podle využitelné plochy a výšky vstupu. Sledujte způsob čištění a přesné určení konkrétní varianty.",
+      "intro": "Pelíšek pro morče vybírejte podle snadného vstupu, vnitřní plochy a způsobu praní či čištění. Měkký tunel, otevřený polštář a pevný úkryt nejsou stejné výrobky. Rozhodujte také podle uspořádání celé skupiny a dostupných cest.",
       "criteria": [
         {
           "label": "Vnitřní plocha",
@@ -1406,13 +2376,43 @@
         {
           "question": "Mohu dokoupit stejnou vložku?",
           "answer": "Dostupnost a rozměry náhradního dílu ověřte podle označení modelu."
+        },
+        {
+          "question": "Je rozměr S nebo M mezi výrobci srovnatelný?",
+          "answer": "Velikostní písmeno nestačí. Porovnejte vnitřní půdorys, vstup, výšku okrajů a celkový prostor po umístění do ubikace."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_guinea_home"
+      ],
+      "links": [
+        {
+          "path": "/hlodavci/klece/pro-morcata/",
+          "label": "Ubikace pro morčata"
+        },
+        {
+          "path": "/hlodavci/pelisky/domecky/",
+          "label": "Pevné úkryty"
+        }
+      ],
+      "lead": "Pelíšek pro morče vybírejte podle snadného vstupu, vnitřní plochy a způsobu praní či čištění.",
+      "sections": [
+        {
+          "heading": "Nízký vstup a použitelný vnitřek",
+          "paragraphs": [
+            "U textilního tunelu zkontrolujte, zda drží otvor i při běžném používání. U pelíšku s bočnicemi počítejte pouze s plochou uvnitř. Zastřešené místo poskytuje jiné zakrytí než otevřená podložka; v ubikaci může být užitečná kombinace odpovídajících možností. Morčata potřebují úkryty a prostor k pohybu, proto jednu velkou dekorativní boudu neberte jako náhradu celého promyšleného rozmístění."
+          ]
+        },
+        {
+          "heading": "Suchý náhradní kus a přístup k úklidu",
+          "paragraphs": [
+            "Před nákupem si přečtěte pokyny k praní celého výrobku i odnímatelné vložky. Silně polstrovaný kus se může obsluhovat jinak než tenká podložka. Zvažte dostupnost náhradní výstelky nebo druhého pelíšku během schnutí. Kontrolujte švy a místa, která zvířata okusují. Při umístění ponechte prostor pro vyjmutí a nevytvářejte úzkou slepou uličku mezi pelíškem, stěnou a krmením. Při nákupu druhého kusu ověřte shodnou velikost vložky, aby mezi oběma pelíšky skutečně pasovala a šla pohodlně střídat."
+          ]
+        }
+      ]
     },
     "demand_equipment_ptaci_klece_pro_andulky": {
-      "intro": "Klece pro andulky porovnejte podle vnitřních rozměrů a provedení mříží. Zkontrolujte přístup ke krmítkům a způsob vyjmutí spodní části.",
+      "intro": "Klec pro andulky vybírejte podle volné šířky, bezpečné mříže a rozmístění bidel. Příslušenství musí ponechat prostor pro pohyb. Zahrňte i plán bezpečného létání mimo klec nebo odpovídající voliérové uspořádání.",
       "criteria": [
         {
           "label": "Vnitřní rozměry",
@@ -1438,13 +2438,43 @@
         {
           "question": "Jsou rozměry krmítek důležité pro náhradní díly?",
           "answer": "Při výměně porovnejte i jejich uchycení a otvor v kleci."
+        },
+        {
+          "question": "Mohu hodnotit vhodnost podle ilustračního počtu andulek?",
+          "answer": "Fotografie není údaj o použitelné kapacitě. Posuzujte rozměry, vybavení, počet skutečných obyvatel a možnost letu v rámci celého bydlení."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_budgie_care"
+      ],
+      "links": [
+        {
+          "path": "/ptaci/klece/bidylka/",
+          "label": "Bidýlka"
+        },
+        {
+          "path": "/ptaci/klece/voliery/",
+          "label": "Voliéry"
+        }
+      ],
+      "lead": "Klec pro andulky vybírejte podle volné šířky, bezpečné mříže a rozmístění bidel.",
+      "sections": [
+        {
+          "heading": "Pohyb mezi bidly",
+          "paragraphs": [
+            "Royal Veterinary College u andulek zdůrazňuje prostorné bydlení a možnost letu. Při nákupu proto posuzujte vnitřní prostor po osazení, nikoli prázdnou konstrukci. Dlouhé bidlo přes střed klece, velká koupelna a několik závěsných hraček mohou využitelnou šířku významně změnit. Rozkreslete jejich polohu a promyslete přístup všech ptáků ke krmení. Větší počet obyvatel vyžaduje odpovídající uspořádání celého prostoru."
+          ]
+        },
+        {
+          "heading": "Denní obsluha malé klece",
+          "paragraphs": [
+            "Prověřte velikost hlavního vstupu i servisních otvorů. Miska, kterou budete pravidelně vyjímat, musí jít bezpečně odebrat a vrátit. U výsuvného dna zkontrolujte přístup do rohů a možnost vyjmout další části. Stojan se zachytávacím límcem potřebuje více místa než samotná klec. Před nákupem se podívejte na dostupnost náhradních van a misek; správný rozměr náhradního dílu je přesnější údaj než označení pro andulky."
+          ]
+        }
+      ]
     },
     "demand_equipment_ptaci_klece_pro_papousky": {
-      "intro": "Klece označené pro papoušky vybírejte podle určení pro konkrétní druh a skutečných rozměrů. Porovnejte také konstrukci dveří, krmítek a případného podstavce.",
+      "intro": "Klec pro papoušky vybírejte pro konkrétní druh, nikoli pro celou skupinu podle jedné velikostní kategorie. Důležité jsou vnitřní rozměry, odolnost mříže a uzávěry. Zkontrolujte také, jak budou fungovat krmítka a obsluha zevnitř i zvenčí.",
       "criteria": [
         {
           "label": "Určení a mříže",
@@ -1470,13 +2500,44 @@
         {
           "question": "Zahrnuje výška i pojízdný podstavec?",
           "answer": "Ověřte samostatně vnitřní prostor klece a výšku celé sestavy."
+        },
+        {
+          "question": "Stačí označení vhodné pro velké papoušky?",
+          "answer": "Potřebujete přesné rozměry, materiál a určení pro zamýšlený druh. Velikostní označení je orientační a nenahrazuje posouzení rozteče, pevnosti a prostoru pro pohyb."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_bird_aviary",
+        "other_bird_home"
+      ],
+      "links": [
+        {
+          "path": "/ptaci/hracky/pro-papousky/",
+          "label": "Hračky pro papoušky"
+        },
+        {
+          "path": "/ptaci/klece/bidylka/",
+          "label": "Bidýlka a větve"
+        }
+      ],
+      "lead": "Klec pro papoušky vybírejte pro konkrétní druh, nikoli pro celou skupinu podle jedné velikostní kategorie.",
+      "sections": [
+        {
+          "heading": "Pevnost konstrukce a volný vnitřek",
+          "paragraphs": [
+            "Menší papoušek a velký druh představují odlišné nároky na rozteč, pevnost i použitelný prostor. Ověřte materiál a určení výrobce místo pouhého odhadu podle hmotnosti klece. Do půdorysu zakreslete misky, bidla a hračky. Venkovní horní posezení je doplněk; jeho rozměr nepřičítejte automaticky k prostoru dostupnému při zavřené kleci. Naplánujte i další bezpečný pohyb ptáka mimo ni."
+          ]
+        },
+        {
+          "heading": "Uzávěry, servis a přesun",
+          "paragraphs": [
+            "Zámky porovnávejte podle způsobu ovládání a zajištění, nikoli jen jejich počtu. U otočných krmítek zjistěte, zda se nádoba vyjme bez otevření hlavních dveří a jak se čistí rám. Zachytávací límec rozšiřuje základnu, takže klec nemusí projet stejnými dveřmi jako bez něj. Prohlédněte spojení stojanu a konstrukce, možnost zajištění koleček a dostupnost dílů. Náročnější údržba bývá znát každý den, i když na produktové fotografii není vidět."
+          ]
+        }
+      ]
     },
     "demand_equipment_ptaci_klece_pro_korely": {
-      "intro": "Klece pro korely porovnejte podle vnitřního prostoru a uspořádání vybavení. Ověřte rozteč mříží, vstupy a dodaná bidýlka.",
+      "intro": "Klec pro korelu porovnávejte podle vnitřního prostoru, místa kolem bidel a pohodlného vstupu. Nehodnoťte jen výšku střechy. Důležité je, co zůstane volné po umístění misek, koupelny a hraček.",
       "criteria": [
         {
           "label": "Tvar prostoru",
@@ -1502,13 +2563,43 @@
         {
           "question": "Dá se doplnit další bidýlko?",
           "answer": "Porovnejte způsob uchycení příslušenství s mřížemi a dostupným prostorem."
+        },
+        {
+          "question": "Mohu použít klec se stejným názvem jako pro andulku?",
+          "answer": "Název kategorie nestačí. Rozhodují skutečné rozměry, mříž a uspořádání vhodné pro korelu. Podobná barevná řada může obsahovat výrazně odlišné velikosti."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_bird_home"
+      ],
+      "links": [
+        {
+          "path": "/ptaci/klece/bidylka/",
+          "label": "Vhodná bidýlka"
+        },
+        {
+          "path": "/ptaci/klece/koupelny/",
+          "label": "Ptačí koupelny"
+        }
+      ],
+      "lead": "Klec pro korelu porovnávejte podle vnitřního prostoru, místa kolem bidel a pohodlného vstupu.",
+      "sections": [
+        {
+          "heading": "Uspořádání s prostorem kolem ptáka",
+          "paragraphs": [
+            "Rozmístění bidel navrhněte tak, aby pták nebyl stále těsně mezi stěnou a příslušenstvím. Vnější rozměr může zahrnovat stříšku nebo stojan, proto hledejte skutečnou šířku klece. Zvažte také průchodnost hlavních dvířek a bezpečné místo před nimi. Při bydlení více ptáků plánujte samostatně přístup ke krmení a odpočinku. Klec vybírejte společně s možností bezpečného létání v celém zázemí."
+          ]
+        },
+        {
+          "heading": "Co ukáže návod lépe než fotografie",
+          "paragraphs": [
+            "Prohlédněte způsob montáže dna, zajištění malých otvorů a upevnění krmítek. Některé modely zobrazují bohatou výbavu, ale pro vás může být důležitější přístupný vnitřek a snadno vyměnitelné misky. Ověřte, zda lze klec rozebrat pro důkladné čištění a jestli po sestavení zůstávají pevné spoje. Při srovnání nabídky se stojanem počítejte také s jeho šířkou a možností přemístění, ne pouze s výškou celé sestavy. Zkontrolujte rovněž šířku krmítka včetně jeho rámu, ne pouze nádobky."
+          ]
+        }
+      ]
     },
     "demand_equipment_ptaci_klece_pro_zebricky": {
-      "intro": "Klece pro zebřičky porovnejte podle vnitřního půdorysu a údajů o mřížích. V nabídce ověřte přesné určení, přístup ke krmítkům a dodané vybavení.",
+      "intro": "Klec pro zebřičky vybírejte podle prostoru pro přelet, bezpečných otvorů a přístupu ke krmení. Malá velikost ptáků není důvodem hodnotit pouze kompaktnost výrobku. Rozvrhněte vybavení tak, aby zůstaly přehledné cesty mezi místy k sezení.",
       "criteria": [
         {
           "label": "Půdorys",
@@ -1534,13 +2625,44 @@
         {
           "question": "Je budka přiložená ke kleci?",
           "answer": "Zkontrolujte obsah balení; budka může být samostatně prodávaný doplněk."
+        },
+        {
+          "question": "Je více pater vhodným způsobem, jak posoudit ptačí klec?",
+          "answer": "U ptáků jsou důležité především skutečné cesty, volný prostor a rozmístění bidel. Počet polic nebo úrovní nevystihuje možnost přeletu ani dostupnost krmítek."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_finch_care",
+        "other_bird_home"
+      ],
+      "links": [
+        {
+          "path": "/ptaci/klece/voliery/",
+          "label": "Voliéry pro ptáky"
+        },
+        {
+          "path": "/ptaci/misky/krmitka/",
+          "label": "Krmítka"
+        }
+      ],
+      "lead": "Klec pro zebřičky vybírejte podle prostoru pro přelet, bezpečných otvorů a přístupu ke krmení.",
+      "sections": [
+        {
+          "heading": "Šířka a bezpečné mezery",
+          "paragraphs": [
+            "Zajímejte se o vnitřní rozpon klece a o to, kolik prostoru zabírají krmítka. Bidla po celé ploše mohou omezit použitelnou dráhu pohybu. Prověřte nejen rozteč mříží, ale i mezery u výsuvného dna, servisních dvířek a přidaných zásobníků. U více ptáků zvažte rozložení několika přístupných míst. Při srovnání vysokých a širokých modelů oddělte dekorativní střechu od skutečného vnitřku."
+          ]
+        },
+        {
+          "heading": "Obsluha a plán chovu",
+          "paragraphs": [
+            "Malé misky musí být dostupné bez složité manipulace a náhradní krmítka mají přesně pasovat na původní otvor. Před nákupem si ověřte, jak budete vytahovat bidla a čistit dno. Budky a hnízda vybírejte až podle konkrétního záměru chovu, nikoli automaticky jako obsah dárkové sady. Při použití voliéry posuzujte zabezpečení celého vstupu a způsob obsluhy, který snižuje možnost úniku při krmení."
+          ]
+        }
+      ]
     },
     "demand_equipment_ptaci_klece_voliery": {
-      "intro": "Ptačí voliéry porovnejte podle vnitřního prostoru a podmínek montáže. Ověřte určení pro konkrétní ptáky a prostředí, ve kterém má sestava stát.",
+      "intro": "Voliéru vybírejte jako celý prostor včetně vstupu, podlahy, krytí a obslužného zázemí. Plocha prázdného rámu nestačí. Nejdříve určete druhy a počet ptáků, místo instalace a způsob zabezpečení, potom porovnávejte stavebnice.",
       "criteria": [
         {
           "label": "Rozměry a mříže",
@@ -1566,13 +2688,43 @@
         {
           "question": "Lze voliéru rozšířit dalšími panely?",
           "answer": "Zkontrolujte systém spojů a dostupné kompatibilní části."
+        },
+        {
+          "question": "Je velká klec na kolečkách totéž co venkovní voliéra?",
+          "answer": "Neodvozujte venkovní použitelnost z velikosti. Ověřte určení materiálu, kotvení, krytí a konstrukci celého prostoru podle podmínek instalace."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_bird_aviary"
+      ],
+      "links": [
+        {
+          "path": "/ptaci/klece/bidylka/",
+          "label": "Bidýlka do voliéry"
+        },
+        {
+          "path": "/ptaci/misky/krmitka/",
+          "label": "Krmná místa"
+        }
+      ],
+      "lead": "Voliéru vybírejte jako celý prostor včetně vstupu, podlahy, krytí a obslužného zázemí.",
+      "sections": [
+        {
+          "heading": "Půdorys a ochrana konstrukce",
+          "paragraphs": [
+            "RSPCA Australia upozorňuje u voliér na zabezpečení vůči úniku i přístupu jiných zvířat. Při nákupu proto posuzujte mříž, spoje, dveře a spodní okraj jako jeden celek. Zastínění, zastřešení a chráněná část plní různé úkoly. U venkovní stavebnice ověřte, co skutečně obsahuje a jaký podklad vyžaduje. Délka panelu sama neříká, kolik využitelné plochy sestavíte z konkrétního počtu kusů."
+          ]
+        },
+        {
+          "heading": "Vstup, krmení a čištění",
+          "paragraphs": [
+            "Zvažte obslužný vstup se zajištěním proti úniku, přístup k zásobníkům a cestu pro vyjmutí větví či velkých částí vybavení. Uvnitř navrhněte bidla tak, aby nepřerušovala všechen volný prostor. Při výběru podlahy řešte způsob čištění i napojení na stěny. Rozpočet zahrnuje spojovací prvky, kotvení a vybavení, které fotografie nemusí odlišovat od dodávané sady. Možnost pozdějšího rozšíření ověřte u konkrétního systému panelů. U panelové stavebnice počítejte samostatně délku dveřního modulu a případných rohových spojů."
+          ]
+        }
+      ]
     },
     "demand_equipment_ptaci_hracky_pro_papousky": {
-      "intro": "Hračky označené pro papoušky porovnejte podle rozměrů a způsobu uchycení. Ověřte materiál jednotlivých částí i doporučené použití výrobce.",
+      "intro": "Hračku pro papouška vybírejte podle velikosti zobáku, způsobu manipulace a místa zavěšení. Rozlišujte předměty k rozebírání, hledání potravy, lezení a odpočinku. Jedna velká závěsná hračka nemusí nahradit více různých aktivit.",
       "criteria": [
         {
           "label": "Rozměr a určení",
@@ -1598,13 +2750,43 @@
         {
           "question": "Rozhoduje při výběru jen délka hračky?",
           "answer": "Porovnejte i šířku, největší a nejmenší části a deklarované určení."
+        },
+        {
+          "question": "Je zrcátko univerzální hračkou pro každého papouška?",
+          "answer": "RSPCA uvádí, že reakce ptáků na zrcadla se mohou lišit. Vhodnost proto posuzujte podle konkrétního ptáka a jeho chování, nikoli podle běžného obsahu sady."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_bird_home"
+      ],
+      "links": [
+        {
+          "path": "/ptaci/hracky/houpacky-a-zebriky/",
+          "label": "Houpačky a žebříky"
+        },
+        {
+          "path": "/ptaci/klece/pro-papousky/",
+          "label": "Klece pro papoušky"
+        }
+      ],
+      "lead": "Hračku pro papouška vybírejte podle velikosti zobáku, způsobu manipulace a místa zavěšení.",
+      "sections": [
+        {
+          "heading": "Úkol hračky a její odolnost",
+          "paragraphs": [
+            "Nejdříve určete, co má pták s výrobkem dělat. Hračka k hledání potravy potřebuje přístupný mechanismus a možnost čištění, výrobek k okusování zase odpovídající materiál a zpracování. Velikostní údaj vztahujte ke konkrétnímu druhu. U provazů, kroužků a spojů kontrolujte rozměry otvorů i dostupné malé části. Označení odolná neznamená, že lze zanedbat kontrolu poškození."
+          ]
+        },
+        {
+          "heading": "Rozmístění a obměňování",
+          "paragraphs": [
+            "Závěsná hračka zabírá prostor také při pohybu. Přidejte proto k jejím rozměrům délku závěsu a dosah při rozhoupání. Nesmí zablokovat přístup ke krmení ani celý střed klece. Nové předměty zavádějte podle reakce ptáka a zvažte postupné střídání. Při nákupu sady si prohlédněte každý kus; shodná barva a počet dílů nevypovídají o vhodnosti materiálů ani praktickém využití všech částí. Při zavěšení si ponechte přístup ke karabině, abyste hračku mohli rychle a bezpečně odebrat."
+          ]
+        }
+      ]
     },
     "demand_equipment_ryby_akvaria_vnejsi_filtry": {
-      "intro": "Vnější filtry porovnejte podle deklarovaného použití, rozměrů nádoby a zapojení hadic. Do ceny sestavy započítejte potřebná média a díly, které nejsou součástí balení.",
+      "intro": "Vnější filtr vybírejte podle objemu médií, průtoku a možností instalace ve skříňce. Místo potřebuje nejen nádoba, ale také hadice, ventily a otevření hlavy. Ověřte přesný obsah balení i dostupnost těsnění a rotoru.",
       "criteria": [
         {
           "label": "Použití a průtok",
@@ -1630,13 +2812,43 @@
         {
           "question": "Stačí porovnat uvedené litry za hodinu?",
           "answer": "Přidejte také určení výrobce, rozměry, výbavu a možnosti pravidelné údržby."
+        },
+        {
+          "question": "Proč se liší objem nádoby a objem filtračních médií?",
+          "answer": "Část vnitřku zabírá konstrukce, koše a technické součásti. Pro porovnání prostoru pro náplně používejte údaj o médiích, pokud jej výrobce uvádí samostatně."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_eheim_external"
+      ],
+      "links": [
+        {
+          "path": "/akvaristika/akvaria/filtracni-naplne/",
+          "label": "Náplně do filtrů"
+        },
+        {
+          "path": "/akvaristika/akvaria/vnitrni-filtry/",
+          "label": "Vnitřní filtry"
+        }
+      ],
+      "lead": "Vnější filtr vybírejte podle objemu médií, průtoku a možností instalace ve skříňce.",
+      "sections": [
+        {
+          "heading": "Nádoba se musí dát obsloužit",
+          "paragraphs": [
+            "Změřte vnitřní výšku a hloubku skříňky a přidejte místo na hadicový adaptér. Hadice nesmějí být posuzovány jen podle délky; důležitý je i průchod otvory a možnost jejich odpojení. Před nákupem si představte vytažení celého filtru a přístup k náplním. Výška nádoby, která se do skříňky těsně vejde, ještě nezaručuje pohodlný servis."
+          ]
+        },
+        {
+          "heading": "Výkon, média a dlouhodobé náklady",
+          "paragraphs": [
+            "Porovnejte doporučenou sestavu nádrže, údaj o průtoku a objem náplní. Zjistěte, zda filtr obsahuje předfiltr a jak se k němu dostanete. Kompletní balení může zahrnovat média i hadice, jiná nabídka pouze samotnou nádobu s čerpadlem. Při nákupu si poznamenejte přesné modelové označení. Náhradní těsnění hlavy, rotor nebo adaptérový blok musejí odpovídat konkrétní generaci, ne pouze značce."
+          ]
+        }
+      ]
     },
     "demand_equipment_ryby_akvaria_vnitrni_filtry": {
-      "intro": "Vnitřní filtry porovnejte podle rozměrů v nádrži a způsobu uchycení. Ověřte deklarované použití, přístup k filtrační části a dodané příslušenství.",
+      "intro": "Vnitřní filtr vybírejte podle místa v nádrži, směru výtoku a přístupu k náplni. U kompaktních modelů může být rozdíl mezi výkonem čerpadla a prostorem pro média výrazný. Samotný příkon ve wattech není údajem o objemu filtrace.",
       "criteria": [
         {
           "label": "Prostor v nádrži",
@@ -1662,13 +2874,43 @@
         {
           "question": "Je filtrační vložka totožná u různých velikostí?",
           "answer": "Kompatibilitu ověřte podle přesného modelu filtru."
+        },
+        {
+          "question": "Je čerpací hlava s hadicí hotovým vnitřním filtrem?",
+          "answer": "Teprve popis konkrétní sestavy ukáže, zda obsahuje filtrační médium a potřebné příslušenství. Čerpadlo zajišťuje proudění, ale jeho přítomnost sama neznamená úplný filtr."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "filter"
+      ],
+      "links": [
+        {
+          "path": "/akvaristika/akvaria/cerpadla/",
+          "label": "Čerpadla"
+        },
+        {
+          "path": "/akvaristika/akvaria/filtracni-naplne/",
+          "label": "Filtrační média"
+        }
+      ],
+      "lead": "Vnitřní filtr vybírejte podle místa v nádrži, směru výtoku a přístupu k náplni.",
+      "sections": [
+        {
+          "heading": "Rozměry po upevnění",
+          "paragraphs": [
+            "Zkontrolujte výšku filtru včetně výtoku a požadovanou polohu vůči hladině. Přísavky, držák a případný nástavec mohou zvětšit odstup od skla. V návrhu nádrže ponechte přístup k nasávání a místo pro vyjmutí patrony. U rohového provedení porovnejte obě strany půdorysu. Možnost otáčet výtokem může být praktická, pokud potřebujete upravit proud bez přestavby celé dekorace."
+          ]
+        },
+        {
+          "heading": "Náplně a čištění po částech",
+          "paragraphs": [
+            "Ověřte, zda při údržbě vytahujete celý filtr, nebo pouze filtrační komoru. Podívejte se na objem a typ dodávaného média a na možnost jeho výměny. Náhradní molitan nesrovnávejte jen podle barvy, ale podle tvaru a určení. U některých sestav lze přidávat komory; předem však zjistěte, jak rozšíření změní rozměry a montáž. Dostupnost rotoru a přísavek je užitečná stejně jako cena samotného filtru."
+          ]
+        }
+      ]
     },
     "demand_equipment_ryby_pelisky_dekorace": {
-      "intro": "Akvarijní dekorace porovnejte podle rozměrů, materiálu a určeného použití. Před nákupem změřte místo v nádrži i rozměry průchodů a otvorů.",
+      "intro": "Dekoraci do akvária vybírejte podle použití ve vodě, rozměrů a přístupnosti při údržbě. Působivý vzhled má smysl jen tehdy, když dekorace zapadne do potřeb osádky a ponechá prostor technice. Ověřte také otvory a dutiny.",
       "criteria": [
         {
           "label": "Půdorys",
@@ -1694,13 +2936,43 @@
         {
           "question": "Lze dekoraci rozebrat?",
           "answer": "Zkontrolujte konstrukci a návod; lepené a pevné části mohou mít jiné podmínky údržby."
+        },
+        {
+          "question": "Lze běžnou bytovou ozdobu použít pod vodou?",
+          "answer": "Pouze vzhled nestačí k posouzení materiálu a nátěru. Použijte výrobek s doloženým určením pro akvárium a dodržte jeho návod."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_jbl_decor"
+      ],
+      "links": [
+        {
+          "path": "/akvaristika/pelisky/koreny/",
+          "label": "Přírodní kořeny"
+        },
+        {
+          "path": "/akvaristika/pelisky/kameny/",
+          "label": "Kameny"
+        }
+      ],
+      "lead": "Dekoraci do akvária vybírejte podle použití ve vodě, rozměrů a přístupnosti při údržbě.",
+      "sections": [
+        {
+          "heading": "Tvar se musí vejít i dovnitř nádrže",
+          "paragraphs": [
+            "Porovnejte rozměry celé dekorace s půdorysem a prostorem mezi výztuhami při vkládání. Duté objekty potřebují kontrolu vchodů, hran i úzkých průchodů. Zjistěte, zda jsou uvedené rozměry skutečným výrobkem, nebo pouze rozsahem variant. Dekoraci plánujte s ohledem na dospělou velikost ryb. Její umístění nesmí znemožnit přístup k nasávání filtru nebo vytáhnutí topítka."
+          ]
+        },
+        {
+          "heading": "Materiál a čistitelnost",
+          "paragraphs": [
+            "Výslovné určení do akvária je důležitější než podobnost s terarijní dekorací. Ověřte pokyny k přípravě a údržbě povrchu. Před vložením zkontrolujte poškození vzniklé při přepravě. U několika skládacích dílů posuďte stabilitu a dostupnost vnitřních zákoutí. Cena jednotlivého velkého kusu se také hůře porovnává s balíčkem menších ozdob; rozhodujte podle toho, jakou část návrhu skutečně vyřeší. Před objednávkou více ozdob si ověřte jejich společný půdorys, nikoli pouze jednotlivé rozměry."
+          ]
+        }
+      ]
     },
     "demand_equipment_ryby_pelisky_koreny": {
-      "intro": "Kořeny do akvária porovnejte podle typu materiálu, rozměrů a způsobu prodeje. U kusových výrobků ověřte, zda vybíráte zobrazený kus nebo velikostní skupinu.",
+      "intro": "Kořen do akvária vybírejte podle druhu dřeva, tvaru a skutečného kusu nebo velikostního rozsahu nabídky. Přirozené větvení může vytvořit zajímavý prostor, ale zároveň potřebuje místo pro vložení, stabilní oporu a přístup při čištění.",
       "criteria": [
         {
           "label": "Tvar a rozměry",
@@ -1726,13 +2998,43 @@
         {
           "question": "Mohu se řídit jen označením S nebo L?",
           "answer": "Porovnejte i rozměry v centimetrech a informaci o kusových odchylkách."
+        },
+        {
+          "question": "Je každý kus dřeva nalezený venku vhodný do akvária?",
+          "answer": "Přírodní původ není potvrzením vhodnosti. Pro nákup vybírejte identifikovaný materiál určený do akvária a postupujte podle jeho přípravy, místo odhadu podle barvy či tvrdosti."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_jbl_decor"
+      ],
+      "links": [
+        {
+          "path": "/akvaristika/pelisky/kameny/",
+          "label": "Kameny pro uspořádání nádrže"
+        },
+        {
+          "path": "/akvaristika/pece/testy-vody/",
+          "label": "Testování vody"
+        }
+      ],
+      "lead": "Kořen do akvária vybírejte podle druhu dřeva, tvaru a skutečného kusu nebo velikostního rozsahu nabídky.",
+      "sections": [
+        {
+          "heading": "Konkrétní kus nebo ilustrační fotografie",
+          "paragraphs": [
+            "Zjistěte, zda kupujete přesně zobrazený kořen. U velikostní kategorie nemáte zaručený počet větví, půdorys ani stejnou orientaci. Délku poměřte s vnitřkem nádrže a s otvorem, kterým budete kořen vkládat. Výrazně rozvětvený kus může vyžadovat více prostoru než kompaktní kořen stejné hmotnosti. Návrh přizpůsobte také průchodům pro ryby a obsluze techniky."
+          ]
+        },
+        {
+          "heading": "Příprava a stabilita ve vodě",
+          "paragraphs": [
+            "JBL doporučuje předem ověřit, zda zakoupený kořen klesá, nebo vyplouvá. Postup přípravy a případné ukotvení proto řešte před vložením do hotové nádrže. Použitelnost dřeva neodvozujte pouze z jeho přírodního původu. Počítejte s tím, že konkrétní materiál může ovlivnit vzhled vody; informace hledejte u dodavatele daného typu. Ke srovnání ceny přidejte dopravu a případné příslušenství pro zajištění v plánované poloze."
+          ]
+        }
+      ]
     },
     "demand_equipment_ryby_pelisky_kameny": {
-      "intro": "Dekorační kameny do akvária porovnejte podle materiálu, rozměrů a prodejní jednotky. Ověřte určení výrobku a pokyny k přípravě před vložením.",
+      "intro": "Kameny do akvária vybírejte podle materiálu, tvaru a plánované sestavy. Kilogramy balení neříkají, kolik vhodných opěrných kusů dostanete. Zjistěte, zda prodejce ukazuje konkrétní kameny a jaké vlastnosti uvádí pro použití ve vodě.",
       "criteria": [
         {
           "label": "Kus nebo hmotnost",
@@ -1758,13 +3060,43 @@
         {
           "question": "Je cena za balení několika kamenů?",
           "answer": "Počet kusů a čistou hmotnost ověřte zvlášť."
+        },
+        {
+          "question": "Zaručuje název přírodní kámen vhodnost pro každou nádrž?",
+          "answer": "Ne. Potřebujete znát materiál a jeho určení vzhledem k zamýšlené osádce a vodě. Přírodní vzhled nepopisuje chemické vlastnosti ani vhodnost konkrétní sestavy."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_jbl_decor"
+      ],
+      "links": [
+        {
+          "path": "/akvaristika/akvaria/pisky-a-substraty/",
+          "label": "Písky a substráty"
+        },
+        {
+          "path": "/akvaristika/pece/testy-vody/",
+          "label": "Testy akvarijní vody"
+        }
+      ],
+      "lead": "Kameny do akvária vybírejte podle materiálu, tvaru a plánované sestavy.",
+      "sections": [
+        {
+          "heading": "Hmotnost, rozměr a skladba balení",
+          "paragraphs": [
+            "U směsného balení sledujte rozsah jednotlivých kusů, ne pouze celkovou váhu. Jeden velký blok může zabrat stejné množství materiálu jako několik menších kamenů, ale vytvoří jiný prostor. Promyslete orientaci, opěrné plochy a výšku stavby. Vysoká hromada potřebuje promyšlené zajištění a podklad. Dekorativní kamínky a konstrukční kusy pro členění akvária porovnávejte odděleně."
+          ]
+        },
+        {
+          "heading": "Určení a následná kontrola",
+          "paragraphs": [
+            "Ověřte popis horniny, určení do akvária a případný deklarovaný vliv na vodní parametry. Nevyvozujte stejné vlastnosti z podobné barvy. Přípravu proveďte podle doporučení pro daný produkt. Kolem sestavy ponechte prostor pro údržbu dna a zkontrolujte, zda po usazení zůstává stabilní. Při cenovém srovnání započítejte dopravu, která u těžkého materiálu tvoří podstatnou část konečné objednávky. U sad požádejte také o přibližný počet a rozměr jednotlivých kusů."
+          ]
+        }
+      ]
     },
     "demand_equipment_ryby_akvaria_cerpadla": {
-      "intro": "Akvarijní čerpadla porovnejte podle určení, průtoku a způsobu instalace. Zkontrolujte připojení hadic, rozměry a dostupnost náhradních dílů.",
+      "intro": "Akvarijní čerpadlo vybírejte podle úkolu, potřebného průtoku a výškového rozdílu. Cirkulace uvnitř nádrže a doprava vody do výšky jsou odlišná použití. Příkon, maximální průtok a maximální výtlak nepopisují tutéž vlastnost.",
       "criteria": [
         {
           "label": "Průtok a použití",
@@ -1790,13 +3122,43 @@
         {
           "question": "Je hadice přiložená v ceně?",
           "answer": "Zkontrolujte obsah balení i kompatibilní průměry."
+        },
+        {
+          "question": "Je maximální výtlak výškou, při které dostanu uvedený maximální průtok?",
+          "answer": "Ne. Jde o rozdílné krajní parametry. Potřebný výkon při konkrétní výšce ověřte z křivky či dokumentace příslušného modelu."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_eheim_catalogue"
+      ],
+      "links": [
+        {
+          "path": "/akvaristika/akvaria/filtry/",
+          "label": "Filtry do akvária"
+        },
+        {
+          "path": "/akvaristika/akvaria/vzduchovani/",
+          "label": "Vzduchování"
+        }
+      ],
+      "lead": "Akvarijní čerpadlo vybírejte podle úkolu, potřebného průtoku a výškového rozdílu.",
+      "sections": [
+        {
+          "heading": "Výkon v reálném zapojení",
+          "paragraphs": [
+            "Katalogový maximální průtok nečekejte automaticky na konci dlouhé hadice ve výšce. Pro čerpadlo zvedající vodu potřebujete výkonovou křivku nebo informace výrobce pro danou sestavu. Maximální výtlak představuje mezní údaj, nikoli současné dodání maximálního průtoku. Zkontrolujte také doporučené médium, montážní polohu a povolení k ponořenému či jinému provozu."
+          ]
+        },
+        {
+          "heading": "Připojení a servis",
+          "paragraphs": [
+            "Věnujte pozornost rozměru nátrubků, závitům, regulaci a obsahu přiložených adaptérů. Čerpadlo ve stísněné komoře musí jít vyjmout pro čištění. Nasávání posuďte spolu s okolní dekorací a případnou ochrannou částí. Před nákupem zjistěte dostupnost rotoru a dalších náhrad. Podobný vnější tvar různých generací nezaručuje shodu dílů. Srovnávejte celou montovatelnou sestavu, aby nechyběla vhodná hadice nebo spojka. Regulaci ověřujte u přesného modelu; stejnojmenná řada může v různých velikostech nabízet jiné možnosti nastavení a montážního použití."
+          ]
+        }
+      ]
     },
     "demand_equipment_ryby_pece_testy_vody": {
-      "intro": "Testy vody vybírejte podle měřeného parametru a formy testu. Porovnejte rozsah měření, počet použití a obsah sady.",
+      "intro": "Testy vody vybírejte podle konkrétního parametru a potřebného rozsahu měření. Krabička označená více v jednom nemusí obsahovat vše, co chcete sledovat. Porovnejte metodu, počet použití, trvanlivost a dostupnost náhradních reagencií.",
       "criteria": [
         {
           "label": "Měřený parametr",
@@ -1822,13 +3184,43 @@
         {
           "question": "Je náhradní činidlo kompletní testovací sadou?",
           "answer": "Ověřte, které pomůcky a stupnice jsou přiložené."
+        },
+        {
+          "question": "Mohu srovnávat výsledek jiné sady podle staré barevné stupnice?",
+          "answer": "Používejte stupnici a postup patřící ke konkrétnímu testu. Podobná barva roztoku nemusí znamenat stejnou hodnotu při jiné metodě nebo reagencii."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_oata_test"
+      ],
+      "links": [
+        {
+          "path": "/akvaristika/pece/",
+          "label": "Péče o vodu a nádrž"
+        },
+        {
+          "path": "/akvaristika/akvaria/filtry/",
+          "label": "Filtrace"
+        }
+      ],
+      "lead": "Testy vody vybírejte podle konkrétního parametru a potřebného rozsahu měření.",
+      "sections": [
+        {
+          "heading": "Seznam parametrů je důležitější než počet",
+          "paragraphs": [
+            "OATA popisuje testování jednotlivých vlastností vody včetně amoniaku, dusitanů, dusičnanů, pH a tvrdosti. Při nákupu zkontrolujte úplný soupis testů a nezaměňujte podobné názvy látek. Ověřte, zda sada odpovídá sladké či mořské vodě a zda má použitelný rozsah. Testovací kufřík může obsahovat více nádobek, ale jen určitou kombinaci reagencií."
+          ]
+        },
+        {
+          "heading": "Kapky, proužky a čitelnost výsledku",
+          "paragraphs": [
+            "Jednotlivé metody porovnávejte také podle provedení postupu. Důležitá je čistá nádobka, správné množství vzorku, doba reakce a odečet podle návodu. U barevné stupnice posuďte, jak dobře jednotlivé odstíny rozlišíte. Výhodnost balení se odvíjí od počtu skutečných měření a použitelnosti před koncem trvanlivosti. Při dokupování náplní kontrolujte přesný model a generaci testu, aby odpovídaly původní stupnici. Pro opakované měření si uchovejte záznam s datem, názvem testu a výsledkem, aby bylo možné sledovat skutečné změny."
+          ]
+        }
+      ]
     },
     "demand_equipment_ryby_pece_odkalovace": {
-      "intro": "Odkalovače porovnejte podle délky pracovní části, hadice a způsobu spuštění. Ověřte příslušenství a přístup do míst, která potřebujete obsluhovat.",
+      "intro": "Odkalovač vybírejte podle hloubky nádrže, substrátu a toho, zda chcete vodu odvádět, nebo pouze zachytávat nečistoty. Délka hadice a tvar zvonu ovlivní použití více než samotná velikost balení.",
       "criteria": [
         {
           "label": "Délka a průměr",
@@ -1854,13 +3246,44 @@
         {
           "question": "Hodí se stejná délka pro každou nádrž?",
           "answer": "Porovnejte výšku nádrže a dostupný prostor s rozměry nástroje."
+        },
+        {
+          "question": "Je největší zvon nejlepší pro každé akvárium?",
+          "answer": "Velký zvon nemusí projít mezi rostlinami a může být obtížný pro malé nádrže. Rozměr volte podle přístupu, substrátu a množství odváděné vody."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_eheim_cleaner",
+        "other_oata_setup"
+      ],
+      "links": [
+        {
+          "path": "/akvaristika/akvaria/pisky-a-substraty/",
+          "label": "Akvarijní dno"
+        },
+        {
+          "path": "/akvaristika/pece/udrzba-akvaria/",
+          "label": "Další údržbové pomůcky"
+        }
+      ],
+      "lead": "Odkalovač vybírejte podle hloubky nádrže, substrátu a toho, zda chcete vodu odvádět, nebo pouze zachytávat nečistoty.",
+      "sections": [
+        {
+          "heading": "Sifonový nebo elektrický model",
+          "paragraphs": [
+            "Sifonová sestava obvykle pracuje s odtokem vody do připravené nádoby; zkontrolujte způsob spuštění a potřebné uspořádání. Elektrický model může mít filtrační část, která vodu vrací zpět, jak ukazuje například konstrukce EHEIM Quick Vacpro. Tyto funkce porovnávejte odděleně. Nástroj určený k průběžnému sběru nečistot není automaticky zařízením pro výměnu vody."
+          ]
+        },
+        {
+          "heading": "Přístup ke dnu a obsluha",
+          "paragraphs": [
+            "Zvon musí dosáhnout na dno a vejít se mezi dekorace, ale zároveň nesmí být pro daný substrát neprakticky široký nebo silný. Ověřte regulaci průtoku a případné sítko. U hadice počítejte s cestou k odpadní nádobě a možností bezpečného ukončení práce. Do srovnání zahrňte baterie, náhradní filtr a spojovací díly. OATA nedoporučuje spouštět sifon nasáváním ústy, proto si ověřte dostupný způsob spuštění. U elektrické varianty zkontrolujte také předepsaný rozsah ponoření a přístup k prostoru pro baterie."
+          ]
+        }
+      ]
     },
     "demand_equipment_ryby_pece_sterky_a_magnety": {
-      "intro": "Stěrky a čisticí magnety porovnejte podle určeného povrchu a pracovního dosahu. U magnetických modelů ověřte deklarovanou tloušťku stěny nádrže.",
+      "intro": "Škrabku nebo čisticí magnet vybírejte podle materiálu a tloušťky stěny akvária. Výrobek pro sklo nemusí být vhodný na akrylát. Zkontrolujte pracovní plochu, náhradní díly a dosažitelnost míst za dekoracemi.",
       "criteria": [
         {
           "label": "Povrch nádrže",
@@ -1886,13 +3309,43 @@
         {
           "question": "Stačí u magnetu porovnat vnější velikost?",
           "answer": "Zkontrolujte také určenou tloušťku a materiál stěny nádrže."
+        },
+        {
+          "question": "Mohu magnet ponechat mezi každým čištěním na stejném místě?",
+          "answer": "Postupujte podle návodu konkrétního výrobku a před dalším použitím zkontrolujte pracovní plochu. Samotné ponechání na skle nezaručuje, že zůstala bez zachycených částic."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_jbl_magnet"
+      ],
+      "links": [
+        {
+          "path": "/akvaristika/pece/odkalovace/",
+          "label": "Odkalovače dna"
+        },
+        {
+          "path": "/akvaristika/pece/udrzba-akvaria/",
+          "label": "Pomůcky pro údržbu"
+        }
+      ],
+      "lead": "Škrabku nebo čisticí magnet vybírejte podle materiálu a tloušťky stěny akvária.",
+      "sections": [
+        {
+          "heading": "Magnet a škrabka řeší jiný přístup",
+          "paragraphs": [
+            "Magnet ovládáte zvenčí, takže potřebuje správné spojení přes konkrétní tloušťku stěny. Silnější varianta není automaticky praktičtější. U škrabky rozhoduje délka rukojeti, úhel hlavice a materiál břitu. Zakřivené sklo může omezit kontakt plochého magnetu, jak upozorňuje JBL. Výběr tedy vztahujte ke skutečnému tvaru nádrže, nikoli jen k jejímu objemu."
+          ]
+        },
+        {
+          "heading": "Čisticí plocha a výměna",
+          "paragraphs": [
+            "Před použitím kontrolujte pracovní část a znečištění, zejména u pohybu blízko dna. Zrnko substrátu zachycené mezi plochami mění bezpečnost čištění. Plovoucí vnitřní část může usnadnit vyzvednutí po rozpojení, ale nenahrazuje kontrolu povrchu. Při nákupu zjistěte cenu náhradních břitů či vložek a jejich kompatibilitu. Ověřte také, zda se nástroj dostane ke spodním rohům a nezasahuje nevhodně do spojů nádrže. Samostatný náhradní břit porovnávejte podle upevnění, nikoli pouze podle podobné délky ostří."
+          ]
+        }
+      ]
     },
     "demand_equipment_teraristika_pelisky_dekorace": {
-      "intro": "Terarijní dekorace a úkryty porovnejte podle vnitřních rozměrů a otvorů. Ověřte materiál, určené prostředí a pokyny k umístění.",
+      "intro": "Terarijní dekoraci vybírejte podle její funkce a skutečné stability. Větev k lezení, pozadí a dutý úkryt mají rozdílné konstrukční nároky. Rozměry porovnejte s teráriem i s velikostí zvířete a jeho způsobem pohybu.",
       "criteria": [
         {
           "label": "Vnitřní prostor",
@@ -1918,13 +3371,44 @@
         {
           "question": "Obsahuje přírodní dekorace přesně stejný kus jako fotografie?",
           "answer": "Zkontrolujte, zda jde o kusovou nabídku nebo velikostní skupinu."
+        },
+        {
+          "question": "Je dekorace vhodná i jako opora pro hmotnost zvířete?",
+          "answer": "Pouze pokud to odpovídá její konstrukci a správnému upevnění. Dekorativní pozadí nebo tenká větev nemusí sloužit jako nosná plošina; určení ověřte před nákupem."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_exo_hides",
+        "other_exo_terrariums"
+      ],
+      "links": [
+        {
+          "path": "/teraristika/pelisky/",
+          "label": "Terarijní úkryty"
+        },
+        {
+          "path": "/teraristika/akvaria/osvetleni/",
+          "label": "Osvětlení"
+        }
+      ],
+      "lead": "Terarijní dekoraci vybírejte podle její funkce a skutečné stability.",
+      "sections": [
+        {
+          "heading": "Větve, pozadí a volný prostor",
+          "paragraphs": [
+            "Naplánujte, jak bude zvíře jednotlivé části využívat a zda se nezúží hlavní průchody. Větev potřebuje vhodné upevnění, pozadí zase odpovídající montáž a přístup k prostoru za ním. Vnější rozměry nemusí vystihovat rozvětvení přírodního kusu. Zjistěte, zda fotografie představuje právě prodávaný předmět. U dutin ověřte velikost vstupů a dostupnost pro kontrolu."
+          ]
+        },
+        {
+          "heading": "Vztah k osvětlení a údržbě",
+          "paragraphs": [
+            "Poloha vyvýšené dekorace mění vzdálenost zvířete od lampy, proto ji posuzujte s celou světelnou a tepelnou sestavou. Materiál musí odpovídat zamýšleným podmínkám a pokynům výrobce. Před nákupem ověřte, zda předmět projde dvířky a zda ho můžete vyjmout bez poškození osazení. U těžkých dílů řešte podklad a stabilitu i po přemístění substrátu. Povrch pravidelně kontrolujte podle způsobu používání."
+          ]
+        }
+      ]
     },
     "demand_equipment_teraristika_klece_vybehy_pro_zelvy": {
-      "intro": "Výběhy pro želvy porovnejte podle sestavených rozměrů a deklarovaného použití. Ověřte montáž, způsob uzavření a díly dodané v základní sadě.",
+      "intro": "Výběh pro želvy vybírejte podle konkrétního druhu a podmínek místa. Samotná ohrádka neřeší úkryt, podklad ani ochranu před únikem. Ujasněte si, zda hledáte venkovní sestavu, nebo část vnitřního bydlení.",
       "criteria": [
         {
           "label": "Rozměry sestavy",
@@ -1950,13 +3434,43 @@
         {
           "question": "Mohu spojit výběh s jinou značkou?",
           "answer": "Kompatibilitu panelů a spojů ověřte u obou systémů."
+        },
+        {
+          "question": "Je každý výběh pro malé savce použitelný také pro želvu?",
+          "answer": "Vhodnost posuďte podle konstrukce a potřeb konkrétní želvy. Podobná velikost neřeší průhlednost stěn, spodní zabezpečení, terén ani podmínky celého bydlení."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_tortoise_housing"
+      ],
+      "links": [
+        {
+          "path": "/teraristika/pelisky/",
+          "label": "Úkryty pro želvy a další plazy"
+        },
+        {
+          "path": "/teraristika/misky/",
+          "label": "Misky do výběhu"
+        }
+      ],
+      "lead": "Výběh pro želvy vybírejte podle konkrétního druhu a podmínek místa.",
+      "sections": [
+        {
+          "heading": "Plocha a zabezpečení",
+          "paragraphs": [
+            "Zvažte skutečný půdorys po umístění úkrytu a dalších součástí. Schopnost překonat překážky neposuzujte jen podle pomalého pohybu; RSPCA u vybraných suchozemských želv upozorňuje také na šplhání a hrabání. Proto řešte spodní okraj, spoje, rohy a výšku stěn podle druhu. Venkovní konstrukce navíc potřebuje ochranu před přístupem dalších zvířat a promyšlený režim chovu."
+          ]
+        },
+        {
+          "heading": "Úkryt, počasí a každodenní přístup",
+          "paragraphs": [
+            "Zastínění, chráněné místo a odvodnění mají jiné funkce. Při nákupu sestavy ověřte, co je skutečně součástí balení a jak se jednotlivé části propojují. Terén může změnit stabilitu panelů i výšku spodních mezer. Zvažte dostupnost všech koutů pro kontrolu a možnost bezpečně uzavřít vstup při obsluze. Přenosnou ohrádku nepovažujte bez ověření za hotové trvalé bydlení pro celou sezonu. Před montáží projděte celý terén a místa, kde by mezi podkladem a stěnou vznikla mezera."
+          ]
+        }
+      ]
     },
     "demand_equipment_farma_klece_vybehy": {
-      "intro": "Výběhy pro drůbež porovnejte podle kompletní plochy a způsobu spojení s kurníkem. Ověřte konstrukci, kotvení a dodané zastřešení nebo síť.",
+      "intro": "Výběh pro drůbež vybírejte podle skutečné plochy, zabezpečení a možnosti běžné obsluhy. Samotný rám se sítí nemusí obsahovat podlahové řešení, kryt ani potřebné kotvení. Plánujte jej společně s kurníkem a místem krmení.",
       "criteria": [
         {
           "label": "Plocha a vstupy",
@@ -1982,13 +3496,43 @@
         {
           "question": "Lze výběh přestavět na jiný půdorys?",
           "answer": "Povolené konfigurace ověřte v montážním návodu."
+        },
+        {
+          "question": "Znamená střešní plachta úplné zabezpečení výběhu?",
+          "answer": "Plachta může sloužit ke krytí, ale sama nepopisuje pevnost uzavření. Posuzujte nosnou konstrukci, okraje, spoje a celý způsob instalace."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_chicken_home"
+      ],
+      "links": [
+        {
+          "path": "/drubez-a-hospodarska-zvirata/klece/kurniky/",
+          "label": "Kurníky"
+        },
+        {
+          "path": "/drubez-a-hospodarska-zvirata/dvirka/dvirka/",
+          "label": "Dvířka a průchody"
+        }
+      ],
+      "lead": "Výběh pro drůbež vybírejte podle skutečné plochy, zabezpečení a možnosti běžné obsluhy.",
+      "sections": [
+        {
+          "heading": "Konstrukce od spodního okraje po střechu",
+          "paragraphs": [
+            "Zkontrolujte rozměr ok, spoje, dveře a způsob uchycení k zemi. RSPCA upozorňuje, že některá běžná pletiva neposkytují dostatečnou ochranu proti přístupu jiných zvířat. Konstrukci proto neposuzujte jen podle pevnosti samotného rámu. Zastínění a mechanické uzavření shora plní jiné funkce. U stavebnice ověřte, zda rozměr zahrnuje přesahy a zda krycí plachta patří do balení."
+          ]
+        },
+        {
+          "heading": "Údržba, podklad a rozšiřování",
+          "paragraphs": [
+            "Zvažte odvodnění místa, přístup ke krmítkům a možnost dosáhnout na všechny části. Nízký přenosný výběh se obsluhuje jinak než pochozí konstrukce. Branka musí umožnit vynesení vybavení i čištění. Při rozšíření ověřte shodu panelů a napojení na kurník. Počet deklarovaných zvířat nenahrazuje posouzení prostoru pro konkrétní skupinu a celkového režimu chovu. Do ceny připočítejte podklad, kotvy a chybějící spojovací díly. Ověřte dostupnost samostatného dveřního dílu, pokud chcete později změnit orientaci vstupu a způsob obsluhy."
+          ]
+        }
+      ]
     },
     "demand_equipment_farma_dvirka_dvirka": {
-      "intro": "Dvířka pro kurníky porovnejte podle průchozího otvoru a montážních rozměrů. Ověřte způsob ovládání a to, zda nabídka obsahuje samotná dvířka nebo celou sestavu.",
+      "intro": "Dvířka do kurníku vybírejte podle průchozího otvoru a montážního prostoru. Rozměr celého rámu je jiný než rozměr, kterým prochází slepice. U výsuvného provedení počítejte také s dráhou otevření.",
       "criteria": [
         {
           "label": "Otvor a rám",
@@ -2014,13 +3558,44 @@
         {
           "question": "Stačí znát šířku otvoru kurníku?",
           "answer": "Změřte i výšku a okolní prostor pro rám, lišty a pohyb dvířek."
+        },
+        {
+          "question": "Mohu ke všem ručním dvířkům později přidat automatiku?",
+          "answer": "Pouze pokud to umožní konkrétní konstrukce a parametry pohonu. Předem ověřte hmotnost dveří, směr pohybu, upevnění a výrobcem povolenou kombinaci."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_omlet_door",
+        "other_chicken_home"
+      ],
+      "links": [
+        {
+          "path": "/drubez-a-hospodarska-zvirata/dvirka/automaticka/",
+          "label": "Automatická dvířka"
+        },
+        {
+          "path": "/drubez-a-hospodarska-zvirata/klece/kurniky/",
+          "label": "Kurníky"
+        }
+      ],
+      "lead": "Dvířka do kurníku vybírejte podle průchozího otvoru a montážního prostoru.",
+      "sections": [
+        {
+          "heading": "Otvor, rám a pohyb dveří",
+          "paragraphs": [
+            "Změřte připravený průchod a plochu pro upevnění. Svisle výsuvná dvířka potřebují místo nad otvorem, bočně posuvná vedle něj. Dvířka mají jít hladce otevřít i po montáži na skutečnou stěnu. U ručního modelu zvažte přístup k uzávěru a možnost kontroly zavření. Materiál a konstrukce musí odpovídat zamýšlenému venkovnímu použití."
+          ]
+        },
+        {
+          "heading": "Příprava na případný pohon",
+          "paragraphs": [
+            "Pokud chcete dvířka později automatizovat, ověřte kompatibilní hmotnost, dráhu a mechanismus konkrétního pohonu. Samotný univerzální název nestačí. Zkontrolujte, zda sada obsahuje vodicí lišty, rám i upevňovací materiál. Při obsluze musí být dostupná místa, kde se hromadí podestýlka a nečistoty. Srovnání ceny proveďte pro kompletní montovatelnou variantu, ne pro samotný plech proti sadě s rámem. U sady pro montáž do stěny zjistěte požadovanou tloušťku podkladu a dostatečný prostor pro přiložené upevňovací díly."
+          ]
+        }
+      ]
     },
     "demand_equipment_farma_dvirka_automaticka": {
-      "intro": "Automatická dvířka pro slepice porovnejte podle rozměrů a způsobu ovládání. Ověřte napájení, dostupné režimy a postup ruční obsluhy.",
+      "intro": "Automatická dvířka vybírejte podle průchodu, způsobu montáže a režimu ovládání. Časovač, světelný senzor a ovládání aplikací jsou různé funkce. Zkontrolujte také napájení a možnost ručního zásahu.",
       "criteria": [
         {
           "label": "Rozměry sestavy",
@@ -2046,13 +3621,43 @@
         {
           "question": "Lze dvířka otevřít ručně?",
           "answer": "Dostupný postup ověřte v návodu konkrétního výrobku."
+        },
+        {
+          "question": "Je zobrazení zavřeno v aplikaci jedinou potřebnou kontrolou?",
+          "answer": "Zajímejte se, jak zařízení stav zjišťuje, a pravidelně ověřujte skutečný průchod, vedení a případné překážky. Indikace a fyzická kontrola mají odlišný význam."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_omlet_door"
+      ],
+      "links": [
+        {
+          "path": "/drubez-a-hospodarska-zvirata/dvirka/dvirka/",
+          "label": "Dvířka a montážní části"
+        },
+        {
+          "path": "/drubez-a-hospodarska-zvirata/klece/kurniky/",
+          "label": "Kurníky"
+        }
+      ],
+      "lead": "Automatická dvířka vybírejte podle průchodu, způsobu montáže a režimu ovládání.",
+      "sections": [
+        {
+          "heading": "Kompletní dvířka nebo samotný pohon",
+          "paragraphs": [
+            "Nabídka může obsahovat celé dvířko s rámem, nebo jen mechanismus pro již existující dveře. U pohonu ověřte povolenou hmotnost, dráhu a způsob uchycení. U kompletu porovnejte skutečný průchozí otvor a prostor potřebný při otevření. Instalace se musí vejít na stěnu kurníku spolu s ovladačem. Výrobek určený pro konkrétní panel nemusí bez adaptéru pasovat jinam."
+          ]
+        },
+        {
+          "heading": "Čas, světlo a každodenní kontrola",
+          "paragraphs": [
+            "Světelný režim reaguje na podmínky u senzoru, takže jeho umístění a nastavení ovlivní chování. Časový program vyžaduje správné nastavení a úpravy podle provozu. Ověřte, jak přístroj reaguje na překážku, výpadek napájení a ruční povel. U baterií posuďte signalizaci stavu; u aplikace také dostupnost funkcí při nepřipojení. Automatika provádí popsanou operaci, ale nenahrazuje kontrolu, že jsou zvířata uvnitř a průchod je skutečně zavřený."
+          ]
+        }
+      ]
     },
     "demand_equipment_farma_klece_snaskova_hnizda": {
-      "intro": "Snášková hnízda porovnejte podle počtu oddílů, vnitřních rozměrů a způsobu sběru vajec. Ověřte montáž a přesný obsah dodané sestavy.",
+      "intro": "Snáškové hnízdo vybírejte podle vnitřní velikosti, vstupu a přístupu k vybírání vajec. Počet oddílů neříká vše o použitelnosti pro vaši skupinu. Zvažte místo v kurníku a možnost čištění všech ploch.",
       "criteria": [
         {
           "label": "Počet a velikost oddílů",
@@ -2078,13 +3683,43 @@
         {
           "question": "Je cena za jeden oddíl nebo celý blok?",
           "answer": "Ověřte počet oddílů a celkové rozměry nabízené sestavy."
+        },
+        {
+          "question": "Zaručí sběrné hnízdo stejné používání všemi slepicemi?",
+          "answer": "Konstrukce řeší způsob uložení a sběru vajec, nikoli jisté chování celé skupiny. Vhodnost ověřujte také podle přístupu, umístění a skutečného používání po instalaci."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_chicken_home"
+      ],
+      "links": [
+        {
+          "path": "/drubez-a-hospodarska-zvirata/klece/kurniky/",
+          "label": "Kurníky"
+        },
+        {
+          "path": "/drubez-a-hospodarska-zvirata/klece/hrady/",
+          "label": "Hřady pro slepice"
+        }
+      ],
+      "lead": "Snáškové hnízdo vybírejte podle vnitřní velikosti, vstupu a přístupu k vybírání vajec.",
+      "sections": [
+        {
+          "heading": "Běžné a sběrné provedení",
+          "paragraphs": [
+            "U jednoduchého hnízda kontrolujte dostupný vnitřek a provedení dna. Sběrné hnízdo má navíc mechanismus či sklon pro přesun vajec do další části, kterou musíte snadno obsloužit. Ověřte, zda je určeno pro váš typ chovu a jakou vložku používá. Vnější rozměr zahrnuje také stříšku nebo zásobník, a není tedy totožný s prostorem pro slepici."
+          ]
+        },
+        {
+          "heading": "Montáž a klidné umístění",
+          "paragraphs": [
+            "RSPCA u nosnic popisuje potřebu klidných chráněných snáškových míst. Při nákupu proto řešte nejen materiál hnízda, ale i jeho polohu v celé sestavě. Ověřte nosné body, přístup ke kontrolnímu otvoru a vyjmutí vložky. Při více oddílech zkontrolujte, zda se jednotlivé části čistí samostatně. Do ceny započítejte potřebnou výstelku a náhradní součásti, protože samotná prázdná skořepina nemusí být úplným kompletem."
+          ]
+        }
+      ]
     },
     "demand_equipment_farma_misky_naslapna_krmitka": {
-      "intro": "Nášlapná krmítka porovnejte podle kapacity a provedení ovládací plochy. Ověřte rozměry, podmínky používání a způsob plnění zásobníku.",
+      "intro": "Nášlapné krmítko vybírejte podle ovládacího mechanismu, přístupové plochy a zásobníku. Slepice musí na konstrukci dosáhnout a otevřít ji způsobem stanoveným výrobcem. Objem krmiva sám neurčuje vhodnost pro všechny velikosti drůbeže.",
       "criteria": [
         {
           "label": "Kapacita",
@@ -2110,13 +3745,44 @@
         {
           "question": "Mohu měnit nastavení nášlapu?",
           "answer": "Dostupné nastavení a postup zjistěte v návodu konkrétního modelu."
+        },
+        {
+          "question": "Je nášlapný model automaticky vhodný i pro kuřata?",
+          "answer": "Pouze pokud to výrobce pro konkrétní velikost a mechanismus připouští. Vlastní hmotnost ptáka, rozměr přístupu a ovládání jsou jiné parametry než kapacita zásobníku."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_kerbl_feeder",
+        "other_chicken_care"
+      ],
+      "links": [
+        {
+          "path": "/drubez-a-hospodarska-zvirata/misky/krmitka/",
+          "label": "Další krmítka"
+        },
+        {
+          "path": "/drubez-a-hospodarska-zvirata/krmivo/",
+          "label": "Krmivo pro drůbež"
+        }
+      ],
+      "lead": "Nášlapné krmítko vybírejte podle ovládacího mechanismu, přístupové plochy a zásobníku.",
+      "sections": [
+        {
+          "heading": "Pedál a otevření víka",
+          "paragraphs": [
+            "Ověřte určenou velikost zvířat, požadované ovládání a případné nastavení mechanismu. Zkontrolujte povrch nášlapu, stabilitu i prostor před krmítkem. Víko potřebuje při pohybu dostatek místa. Při výběru se zajímejte o postup seznamování ptáků podle návodu; přechod na jiný výdej nelze považovat za hotový pouze instalací. Přístup ke krmivu musí být během zkoušení kontrolovaný."
+          ]
+        },
+        {
+          "heading": "Zásoba a dlouhodobá obsluha",
+          "paragraphs": [
+            "Zvažte vhodnou formu krmiva a průchodnost mezi zásobníkem a krmnou částí. Naplněné krmítko musí zůstat stabilní na skutečném podkladu. Ověřte ochranu před počasím, přístup pro čištění a dostupnost náhradních pružin či dalších dílů. Deklarovanou ochranu před nežádoucími návštěvníky čtěte spolu s podmínkami výrobce; není to automatická záruka celého zabezpečení chovu. Porovnávejte kompletní model včetně montážního příslušenství. Doplnění zásoby vyzkoušejte v prostoru, kde bude krmítko skutečně stát."
+          ]
+        }
+      ]
     },
     "demand_equipment_farma_klece_hrady": {
-      "intro": "Hřady a bidla pro slepice porovnejte podle délky, průřezu a způsobu upevnění. Rozlišujte jednotlivou tyč a kompletní sestavu s držáky.",
+      "intro": "Hřad pro slepice vybírejte podle použitelné délky, povrchu a montáže v kurníku. Celkový rozměr rámu není stejný jako prostor k sezení. Promyslete nástup, sestup a přístup při čištění pod hřadem.",
       "criteria": [
         {
           "label": "Rozměry bidla",
@@ -2142,170 +3808,339 @@
         {
           "question": "Je uvedená délka délkou celé konstrukce?",
           "answer": "Ověřte, zda rozměr zahrnuje i podpěry a koncové díly."
+        },
+        {
+          "question": "Mohu použít libovolnou kulatou tyč vhodné délky?",
+          "answer": "Délka je jen jeden parametr. Potřebujete vhodný průřez, povrch a upevnění pro konkrétní drůbež, stejně jako bezpečnou polohu v celém kurníku."
         }
       ],
-      "sources": [],
-      "links": []
+      "sources": [
+        "other_chicken_home"
+      ],
+      "links": [
+        {
+          "path": "/drubez-a-hospodarska-zvirata/klece/kurniky/",
+          "label": "Kurníky"
+        },
+        {
+          "path": "/drubez-a-hospodarska-zvirata/klece/snaskova-hnizda/",
+          "label": "Snášková hnízda"
+        }
+      ],
+      "lead": "Hřad pro slepice vybírejte podle použitelné délky, povrchu a montáže v kurníku.",
+      "sections": [
+        {
+          "heading": "Plocha a rozmístění",
+          "paragraphs": [
+            "U několika příček se zajímejte o vzdálenosti a jejich skutečnou použitelnost. Rozložení musí odpovídat velikosti ptáků i prostoru kurníku. RSPCA doporučuje vhodně tvarované hřady s místem pro současný odpočinek celé skupiny. Při výběru tedy neporovnávejte jen počet tyčí. Zvažte, co leží pod nimi a zda jejich poloha nekříží hlavní vstup, napájení nebo snášková místa."
+          ]
+        },
+        {
+          "heading": "Pevné uchycení a údržba",
+          "paragraphs": [
+            "Spoj musí udržet zamýšlenou zátěž a umožnit kontrolu konstrukce. Vyjímatelná příčka může usnadnit čištění, pokud je po vrácení spolehlivě zajištěna. U dřeva posuďte zpracování hran a dostupnost případných prasklin pro kontrolu. U rámové sestavy ověřte rozměr základny a kontakt s podlahou. Před nákupem porovnejte montážní materiál v balení, protože hřad s držáky představuje jinou nabídku než samotná tyč. U sestavy několika hřadů si předem nakreslete prostor pro přístup i vytažení příček při čištění."
+          ]
+        }
+      ]
     },
     "demand_equipment_kone_jezdectvi_masky_proti_hmyzu": {
-      "intro": "Masky pro koně označené proti hmyzu porovnejte podle střihu a velikosti. Ověřte provedení kolem uší a nosu i způsob zapínání.",
+      "lead": "Masky proti hmyzu pro koně s různým zakrytím uší a nosu. Vybírejte podle střihu, velikosti a zapínání; případné UV vlastnosti ověřujte u konkrétního modelu.",
+      "intro": "Masky pro koně se liší rozsahem zakrytí, konstrukcí síťoviny a způsobem upevnění. Model bez uší není stejnou variantou jako maska s ušními díly nebo prodlouženým nosem. Při výběru proto nejprve určete potřebný střih a až potom srovnávejte stejné velikosti a provedení.",
       "criteria": [
         {
-          "label": "Střih",
-          "why": "Masky mohou zakrývat různé části hlavy.",
-          "check": "Zda zahrnují uši, nosní díl a jaký mají tvar."
+          "label": "Rozsah zakrytí",
+          "why": "Maska může zakrývat odlišné části hlavy a jednotlivé díly mohou být odnímatelné.",
+          "check": "Provedení kolem uší a nosu, seznam přiložených dílů a určení výrobce."
         },
         {
-          "label": "Velikost",
-          "why": "Pony, cob a full nejsou jednotné rozměry napříč značkami.",
-          "check": "Tabulku výrobce a potřebné míry."
+          "label": "Velikost a konstrukce",
+          "why": "Označení pony, cob či full nemusí mezi značkami znamenat stejné rozměry.",
+          "check": "Tabulku modelu, tvar síťoviny, lemy a rozsah nastavení zapínání."
         },
         {
-          "label": "Materiál a upevnění",
-          "why": "Síťovina, lemy a zapínání mají konkrétní provedení.",
-          "check": "Materiál, rozsah nastavení a pokyny pro údržbu."
+          "label": "Materiál a údržba",
+          "why": "Síťovina i případné další vlastnosti jsou specifické pro konkrétní výrobek.",
+          "check": "Složení, doložené údaje o materiálu, praní a pravidelnou kontrolu stavu masky."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Stejná kolekce může obsahovat více střihů",
+          "paragraphs": [
+            "Výrobci nabízejí varianty bez uší, s ušima a s různým nosním dílem. Na fotografii může být odnímatelná část, kterou obchod prodává zvlášť. Před porovnáním ceny si proto zapište přesné označení varianty a přečtěte obsah balení. Název celé řady nestačí k určení, jakou část hlavy maska zakrývá."
+          ]
+        },
+        {
+          "heading": "Při výběru velikosti řešte i tvar",
+          "paragraphs": [
+            "Použijte tabulku konkrétního modelu a zkontrolujte prostor kolem očí i konstrukci lemů podle návodu. Výrobce Horseware výslovně upozorňuje, že tabulka velikostí je orientační a koně se liší. Správné usazení je proto nutné posoudit na konkrétním zvířeti, ne pouze převést označení ze staré masky."
+          ]
+        },
+        {
+          "heading": "Nepřenášejte vlastnosti mezi různými modely",
+          "paragraphs": [
+            "Pokud požadujete deklarovanou UV ochranu, hledejte údaj přímo u vybrané varianty. Obecné označení proti hmyzu stejnou vlastnost automaticky nepotvrzuje. Podobně rozlišujte materiál síťoviny, typ zapínání a způsob čištění.",
+            "Do rozhodnutí zahrňte běžnou obsluhu. Maska má jít nasadit a čistit podle pokynů a její stav je třeba pravidelně kontrolovat. U odnímatelných částí zjistěte, zda lze koupit samostatnou náhradu pro stejnou řadu. Výhodnější cena jiné velikosti nebo jiného střihu není srovnatelnou nabídkou."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Je nosní díl součástí masky?",
-          "answer": "Ověřte přesnou variantu a seznam přiložených částí."
+          "question": "Je nosní díl vždy součástí masky?",
+          "answer": "Nemusí být. Ověřte seznam přiložených částí a variantu modelu. Odnímatelný díl může být samostatné příslušenství."
         },
         {
-          "question": "Mohu zaměnit velikost full mezi značkami?",
-          "answer": "Porovnejte jejich tabulky; stejné označení nemusí mít stejné rozměry."
+          "question": "Mají všechny masky proti hmyzu UV ochranu?",
+          "answer": "Takový závěr nelze udělat z názvu kategorie. Požadovaná vlastnost musí být doložena u konkrétního výrobku a materiálu."
+        },
+        {
+          "question": "Mohu koupit stejnou velikost jako u ohlávky?",
+          "answer": "Použijte samostatnou tabulku masky a její způsob měření. Střih a rozměry se mohou lišit od ostatní výstroje i mezi značkami."
         }
       ],
-      "sources": [],
+      "sources": [
+        "editorial_root_flymask"
+      ],
       "links": []
     },
     "demand_equipment_kone_misky_site_na_seno": {
-      "intro": "Sítě na seno porovnejte podle velikosti ok, rozměrů a způsobu plnění. Ověřte uchycení a deklarovanou kapacitu konkrétního provedení.",
+      "lead": "Sítě na seno podle velikosti ok, tvaru a způsobu plnění. Porovnejte rozměry naplněné sítě, uchycení a skutečný obsah balení včetně držáků nebo závěsů.",
+      "intro": "Síť na seno vybírejte podle místa použití, konkrétního koně a způsobu upevnění. Velikost celé sítě a rozměr jednotlivého oka jsou dva odlišné údaje. Při porovnávání ceny je potřeba sjednotit obojí, stejně jako konstrukci a přiložené montážní části.",
       "criteria": [
         {
-          "label": "Velikost ok",
-          "why": "Rozměr sítě neudává velikost jednotlivých otvorů.",
-          "check": "Rozměry ok a materiál vláken."
+          "label": "Velikost ok a materiál",
+          "why": "Podobně velké sítě mohou mít rozdílné otvory a jinou konstrukci vláken.",
+          "check": "Rozměry ok, typ materiálu a určení konkrétního provedení."
         },
         {
-          "label": "Kapacita a tvar",
-          "why": "Vak a plochá síť mají odlišné uspořádání.",
-          "check": "Rozměry naplněného výrobku a deklarovanou kapacitu."
+          "label": "Tvar a kapacita",
+          "why": "Vak, plochá síť a rámové provedení mají odlišné plnění i umístění.",
+          "check": "Rozměry výrobku při použití, deklarovanou kapacitu a potřebný volný prostor."
         },
         {
-          "label": "Plnění a upevnění",
-          "why": "Zavírání a závěsy mohou být součástí různých sad.",
-          "check": "Způsob plnění, montážní body a obsah balení."
+          "label": "Upevnění a obsluha",
+          "why": "Způsob zavěšení je součástí funkční sestavy a držáky nemusejí být v ceně.",
+          "check": "Montážní body, zavírání, seznam příslušenství a přístup pro plnění i kontrolu."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Nejmenší oko není univerzální volba",
+          "paragraphs": [
+            "Rozměr ok posuzujte s ohledem na konkrétního koně a zamýšlený režim krmení. Označení slow feeder není jednotná technická specifikace. Porovnejte skutečné údaje a konstrukci, ne jen tento název. Pokud vybíráte jiný typ než dosud, vyřešte jeho vhodné používání před nákupem."
+          ]
+        },
+        {
+          "heading": "Uchycení plánujte pro plnou i vyprázdněnou síť",
+          "paragraphs": [
+            "Prohlédněte místo zavěšení a postup uvedený výrobcem. BHS v zásadách bezpečnosti stáje upozorňuje na riziko zachycení končetiny do volné, nevhodně umístěné sítě. Posuzujte proto její polohu i po úbytku sena. Univerzální výška bez znalosti konstrukce a koně není dostatečný návod.",
+            "U ploché sítě nebo rámu zjistěte požadavky na podklad a počet montážních bodů. Zavírání má odpovídat konkrétnímu modelu; náhodně doplněná karabina nemusí být výrobcem zamýšlené řešení. Před objednáním se ujistěte, že máte potřebný prostor a vhodné místo pro celou sestavu."
+          ]
+        },
+        {
+          "heading": "Praktičnost poznáte při každodenním plnění",
+          "paragraphs": [
+            "Porovnejte velikost plnicího otvoru, přístup ke spodní části a možnost odstranit zbytky. Kapacita uváděná pro jeden typ naplnění nemusí přesně odpovídat každé podobě sena. Do ceny započítejte potřebné závěsy a držáky. Pravidelně používaná síť má být také dostupná pro kontrolu vláken a spojů."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Je uváděná velikost rozměrem oka?",
-          "answer": "Zkontrolujte odděleně velikost ok a celého výrobku."
+          "question": "Je uvedený rozměr velikostí oka?",
+          "answer": "Může jít o rozměr celého výrobku. Hledejte oba údaje odděleně a ověřte, k čemu se vztahují."
         },
         {
-          "question": "Jsou karabiny nebo držáky v balení?",
-          "answer": "Ověřte přiložené příslušenství a montážní podmínky."
+          "question": "Jsou karabiny a držáky v balení?",
+          "answer": "To určuje konkrétní nabídka. Přečtěte seznam částí a montážní návod; fotografie namontované sítě nemusí znamenat kompletní sadu."
+        },
+        {
+          "question": "Mohu vybrat jen podle množství sena?",
+          "answer": "Kapacita je pouze jeden parametr. Potřebujete vhodná oka, konstrukci, místo upevnění a možnost kontrolovat síť i po vyprázdnění."
         }
       ],
-      "sources": [],
+      "sources": [
+        "editorial_root_stable"
+      ],
       "links": []
     },
     "demand_equipment_kone_misky_zlaby": {
-      "intro": "Žlaby pro koně porovnejte podle objemu, délky a způsobu upevnění. Ověřte přístup pro plnění a vyprazdňování konkrétního modelu.",
+      "lead": "Krmné a napájecí žlaby pro koně podle určení, objemu a montáže. Porovnejte využitelné rozměry, vyprazdňování a části potřebné k upevnění nebo připojení vody.",
+      "intro": "Žlab vybírejte pro konkrétní místo ve stáji nebo výběhu a požadovaný způsob obsluhy. Krmný žlab a napájecí zařízení mají odlišné použití. Samotná délka ani objem proto nestačí; podstatné je také uchycení, čištění a případné napojení na rozvod vody.",
       "criteria": [
         {
-          "label": "Objem a tvar",
-          "why": "Délka žlabu sama neudává jeho kapacitu.",
-          "check": "Objem, hloubku a využitelné rozměry."
+          "label": "Určení a využitelný objem",
+          "why": "Stejný vnější tvar může patřit krmné nádobě nebo zařízení s napájecí funkcí.",
+          "check": "Výslovné určení výrobku, objem, hloubku a rozměry přístupové části."
         },
         {
-          "label": "Montáž",
-          "why": "Nástěnné a jiné provedení vyžaduje konkrétní upevnění.",
-          "check": "Rozteče otvorů, držáky a požadavky na podklad."
+          "label": "Způsob montáže",
+          "why": "Nástěnné a jiné provedení vyžaduje odpovídající podklad a příslušenství.",
+          "check": "Rozteče otvorů, držáky, požadavky na upevnění a obsah montážní sady."
         },
         {
-          "label": "Vyprazdňování",
-          "why": "Výpust nebo vyjmutí mohou usnadnit obsluhu podle konstrukce.",
-          "check": "Způsob vyprázdnění a dostupné servisní díly."
+          "label": "Vyprazdňování a servis",
+          "why": "Výpust, odnímatelná nádoba nebo ventil mění způsob běžné obsluhy.",
+          "check": "Přístup k čištění, rozměr připojení a dostupnost modelově správných náhradních dílů."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Nejdřív si připravte místo montáže",
+          "paragraphs": [
+            "Změřte prostor a zjistěte vlastnosti podkladu, na který se bude žlab upevňovat. Připočítejte místo pro plnění a čištění. U samostatně dodávaných držáků ověřte kompatibilní model, nikoli pouze podobné rozměry. Pokud nabídka neobsahuje spojovací materiál, zjistěte jeho požadavky před objednáním."
+          ]
+        },
+        {
+          "heading": "Objem posuzujte spolu s tvarem a obsluhou",
+          "paragraphs": [
+            "Dlouhý mělký žlab a kratší hluboká nádoba mohou mít shodný objem, ale jiný způsob používání. Prohlédněte vnitřní rohy, okraje a přístup při vyjímání zbytků. Fotografie zepředu tyto detaily nemusí zobrazovat, proto vyhledejte rozměrový nákres nebo další pohledy.",
+            "U napájecího provedení kontrolujte požadavky na připojení a provoz podle výrobce. Venkovní umístění samo neznamená vhodnost pro každé roční období. Pokud model obsahuje ventil nebo jinou servisovatelnou část, poznamenejte si její označení a ověřte dostupnost náhrady."
+          ]
+        },
+        {
+          "heading": "Srovnávejte cenu připravené sestavy",
+          "paragraphs": [
+            "K základnímu výrobku přičtěte potřebné držáky, připojovací díly a dopravu. U rozměrnějšího žlabu může prodejce použít jiný způsob doručení než běžný balík. Porovnejte stejné provedení a objem; nižší cena samostatné nádoby není cenou celého napájecího systému."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Jsou montážní držáky součástí ceny?",
-          "answer": "Zkontrolujte seznam přiložených částí."
+          "question": "Je krmný žlab zároveň vhodný na napájení?",
+          "answer": "Použití musí odpovídat určení výrobce. Krmná nádoba a napájecí zařízení mohou mít jiné materiálové i konstrukční požadavky."
         },
         {
-          "question": "Je napájecí žlab stejný jako krmný?",
-          "answer": "Ověřte výslovné určení výrobku a případné připojení vody."
+          "question": "Jsou montážní držáky v ceně?",
+          "answer": "Záleží na modelu a nabídce. Ověřte seznam dílů a způsob upevnění před cenovým srovnáním celé sestavy."
+        },
+        {
+          "question": "Co si zjistit u náhradního ventilu?",
+          "answer": "Přesný model zařízení, označení dílu a rozměry připojení. Podobný vzhled nebo shodný objem nádoby kompatibilitu nepotvrzuje."
         }
       ],
       "sources": [],
       "links": []
     },
     "demand_equipment_kone_pece_boxy_na_cisteni": {
-      "intro": "Boxy na čisticí potřeby porovnejte podle vnitřního prostoru a přenosu. Ověřte, zda kupujete prázdný box nebo sadu s přiloženými pomůckami.",
+      "lead": "Boxy na čištění koní prázdné i s vybavením. Porovnejte vnitřní přihrádky, výšku pro lahve, zavírání a hmotnost; u sad také přesný seznam přiložených pomůcek.",
+      "intro": "Box na čisticí potřeby má odpovídat pomůckám, které opravdu používáte, a způsobu přenášení. Velký počet přiložených kusů automaticky neznamená vhodnější sadu. Před nákupem si připravte přehled kartáčů, hřbílek, lahví a dalších věcí, které chcete uložit společně.",
       "criteria": [
         {
           "label": "Vnitřní členění",
-          "why": "Vnější rozměr neudává velikost přihrádek.",
-          "check": "Vnitřní prostor, vyjímatelnou vložku a výšku pro pomůcky."
+          "why": "Vnější rozměr zahrnuje stěny, madlo a víko, ale neříká velikost jednotlivých přihrádek.",
+          "check": "Použitelnou výšku, prostor pod vložkou a možnost vyjmout nebo upravit přepážky."
         },
         {
           "label": "Přenos a zavírání",
-          "why": "Držadlo a uzávěr jsou součástí konkrétní konstrukce.",
-          "check": "Provedení madla, zavírání a hmotnost prázdného boxu."
+          "why": "Naplněný box může být výrazně těžší než prázdný kus v popisu.",
+          "check": "Hmotnost, madlo, uzávěr, doporučené zatížení a způsob přenášení."
         },
         {
           "label": "Obsah sady",
-          "why": "Podobné boxy mohou mít různé vybavení.",
-          "check": "Seznam přiložených pomůcek a možnost jejich samostatného dokoupení."
+          "why": "Stejný box se může prodávat prázdný i s různým vybavením.",
+          "check": "Počet a typ pomůcek, jejich velikosti a možnost dokoupit je samostatně."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Vybírejte podle vlastní výbavy",
+          "paragraphs": [
+            "Nejdřív změřte nejvyšší lahve a nejdelší pomůcky. Vložka na drobnosti může být užitečná, ale zároveň ubírá prostor pod sebou. Pokud box používáte hlavně ve stáji, může být důležité členění; při častém přenášení navíc hmotnost a pohodlné držadlo. Nevybírejte pouze podle největšího vnějšího objemu."
+          ]
+        },
+        {
+          "heading": "Co posoudit u hotové čisticí sady",
+          "paragraphs": [
+            "Projděte jednotlivé položky a oddělte to, co využijete, od doplňků, které už máte. Počet kusů může zahrnovat i drobné příslušenství. Kartáče a další pomůcky porovnejte podle provedení a zamýšleného použití, ne jen podle barevné shody.",
+            "Pro čisté cenové srovnání porovnejte hodnotu potřebného vybavení s prázdným boxem a samostatnými položkami. Levnější sada není nutně úspora, pokud její podstatnou část nebudete používat. Pokud popis neuvádí obsah přesně, vyžádejte si jej u prodejce."
+          ]
+        },
+        {
+          "heading": "Zavírání a čištění rozhodnou při každodenním provozu",
+          "paragraphs": [
+            "Zkontrolujte přístup do rohů, možnost vyjmout přihrádky a způsob čištění podle materiálu. U uzamykatelného modelu zjistěte, zda je zámek součástí, nebo se dokupuje. Box nepovažujte za stoličku ani stupínek, pokud pro takové použití není výslovně určený. Tuto vlastnost nelze odvodit z pevně vypadajícího víka."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Obsahuje box kartáče a hřbílko?",
-          "answer": "Ověřte přesný obsah konkrétní nabídky."
+          "question": "Obsahuje každý box kartáče a hřbílko?",
+          "answer": "Ne. Prázdný organizér a vybavená sada jsou odlišné nabídky. Přesný obsah má být uvedený slovně, ne jen na fotografii."
         },
         {
-          "question": "Mohu vybírat jen podle vnějších rozměrů?",
-          "answer": "Zkontrolujte i vnitřní přihrádky a prostor po vložení přiložené vložky."
+          "question": "Jak poznám, že se dovnitř vejde vysoká lahev?",
+          "answer": "Potřebujete vnitřní výšku v místě, kde bude stát, a informaci o vložce pod víkem. Vnější výška boxu tento prostor přesně nepopisuje."
+        },
+        {
+          "question": "Lze box používat jako schůdek?",
+          "answer": "Pouze pokud výrobce takové použití výslovně dovoluje a uvádí odpovídající podmínky a nosnost. Běžný úložný box není automaticky určený ke stoupání."
         }
       ],
       "sources": [],
       "links": []
     },
     "demand_equipment_kone_jezdectvi_zvony": {
-      "intro": "Zvony pro koně porovnejte podle velikosti, materiálu a konstrukce zapínání. U nabídky ověřte počet kusů a určení konkrétního modelu.",
+      "lead": "Zvony pro koně v navlékacím i zapínacím provedení. Porovnejte velikost, materiál, tvar a počet kusů; při nákupu se řiďte tabulkou konkrétního modelu.",
+      "intro": "Zvony se vybírají podle konkrétního použití, velikosti a konstrukce. Podobný vzhled neznamená stejné rozměry ani způsob nasazování. Před porovnáním cen si ujasněte potřebnou variantu a ověřte, zda nabídka obsahuje jeden kus, pár nebo jinak sestavené balení.",
       "criteria": [
         {
-          "label": "Rozměr a velikost",
-          "why": "Stejná velikostní zkratka může mít jiné rozměry.",
-          "check": "Tabulku výrobce a způsob změření."
+          "label": "Velikost a tvar",
+          "why": "Stejná zkratka velikosti může mezi značkami označovat odlišné rozměry.",
+          "check": "Tabulku výrobce, způsob měření a konstrukci konkrétního modelu."
         },
         {
-          "label": "Nasazování",
-          "why": "Zapínací a navlékací konstrukce se používají odlišně.",
-          "check": "Typ zapínání a montážní pokyny."
+          "label": "Nasazování a zapínání",
+          "why": "Navlékací a rozepínací provedení vyžadují jiný postup manipulace.",
+          "check": "Typ uzávěru, návod k nasazení a možnosti seřízení, pokud je výrobce uvádí."
         },
         {
-          "label": "Balení a údržba",
-          "why": "Cena může být za kus nebo pár.",
-          "check": "Počet kusů, materiál a pokyny pro čištění."
+          "label": "Materiál a obsah ceny",
+          "why": "Vnější povrch, vnitřní vrstva a počet kusů se mohou lišit i v jedné kolekci.",
+          "check": "Složení, údržbu a přesný počet zvonů zahrnutých v nabídce."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Nejdřív konstrukce, potom barevná varianta",
+          "paragraphs": [
+            "Při výběru rozlišujte navlékací výrobek a model se zapínáním. Porovnejte postup nasazování a vhodnost konkrétního provedení pro zamýšlené použití. Označení velikosti převzaté z jiných chráničů není dostatečný údaj. Potřebujete správné měření podle dané značky a kontrolu usazení."
+          ]
+        },
+        {
+          "heading": "Materiál posuzujte spolu s péčí",
+          "paragraphs": [
+            "Zkontrolujte, z čeho je tvořen vnější povrch, výstelka a případný lem. U vícevrstvé konstrukce zjistěte způsob čištění všech částí a sušení podle výrobce. Barva ani tloušťka viditelná na fotografii nepředstavují ověřený údaj o odolnosti nebo vhodnosti.",
+            "Výstroj má umožnit pravidelnou kontrolu stavu. U zapínacího provedení posuzujte i uzávěry a místa spojů. Název ochranné zvony není zárukou prevence každého problému; použití se řídí určením výrobku a správným nasazením. Pokud s konkrétním typem nemáte zkušenost, vyřešte postup s kvalifikovaným člověkem."
+          ]
+        },
+        {
+          "heading": "Jak srovnat nabídku kusu a páru",
+          "paragraphs": [
+            "Před výběrem obchodu sjednoťte počet kusů, velikost, model a materiál. U některých nabídek může úvodní cena patřit menší velikosti nebo samostatnému kusu. Kontrolujte proto konkrétní zvolenou variantu. Dopravu započítejte až k množství, které skutečně potřebujete objednat."
+          ]
         }
       ],
       "questions": [
         {
-          "question": "Je uvedená cena za pár?",
-          "answer": "Ověřte počet kusů v názvu a obsahu nabídky."
+          "question": "Je cena uvedena za pár zvonů?",
+          "answer": "Nemusí být. Počet kusů ověřte v názvu varianty a obsahu nabídky. Samotná fotografie dvou kusů není úplný popis ceny."
         },
         {
           "question": "Jsou všechny zvony rozepínací?",
-          "answer": "Konstrukci ověřte podle modelu; způsob nasazení se může lišit."
+          "answer": "Ne. Nabídka může zahrnovat i navlékací konstrukci. Způsob nasazení si ověřte u přesného modelu."
+        },
+        {
+          "question": "Stačí znát velikost jiných chráničů?",
+          "answer": "Pro zvony použijte jejich vlastní tabulku a postup měření. Jednotné číslování mezi různými součástmi výstroje nelze předpokládat."
         }
       ],
       "sources": [],
-      "links": []
+      "links": [
+        {
+          "path": "/kone/jezdectvi/chranice-a-bandaze/",
+          "label": "Chrániče a bandáže"
+        }
+      ]
     }
   },
   "categories": {},

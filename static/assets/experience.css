@@ -242,6 +242,15 @@ html.js .card .acts{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0}
 .category-criterion{min-width:0;border:1px solid #dfe7d7;border-radius:10px;background:#fff;padding:17px}
 .category-criterion h3{margin:0 0 9px;font-size:1.02rem;line-height:1.35;color:var(--pine)}
 .category-criterion p{font-size:.85rem;line-height:1.6;margin:8px 0}
+.category-editorial{max-width:84ch;margin:26px 0}
+.category-editorial-section+ .category-editorial-section{margin-top:25px}
+.category-editorial-section h3{line-height:1.4;overflow-wrap:anywhere}
+.category-editorial-section p{color:var(--ink)}
+.category-comparison{margin:26px 0;max-width:100%}
+.category-comparison table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:.86rem;line-height:1.55;background:#fff}
+.category-comparison th,.category-comparison td{padding:12px 14px;border:1px solid #dfe7d7;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.category-comparison thead th{background:#e8efdf;color:var(--pine);font-weight:700}
+.category-comparison tbody th{font-weight:600;color:var(--ink)}
 .category-questions{margin:22px 0 14px}
 .category-question{border-top:1px solid #d6e0ce;padding:0 2px}
 .category-question:last-child{border-bottom:1px solid #d6e0ce}
@@ -291,6 +300,15 @@ html.js .card .acts{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0}
  .catalog-shortcuts{gap:4px 18px}
  .category-buying-guide>.category-criteria{gap:10px;margin:16px 0}
  .category-criterion{padding:15px}.category-criterion h3{margin-top:0;font-size:.98rem}
+ .category-comparison table,.category-comparison tbody,.category-comparison tr{display:block;width:100%}
+ .category-comparison thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .category-comparison thead tr,.category-comparison thead th{display:block;width:1px;height:1px;padding:0;border:0;overflow:hidden}
+ .category-comparison tbody{display:grid;gap:12px}
+ .category-comparison tbody tr{border:1px solid #d6e0ce;border-radius:8px;overflow:hidden}
+ .category-comparison tbody th,.category-comparison td{display:block;border:0;padding:9px 13px;width:auto}
+ .category-comparison tbody th{background:#e8efdf}
+ .category-comparison td+td{border-top:1px solid #edf1e8}
+ .category-comparison td::before{content:attr(data-label);display:block;font-weight:600;color:var(--pine);margin-bottom:3px}
  .category-question summary{font-size:.88rem;padding:13px 0}
  .category-related ul{display:block}.category-related li+li{margin-top:8px}
  .category-price-examples{padding:18px 16px;margin:24px 0}
