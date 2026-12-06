@@ -69,9 +69,11 @@ function initNavigation() {
   };
   disclosures.forEach((detail) => {
     detail.addEventListener("toggle", () => { if (detail.open) closeDisclosures(detail); });
-    detail.addEventListener("focusout", (event) => {
-      if (event.relatedTarget && !detail.contains(event.relatedTarget)) detail.open = false;
-    });
+  });
+  nav.addEventListener("focusout", (event) => {
+    // Keep an open panel stable while focus moves to another summary. Closing
+    // it on pointer-down would move that summary before its click completes.
+    if (event.relatedTarget && !nav.contains(event.relatedTarget)) closeDisclosures();
   });
   button.addEventListener("click", () => setOpen(button.getAttribute("aria-expanded") !== "true"));
   nav.addEventListener("click", (event) => { if (event.target.closest("a")) setOpen(false); });

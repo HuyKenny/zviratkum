@@ -231,6 +231,10 @@ try {
   }
 
   await scenario("full catalogue navigation without horizontal scrolling", async () => {
+    const atStep = async (label, action) => {
+      try { return await action(); }
+      catch (error) { throw new Error(`Header ${label}: ${String(error.message || error)}`); }
+    };
     const checkHeader = async () => {
       const overflow = await page.$$eval("#primary-nav, #primary-nav > ul, #primary-nav .nav-links", (elements) =>
         elements.filter((element) => element.getClientRects().length &&
@@ -242,17 +246,27 @@ try {
     for (const width of navigationWidths) {
       cur.w = width;
       await page.setViewport({ width, height: 900, isMobile: width < 800, hasTouch: width < 800 });
-      await visit(navigationFixturePath);
-      if (width <= 900) await page.click(".menu-toggle");
-      await page.waitForSelector("#nav-more-animals > summary", { visible: true });
+      await atStep("load and reveal navigation", async () => {
+        await visit(navigationFixturePath);
+        if (width <= 900) await page.click(".menu-toggle");
+        await page.waitForSelector("#nav-more-animals > summary", { visible: true });
+      });
       await checkHeader();
       if (width === 901) await page.screenshot({ path: `${outDir}/901_full_header.png` });
-      await page.click("#nav-more-animals > summary");
-      await page.waitForFunction(() => document.querySelector("#nav-more-animals")?.open);
+      await atStep("open animal disclosure", async () => {
+        await page.click("#nav-more-animals > summary");
+        await page.waitForFunction(() => document.querySelector("#nav-more-animals")?.open);
+      });
       await checkHeader();
       if (width === 360) await page.screenshot({ path: `${outDir}/360_full_header_animals.png` });
-      await page.click("#nav-help > summary");
-      await page.waitForFunction(() => document.querySelector("#nav-help")?.open && !document.querySelector("#nav-more-animals")?.open);
+      await atStep("switch from animals to help", async () => {
+        await page.click("#nav-help > summary");
+        if (width <= 900) {
+          check(await page.$eval(".menu-toggle", (button) => button.getAttribute("aria-expanded") === "true"),
+            "Switching disclosures closed the mobile menu");
+        }
+        await page.waitForFunction(() => document.querySelector("#nav-help")?.open && !document.querySelector("#nav-more-animals")?.open);
+      });
       await checkHeader();
       if (width === 1366) await page.screenshot({ path: `${outDir}/1366_full_header_help.png` });
     }
@@ -260,35 +274,35 @@ try {
     // Native summaries must work with a keyboard and return focus on Escape.
     await page.focus("#nav-more-animals > summary");
     await page.keyboard.press("Enter");
-    await page.waitForFunction(() => document.querySelector("#nav-more-animals")?.open);
+    await atStep("keyboard Enter opens animals", () => page.waitForFunction(() => document.querySelector("#nav-more-animals")?.open));
     await page.keyboard.press("Tab");
     check(await page.evaluate(() => document.activeElement?.getAttribute("href") === "/teraristika/"), "Tab did not enter the animal disclosure");
     await page.keyboard.press("Escape");
-    await page.waitForFunction(() => !document.querySelector("#nav-more-animals")?.open && document.activeElement?.matches("#nav-more-animals > summary"));
+    await atStep("keyboard Escape returns focus", () => page.waitForFunction(() => !document.querySelector("#nav-more-animals")?.open && document.activeElement?.matches("#nav-more-animals > summary")));
     await page.focus("#nav-help > summary");
     await page.keyboard.press("Space");
-    await page.waitForFunction(() => document.querySelector("#nav-help")?.open);
+    await atStep("keyboard Space opens help", () => page.waitForFunction(() => document.querySelector("#nav-help")?.open));
     await page.click("#navigation-outside");
-    await page.waitForFunction(() => !document.querySelector("#nav-help")?.open);
+    await atStep("outside click closes help", () => page.waitForFunction(() => !document.querySelector("#nav-help")?.open));
 
     cur.w = 360;
     await page.setViewport({ width: 360, height: 900, isMobile: true, hasTouch: true });
     await visit(navigationFixturePath);
     await page.click(".menu-toggle");
     await page.click("#nav-more-animals > summary");
-    await page.waitForFunction(() => document.querySelector("#nav-more-animals")?.open);
+    await atStep("mobile animal disclosure opens", () => page.waitForFunction(() => document.querySelector("#nav-more-animals")?.open));
     await page.keyboard.press("Escape");
-    await page.waitForFunction(() => !document.querySelector("#nav-more-animals")?.open &&
-      document.activeElement?.matches("#nav-more-animals > summary") && document.querySelector(".menu-toggle")?.getAttribute("aria-expanded") === "true");
+    await atStep("first mobile Escape closes only the disclosure", () => page.waitForFunction(() => !document.querySelector("#nav-more-animals")?.open &&
+      document.activeElement?.matches("#nav-more-animals > summary") && document.querySelector(".menu-toggle")?.getAttribute("aria-expanded") === "true"));
     await page.keyboard.press("Escape");
-    await page.waitForFunction(() => document.querySelector(".menu-toggle")?.getAttribute("aria-expanded") === "false" && document.activeElement?.matches(".menu-toggle"));
+    await atStep("second mobile Escape closes the menu", () => page.waitForFunction(() => document.querySelector(".menu-toggle")?.getAttribute("aria-expanded") === "false" && document.activeElement?.matches(".menu-toggle")));
     try {
       await page.setJavaScriptEnabled(false);
       await visit(navigationFixturePath);
       await page.click("#nav-more-animals > summary");
-      await page.waitForSelector('#nav-more-animals a[href="/kone/"]', { visible: true });
+      await atStep("no-script animal links are visible", () => page.waitForSelector('#nav-more-animals a[href="/kone/"]', { visible: true }));
       await page.click("#nav-help > summary");
-      await page.waitForSelector('#nav-help a[href="/pruvodce/"]', { visible: true });
+      await atStep("no-script help links are visible", () => page.waitForSelector('#nav-help a[href="/pruvodce/"]', { visible: true }));
       await checkHeader();
     } finally {
       await page.setJavaScriptEnabled(true);

@@ -48,7 +48,8 @@ The header keeps dogs, cats, rodents/rabbits, birds and aquatics directly visibl
 Other published animal catalogues are grouped under `Další zvířata`; guides, the blog, equipment, breeds and tools sit
 under `Rady a nástroje`. The navigation wraps instead of scrolling horizontally. Both groups use native disclosures,
 retain ordinary crawlable links and work without JavaScript. The existing mobile menu still applies at 900 px and below.
-With JavaScript, only one group stays open; Escape, outside clicks and keyboard focus leaving a group close it.
+With JavaScript, only one group stays open; Escape, outside clicks and keyboard focus leaving the navigation close it.
+Switching groups keeps the pressed summary in place until its click completes, including mobile layouts with panels in flow.
 The browser regression includes all eight animal categories, even when the synthetic product fixture contains fewer.
 
 References reviewed 6 December 2026:
