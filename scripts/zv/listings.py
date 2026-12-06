@@ -456,7 +456,7 @@ def category_directory(lists, children_by_species):
                 links = ''.join(f'<li><a href="{esc(c["path"])}">{esc(_short_child(sp, c["label"]))}</a>'
                                 f'<span>{len(c["items"])} produktů</span></li>' for c in children)
                 groups.append(f'<details class="category-directory-group"><summary>{esc(short_name(sp, category))}'
-                              f'<span>{len(children)} podkategorií</span></summary><ul><li>{parent_link}'
+                              f'<span>Podkategorie: {len(children)}</span></summary><ul><li>{parent_link}'
                               f'<span>Všechny produkty</span></li>{links}</ul></details>')
             else:
                 groups.append(f'<div class="category-directory-single">{parent_link}'
