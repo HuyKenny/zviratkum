@@ -11,7 +11,7 @@ shops that only look alike. Unknown values stay None.
 import hashlib
 import re
 import unicodedata
-from collections import Counter
+from collections import Counter, deque
 from datetime import datetime, timedelta, timezone
 
 from . import taxonomy as T
@@ -84,35 +84,132 @@ def _rank(v):
     return (-len([o for o in v["offers"] if o["eligible"]]), v["size"] is None, not v["fresh"], not v["img"], v["title"])
 
 
+def _shop_queue(variants, indexes):
+    """Keep rank order within each shop and interleave shops deterministically."""
+    shops = {}
+    for index in indexes:
+        shops.setdefault(variants[index]["offers"][0]["shop"], deque()).append(index)
+    queues = [queue for _, queue in sorted(shops.items())]
+    result = deque()
+    while queues:
+        for queue in queues:
+            result.append(queue.popleft())
+        queues = [queue for queue in queues if queue]
+    return result
+
+
 def select(variants, cap, reserve=0.15):
-    """Which products get a page when there are more than the file budget allows (never by commission - we do not
-    know it). First everything that can be compared (2+ shops with a current offer), most shops first. The remaining
-    places (at least `reserve` of the cap) go round-robin over (species, category) buckets, and inside a bucket round-robin over shops, so one big
-    single-shop catalogue cannot crowd out whole categories or the other shops."""
-    multi = sorted((v for v in variants if len([o for o in v["offers"] if o["eligible"]]) > 1), key=_rank)
-    multi = multi[: cap - int(cap * reserve)]       # keep room for categories that only one shop sells (horses, aquaria)
-    rest = [v for v in variants if len([o for o in v["offers"] if o["eligible"]]) <= 1 and v["fresh"]]
-    buckets = {}
-    for v in sorted(rest, key=_rank):
-        b = buckets.setdefault((v["species"] or "", v["category"] or ""), {})
-        b.setdefault(v["offers"][0]["shop"], []).append(v)
-    queues = []
-    for key in sorted(buckets, key=lambda k: (k[0] == "" or k[1] == "", k)):        # classified products first
-        by_shop = [list(reversed(x)) for _, x in sorted(buckets[key].items())]
-        order = []
-        while by_shop:
-            for q in by_shop:
-                order.append(q.pop())
-            by_shop = [q for q in by_shop if q]
-        queues.append(list(reversed(order)))
-    picked = list(multi)
-    while queues and len(picked) < cap:
-        for q in queues:
+    """Protect comparable products first, then use the existing reserve for breadth.
+
+    Main categories and reviewed child types with six fresh variants receive
+    round-robin opportunities to reach six published products. One selection can
+    satisfy several deficits. Remaining places retain category/shop fairness;
+    neither the product cap nor the protected multi-shop share is increased.
+    """
+    from . import listings as L       # local: listings uses catalogue-shaped records
+
+    if cap <= 0:
+        return []
+    eligible = [sum(bool(o["eligible"]) for o in v["offers"]) for v in variants]
+    multi = sorted((i for i in range(len(variants)) if eligible[i] > 1),
+                   key=lambda i: _rank(variants[i]))
+    picked = multi[:cap - int(cap * reserve)]
+    selected = set(picked)
+    if len(picked) >= cap:
+        return [variants[i] for i in picked]
+    fresh = sorted((i for i, v in enumerate(variants) if v["fresh"]),
+                   key=lambda i: _rank(variants[i]))
+    specs = {}
+    for species in L.SPECIES_SLUG:
+        for spec in L.selections(species):
+            specs.setdefault((species, spec["parent"]), []).append(spec)
+    groups, buckets = {}, {}
+    food_categories = {"krmivo", "granule", "mokre-krmivo"}
+    for index in fresh:
+        v = variants[index]
+        species, category = v.get("species"), v.get("category")
+        if eligible[index] <= 1:
+            buckets.setdefault((species or "", category or ""), []).append(index)
+        intended = T.intended_species(v["title"])
+        targets = intended if len(intended) > 1 else ((species,) if species in L.SPECIES_SLUG else ())
+        parents = (category, "krmivo") if category in food_categories - {"krmivo"} else (category,)
+        for target in targets:
+            for parent in parents:
+                if not parent:
+                    continue
+                groups.setdefault((0, target, parent, ""), []).append(index)
+                for spec in specs.get((target, parent), ()):
+                    if L.matches_selection(v, spec):
+                        groups.setdefault((1, target, parent, spec["slug"]), []).append(index)
+
+    # Queues are built once; counters update through a reverse membership index.
+    # This avoids rescanning all products for each reserved place.
+    deficits, memberships = [], {}
+    covered_parents = {(key[1], key[2]) for key, indexes in groups.items()
+                       if key[0] == 1 and len(indexes) >= 6}
+    for key, indexes in sorted(groups.items()):
+        # A viable child already supplies its parent's six-product minimum.
+        # Giving both a turn would favour the parent's first alphabetical type.
+        if key[0] == 0 and (key[1], key[2]) in covered_parents:
+            continue
+        if len(indexes) < 6:
+            continue
+        count = sum(index in selected for index in indexes)
+        if count >= 6:
+            continue
+        number = len(deficits)
+        deficits.append({"count": count, "queue": _shop_queue(
+            variants, (index for index in indexes if index not in selected))})
+        for index in indexes:
+            memberships.setdefault(index, []).append(number)
+    active = list(range(len(deficits)))
+    while active and len(picked) < cap:
+        remaining = []
+        for number in active:
+            deficit = deficits[number]
+            queue = deficit["queue"]
+            if deficit["count"] >= 6:
+                continue
+            while queue and queue[0] in selected:
+                queue.popleft()
+            if not queue:
+                continue
+            index = queue.popleft()
+            selected.add(index)
+            picked.append(index)
+            for member in memberships.get(index, ()):
+                deficits[member]["count"] += 1
+            if deficit["count"] < 6 and queue:
+                remaining.append(number)
             if len(picked) >= cap:
                 break
-            picked.append(q.pop())
-        queues = [q for q in queues if q]
-    return picked
+        active = remaining
+
+    queues = [_shop_queue(variants, indexes) for key, indexes in sorted(
+        buckets.items(), key=lambda item: (not all(item[0]), item[0]))]
+    while queues and len(picked) < cap:
+        remaining = []
+        for queue in queues:
+            while queue and queue[0] in selected:
+                queue.popleft()
+            if not queue:
+                continue
+            index = queue.popleft()
+            selected.add(index)
+            picked.append(index)
+            if queue:
+                remaining.append(queue)
+            if len(picked) >= cap:
+                break
+        queues = remaining
+    # A reserve need not remain empty when no single-shop products can use it.
+    for index in multi:
+        if len(picked) >= cap:
+            break
+        if index not in selected:
+            selected.add(index)
+            picked.append(index)
+    return [variants[i] for i in picked]
 
 
 def build(raw_by_shop, prev_state, limits, shops, now=None):
@@ -176,6 +273,19 @@ def build(raw_by_shop, prev_state, limits, shops, now=None):
             vals = [o["cls"][f] for o in offs if o["cls"][f]]
             cls[f] = Counter(vals).most_common(1)[0][0] if vals else None
         cls["vet_diet"] = any(o["cls"]["vet_diet"] for o in offs)
+        # Same exact variant, known matching classification, product names only.
+        # Longer shop names may document a type omitted from the shortest title.
+        # These are internal matching evidence, never descriptions or client data.
+        category_titles = []
+        seen_titles = {title.casefold()}
+        if cls["species"] and cls["category"]:
+            for o in offs:
+                if any(o["cls"][field] != cls[field] for field in ("species", "category")):
+                    continue
+                candidate = clean_title(o["t"])
+                if candidate and candidate.casefold() not in seen_titles:
+                    category_titles.append(candidate)
+                    seen_titles.add(candidate.casefold())
         sized = [o for o in offs if o["size"]]
         size = sized[0]["size"] if sized else None
         size_src = sized[0]["size_src"] if sized else "missing"
@@ -201,7 +311,7 @@ def build(raw_by_shop, prev_state, limits, shops, now=None):
             h.append([today, min_h])
         history[key] = h
         variants.append({
-            "key": key, "slug": slugs[key], "title": title, "brand": brand, **cls,
+            "key": key, "slug": slugs[key], "title": title, "category_titles": category_titles, "brand": brand, **cls,
             "size": size, "size_src": size_src, "ulabel": U.unit_label(size),
             "u_min": U.unit_price_h(min_h, size) if min_h else None,
             "alt_u_min": (U.unit_price_h(min_h, {"total": size["alt"]["total"], "unit": size["alt"]["unit"]}) if size and size.get("alt") and min_h else None),

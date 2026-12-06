@@ -1,13 +1,18 @@
 """Curated, crawlable category navigation over actual catalogue products.
 
 Existing primary category URLs stay stable. More specific pages are published only
-with six matching products, a current offer and a distinct subset of their parent.
+with six matching products with current offers and a distinct subset of their parent.
 No arbitrary filter combinations or claims inferred from product descriptions.
 """
+import json
 import re
+from datetime import date
+from functools import lru_cache
+from pathlib import Path
+from urllib.parse import urlsplit
 
 from . import taxonomy as T
-from .html import esc, icon
+from .html import czk, esc, icon
 
 SPECIES_SLUG = {"pes": "psi", "kocka": "kocky", "hlodavci": "hlodavci", "ptaci": "ptaci", "ryby": "akvaristika", "teraristika": "teraristika",
                 "kone": "kone", "farma": "drubez-a-hospodarska-zvirata"}
@@ -77,61 +82,6 @@ SPECIES_INTROS = {
     ("kocka", "misky"): "Misky, fontány a krmítka pro kočky. Fontána s filtrem, keramická miska nebo automatický dávkovač s cenami obchodů.",
 }
 
-# "How to choose" copy shown below the products on page 1 of each main category.
-CATEGORY_GUIDE = {
-    "doplnky": ["Doplňky stravy nejsou léky a nenahrazují vyvážené krmivo. Vybírejte přípravky určené pro dané zvíře a dávkujte podle obalu.",
-                "Porovnávejte cenu za balení i počet dávek. Při zdravotních potížích se poraďte s veterinářem; léčiva a antiparazitika na webu nesrovnáváme."],
-    "klece": ["Klec vybírejte podle dospělé velikosti zvířete: má se v ní pohodlně pohybovat, ne jen otočit. Rozměry najdete v parametrech u obchodu.",
-              "Rozteč mřížek musí odpovídat velikosti zvířete. U venkovních výběhů a kurníků zkontrolujte materiál, střechu a zabezpečení proti predátorům."],
-    "akvaria": ["Technika se dimenzuje podle objemu nádrže: filtr, topítko i osvětlení mají uvedený rozsah litrů. Zkontrolujte ho u každého výrobku.",
-                "U terárií ověřte typ větrání, rozměry a to, zda se hodí pro pouštní, nebo tropické druhy podle pokynů výrobce."],
-    "jezdectvi": ["Velikost uzdeček, ohlávek a dek uvádějí výrobci po svém (pony, cob, full nebo v centimetrech). Před nákupem porovnejte tabulku výrobce s mírami koně.",
-                  "Stejný model se prodává v řadě velikostí a barev. Každou variantu vedeme zvlášť, aby se ceny nemíchaly."],
-    "lihne": ["Líhně se liší kapacitou, způsobem obracení vajec (ruční, automatické) a regulací vlhkosti. Vybírejte podle druhu drůbeže a počtu vajec.",
-              "Ověřte dostupnost náhradních dílů a příslušenství, jako jsou proložky pro různé velikosti vajec."],
-    "krmivo": ["Nejdřív si ujasněte, jestli hledáte kompletní krmivo, tedy hlavní jídlo, nebo doplňkové krmivo k němu. Údaj je na obalu a v popisu produktu; když ho obchod neuvádí, píšeme „neuvedeno“.",
-               "Ceny porovnávejte na kilogram, ne za balení. Větší pytel bývá levnější na kilogram, ale vyplatí se jen tehdy, když ho stihnete spotřebovat, než otevřené krmivo ztratí kvalitu.",
-               "Při změně krmiva přecházejte postupně a dávkujte podle tabulky výrobce. Při zdravotních potížích se poraďte s veterinářem; veterinární diety na webu jen označujeme."],
-    "granule": ["Granule vybírejte podle životní fáze (štěně, kotě, dospělý, senior) a u psů podle velikosti plemene. Tyto údaje přebíráme jen z názvu nebo kategorie obchodu, nic nedomýšlíme.",
-                "Cena za kilogram srovná pytle různé velikosti. V kalkulačce krmení zadáte denní dávku z obalu a uvidíte náklady za den, měsíc i rok a jak dlouho balení vydrží.",
-                "Stejná receptura se často prodává ve více gramážích. Každou gramáž vedeme jako samostatnou variantu, aby se ceny nemíchaly."],
-    "mokre-krmivo": ["Kapsičky a konzervy se liší velikostí kusu i počtem kusů v balení. U multipacků proto přepočítáváme cenu na kilogram z obsahu všech kusů.",
-                     "Zkontrolujte, jestli jde o kompletní, nebo doplňkové krmivo. Doplňkové krmivo samo nestačí jako jediná strava.",
-                     "Otevřenou konzervu skladujte v lednici podle pokynů výrobce. Menší balení se hodí, když zvíře sní porci najednou."],
-    "pamlsky": ["Pamlsky jsou doplněk, ne hlavní jídlo. Doporučené množství najdete na obalu; započítejte ho do denní dávky.",
-                "Porovnávejte cenu i hmotnost balení. Sušené maso, dentální pamlsky a měkké pochoutky mají velmi rozdílnou cenu za kilogram.",
-                "U žvýkacích pamlsků vybírejte velikost odpovídající zvířeti a krmení mějte pod dohledem."],
-    "stelivo": ["Hrudkující steliva usnadňují odebírání použitých částí, silikagelová dobře pohlcují vlhkost a rostlinná se často dají kompostovat nebo spláchnout podle pokynů výrobce.",
-                "Steliva se prodávají v litrech i kilogramech. Přepočet mezi nimi závisí na materiálu, proto ceny uvádíme v jednotce, kterou uvádí obchod.",
-                "Kočky si na změnu steliva zvykají postupně; nové stelivo přimíchávejte ke starému."],
-    "hracky": ["Velikost hračky vybírejte podle zvířete: příliš malou hračku může spolknout, příliš velkou nebude nosit.",
-               "Materiál a odolnost se liší výrobce od výrobce. Poškozené hračky průběžně vyřazujte.",
-               "Interaktivní hračky a hlavolamy zabaví zvíře i ve chvílích, kdy nejste doma; vybírejte podle obtížnosti uvedené výrobcem."],
-    "pelisky": ["Změřte zvíře ve spánku od čenichu po kořen ocasu a přidejte rezervu. Rozměry pelíšku najdete v parametrech u obchodu.",
-                "Snímatelný a pratelný potah ušetří čas. Ortopedické matrace mají pevnější výplň; zkontrolujte výšku a materiál.",
-                "U škrabadel rozhoduje stabilita a výška: kočka se potřebuje protáhnout do celé délky, aniž by se škrabadlo kývalo."],
-    "venceni": ["Obojek změřte podle obvodu krku, postroj podle obvodu hrudníku za předními tlapami. Mezi popruh a tělo by měly projít dva prsty.",
-                "Vodítka se liší délkou, šířkou a typem karabiny. Pro město se hodí kratší vodítko, pro výcvik a přírodu delší nebo přepínací.",
-                "Stejný model se prodává v několika velikostech a barvách. Každou variantu porovnáváme zvlášť."],
-    "misky": ["Nerezové a keramické misky se snadno čistí, plastové jsou lehké na cesty. Gumová podložka zabrání posouvání.",
-              "Fontány motivují k pití tekoucí vodou. Zkontrolujte objem nádržky, hlučnost, napájení a cenu náhradních filtrů.",
-              "Automatická krmítka umožňují dávkovat porce v nastaveném čase; ověřte velikost granulí, kterou zvládnou."],
-    "pece": ["Kosmetiku vybírejte přímo určenou pro dané zvíře; šampony pro lidi mají jiné pH.",
-             "Kartáče a hřebeny se liší podle typu srsti: krátká, dlouhá, s podsadou. Výrobce typ srsti obvykle uvádí.",
-             "Návod k použití a frekvenci koupání ověřte na obalu konkrétního výrobku."],
-    "obleceni": ["Velikost vybírejte podle tabulky výrobce: délka zad od kohoutku ke kořeni ocasu a obvod hrudníku.",
-                 "Pláštěnky chrání před deštěm, zimní bundy před chladem. Reflexní prvky zvýší viditelnost při večerních procházkách."],
-    "cestovani": ["Přepravka musí zvířeti umožnit postavit se a otočit. Zkontrolujte rozměry, nosnost a způsob zavírání.",
-                  "Do auta se hodí bezpečnostní pásy, deky na sedačky nebo přepravní boxy upevněné podle návodu výrobce."],
-    "boudy-kotce": ["Boudu vybírejte podle velikosti psa: vchod zhruba v úrovni kohoutku, vnitřek tak velký, aby se pes otočil a lehl si.",
-                    "Zkontrolujte materiál, izolaci a podmínky doručení rozměrného zboží u obchodu."],
-    "vycvik": ["Klikry, píšťalky a pamlskovníky usnadní výcvik pozitivní motivací. Ověřte obsah balení a způsob použití.",
-               "Elektronické výcvikové obojky na webu nevyhledáváme ani nedoporučujeme."],
-    "dvirka": ["Změřte zvíře v nejširším místě a vyberte dvířka s dostatečným otvorem. Zkontrolujte tloušťku dveří a způsob montáže.",
-               "Zábrany a ohrádky vybírejte podle šířky průchodu a výšky, kterou zvíře nepřeskočí."],
-}
-
-
 def category_title(sp, category):
     name = CATEGORY_NAMES.get(category, T.CATEGORY_LABEL.get(category, "Potřeby"))
     if category == "pelisky" and sp == "kocka":
@@ -154,18 +104,18 @@ def primary_lists(variants, minimum=6):
             if category:
                 lists.setdefault((target, category), []).append(product)
     # A food hub connects the actual dry/wet subcategories; classification stays unchanged.
-    for sp in ("pes", "kocka"):
+    for sp in SPECIES_SLUG:
         foods = [v for v in lists.get((sp, None), []) if v.get("category") in {"granule", "mokre-krmivo", "krmivo"}]
-        if foods and len({v.get("category") for v in foods}) > 1:
+        if foods and (sp not in {"pes", "kocka"} or len({v.get("category") for v in foods}) > 1):
             lists[(sp, "krmivo")] = foods
-    return {key: items for key, items in lists.items() if len(items) >= minimum and any(v.get("fresh") for v in items)}
+    return {key: items for key, items in lists.items() if sum(bool(v.get("fresh")) for v in items) >= minimum}
 
 
 def _selection(parent, slug, label, icon_name, intro, pattern=None, exclude=None, **fields):
     return dict(parent=parent, slug=slug, label=label, icon=icon_name, intro=intro, pattern=pattern, exclude=exclude, fields=fields)
 
 
-def selections(sp):
+def _base_selections(sp):
     """Finite useful landing pages; never generate Cartesian products of filters."""
     if sp not in {"pes", "kocka"}:
         return []
@@ -207,20 +157,89 @@ def selections(sp):
     return rows
 
 
+@lru_cache(maxsize=1)
+def _additional_selections():
+    """A reviewed finite tree, independent of volatile feed taxonomy and URL filters."""
+    rows = {sp: [] for sp in SPECIES_SLUG}
+    for path in sorted((Path(__file__).resolve().parents[2] / "data/categories").glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data.get("version") != 1:
+            raise ValueError(f"unsupported category rules: {path.name}")
+        date.fromisoformat(data["reviewed"])
+        for source in data["sources"]:
+            url = urlsplit(source["url"])
+            if url.scheme != "https" or not url.hostname or url.username or url.password or not source.get("name"):
+                raise ValueError(f"invalid category source: {path.name}")
+        for spec in data["selections"]:
+            if spec["parent"] not in CATEGORY_ORDER or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", spec["slug"]):
+                raise ValueError(f"invalid category path: {path.name}")
+            if any(not isinstance(spec.get(key), str) or not spec[key].strip() for key in ("label", "intro", "icon")):
+                raise ValueError(f"incomplete category: {path.name}")
+            if not set(spec.get("fields", {})) <= {"life_stage", "dog_size", "food_type"}:
+                raise ValueError(f"unsupported category evidence: {path.name}")
+            for key in ("pattern", "exclude"):
+                if spec.get(key):
+                    _regex(spec[key])
+            if not spec.get("pattern") and not spec.get("fields"):
+                raise ValueError(f"category has no matching evidence: {path.name}")
+            for sp in spec["species"]:
+                if sp not in rows:
+                    raise ValueError(f"unknown category species: {path.name}")
+                rows[sp].append(dict(spec, label=spec["label"].replace("{animal}", SP_DAT[sp]),
+                                     intro=spec["intro"].replace("{animal}", SP_DAT[sp]), fields=spec.get("fields", {})))
+    return rows
+
+
+@lru_cache(maxsize=None)
+def _regex(pattern):
+    return re.compile(pattern, re.I)
+
+
+@lru_cache(maxsize=None)
+def selections(sp):
+    rows = _base_selections(sp) + _additional_selections().get(sp, [])
+    keys = [(row["parent"], row["slug"]) for row in rows]
+    if len(set(keys)) != len(keys):
+        raise ValueError(f"duplicate category path for {sp}")
+    return rows
+
+
+def matches_selection(product, spec):
+    """Match explicit product names or structured evidence, never incidental description text."""
+    if any(product.get(field) != value for field, value in spec.get("fields", {}).items()):
+        return False
+    title = product.get("title", "")
+    exclude = _regex(spec["exclude"]) if spec.get("exclude") else None
+    if exclude and exclude.search(title):
+        return False
+    if not spec.get("pattern"):
+        return True
+    pattern = _regex(spec["pattern"])
+    return any(pattern.search(candidate) and (not exclude or not exclude.search(candidate))
+               for candidate in (title, *product.get("category_titles", ())))
+
+
 def child_lists(sp, lists, minimum=6):
     result, signatures = [], set()
     for spec in selections(sp):
         parent = lists.get((sp, spec["parent"]), [])
-        selected = [v for v in parent
-                    if all(v.get(field) == value for field, value in spec["fields"].items())
-                    and (not spec["pattern"] or re.search(spec["pattern"], v["title"], re.I))
-                    and (not spec["exclude"] or not re.search(spec["exclude"], v["title"], re.I))]
+        selected = [v for v in parent if matches_selection(v, spec)]
         signature = frozenset(v["slug"] for v in selected)
-        if len(signature) < minimum or len(signature) >= len(parent) or not any(v.get("fresh") for v in selected) or signature in signatures:
+        if sum(bool(v.get("fresh")) for v in selected) < minimum or len(signature) >= len(parent) or signature in signatures:
             continue
         signatures.add(signature)
         result.append(dict(spec, items=selected, path=f'/{SPECIES_SLUG[sp]}/{spec["parent"]}/{spec["slug"]}/'))
     return result
+
+
+def canonical_parent(sp, category, lists):
+    """Keep old format URLs usable without indexing duplicate non-dog/cat food lists."""
+    if sp in {"pes", "kocka"} or category not in {"granule", "mokre-krmivo"}:
+        return None
+    food, items = lists.get((sp, "krmivo"), []), lists.get((sp, category), [])
+    if food and items and {v["slug"] for v in food} == {v["slug"] for v in items}:
+        return f'/{SPECIES_SLUG[sp]}/krmivo/'
+    return None
 
 
 def short_name(sp, category):
@@ -238,7 +257,9 @@ def category_entries(sp, lists, children, parent=None):
     base = f"/{SPECIES_SLUG[sp]}/"
     if parent == "krmivo":
         ids = [category for category in ("granule", "mokre-krmivo") if (sp, category) in lists]
-        return [dict(title=short_name(sp, c), path=f"{base}{c}/", items=lists[(sp, c)], icon=CATEGORY_ICONS[c], subs=[]) for c in ids]
+        return ([dict(title=short_name(sp, c), path=f"{base}{c}/", items=lists[(sp, c)], icon=CATEGORY_ICONS[c], subs=[]) for c in ids]
+                + [dict(title=_short_child(sp, x["label"]), path=x["path"], items=x["items"], icon=x["icon"], subs=[])
+                   for x in children if x["parent"] == parent])
     if parent:
         return [dict(title=_short_child(sp, x["label"]), path=x["path"], items=x["items"], icon=x["icon"], subs=[])
                 for x in children if x["parent"] == parent]
@@ -246,6 +267,7 @@ def category_entries(sp, lists, children, parent=None):
     for c in (category for category in CATEGORY_ORDER if (sp, category) in lists):
         if c == "krmivo":
             subs = [(short_name(sp, k), f"{base}{k}/") for k in ("granule", "mokre-krmivo") if (sp, k) in lists]
+            subs += [(_sub_label(sp, c, x["label"]), x["path"]) for x in children if x["parent"] == c]
         else:
             subs = [(_sub_label(sp, c, x["label"]), x["path"]) for x in sorted(children, key=lambda x: -len(x["items"])) if x["parent"] == c]
         entries.append(dict(title=short_name(sp, c), path=f"{base}{c}/", items=lists[(sp, c)], icon=CATEGORY_ICONS[c], subs=subs[:3]))
@@ -287,11 +309,15 @@ def category_navigation(entries, heading, heading_id="categories-h"):
 
 
 def intro(sp, category):
-    return SPECIES_INTROS.get((sp, category)) or CATEGORY_INTROS[category]
+    if (sp, category) in SPECIES_INTROS:
+        return SPECIES_INTROS[(sp, category)]
+    from .category_content import guide_for
+    guide = guide_for(sp, category)
+    return guide.get("intro") or CATEGORY_INTROS[category]
 
 
 def _price_word(h):
-    return f"{h // 100:,}".replace(",", " ") + " Kč"
+    return czk(h).replace("\u00a0", " ")
 
 
 def facts(items):
@@ -304,7 +330,8 @@ def facts(items):
             brands[v["brand"]] = brands.get(v["brand"], 0) + 1
     top = [b for b, _ in sorted(brands.items(), key=lambda x: (-x[1], x[0]))[:5]]
     prices = sorted(v["min_h"] for v in fresh)
-    return {"count": len(items), "fresh": len(fresh), "shops": len(shops), "brands": top,
+    compared = sum(len({o["shop"] for o in v.get("offers", []) if o.get("eligible") and o.get("shop")}) > 1 for v in fresh)
+    return {"count": len(items), "fresh": len(fresh), "shops": len(shops), "compared": compared, "brands": top,
             "min_h": prices[0] if prices else None, "max_h": prices[-1] if prices else None}
 
 
@@ -350,25 +377,9 @@ def description(sp, category=None, title=None, f=None):
     return lead + "Porovnejte ceny a nabídky českých obchodů, ověřte dostupnost u prodejce."
 
 
-def category_help(sp, category, items, children):
-    """Page-1 copy below the products: live facts, how to choose, links to the sub-pages."""
-    paragraphs = CATEGORY_GUIDE.get(category)
-    if not paragraphs:
-        return ""
-    name = category_title(sp, category)
-    animal = {"pes": "psa", "kocka": "kočku"}.get(sp, SP_DAT[sp])
-    sub = [(x["label"], x["path"]) for x in children if x["parent"] == category]
-    if category == "krmivo":
-        sub = [(category_title(sp, k), f"/{SPECIES_SLUG[sp]}/{k}/") for k in ("granule", "mokre-krmivo")]
-    if category in {"granule", "mokre-krmivo", "krmivo"}:
-        sub.append(("Kalkulačka nákladů na krmení", "/kalkulacka-krmeni/"))
-    fact = facts_sentence(name, facts(items))
-    heading = f"Jak vybrat: {name[0].lower() + name[1:]}" if sp not in ("pes", "kocka") else f"Jak vybrat {short_name(sp, category).lower()} pro {animal}"
-    return (f'<section class="category-help"><h2>{esc(heading)}</h2>'
-            + (f'<p><strong>{esc(fact)}</strong></p>' if fact else "")
-            + "".join(f"<p>{esc(t)}</p>" for t in paragraphs)
-            + ('<ul>' + "".join(f'<li><a href="{esc(u)}">{esc(l)}</a></li>' for l, u in sub) + '</ul>' if sub else "")
-            + '<p class="muted small">Pořadí produktů neovlivňuje provize. Ceny a dostupnost se mohou změnit, ověřte je v obchodě.</p></section>')
+def category_help(sp, category, items, children, published_paths=None):
+    from .category_content import render_guide
+    return render_guide(category_title(sp, category), sp, category, published_paths=published_paths)
 
 
 def hub_intro(sp):
@@ -379,22 +390,82 @@ def hub_intro(sp):
     return f"{what} z českých e-shopů na jednom místě. Vyberte kategorii, porovnejte ceny obchodů a nakupte přímo u prodejce."
 
 
-def hub_help(sp, lists):
-    items = lists.get((sp, None), [])
-    fact = facts_sentence(HUB_H1[sp], facts(items))
-    base = f"/{SPECIES_SLUG[sp]}/"
-    links = [(category_title(sp, c), f"{base}{c}/", len(lists[(sp, c)])) for c in CATEGORY_ORDER if (sp, c) in lists]
-    if sp in {"pes", "kocka"}:
-        animal = "psa" if sp == "pes" else "kočku"
-        heading = f"Jak vybrat potřeby pro {animal}"
-        body = ('<p>Začněte tím, co právě potřebujete: krmivo pro pravidelný nákup, hračku nebo vybavení na každý den. '
-                'U krmiva porovnávejte stejnou recepturu a cenu za kilogram. U výbavy ověřte hlavně rozměry, materiál a konkrétní variantu.</p>'
-                '<p>Nejnižší cena balení nemusí znamenat nejnižší cenu celého nákupu. Zkontrolujte dopravu, dostupnost a datum načtení nabídky. '
-                'Oblíbené produkty si můžete uložit do nákupního seznamu pro příští návštěvu.</p>')
-    else:
-        heading = f"Potřeby pro {SP_DAT[sp]} podle kategorií"
-        body = '<p>Nabídka pro tato zvířata je zatím menší. Zobrazujeme jen kategorie, ve kterých máme alespoň šest produktů s nabídkou obchodu.</p>'
-    links_html = "".join(f'<li><a href="{esc(url)}">{esc(label)}</a> <span class="muted">({n})</span></li>' for label, url, n in links)
-    extra = '<li><a href="/vybava/">Výbava pro nového mazlíčka</a></li><li><a href="/kalkulacka-krmeni/">Kalkulačka nákladů na krmení</a></li>' if sp in {"pes", "kocka"} else ""
-    return (f'<section class="category-help"><h2>{esc(heading)}</h2>' + (f'<p><strong>{esc(fact)}</strong></p>' if fact else "")
-            + body + f'<ul class="category-help-links">{links_html}{extra}</ul></section>')
+def hub_help(sp, lists, published_paths=None):
+    from .category_content import render_guide
+    return render_guide(HUB_H1[sp], sp, None, published_paths=published_paths)
+
+
+def facts_panel(items):
+    """Useful, measured differences from a merchant's one-price product listing."""
+    f = facts(items)
+    if not f["fresh"]:
+        return ""
+    stats = [(f["fresh"], "produktů s aktuální nabídkou"), (f["shops"], "obchodů v této kategorii"),
+             (f["compared"], "produktů ve více obchodech")]
+    return ('<dl class="category-stats" aria-label="Aktuální nabídka v kategorii">'
+            + ''.join(f'<div><dt>{esc(label)}</dt><dd>{value}</dd></div>' for value, label in stats)
+            + '</dl>')
+
+
+def price_examples(items, limit=3):
+    """Compare only offers of the exact variant, never extrema of unrelated products."""
+    rows = []
+    for product in items:
+        if not product.get("fresh"):
+            continue
+        prices = {}
+        for offer in product.get("offers", []):
+            shop, price = offer.get("shop"), offer.get("p")
+            if offer.get("eligible") and shop and isinstance(price, int) and not isinstance(price, bool) and price > 0:
+                prices[shop] = min(price, prices.get(shop, price))
+        if len(prices) > 1 and min(prices.values()) != max(prices.values()):
+            rows.append((product, prices))
+    rows.sort(key=lambda row: (-len(row[1]), row[0]["title"]))
+    if not rows:
+        return ""
+    examples = []
+    for product, prices in rows[:limit]:
+        url = f'/produkt/{product["slug"]}/#nabidky'
+        examples.append(f'<li><div><a class="category-price-product" href="{esc(url)}">{esc(product["title"])}</a>'
+                        f'<p>{len(prices)} obchodů · od <strong>{esc(czk(min(prices.values())))}</strong>'
+                        f' do {esc(czk(max(prices.values())))}</p></div>'
+                        f'<a class="category-price-link" href="{esc(url)}" aria-label="Srovnat nabídky: {esc(product["title"])}">'
+                        f'Srovnat nabídky {icon("arrow-right")}</a></li>')
+    return ('<section class="category-price-examples" aria-labelledby="category-price-h">'
+            '<h2 id="category-price-h">Jak se liší ceny stejného výrobku</h2>'
+            '<p>Aktuální nabídky pro stejnou variantu nebo balení. Uvádíme cenu zboží bez dopravy; '
+            'poštovné a čas načtení najdete v detailu produktu. Příklady řadíme podle počtu obchodů.</p>'
+            f'<ul>{"".join(examples)}</ul></section>')
+
+
+def category_directory(lists, children_by_species):
+    """Every published leaf is reachable without search, client filters or a crowded menu."""
+    sections, jump = [], []
+    for sp in SPECIES_SLUG:
+        if (sp, None) not in lists:
+            continue
+        base = f'/{SPECIES_SLUG[sp]}/'
+        jump.append(f'<a href="#{SPECIES_SLUG[sp]}">{esc(T.SPECIES_LABEL[sp])}</a>')
+        groups = []
+        for category in CATEGORY_ORDER:
+            if (sp, category) not in lists:
+                continue
+            children = [c for c in children_by_species.get(sp, []) if c["parent"] == category]
+            parent_link = f'<a href="{base}{category}/">{esc(short_name(sp, category))}</a>'
+            if children:
+                links = ''.join(f'<li><a href="{esc(c["path"])}">{esc(_short_child(sp, c["label"]))}</a>'
+                                f'<span>{len(c["items"])} produktů</span></li>' for c in children)
+                groups.append(f'<details class="category-directory-group"><summary>{esc(short_name(sp, category))}'
+                              f'<span>Podkategorie: {len(children)}</span></summary><ul><li>{parent_link}'
+                              f'<span>Všechny produkty</span></li>{links}</ul></details>')
+            else:
+                groups.append(f'<div class="category-directory-single">{parent_link}'
+                              f'<span>{len(lists[(sp, category)])} produktů</span></div>')
+        sections.append(f'<section class="category-directory-species" id="{SPECIES_SLUG[sp]}">'
+                        f'<h2><a href="{base}">{esc(T.SPECIES_LABEL[sp])}</a></h2>'
+                        f'<div class="category-directory-groups">{"".join(groups)}</div></section>')
+    return ('<div class="category-directory"><header class="catalog-header"><p class="eyebrow">Přehled nabídky</p>'
+            '<h1>Všechny kategorie chovatelských potřeb</h1>'
+            '<p class="lead">Vyberte zvíře a konkrétní typ potřeby. Rozbalením kategorie najdete podrobnější výběry '
+            's vlastními radami a cenami obchodů.</p></header>'
+            f'<nav class="category-directory-jump" aria-label="Vyberte zvíře">{"".join(jump)}</nav>{"".join(sections)}</div>')

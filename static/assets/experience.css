@@ -229,6 +229,77 @@ html.js .card .acts{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0}
 .category-help li+li{margin-top:7px}
 .category-help a{color:var(--pine);text-underline-offset:3px}
 .category-help a:hover{color:var(--pine-2)}
+.catalog-shortcuts{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap}
+.category-directory-link{margin:-10px 0 16px;font-size:.8rem}
+.category-directory-link a{display:inline-flex;align-items:center;min-height:36px;color:var(--pine);text-underline-offset:3px}
+.category-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0;padding:13px 18px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.category-stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px;min-width:0}
+.category-stats dt{font-size:.77rem;line-height:1.4;color:var(--muted)}
+.category-stats dd{margin:0;font:700 1.24rem/1.2 ZvBody,system-ui,sans-serif;color:var(--pine)}
+.category-buying-guide{scroll-margin-top:24px}
+.category-buying-guide>.category-criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+.category-criterion{min-width:0;border:1px solid #dfe7d7;border-radius:10px;background:#fff;padding:17px}
+.category-criterion h3{margin:0 0 9px;font-size:1.02rem;line-height:1.35;color:var(--pine)}
+.category-criterion p{font-size:.85rem;line-height:1.6;margin:8px 0}
+.category-questions{margin:22px 0 14px}
+.category-question{border-top:1px solid #d6e0ce;padding:0 2px}
+.category-question:last-child{border-bottom:1px solid #d6e0ce}
+.category-question summary{padding:14px 0;cursor:pointer;font-size:.94rem;font-weight:600;line-height:1.5;color:var(--ink)}
+.category-question p{margin:0 0 16px}
+.category-sources{margin-top:22px;font-size:.8rem}
+.category-sources summary{cursor:pointer;min-height:38px;display:list-item;align-content:center;color:var(--muted)}
+.category-sources p,.category-sources li{font-size:.8rem}
+.category-related ul{display:flex;flex-wrap:wrap;gap:8px 24px;padding-left:18px}
+.category-related li+li{margin:0}
+.category-price-examples{margin:30px 0;border:1px solid var(--line);background:#fff;border-radius:12px;padding:22px 24px}
+.category-price-examples h2{margin:0 0 10px;font-size:1.3rem}
+.category-price-examples>p{margin:0;color:var(--muted);max-width:90ch;font-size:.87rem;line-height:1.6}
+.category-price-examples>ul{list-style:none;padding:0;margin:16px 0 0}
+.category-price-examples li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line);min-width:0}
+.category-price-examples li>div{min-width:0}
+.category-price-examples li p{margin:4px 0 0;color:var(--muted);font-size:.82rem;line-height:1.5}
+.category-price-product{font-size:.9rem;font-weight:600;color:var(--ink);text-underline-offset:3px;overflow-wrap:anywhere}
+.category-price-link{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:1px solid #d6e2ce;border-radius:7px;background:#edf3e7;color:var(--pine);font-size:.8rem;font-weight:600;text-decoration:none;flex-shrink:0}
+.category-price-link:hover{background:var(--pine);color:#fff}
+.category-directory-jump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}
+.category-directory-jump a{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--pine);font-size:.85rem;min-height:40px;display:flex;align-items:center;text-decoration:none}
+.category-directory-jump a:hover{background:#edf3e7}
+.category-directory-species{margin:28px 0;scroll-margin-top:24px}
+.category-directory-species h2{font-size:1.4rem;margin:0 0 14px}
+.category-directory-species h2 a{color:var(--pine);text-underline-offset:4px}
+.category-directory-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:10px}
+.category-directory-group,.category-directory-single{border:1px solid var(--line);background:#fff;border-radius:9px;min-width:0}
+.category-directory-group summary{cursor:pointer;padding:13px 14px;min-height:64px;font-size:.9rem;font-weight:600;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
+.category-directory-group summary span,.category-directory-single>span{display:block;color:var(--muted);font-size:.72rem;font-weight:400;margin:3px 0 0}
+.category-directory-group[open] summary{border-bottom:1px solid var(--line)}
+.category-directory-group ul{list-style:none;margin:0;padding:5px 14px 12px}
+.category-directory-group li{margin:0;padding:7px 0;border-bottom:1px solid #eff2eb}
+.category-directory-group li:last-child{border-bottom:0}
+.category-directory-group li a{display:block;font-size:.86rem;line-height:1.5;color:var(--pine);padding:4px 0;text-underline-offset:3px;overflow-wrap:anywhere}
+.category-directory-group li span{display:block;font-size:.7rem;line-height:1.4;color:var(--muted)}
+.category-directory-single{padding:13px 14px;min-height:64px}
+.category-directory-single>a{display:block;color:var(--pine);font-size:.9rem;font-weight:600;line-height:1.4;text-underline-offset:3px;overflow-wrap:anywhere}
+@media(max-width:900px){
+ .category-buying-guide>.category-criteria{grid-template-columns:1fr}
+ .category-directory-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .catalog-shortcuts{gap:4px 18px}
+ .category-stats{gap:9px;padding:12px;margin:16px 0}
+ .category-stats dd{font-size:1.1rem}.category-stats dt{font-size:.68rem}
+ .category-buying-guide>.category-criteria{gap:10px;margin:16px 0}
+ .category-criterion{padding:15px}.category-criterion h3{margin-top:0;font-size:.98rem}
+ .category-question summary{font-size:.88rem;padding:13px 0}
+ .category-related ul{display:block}.category-related li+li{margin-top:8px}
+ .category-price-examples{padding:18px 16px;margin:24px 0}
+ .category-price-examples h2{font-size:1.15rem}.category-price-examples>p{font-size:.82rem}
+ .category-price-examples li{flex-direction:column;align-items:stretch;gap:7px}
+ .category-price-link{align-self:flex-start}
+ .category-directory-jump{gap:6px;margin:18px 0 24px}.category-directory-jump a{font-size:.78rem;padding:7px 10px}
+ .category-directory-groups{grid-template-columns:1fr;gap:8px}
+ .category-directory-species h2{font-size:1.25rem}
+ .category-directory-group summary{padding:12px 14px}
+}
 .catalog-products-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 10px}
 .catalog-products-heading h2{margin:0;font-size:1.25rem}
 .catalog-products-heading p{margin:0;font-size:.8rem;color:var(--muted)}

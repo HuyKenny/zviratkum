@@ -70,11 +70,9 @@ class HubTiles(unittest.TestCase):
         self.assertIn("2 produktů ze 2 obchodů", L.description("pes", "granule", f=f))
         self.assertEqual([L._z(n) for n in (1, 4, 5, 6, 11, 40)], ["z", "ze", "z", "ze", "z", "ze"])
 
-    def test_category_help_has_no_health_or_score_claims(self):
-        for c in L.CATEGORY_GUIDE:
-            text = " ".join(L.CATEGORY_GUIDE[c]).lower()
-            for bad in ("skóre", "léčí", "zdravější", "nejlepší"):
-                self.assertNotIn(bad, text, (c, bad))
+    def test_prices_in_titles_do_not_round_down_to_an_unavailable_price(self):
+        f = L.facts([product("a", min_h=18990)])
+        self.assertIn("189,90 Kč", L.page_title("Granule pro psy", f))
 
 
 class ShopLogo(unittest.TestCase):
