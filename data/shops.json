@@ -1,0 +1,71 @@
+{
+ "_doc": "Allowlist of CJ advertisers (joined, CZK catalogue, ships to CZ). Only shops listed AND enabled are imported. advertiser = CJ advertiser CID (not our PID). include/exclude = regex over the shop's own productType path; a shop without a usable category path needs keywords. shipping: only facts we verified; unknown = null (the site then says 'dopravu ověřte v obchodě').",
+ "shops": [
+  {
+   "id": "superzoo",
+   "name": "SUPERZOO",
+   "domain": "superzoo.cz",
+   "network": "cj",
+   "advertiser": "4758296",
+   "enabled": true,
+   "include": null,
+   "exclude": "(?i)veterin|léčiv|lék |antiparazit",
+   "shipping": null,
+   "color": "#e30613"
+  },
+  {
+   "id": "reedog",
+   "name": "Reedog",
+   "domain": "reedog.cz",
+   "network": "cj",
+   "advertiser": "5306925",
+   "enabled": true,
+   "include": null,
+   "exclude": "(?i)veterin|léčiv|antiparazit",
+   "shipping": null,
+   "color": "#1a7f5a"
+  },
+  {
+   "id": "rossmann",
+   "name": "Rossmann",
+   "domain": "rossmann.cz",
+   "network": "cj",
+   "advertiser": "7786972",
+   "enabled": true,
+   "include": "^Domácí mazlíčci",
+   "exclude": "(?i)veterin|léčiv",
+   "shipping": null,
+   "color": "#c3002f"
+  },
+  {
+   "id": "lidl",
+   "name": "Lidl",
+   "domain": "lidl-shop.cz",
+   "network": "cj",
+   "advertiser": "5954793",
+   "enabled": true,
+   "include": "Chovatelské potřeby",
+   "exclude": "(?i)veterin",
+   "shipping": null,
+   "color": "#0050aa",
+   "title_first": true
+  },
+  {
+   "id": "drmax",
+   "name": "Dr.Max",
+   "domain": "drmax.cz",
+   "network": "cj",
+   "advertiser": "4883722",
+   "enabled": true,
+   "include": "^Pro zvířata > (Psi|Kočky) > (Krmiva|Pamlsky)",
+   "exclude": "(?i)antiparazit|léčiv|léky|přípravk|doplňky stravy|vitamín",
+   "shipping": null,
+   "color": "#00a651",
+   "img_hosts": [
+    "www.drmax.cz",
+    "drmax.cz"
+   ],
+   "_note": "pharmacy: ONLY the pet food + treats sections, never medicines"
+  }
+ ]
+}

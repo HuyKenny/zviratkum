@@ -1,0 +1,9 @@
+{
+  "_doc": "Phase-2 features stay off until their data conditions hold (docs/data-quality.md). Off = no button, no page, no link.",
+  "price_history_chart": true,
+  "similar_products": false,
+  "compatible_accessories": false,
+  "samples_small_packs": false,
+  "equipment_guide": false,
+  "split_basket_two_shops": false
+}

@@ -1,0 +1,132 @@
+name: build
+# Nightly: verify CJ ids -> import (bounded) -> build -> secret check -> deploy static assets -> save encrypted state.
+# PUBLIC repo: logs are public. Scripts print only shop ids, counts and error classes; no `set -x`, no env dumps.
+# Any failure stops before deploy: the last deployed version stays live (rollback: docs/operations.md).
+on:
+  schedule:
+    - cron: "37 1 * * *"     # 02:37 CET, off the full hour; GitHub may delay or drop scheduled runs under load
+  workflow_dispatch:
+    inputs:
+      fetch:
+        description: "Import fresh offers from CJ (off = rebuild from the saved state)"
+        type: boolean
+        default: true
+      quick:
+        description: "Quick fix (CSS/JS/template/text): no import, no browser checks - a few minutes"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Import dry-run only: print the plan and budget, no API call, no deploy"
+        type: boolean
+        default: false
+concurrency:
+  group: build
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production          # secrets live here; the environment deploys only from main
+    permissions:
+      contents: write                # only for the encrypted state release asset (GH_TOKEN is given to those two steps only)
+    env:
+      ZV_ENV: ${{ vars.ZV_ENV || 'production' }}
+      GA4_ID: ${{ vars.GA4_ID || '' }}
+      HAS_CF: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+      QUICK: ${{ github.event_name == 'workflow_dispatch' && inputs.quick }}
+      DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Cost guard - the repo must stay public (standard runners are free only for public repos)
+        run: '[ "$(gh api repos/${{ github.repository }} --jq .private)" = "false" ] || { echo "repo is private - stopping"; exit 1; }'
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Secret scan of the whole history (gitleaks, pinned + checksum)
+        run: |
+          curl -sSL -o /tmp/gl.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gl.tgz" | sha256sum -c -
+          tar xzf /tmp/gl.tgz -C /tmp gitleaks
+          /tmp/gitleaks detect --source . --redact --no-banner --exit-code 1
+      - name: Unit tests (synthetic data)
+        run: |
+          python3 -m unittest discover -s tests
+          node --test tests/js/*.test.mjs
+      - name: Import dry-run
+        if: env.DRY == 'true'
+        run: python3 scripts/fetch.py --dry-run
+      - name: Restore state (encrypted)
+        if: env.DRY != 'true'
+        run: scripts/state.sh pull
+        env:
+          STATE_KEY: ${{ secrets.STATE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+      - name: Verify CJ website id + partners (read-only)
+        if: env.DRY != 'true' && env.QUICK != 'true' && (github.event_name == 'schedule' || inputs.fetch)
+        timeout-minutes: 5
+        run: python3 scripts/partners.py
+        env:
+          CJ_API_KEY: ${{ secrets.CJ_API_KEY }}
+          CJ_CID: ${{ secrets.CJ_CID }}
+          CJ_PID: ${{ secrets.CJ_PID }}
+      - name: Import offers (bounded by config/limits.json)
+        if: env.DRY != 'true' && env.QUICK != 'true' && (github.event_name == 'schedule' || inputs.fetch)
+        timeout-minutes: 25
+        continue-on-error: true      # a failed import keeps the previous offers; they age into "stale" and the build says so
+        run: python3 scripts/fetch.py
+        env:
+          CJ_API_KEY: ${{ secrets.CJ_API_KEY }}
+          CJ_CID: ${{ secrets.CJ_CID }}
+          CJ_PID: ${{ secrets.CJ_PID }}
+      - name: Build
+        if: env.DRY != 'true'
+        timeout-minutes: 10
+        run: python3 scripts/build.py
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+      - name: Browser check (phone/tablet/desktop, CSP, JS errors)
+        if: env.DRY != 'true' && env.QUICK != 'true'
+        continue-on-error: true
+        run: |
+          npm i --no-save --silent --ignore-scripts puppeteer-core@23.11.1 >/dev/null
+          (node scripts/serve.mjs 8765 >/dev/null 2>&1 &)
+          sleep 2
+          CHROME_PATH=$(command -v google-chrome || command -v chromium) node scripts/check_pages.mjs http://localhost:8765 /tmp/shots
+      - name: Secret check of repo + build output
+        if: env.DRY != 'true'
+        run: python3 scripts/verify_no_secrets.py
+        env:
+          CJ_API_KEY: ${{ secrets.CJ_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          STATE_KEY: ${{ secrets.STATE_KEY }}
+      - name: Deploy (static assets only)
+        if: env.DRY != 'true' && env.HAS_CF == 'true'
+        run: python3 scripts/deploy.py "$ZV_ENV"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Save state (encrypted) - only after a successful build
+        if: success() && env.DRY != 'true'
+        run: '[ -f data/state/state.json.gz ] && scripts/state.sh push || echo "no state to save"'
+        env:
+          STATE_KEY: ${{ secrets.STATE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+      - name: IndexNow (production, at most daily)
+        if: success() && env.ZV_ENV == 'production' && env.DRY != 'true' && env.QUICK != 'true'
+        continue-on-error: true
+        run: python3 scripts/indexnow.py
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+      - name: Summary (counts only)
+        if: always()
+        run: |
+          set +e
+          { echo '### Partners'; python3 -c "import json;d=json.load(open('data/state/partners.json'));print('PID', 'verified' if d['pid']['ok'] else 'NOT verified');[print(k, 'joined' if v['joined'] else 'NOT joined', 'active' if v['active'] else 'NOT active') for k,v in d['advertisers'].items()]" 2>/dev/null
+            echo '### Import'; echo '```'; python3 -c "import json;d=json.load(open('data/state/fetch-report.json'));print('api calls', d.get('api_calls'));print('gtin pass', d.get('gtin_pass'));[print(k, v['status'], v['offers']) for k,v in d['shops'].items()]" 2>/dev/null; echo '```'
+            echo '### Build'; echo '```'; cat data/state/build-report.json 2>/dev/null; echo '```'
+            echo '### Browser check'; echo '```'; cat /tmp/shots/report.json 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

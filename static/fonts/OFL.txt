@@ -1,0 +1,3 @@
+Gabarito (display.woff2) and Onest (body.woff2, body-600.woff2) are licensed under the SIL Open Font License 1.1
+(https://openfontlicense.org). Gabarito: Copyright 2023 The Gabarito Project Authors. Onest: Copyright 2023 The Onest Project Authors.
+Subset copies taken from the operator's other sites; the fonts themselves are unchanged.

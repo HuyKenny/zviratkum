@@ -1,0 +1,21 @@
+{
+  "_doc": "Hard caps for one import + build run. Every key is required: a missing key stops the run (no limit never means unlimited). Values chosen 6. 12. 2026 from the audit: Workers static assets Free = 20 000 files per version, CJ answers 403 to bursts. See docs/operations.md.",
+  "max_partners": 6,
+  "max_products": 1500,
+  "max_offers": 3000,
+  "max_offers_per_partner": 800,
+  "max_api_calls": 400,
+  "max_gtin_queries": 220,
+  "max_import_seconds": 1200,
+  "max_partner_seconds": 300,
+  "max_response_bytes": 20000000,
+  "max_retries": 5,
+  "max_build_files": 12000,
+  "max_build_bytes": 400000000,
+  "stale_after_hours": 72,
+  "drop_after_days": 14,
+  "shrink_guard": 0.5,
+  "history_days": 180,
+  "history_min_points": 5,
+  "max_db_operations": 0
+}
