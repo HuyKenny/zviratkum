@@ -118,3 +118,17 @@ link (`feeds.ehub_click_ok`) and the browser accepts only CJ links with our PID 
 - A failed or shrunken feed keeps the shop's previous file; its offers become stale after 72 hours and are dropped after 14 days.
 - Medicines, antiparasitics, veterinary pharmacy, goods for people, subscriptions and merchandise are excluded per shop
   (`exclude`), and from Fionshop (a general vidaXL reseller) only pet categories are imported (`include`).
+
+## AffiliatePort shop feeds
+
+Zoohit.cz (offer 869) and BENU.cz (offer 799) come through AffiliatePort (`network: "affiliateport"`, `offer`, feed key
+`ap_<offer>`). The feed URL is the offer creative's `xml_feed_url` from the AffiliatePort partner API (our full key in
+`~/ai/credentials/.affiliateport-credentials.env`), stored only in `FEEDS_JSON`. Buy links are
+`https://tracking.affiliateport.eu/click?o=<offer>&a=5453&deep_link=<url>`; an existing tracking link in the feed is kept
+only with our partner id and this offer (`feeds.ap_link`), the destination must be the shop domain or a listed `dest_hosts`.
+
+- Zoohit's feed links are Awin clicks of AffiliatePort's own account (`dest_hosts: awin1.com`); the offer says conversions
+  are recorded by that third party. The feed has no EAN, so its products are not matched with other shops.
+- BENU is a pharmacy: only its `Veterinární potřeby | Potřeby pro …` branch, without medicines, supplements, vet
+  preparations or drops (`include`, `exclude`, `title_exclude`).
+- Check an offer's status before adding it: `GET /api/v2/affiliate/offers/<id>?api-key=…` must return `status: 1`.

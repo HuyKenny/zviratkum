@@ -466,8 +466,10 @@ try {
       const cjOk = cjHosts.has(url.hostname) && /^\/click-101951839-\d+(?:\/|$)/.test(url.pathname);
       const ehubOk = url.hostname === "ehub.cz" && url.pathname === "/system/scripts/click.php" && url.searchParams.get("a_aid") === "052443b7" &&
         /^[0-9a-f]{8}$/.test(url.searchParams.get("a_bid") || "") && /^https:\/\//.test(url.searchParams.get("desturl") || "");
-      check(url.protocol === "https:" && (cjOk || ehubOk) && !url.username && !url.password && !url.port,
-        "Primary action is not our HTTPS partner link (CJ PID 101951839 or eHub publisher 052443b7)");
+      const apOk = url.hostname === "tracking.affiliateport.eu" && url.pathname === "/click" && url.searchParams.get("a") === "5453" &&
+        /^[0-9]{2,6}$/.test(url.searchParams.get("o") || "") && /^https:\/\//.test(url.searchParams.get("deep_link") || "");
+      check(url.protocol === "https:" && (cjOk || ehubOk || apOk) && !url.username && !url.password && !url.port,
+        "Primary action is not our HTTPS partner link (CJ PID 101951839, eHub publisher 052443b7 or AffiliatePort partner 5453)");
       check(["sponsored", "nofollow", "noopener"].every((rel) => offer.rel.includes(rel)) && offer.target === "_blank",
         "Partner action lost its sponsored relationship or safe new-window attributes");
       check(Number.isFinite(ageHours) && ageHours >= 0 && ageHours <= catalogueMeta.stale_after_hours,

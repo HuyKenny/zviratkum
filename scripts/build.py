@@ -98,6 +98,7 @@ def approved_shops(shops, synthetic=False, env="local", now=None):
     # eHub shops: the campaign id was resolved from our eHub publisher account; every link is re-checked in C.build
     return {sid: shop for sid, shop in enabled.items()
             if shop.get("network") == "ehub" and re.fullmatch(r"[0-9a-f]{8}", shop.get("a_bid") or "")
+            or shop.get("network") == "affiliateport" and re.fullmatch(r"\d{2,6}", str(shop.get("offer") or ""))
             or advertisers.get(str(shop.get("advertiser")), {}).get("joined") is True
             and advertisers.get(str(shop.get("advertiser")), {}).get("active") is True}
 
@@ -421,7 +422,7 @@ def main():
     raw = {sid: data for sid, data in load_raw(synthetic).items() if sid in shops}
     for sid, data in raw.items():        # second line of defence: only OUR tracking links of THIS shop are published
         shop = shops[sid]
-        ok = (lambda o: FD.ehub_click_ok(o.get("go") or "", shop)) if shop.get("network") == "ehub" else \
+        ok = (lambda o: FD.click_ok(o.get("go") or "", shop)) if shop.get("network") in ("ehub", "affiliateport") else \
              (lambda o: synthetic or OF.cj_click_ok(o.get("go") or "", S.EXPECTED_PID))
         data["offers"] = [o for o in data.get("offers") or [] if ok(o)]
     if not raw:

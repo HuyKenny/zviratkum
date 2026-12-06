@@ -81,11 +81,12 @@ class Normalize(unittest.TestCase):
 
 class ShopConfig(unittest.TestCase):
     def test_every_feed_shop_has_a_campaign_id_feed_key_and_logo(self):
-        shops = S.shops(network="ehub")
+        shops = S.shops(network=("ehub", "affiliateport"))
         self.assertGreaterEqual(len(shops), 10)
         for s in shops:
-            self.assertRegex(s["a_bid"], r"^[0-9a-f]{8}$")
-            self.assertTrue(s["feed_key"].startswith("eh_"))
+            if s["network"] == "ehub":
+                self.assertRegex(s["a_bid"], r"^[0-9a-f]{8}$")
+            self.assertRegex(s["feed_key"], r"^(eh_[a-z0-9]+|ap_\d+)$")
             self.assertTrue(s.get("logo"), s["id"])
             self.assertNotIn("http", json.dumps(s.get("feed_key")))      # feed URLs never live in the repo
 
@@ -180,6 +181,37 @@ class NewSpecies(unittest.TestCase):
         self.assertEqual(T.classify("Kočky | Fontány", "Filtr do fontány pro kočky")["category"], "misky")
         c = T.classify("Akvária", "Vnitřní filtr 300 l/h do akvária")
         self.assertEqual((c["species"], c["category"]), ("ryby", "akvaria"))
+
+
+AP_SHOP = {"id": "zoohit", "domain": "zoohit.cz", "network": "affiliateport", "offer": 869, "feed_key": "ap_869",
+           "img_hosts": ["images2.productserve.com"], "dest_hosts": ["awin1.com"], "include": None, "exclude": None}
+
+
+class AffiliatePort(unittest.TestCase):
+    def item(self, url):
+        blob = ("<SHOP><SHOPITEM><ITEM_ID>Z1</ITEM_ID><PRODUCTNAME>Applaws 6 x 70 g</PRODUCTNAME><URL>" + url +
+                "</URL><PRICE>219</PRICE><CURRENCY>CZK</CURRENCY><CATEGORYTEXT>Kočky &amp;gt; Konzervy</CATEGORYTEXT></SHOPITEM></SHOP>").encode()
+        return offers_of(blob, AP_SHOP)
+
+    def test_encoded_feed_url_is_wrapped_in_our_tracking_link(self):
+        (o,), _ = self.item("https%3A%2F%2Fwww.awin1.com%2Fpclick.php%3Fp%3D1%26a%3D2%26m%3D3")
+        self.assertTrue(o["go"].startswith("https://tracking.affiliateport.eu/click?o=869&a=5453&deep_link=https%3A%2F%2Fwww.awin1.com"))
+        self.assertTrue(F.click_ok(o["go"], AP_SHOP))
+        self.assertEqual(o["cat"], "Kočky | Konzervy")          # double-escaped category separators
+
+    def test_existing_tracking_link_must_be_ours_and_land_on_an_allowed_host(self):
+        ours = "https://tracking.affiliateport.eu/click?o=869&amp;a=5453&amp;deep_link=https%3A%2F%2Fwww.zoohit.cz%2Fx"
+        (o,), _ = self.item(ours)
+        self.assertTrue(F.ap_click_ok(o["go"], AP_SHOP))
+        self.assertEqual(self.item("https://tracking.affiliateport.eu/click?o=869&amp;a=1111&amp;deep_link=https%3A%2F%2Fwww.zoohit.cz%2Fx")[0], [])
+        self.assertEqual(self.item("https://evil.example/x")[0], [])
+        self.assertFalse(F.ap_click_ok(o["go"], dict(AP_SHOP, offer=799)))
+
+    def test_shop_config(self):
+        S.check_shop(AP_SHOP)
+        with self.assertRaises(SystemExit):
+            S.check_shop(dict(AP_SHOP, feed_key="ap_1"))
+        self.assertEqual({s["id"] for s in S.shops(network="affiliateport")}, {"zoohit", "benu"})
 
 
 if __name__ == "__main__":

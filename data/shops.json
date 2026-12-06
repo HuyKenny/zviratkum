@@ -452,6 +452,52 @@
    "lw": 327,
    "lh": 120,
    "logo_src": 22733
+  },
+  {
+   "id": "zoohit",
+   "name": "Zoohit.cz",
+   "domain": "zoohit.cz",
+   "network": "affiliateport",
+   "offer": 869,
+   "feed_key": "ap_869",
+   "enabled": true,
+   "include": null,
+   "exclude": "(?i)veterin|léčiv|\\blék\\b|lékárn|antiparazit|pro lidi|předplatné|dárkov\\w* poukaz|merch",
+   "title_exclude": "(?i)antiparazit|odčerv|veterinární přípravek",
+   "img_hosts": [
+    "images2.productserve.com",
+    "media.zooplus.com"
+   ],
+   "dest_hosts": [
+    "awin1.com"
+   ],
+   "_note": "AffiliatePort offer 869 (approved, deep linking on). Its feed links are Awin clicks of AffiliatePort's own account; conversions are recorded by that third party. No EAN in the feed.",
+   "shipping": null,
+   "color": "#f28c00",
+   "logo": "/img/shops/zoohit.webp",
+   "lw": 360,
+   "lh": 113,
+   "logo_src": 23191
+  },
+  {
+   "id": "benu",
+   "name": "BENU.cz",
+   "domain": "benu.cz",
+   "network": "affiliateport",
+   "offer": 799,
+   "feed_key": "ap_799",
+   "enabled": true,
+   "include": "(?i)veterinární potřeby \\| potřeby pro",
+   "exclude": "(?i)léčiv|\\bléky\\b|antiparazit|doplňky stravy|péče o oči|péče o uši|péče o zuby|zdravotnick|homeopat",
+   "title_exclude": "(?i)veterinární|antiparazit|odčerv|\\btbl\\b|\\bplv\\b|\\bcps\\b|roztok|kapk|oční|ušní|\\bmast\\b|na rány|stoma|trauma|probiotik|sirup|pasta pro|injek|pyoderm|dermat",
+   "img_hosts": [],
+   "shipping": null,
+   "color": "#00843d",
+   "_note": "AffiliatePort offer 799 (pharmacy, approved). Only its pet-supplies branch; no medicines, supplements or vet preparations.",
+   "logo": "/img/shops/benu.webp",
+   "lw": 360,
+   "lh": 115,
+   "logo_src": 22571
   }
  ]
 }

@@ -66,7 +66,18 @@ export function ehubUrl(value) {
     return dest.protocol === "https:" && !dest.username && !dest.password ? u.href : null;
   } catch { return null; }
 }
-export const partnerUrl = (value) => cjUrl(value) || ehubUrl(value);
+// AffiliatePort: our partner id 5453, a numeric offer id and an https deep link.
+export const AP_PARTNER = "5453";
+export function apUrl(value) {
+  try {
+    const u = new URL(value);
+    if (u.protocol !== "https:" || u.username || u.password || u.port || u.hostname !== "tracking.affiliateport.eu" || u.pathname !== "/click") return null;
+    if (u.searchParams.get("a") !== AP_PARTNER || !/^[0-9]{2,6}$/.test(u.searchParams.get("o") || "")) return null;
+    const dest = new URL(u.searchParams.get("deep_link") || "");
+    return dest.protocol === "https:" && !dest.username && !dest.password ? u.href : null;
+  } catch { return null; }
+}
+export const partnerUrl = (value) => cjUrl(value) || ehubUrl(value) || apUrl(value);
 export function offerFor(product, shop = null, now = Date.now(), hours = STALE_HOURS_DEFAULT) {
   return (product?.o || []).filter((o) => (!shop || o.s === shop) && o.a === "in_stock"
     && Number.isSafeInteger(o.p) && o.p > 0 && !isStale(o, now, hours)).sort((a, b) => a.p - b.p)[0] || null;

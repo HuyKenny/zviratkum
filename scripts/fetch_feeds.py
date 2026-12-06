@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import offers from the shops' own XML feeds (eHub campaigns) into data/raw/<shop>.json.gz.
+"""Import offers from the shops' own XML feeds (eHub campaigns, AffiliatePort offers) into data/raw/<shop>.json.gz.
 
     python3 scripts/fetch_feeds.py --dry-run     # plan, no network
     python3 scripts/fetch_feeds.py               # every enabled shop with network "ehub" in data/shops.json
@@ -114,14 +114,14 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     limits = settings.limits()
-    shops = settings.shops(a.shops, network="ehub")
+    shops = settings.shops(a.shops, network=("ehub", "affiliateport"))
     if len(shops) > limits["max_feed_shops"]:
         sys.exit(f"{len(shops)} feed shops > max_feed_shops {limits['max_feed_shops']}")
     log(f"plan: {len(shops)} feed shops, <= {limits['max_offers_per_feed_shop']} offers/shop, <= {limits['max_feed_bytes'] // 1_000_000} MB/feed, "
         f"<= {limits['max_feed_seconds']} s in total")
     if a.dry_run:
         for s in shops:
-            log(f"  would read {s['id']} ({s['feed_key']}, campaign {s['a_bid']})")
+            log(f"  would read {s['id']} ({s['feed_key']}, {s['network']} {s.get('a_bid') or s.get('offer')})")
         return 0
     feeds = feed_map()
     RAW.mkdir(parents=True, exist_ok=True)

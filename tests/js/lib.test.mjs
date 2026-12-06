@@ -356,3 +356,14 @@ test("eHub partner links: only our publisher id, a campaign id and an https dest
   const product = { o: [{ s: "zvireci-potreby", p: 10000, a: "in_stock", e: true, at: new Date().toISOString(), g: ok }] };
   assert.equal(L.partnerOffer(product)?.g, ok);
 });
+
+test("AffiliatePort links: only our partner id, a numeric offer and an https deep link", () => {
+  const ok = "https://tracking.affiliateport.eu/click?o=869&a=5453&deep_link=" + encodeURIComponent("https://www.awin1.com/pclick.php?p=1&a=2&m=3");
+  assert.equal(L.partnerUrl(ok), ok);
+  for (const bad of [
+    "https://tracking.affiliateport.eu/click?o=869&a=9999&deep_link=https%3A%2F%2Fa.cz%2F",
+    "https://tracking.affiliateport.eu/click?o=x&a=5453&deep_link=https%3A%2F%2Fa.cz%2F",
+    "https://tracking.affiliateport.eu/click?o=869&a=5453&deep_link=javascript%3Aalert(1)",
+    "https://tracking.affiliateport.eu.evil.example/click?o=869&a=5453&deep_link=https%3A%2F%2Fa.cz%2F",
+  ]) assert.equal(L.partnerUrl(bad), null);
+});

@@ -4,8 +4,9 @@ Feeds are untrusted input. Text becomes plain text, the product URL must be http
 https on the shop's domain or a listed image host, and the buy link is built here as an eHub click link with the
 shop's public campaign id (a_bid). Nothing else from the feed is kept; the raw XML is never stored.
 """
+import html
 import re
-from urllib.parse import quote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 from xml.etree import ElementTree as ET
 
 from . import units
@@ -14,6 +15,8 @@ from .offers import availability, clean_text, https_host, offer_hash
 EHUB_AID = "052443b7"          # public: part of every eHub click link of our publisher account
 EHUB_CLICK = "https://ehub.cz/system/scripts/click.php?a_aid={aid}&a_bid={bid}&desturl="
 _BID = re.compile(r"[0-9a-f]{8}")
+AP_PARTNER = "5453"            # public: our AffiliatePort partner id, part of every tracking link
+AP_CLICK = "https://tracking.affiliateport.eu/click?o={offer}&a={partner}&deep_link="
 
 
 def local(tag):
@@ -50,12 +53,40 @@ def ehub_link(shop, url):
     return EHUB_CLICK.format(aid=EHUB_AID, bid=shop["a_bid"]) + quote(url, safe="")
 
 
+def dest_hosts(shop):
+    """Where a buy link may land: the shop's domain, plus e.g. the third-party tracker an AffiliatePort feed links to."""
+    return {shop["domain"], *shop.get("dest_hosts", [])}
+
+
+def ap_link(shop, url):
+    """AffiliatePort: keep a feed link that is already OUR tracking link of THIS offer; otherwise wrap the product URL.
+    -> (destination, buy link) or (None, None)."""
+    if not re.fullmatch(r"\d{2,6}", str(shop.get("offer") or "")):
+        raise ValueError(f"shop {shop.get('id')}: offer must be the numeric AffiliatePort offer id")
+    if https_host(url, {"tracking.affiliateport.eu"}):
+        q = parse_qs(urlparse(url).query)
+        if q.get("o") != [str(shop["offer"])] or q.get("a") != [AP_PARTNER]:
+            return None, None
+        url = (q.get("deep_link") or [""])[0]
+    if not https_host(url, dest_hosts(shop)):
+        return None, None
+    return url, AP_CLICK.format(offer=shop["offer"], partner=AP_PARTNER) + quote(url, safe="")
+
+
+def ap_click_ok(go, shop):
+    pre = AP_CLICK.format(offer=shop.get("offer"), partner=AP_PARTNER)
+    return go.startswith(pre) and bool(https_host(unquote(go[len(pre):]), dest_hosts(shop)))
+
+
+def click_ok(go, shop):
+    return ap_click_ok(go, shop) if shop.get("network") == "affiliateport" else ehub_click_ok(go, shop)
+
+
 def ehub_click_ok(go, shop):
     """True only for OUR eHub click link of THIS shop's campaign pointing at the shop's own https domain."""
     pre = EHUB_CLICK.format(aid=EHUB_AID, bid=shop.get("a_bid") or "")
     if not go.startswith(pre) or not _BID.fullmatch(shop.get("a_bid") or ""):
         return False
-    from urllib.parse import unquote
     return bool(https_host(unquote(go[len(pre):]), {shop["domain"]}))
 
 
@@ -102,12 +133,21 @@ def normalize_feed(kind, d, shop, fetched_at):
     if not title:
         return None, "title"
     url = (url or "").replace("&amp;", "&").strip()
+    if url.startswith("https%3A"):
+        url = unquote(url)                  # AffiliatePort exports put the URL percent-encoded
     if url.startswith("http://"):
         url = "https://" + url[7:]          # every feed shop serves https; the link must never downgrade
-    if not https_host(url, {shop["domain"]}):
-        return None, "url_host"
+    if shop.get("network") == "affiliateport":
+        url, go = ap_link(shop, url)
+        if not url:
+            return None, "url_host"
+    else:
+        if not https_host(url, {shop["domain"]}):
+            return None, "url_host"
+        go = ehub_link(shop, url)
     img = (img or "").replace("&amp;", "&").strip()
     img = img if https_host(img, {shop["domain"], *shop.get("img_hosts", [])}) else ""
+    path = html.unescape(html.unescape(path or ""))        # some exports escape twice ("&amp;gt;")
     path = " | ".join(clean_text(x, 80) for x in re.split(r"\s*(?:\||>)\s*", path) if x.strip())
     o = {
         "shop": shop["id"],
@@ -119,7 +159,7 @@ def normalize_feed(kind, d, shop, fetched_at):
         "p": price,
         "was": was,
         "av": av,
-        "go": ehub_link(shop, url),
+        "go": go,
         "img": img,
         "cat": path,
         "d": clean_text(desc, 700),

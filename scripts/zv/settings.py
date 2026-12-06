@@ -32,12 +32,15 @@ def features():
 
 
 def check_shop(s):
-    """CJ: numeric advertiser CID (verified by partners.py). eHub: 8-hex public campaign id (a_bid, resolved from the eHub
+    """CJ: numeric advertiser CID (verified by partners.py). AffiliatePort: numeric offer id (status checked in the AP
+    partner API before adding) + feed key ap_<offer>. eHub: 8-hex public campaign id (a_bid, resolved from the eHub
     publisher API, never guessed) + the key of its feed URL in FEEDS_JSON."""
     if s.get("network") == "cj":
         ok = str(s.get("advertiser", "")).isdigit()
     elif s.get("network") == "ehub":
         ok = bool(re.fullmatch(r"[0-9a-f]{8}", s.get("a_bid") or "")) and bool(re.fullmatch(r"eh_[a-z0-9]+", s.get("feed_key") or ""))
+    elif s.get("network") == "affiliateport":
+        ok = bool(re.fullmatch(r"\d{2,6}", str(s.get("offer") or ""))) and s.get("feed_key") == f"ap_{s.get('offer')}"
     else:
         ok = False
     if not ok or not re.fullmatch(r"[a-z0-9-]{2,32}", s.get("id") or "") or not s.get("domain"):
@@ -49,7 +52,8 @@ def shops(only=None, network="cj"):
     all_ = [s for s in _load("data/shops.json")["shops"] if s.get("enabled")]
     for s in all_:
         check_shop(s)
-    all_ = [s for s in all_ if network is None or s["network"] == network]
+    nets = (network,) if isinstance(network, str) else network
+    all_ = [s for s in all_ if nets is None or s["network"] in nets]
     if only:
         all_ = [s for s in all_ if s["id"] in only]
     return all_
