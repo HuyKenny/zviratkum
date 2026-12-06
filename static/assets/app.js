@@ -156,7 +156,7 @@ const sizeTxt = (z) => {
 };
 const LABEL = {
   sp: { pes: "Psi", kocka: "Kočky", hlodavci: "Hlodavci a králíci", ptaci: "Ptáci", ryby: "Akvaristika", teraristika: "Teraristika" },
-  c: { granule: "Granule", "mokre-krmivo": "Konzervy a kapsičky", krmivo: "Krmiva", pamlsky: "Pamlsky", stelivo: "Steliva", misky: "Misky a fontány", pelisky: "Pelíšky a škrabadla", hracky: "Hračky", venceni: "Obojky a postroje", pece: "Péče" },
+  c: { granule: "Granule", "mokre-krmivo": "Konzervy a kapsičky", krmivo: "Krmiva", pamlsky: "Pamlsky", stelivo: "Steliva", misky: "Misky, fontány a krmítka", pelisky: "Pelíšky a škrabadla", hracky: "Hračky", venceni: "Obojky, postroje a vodítka", pece: "Hygiena a péče", obleceni: "Oblečky", cestovani: "Cestování a přeprava", vycvik: "Výcvikové pomůcky", "boudy-kotce": "Boudy a kotce", dvirka: "Dvířka a zábrany" },
   ft: { kompletni: "Kompletní krmivo", doplnkove: "Doplňkové krmivo", pamlsek: "Pamlsek" },
   ls: { mlady: "Mládě", dospely: "Dospělý", senior: "Senior" },
   ds: { male: "Malá plemena", stredni: "Střední plemena", velke: "Velká plemena" },

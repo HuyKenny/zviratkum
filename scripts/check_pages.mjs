@@ -156,18 +156,35 @@ try {
     }
   }
 
-  // Discover category URLs from actual visible links, not an assumed /psi/granule/ path.
+  // Discover real category links, including nested children. Never fabricate a path from a label.
+  async function categoryLinks() {
+    return page.$$eval(".category-browser a.category-tile[href]", (anchors) =>
+      [...new Set(anchors.map((anchor) => {
+        const url = new URL(anchor.getAttribute("href"), location.href);
+        return url.origin === location.origin && !url.search && !url.hash ? url.pathname : null;
+      }).filter((path) => path && /^\/(?:[a-z0-9-]+\/)+$/.test(path) && !path.includes("/strana/")))]);
+  }
+
   cur.w = 1366;
   await page.setViewport({ width: 1366, height: 900 });
   await visit("/");
   const hubs = await page.$$eval("#druhy a[href]", (anchors) =>
     [...new Set(anchors.map((a) => a.getAttribute("href")).filter((href) => /^\/[a-z0-9-]+\/$/.test(href)))].slice(0, 2));
-  const categories = [];
+  const categories = [], categoryJourneys = [];
   for (const hub of hubs) {
     await visit(hub);
-    const actual = await page.$$eval(".chips a[href]", (anchors) =>
-      anchors.map((a) => a.getAttribute("href")).filter((href) => /^\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(href)).slice(0, 1));
-    categories.push(...actual);
+    const actual = (await categoryLinks()).filter((path) => path.startsWith(hub) && path !== hub);
+    if (actual[0]) categories.push(actual[0]);
+    // One representative parent/child journey per hub is enough to check the shared templates.
+    for (const parent of actual) {
+      await visit(parent);
+      const child = (await categoryLinks()).find((path) => path.startsWith(parent) && path !== parent);
+      if (child) {
+        categories.push(parent, child);
+        categoryJourneys.push({ hub, parent, child });
+        break;
+      }
+    }
   }
   pages = [...new Set([...mandatoryPages, ...hubs, ...categories])];
   for (const width of widths) {
@@ -250,6 +267,53 @@ try {
     await clickVisible("[data-search-edit]");
     check(await page.$eval("#q", (input) => document.activeElement === input), "Search recovery did not focus the editable query");
     check(await page.$eval("main", (main) => !!main.querySelector('a[href="/#druhy"]') && !!main.querySelector('a[href="/pruvodce/"]')), "Empty search has no route back to browsing or guided selection");
+    await inspectLayout();
+  });
+
+  await scenario("category navigation reaches a distinct child listing", async () => {
+    const journey = categoryJourneys.find(({ hub }) => hub === "/psi/");
+    check(journey, "Dog catalogue has no discoverable root, parent and nested child journey");
+    const verifyCategory = async (path) => {
+      check(new URL(page.url()).pathname === path, "Category navigation opened the wrong destination");
+      check((await page.$$("h1")).length === 1, "Category must have exactly one H1");
+      const canonical = await page.$eval('link[rel="canonical"]', (node) => node.href);
+      const target = new URL(canonical);
+      check(target.hostname === "zviratkum.cz" && target.pathname === path && !target.search && !target.hash,
+        "Category canonical does not point to its own clean URL");
+      await page.waitForSelector("#produkty");
+      await page.waitForSelector("#grid .card[data-price-at]", { visible: true });
+      check(await page.$eval("#grid .card[data-price-at]", (node) => Number.isFinite(Date.parse(node.dataset.priceAt))),
+        "Category has no product with a real price timestamp");
+      await inspectLayout();
+    };
+    await visit(journey.hub);
+    await verifyCategory(journey.hub);
+    check(await page.$eval("h1", (node) => node.textContent.trim() === "Chovatelské potřeby pro psy"),
+      "Dog hub H1 does not explain the shopping category");
+    const rootTiles = await categoryLinks();
+    check(rootTiles.includes(journey.parent), "Discovered parent is not reachable from the dog hub");
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: "networkidle0" }),
+      clickVisible(`.category-browser a.category-tile[href="${journey.parent}"]`),
+    ]);
+    cur.p = journey.parent;
+    await verifyCategory(journey.parent);
+    const parentTotal = await page.$eval(".filters[data-list-key]", (node) => Number(node.dataset.total));
+    check((await categoryLinks()).includes(journey.child), "Nested category is not linked by its parent");
+    await Promise.all([
+      page.waitForNavigation({ waitUntil: "networkidle0" }),
+      clickVisible(`.category-browser a.category-tile[href="${journey.child}"]`),
+    ]);
+    cur.p = journey.child;
+    await verifyCategory(journey.child);
+    const childTotal = await page.$eval(".filters[data-list-key]", (node) => Number(node.dataset.total));
+    check(childTotal >= 6 && childTotal < parentTotal, "Child category must contain enough products and narrow its parent");
+    await page.waitForSelector("#f-s");
+    await page.select("#f-s", "p");
+    await page.waitForSelector("#f-clear", { visible: true });
+    await clickVisible("#f-clear");
+    await page.waitForFunction(() => document.querySelector("#f-s")?.value === "" && !location.hash);
+    await page.waitForSelector("#grid .card", { visible: true });
     await inspectLayout();
   });
 

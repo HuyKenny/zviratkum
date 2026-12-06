@@ -1,5 +1,5 @@
 {
-  "_doc": "Pilot scope: CJ keyword queries per shop, one page each (per_keyword rows). Dogs and cats first. Changing this list changes API calls = shops x keywords (checked against max_api_calls).",
+  "_doc": "Pilot scope: CJ keyword queries per shop, one page each (per_keyword rows). Food and pet equipment are sampled round-robin after all queries succeed, within the unchanged per-shop offer cap. Changing this list changes API calls = shops x keywords (checked against max_api_calls).",
   "per_keyword": 50,
   "keywords": [
     "granule pro psy",
@@ -17,6 +17,18 @@
     "obojek",
     "postroj",
     "hračka pro psa",
-    "hračka pro kočku"
+    "hračka pro kočku",
+    "vodítko",
+    "přepravka",
+    "obleček pro psa",
+    "pláštěnka pro psa",
+    "klikr",
+    "šampon pro psy",
+    "kartáč pro psy",
+    "sáčky na exkrementy",
+    "podložky pro psy",
+    "bouda pro psa",
+    "dvířka pro psy",
+    "dávkovač krmiva"
   ]
 }
