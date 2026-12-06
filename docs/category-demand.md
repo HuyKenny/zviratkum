@@ -45,6 +45,8 @@ CSV zahrnuje i dosud nezveřejněné kandidátní URL a jasně rozlišuje jejich
 
 ## Technické hranice
 
+Původní adresa `/teraristika/cestovani/` při nedostatečném počtu aktuálních produktů dočasně přesměruje stavem 302 na živý teraristický rozcestník. Jakmile kategorie znovu splní minimum, sestavení přesměrování odstraní a obnoví její stránku. Pravidlo nesnižuje publikační minimum a nevytváří prázdnou kategorii.
+
 Limity zůstávají 17 000 produktů, 19 500 výstupních souborů a 700 000 000 bajtů. Změna nepřidává placenou službu ani nový backend. Výběr katalogu používá stávající rezervu pro pokrytí menších kategorií. Publikaci nadále blokují kontroly úniků tajných údajů, affiliate odkazů, rozpočtu sestavení a prohlížečové testy.
 
 Větší počet užitečných kategorií rozšiřuje pokrytí nákupních záměrů. Sám o sobě není příslibem konkrétních pozic, návštěvnosti nebo affiliate tržeb.

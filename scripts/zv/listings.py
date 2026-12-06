@@ -118,6 +118,21 @@ def primary_lists(variants, minimum=6):
     return {key: items for key, items in lists.items() if sum(bool(v.get("fresh")) for v in items) >= minimum}
 
 
+def legacy_category_redirects(lists):
+    """Keep a documented previous URL useful while its stock is below minimum.
+
+    Cloudflare applies redirects before assets, so a returning category must
+    immediately lose this temporary rule. Never send visitors to a missing hub.
+    """
+    rules = []
+    for species, category in (("teraristika", "cestovani"),):
+        if (species, None) in lists and (species, category) not in lists:
+            hub = f"/{SPECIES_SLUG[species]}/"
+            path = f"{hub}{category}"
+            rules.extend((f"{path} {hub} 302", f"{path}/ {hub} 302"))
+    return "\n".join(rules) + ("\n" if rules else "")
+
+
 def _selection(parent, slug, label, icon_name, intro, pattern=None, exclude=None, **fields):
     return dict(parent=parent, slug=slug, label=label, icon=icon_name, intro=intro, pattern=pattern, exclude=exclude, fields=fields)
 
