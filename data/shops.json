@@ -11,7 +11,11 @@
    "include": null,
    "exclude": "(?i)veterin|léčiv|lék |antiparazit",
    "shipping": null,
-   "color": "#e30613"
+   "color": "#e30613",
+   "logo": "/img/shops/superzoo.webp",
+   "lw": 120,
+   "lh": 120,
+   "logo_src": 23088
   },
   {
    "id": "reedog",
@@ -23,7 +27,11 @@
    "include": null,
    "exclude": "(?i)veterin|léčiv|antiparazit",
    "shipping": null,
-   "color": "#1a7f5a"
+   "color": "#1a7f5a",
+   "logo": "/img/shops/reedog.webp",
+   "lw": 359,
+   "lh": 120,
+   "logo_src": 23028
   },
   {
    "id": "rossmann",
@@ -35,7 +43,11 @@
    "include": "^Domácí mazlíčci",
    "exclude": "(?i)veterin|léčiv",
    "shipping": null,
-   "color": "#c3002f"
+   "color": "#c3002f",
+   "logo": "/img/shops/rossmann.webp",
+   "lw": 353,
+   "lh": 120,
+   "logo_src": 23037
   },
   {
    "id": "lidl",
@@ -48,7 +60,11 @@
    "exclude": "(?i)veterin",
    "shipping": null,
    "color": "#0050aa",
-   "title_first": true
+   "title_first": true,
+   "logo": "/img/shops/lidl.webp",
+   "lw": 120,
+   "lh": 120,
+   "logo_src": 22868
   },
   {
    "id": "drmax",
@@ -65,7 +81,11 @@
     "www.drmax.cz",
     "drmax.cz"
    ],
-   "_note": "pharmacy: ONLY the pet food + treats sections, never medicines"
+   "_note": "pharmacy: ONLY the pet food + treats sections, never medicines",
+   "logo": "/img/shops/drmax.webp",
+   "lw": 309,
+   "lh": 120,
+   "logo_src": 22675
   }
  ]
 }

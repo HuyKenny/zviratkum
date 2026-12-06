@@ -29,7 +29,7 @@ DIST = Path(os.environ.get("ZV_DIST") or APP / "dist")
 STATE = APP / "data/state"
 PRAGUE = ZoneInfo("Europe/Prague")
 MIN_LIST = 6                 # a listing page needs at least this many products, otherwise it is not published
-PER_PAGE = 36
+PER_PAGE = 48
 SHARDS = 16
 SPECIES_SLUG = L.SPECIES_SLUG
 CAT_SLUG = {c: c for c in T.CATEGORY_LABEL}
@@ -140,12 +140,23 @@ def size_txt(s):
     return base
 
 
+def shop_logo(sh, cls="shop-logo"):
+    """Local shop logo (static/img/shops) at a size that balances square and wide marks; empty when we have none."""
+    if not sh.get("logo") or not sh.get("lw") or not sh.get("lh"):
+        return ""
+    h = 22 if sh["lw"] / sh["lh"] > 1.8 else 28
+    w = round(sh["lw"] * h / sh["lh"])
+    return f'<img class="{cls}" src="{esc(sh["logo"])}" alt="{esc(sh.get("name", ""))}" width="{w}" height="{h}" loading="lazy" decoding="async">'
+
+
 def card(v, shops):
     best = next((o for o in v["offers"] if o["eligible"]), None)
     price = (f'<span class="price">od {czk(v["min_h"])}</span>' if best else '<span class="price muted">bez aktuální nabídky</span>')
     unit = f'<span class="unit">{unit_txt(v)}</span>' if best and v.get("u_min") else ""
     n = len([o for o in v["offers"] if o["eligible"]])
     shops_txt = f'{n} obchod{"y" if 1 < n < 5 else "ů" if n >= 5 else ""}' if n else "nabídky zastaralé"
+    if best and shops.get(best["shop"], {}).get("logo"):
+        shops_txt = f'nejlevněji {shop_logo(shops[best["shop"]], "shop-logo sm")}' + (f' · {shops_txt}' if n > 1 else "")
     return (f'<li class="card" data-price-at="{esc(best["at"] if best else "")}"><a href="/produkt/{esc(v["slug"])}/" class="card-a">{img_tag(v)}'
             f'<span class="ttl">{esc(v["title"])}</span></a>'
             f'<span class="meta">{price}{unit}<span class="shops">{shops_txt}</span></span>'
@@ -177,7 +188,7 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
         ship = f'v feedu {czk(o["ship"])}, ověřte v obchodě' if o.get("ship") else "ověřte v obchodě"
         u = f'{czk(o["u"])}/{v["ulabel"]}' if o.get("u") and v.get("ulabel") else "–"
         was = f' <s>{czk(o["was"])}</s>' if o.get("was") else ""
-        rows.append(f'<tr class="{"stale" if o["stale"] else ""}" data-offer-at="{esc(o["at"])}"><th scope="row">{esc(sh.get("name", o["shop"]))}</th>'
+        rows.append(f'<tr class="{"stale" if o["stale"] else ""}" data-offer-at="{esc(o["at"])}"><th scope="row"><span class="offer-shop">{shop_logo(sh)}<span>{esc(sh.get("name", o["shop"]))}</span></span></th>'
                     f'<td class="num" data-l="Cena"><b>{czk(o["p"])}</b>{was}</td><td class="num" data-l="Za jednotku">{u}</td><td data-l="Dostupnost">{esc(status)}</td><td data-l="Doprava">{esc(ship)}</td>'
                     f'<td data-l="Aktualizováno"><time datetime="{esc(o["at"])}">{local_time(o["at"])}</time></td>'
                     f'<td class="go-c"><a class="btn go" href="{esc(o["go"])}" rel="sponsored nofollow noopener" target="_blank" data-shop="{esc(o["shop"])}">Přejít do obchodu</a></td></tr>')
@@ -294,16 +305,48 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
     return site.layout(f'/produkt/{v["slug"]}/', title.replace(" ", " ")[:70], descr.replace(" ", " ")[:160], body, crumbs=crumbs, index=bool(elig), extra_head=head, page_class="pg-product")
 
 
+def page_url(path, i):
+    return path if i == 1 else f"{path}strana/{i}/"
+
+
+def pager_items(n, total):
+    """Compact pager: first, current +-1, last; gaps become None (rendered as an ellipsis)."""
+    keep = sorted({1, total, n - 1, n, n + 1} & set(range(1, total + 1)))
+    out = []
+    for i in keep:
+        if out and i - out[-1] == 2:
+            out.append(i - 1)            # a gap of exactly one page shows the page instead of "..."
+        elif out and i - out[-1] > 2:
+            out.append(None)
+        out.append(i)
+    return out
+
+
+def pager_html(path, n, total):
+    if total < 2:
+        return ""
+    li = []
+    if n > 1:
+        li.append(f'<li class="pg-prev"><a href="{page_url(path, n - 1)}" rel="prev">‹ Předchozí</a></li>')
+    for i in pager_items(n, total):
+        if i is None:
+            li.append('<li class="pg-gap" aria-hidden="true">…</li>')
+        elif i == n:
+            li.append(f'<li><span aria-current="page">{i}</span></li>')
+        else:
+            near = " pg-near" if abs(i - n) == 1 and i not in (1, total) else ""
+            li.append(f'<li class="pg-num{near}"><a href="{page_url(path, i)}" aria-label="Strana {i}">{i}</a></li>')
+    if n < total:
+        li.append(f'<li class="pg-next"><a href="{page_url(path, n + 1)}" rel="next">Další ›</a></li>')
+    return f'<nav class="pager" aria-label="Stránkování"><ul>{"".join(li)}</ul></nav>'
+
+
 def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key, *, description="", navigation="", help_html="", title=None, products_heading=None):
     items = sorted(items, key=lambda v: (not v["fresh"], -len([o for o in v["offers"] if o["eligible"]]), v["u_min"] or 10**12, v["title"]))
     pages = [items[i:i + PER_PAGE] for i in range(0, len(items), PER_PAGE)] or [[]]
     for n, chunk in enumerate(pages, 1):
         p = path if n == 1 else f'{path}strana/{n}/'
-        pager = ""
-        if len(pages) > 1:
-            pager = '<nav class="pager" aria-label="Stránkování"><ul>' + "".join(
-                (f'<li><span aria-current="page">{i}</span></li>' if i == n else f'<li><a href="{path if i == 1 else path + "strana/" + str(i) + "/"}">{i}</a></li>')
-                for i in range(1, len(pages) + 1)) + '</ul></nav>'
+        pager = pager_html(path, n, len(pages))
         page_heading = h1 if n == 1 else f"{h1}: strana {n}"
         body = (f'<header class="catalog-header"><p class="eyebrow">Srovnání cen českých obchodů</p><h1>{esc(page_heading)}</h1><p class="lead">{esc(intro)}</p>'
                 f'<a class="catalog-skip" href="#produkty">Přejít na produkty ({len(items)}) {icon("arrow-right")}</a></header>'
@@ -315,7 +358,7 @@ def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key, *,
         page_title = (title or f'{h1}: srovnání cen') + ("" if n == 1 else f", strana {n}") + ' | Zvířátkům.cz'
         page_description = (description or f'{h1}: porovnejte ceny a nabídky českých obchodů.') + ("" if n == 1 else f" Strana {n}.")
         out.page(p, site.layout(p, page_title, page_description, body,
-                                crumbs=crumbs if n == 1 else crumbs + [(f"Strana {n}", p)], index=True, page_class="pg-list"), index=True)
+                                crumbs=crumbs if n == 1 else crumbs + [(f"Strana {n}", p)], index=True, page_class="pg-list"), index=n == 1)
     out.write(f'/data/l/{list_key}.json', json.dumps([client_row(v) for v in items], ensure_ascii=False, separators=(",", ":")))
 
 
@@ -394,7 +437,7 @@ def main():
         entries = L.category_entries(sp, lists, children)
         listing_pages(site, out, base, L.HUB_H1[sp], L.hub_intro(sp), lists[(sp, None)], shops,
                       [("Úvod", "/"), (L.HUB_H1[sp], base)], SPECIES_SLUG[sp],
-                      description=L.description(sp), title=f'Potřeby pro {SP_DAT[sp]}: srovnání cen',
+                      description=L.description(sp, f=L.facts(lists[(sp, None)])), title=L.hub_title(sp, L.facts(lists[(sp, None)])),
                       products_heading=f'Srovnání cen potřeb pro {SP_DAT[sp]}',
                       navigation=L.category_navigation(entries, f'Kategorie potřeb pro {SP_DAT[sp]}'), help_html=L.hub_help(sp, lists))
         category_report[sp] = {"products": len(lists[(sp, None)]), "tiles": len(entries),
@@ -403,17 +446,20 @@ def main():
         for c, items in cats:
             path = f'{base}{CAT_SLUG[c]}/'
             h1 = L.category_title(sp, c)
-            intro = L.CATEGORY_INTROS[c]
-            subnav = L.category_navigation(L.category_entries(sp, lists, children, c), 'Vyberte podkategorii')
+            intro = L.intro(sp, c)
+            f = L.facts(items)
+            subnav = L.category_navigation(L.category_entries(sp, lists, children, c), f'{h1}: podkategorie', f'sub-{c}-h')
             listing_pages(site, out, path, h1, intro, items, shops,
                           [("Úvod", "/"), (L.HUB_H1[sp], base), (h1, path)], f'{SPECIES_SLUG[sp]}-{c}',
-                          description=L.description(sp, c), navigation=subnav)
+                          description=L.description(sp, c, f=f), title=L.page_title(h1, f), navigation=subnav,
+                          help_html=L.category_help(sp, c, items, children))
         for child in children:
             parent = child["parent"]
             back = f'<p class="category-back"><a href="{base}{parent}/">Všechny: {esc(L.category_title(sp, parent))}</a></p>'
             listing_pages(site, out, child["path"], child["label"], child["intro"], child["items"], shops,
                           [("Úvod", "/"), (L.HUB_H1[sp], base), (L.category_title(sp, parent), f'{base}{parent}/'), (child["label"], child["path"])],
-                          f'{SPECIES_SLUG[sp]}-{parent}-{child["slug"]}', description=L.description(sp, parent, child["label"]), navigation=back)
+                          f'{SPECIES_SLUG[sp]}-{parent}-{child["slug"]}', description=L.description(sp, parent, child["label"], f=L.facts(child["items"])),
+                          title=L.page_title(child["label"], L.facts(child["items"])), navigation=back)
     out.write('/data/categories.json', json.dumps(category_report, ensure_ascii=False, separators=(',', ':')))
     print('category coverage: ' + json.dumps(category_report, ensure_ascii=False, separators=(',', ':')))
 
@@ -444,7 +490,8 @@ def main():
     out.write("/data/ean.json", json.dumps(eans, ensure_ascii=False, separators=(",", ":")))
     out.write("/data/guide.json", json.dumps([client_row(v) for v in variants if v["category"] in T.FOOD_CATS | {"stelivo"} and v["fresh"]],
                                             ensure_ascii=False, separators=(",", ":")))
-    pub_shops = {sid: {"name": s["name"], "domain": s["domain"], "shipping": s.get("shipping")} for sid, s in shops.items() if s.get("enabled")}
+    pub_shops = {sid: {"name": s["name"], "domain": s["domain"], "shipping": s.get("shipping"),
+                      **({"logo": s["logo"], "lw": s["lw"], "lh": s["lh"]} if s.get("logo") else {})} for sid, s in shops.items() if s.get("enabled")}
     out.write("/data/shops.json", json.dumps(pub_shops, ensure_ascii=False, separators=(",", ":")))
     out.write("/data/meta.json", json.dumps({"built": built_iso, "stale_after_hours": limits["stale_after_hours"], "shards": SHARDS}))
 
@@ -455,6 +502,11 @@ def main():
                    f'<span class="species-name">{esc(T.SPECIES_LABEL[sp])}</span><span class="species-count">{len(lists[(sp, None)])} produktů</span>'
                    f'{icon("arrow-right", "icon species-arrow")}</a></li>' for sp in species_live)
     n_shops = len({o["shop"] for v in variants for o in v["offers"] if o["eligible"]})
+    live_shops = [shops[sid] for sid in shops if any(o["shop"] == sid and o["eligible"] for v in variants for o in v["offers"])]
+    logo_strip = ('<section class="shop-strip" aria-labelledby="shop-strip-h"><h2 id="shop-strip-h">Srovnáváme ceny z obchodů</h2><ul>'
+                  + "".join(f'<li>{shop_logo(sh) or esc(sh["name"])}</li>' for sh in live_shops)
+                  + '</ul><a class="text-link" href="/obchody/">Jak obchody vybíráme</a></section>') if live_shops else ""
+
     advice_cards = ''.join(
         f'<li><a class="advice-card" href="/poradna/{esc(item["slug"])}/">'
         f'<span class="advice-icon">{icon("dog" if item["species"] == "pes" else "cat")}</span>'
@@ -479,6 +531,7 @@ def main():
         f'<li>{icon("bag")}<div><b>České obchody na jednom místě</b><span>Zapojené e-shopy: {n_shops}. Ceny s datem načtení.</span></div></li>'
         f'<li>{icon("calculator")}<div><b>Malé balení, nebo velký pytel?</b><span>Porovnejte cenu za kg i náklady na krmení.</span></div></li>'
         f'<li>{icon("shield")}<div><b>Výběr, kterému rozumíte</b><span>Pořadí cenových nabídek neovlivňuje provize.</span></div></li></ul>'
+        f'{logo_strip}'
         '<section id="druhy" class="home-section"><div class="section-heading"><div><p class="eyebrow">Každý parťák je jiný</p>'
         '<h2>Pro koho dnes vybíráte?</h2></div><span class="section-hint">Začněte svým zvířetem</span></div>'
         f'<ul class="species-grid">{hubs}</ul></section>'
@@ -566,13 +619,14 @@ def main():
 
     # info pages
     shop_rows = "".join(
-        f'<tr><th scope="row">{esc(s["name"])}</th><td>{esc(s["domain"])}</td><td class="num">{sum(1 for v in variants for o in v["offers"] if o["shop"] == sid and o["eligible"])}</td>'
+        f'<tr><th scope="row"><span class="offer-shop">{shop_logo(s)}<span>{esc(s["name"])}</span></span></th><td>{esc(s["domain"])}</td><td class="num">{sum(1 for v in variants for o in v["offers"] if o["shop"] == sid and o["eligible"])}</td>'
         f'<td>{"ověřeno" if s.get("shipping") else "neověřeno – zkontrolujte v obchodě"}</td><td>{local_time(raw[sid]["fetched_at"]) if sid in raw else "–"}</td></tr>'
         for sid, s in shops.items() if s.get("enabled"))
     out.page("/obchody/", text_page(site, "/obchody/", "Obchody, které srovnáváme", "Seznam e‑shopů s chovatelskými potřebami, jejichž ceny srovnáváme.",
                                     f'<h1>Obchody, které srovnáváme</h1><p>Srovnáváme jen obchody, se kterými máme schválenou partnerskou spolupráci v síti CJ a které posílají ceny v korunách. '
                                     f'Lékárny zařazujeme jen se sekcí krmiv a pamlsků, léky a přípravky ne.</p>'
-                                    f'<div class="tbl-wrap" data-scroll><table class="spec"><thead><tr><th>Obchod</th><th>Web</th><th>Aktuální nabídky</th><th>Doprava</th><th>Poslední načtení</th></tr></thead><tbody>{shop_rows}</tbody></table></div>',
+                                    f'<div class="tbl-wrap" data-scroll><table class="spec"><thead><tr><th>Obchod</th><th>Web</th><th>Aktuální nabídky</th><th>Doprava</th><th>Poslední načtení</th></tr></thead><tbody>{shop_rows}</tbody></table></div>'
+                                    f'<p class="muted small">Loga a názvy obchodů jsou ochranné známky jejich vlastníků. Používáme je jen k označení, ve kterém obchodě nabídka je.</p>',
                                     "Obchody"), index=True)
     out.page("/jak-to-funguje/", text_page(site, "/jak-to-funguje/", "Jak to funguje a z čeho žijeme", "Odkud bereme ceny, jak párujeme produkty, jak počítáme cenu za kilogram a den a jak web vydělává.", f'''
 <h1>Jak to funguje a z čeho žijeme</h1>

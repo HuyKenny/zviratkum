@@ -147,7 +147,14 @@ async function products(slugs) {
   return out;
 }
 let shopsP, metaP, catalogStaleHours = L.STALE_HOURS_DEFAULT;
-const shops = () => (shopsP ||= fetch("/data/shops.json").then((r) => r.json()).catch(() => ({})));
+let shopsCache = {};
+const shops = () => (shopsP ||= fetch("/data/shops.json").then((r) => r.json()).then((x) => (shopsCache = x)).catch(() => ({})));
+// Local logo from /img/shops (same balancing as build.py shop_logo); empty when the shop has none.
+const shopLogo = (sh, cls = "shop-logo") => {
+  if (!sh || !sh.logo || !sh.lw || !sh.lh) return "";
+  const hh = sh.lw / sh.lh > 1.8 ? 22 : 28;
+  return `<img class="${cls}" src="${h(sh.logo)}" alt="${h(sh.name || "")}" width="${Math.round(sh.lw * hh / sh.lh)}" height="${hh}" loading="lazy" decoding="async">`;
+};
 const meta = () => (metaP ||= fetch("/data/meta.json").then((r) => r.json()).then((m) => { if (Number.isFinite(m.stale_after_hours) && m.stale_after_hours > 0) catalogStaleHours = m.stale_after_hours; return m; }).catch(() => ({ stale_after_hours: L.STALE_HOURS_DEFAULT })));
 const sizeTxt = (z) => {
   if (!z) return "neuvedeno";
@@ -343,6 +350,7 @@ async function appSearch(root) {
 // ---------- listing filters (hash state = no new indexable URLs)
 async function initFilters() {
   const box = $(".filters[data-list-key]"); if (!box) return;
+  shops();   // logos for the cards the filters render
   const [rows, M] = await Promise.all([fetch(`/data/l/${box.dataset.listKey}.json`).then((r) => r.json()).catch(() => null), meta()]);
   if (!rows) return;
   const brands = [...new Set(rows.map((r) => r.b).filter(Boolean))].sort((a, b) => a.localeCompare(b, "cs"));
@@ -392,12 +400,19 @@ async function initFilters() {
   box.addEventListener("change", apply);
   if (Object.keys(st).length) apply();
 }
+function cardShops(r, n) {
+  const count = n ? n + (n === 1 ? " obchod" : n < 5 ? " obchody" : " obchodů") : "Bez aktuální nabídky skladem";
+  const best = n ? (r.o || []).find((o) => o.e) : null;
+  const logo = best ? shopLogo(shopsCache[best.s], "shop-logo sm") : "";
+  return logo ? `nejlevněji ${logo}${n > 1 ? ` · ${count}` : ""}` : count;
+}
+
 function cardHTML(r) {
   r = liveRow(r);
   const n = r.n;
   const at = L.offerFor(r, null, Date.now(), catalogStaleHours)?.at || "";
   return `<li class="card"${at ? ` data-price-at="${h(at)}"` : ""}><a href="/produkt/${h(r.s)}/" class="card-a">${r.i ? `<img class="pimg" src="${h(r.i)}" alt="${h(r.t)}" width="240" height="240" loading="lazy" referrerpolicy="no-referrer">` : '<div class="pimg noimg"></div>'}<span class="ttl">${h(r.t)}</span></a>
-    <span class="meta">${n ? `<span class="price">od ${L.czk(r.m)}</span>` : '<span class="price muted">bez aktuální nabídky</span>'}${n && r.u ? `<span class="unit">${L.czk(r.u)}/${h(r.ul)}</span>` : ""}<span class="shops">${n ? n + (n === 1 ? " obchod" : n < 5 ? " obchody" : " obchodů") : "Bez aktuální nabídky skladem"}</span></span>
+    <span class="meta">${n ? `<span class="price">od ${L.czk(r.m)}</span>` : '<span class="price muted">bez aktuální nabídky</span>'}${n && r.u ? `<span class="unit">${L.czk(r.u)}/${h(r.ul)}</span>` : ""}<span class="shops">${cardShops(r, n)}</span></span>
     <a class="card-offers" href="/produkt/${h(r.s)}/#nabidky" aria-label="Zobrazit nabídky: ${h(r.t)}">Zobrazit nabídky <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/img/ui/brand-icons.svg#arrow-right"/></svg></a>
     <span class="acts"><button type="button" class="btn-s" data-compare="${h(r.s)}">Porovnat</button><button type="button" class="btn-s" data-list="${h(r.s)}">Do seznamu</button></span></li>`;
 }
@@ -445,7 +460,7 @@ async function appList(root) {
       <label class="sr" for="q-${h(it.slug)}">Množství</label><input id="q-${h(it.slug)}" type="number" min="1" max="99" value="${it.qty}" data-qty="${h(it.slug)}">
       ${pets.length ? `<label class="sr" for="pt-${h(it.slug)}">Pro koho</label><select id="pt-${h(it.slug)}" data-pet="${h(it.slug)}"><option value="">–</option>${pets.map((pt) => `<option value="${h(pt.id)}"${pt.id === it.pet ? " selected" : ""}>${h(pt.nick || lab("sp", pt.species))}</option>`).join("")}</select>` : ""}
       <button type="button" class="btn-s" data-del="${h(it.slug)}">Odebrat</button>
-      <div class="list-offer">${best ? `${L.czk(best.p)} za balení · ${h(S[best.s]?.name || best.s)} ${merchantLink(best, "Otevřít nabídku")}` : '<span class="muted">Bez aktuální nabídky skladem.</span>'}</div></li>`;
+      <div class="list-offer">${best ? `${L.czk(best.p)} za balení · ${shopLogo(S[best.s], "shop-logo sm") || h(S[best.s]?.name || best.s)} ${merchantLink(best, "Otevřít nabídku")}` : '<span class="muted">Bez aktuální nabídky skladem.</span>'}</div></li>`;
   }).join("");
   const T = L.listTotals(d.list, P, S, now, hours);
   const shopRows = T.shops.map((r) => {
@@ -454,7 +469,7 @@ async function appList(root) {
       if (!o) return "";
       return `<li><span>${it.qty} × ${h(p.t)}<small>${L.czk(o.p * it.qty)} za položku</small></span>${merchantLink(o, "Koupit v obchodě")}</li>`;
     }).join("");
-    return `<section class="panel merchant-list"><h3>${h(r.name)}${T.cheapestFinal === r.shop ? ' <span class="tool-badge">Nejnižší doložený součet</span>' : ""}</h3>
+    return `<section class="panel merchant-list"><h3 class="offer-shop">${shopLogo(S[r.shop])}<span>${h(r.name)}</span>${T.cheapestFinal === r.shop ? ' <span class="tool-badge">Nejnižší doložený součet</span>' : ""}</h3>
       ${r.complete ? `<dl class="merchant-totals"><div><dt>Zboží</dt><dd>${L.czk(r.goodsH)}</dd></div><div><dt>Doprava</dt><dd>${r.shipping.known ? L.czk(r.shipping.h) : "Ověřte v obchodě"}</dd></div><div><dt>Celkem včetně dopravy</dt><dd>${r.totalH !== null ? L.czk(r.totalH) : "Nelze doložit"}</dd></div></dl>
         ${r.shipping.note ? `<p class="hint">${h(r.shipping.note)}</p>` : ""}<p class="hint">Nejstarší použitá cena: ${r.oldest ? new Date(r.oldest).toLocaleString("cs-CZ", { timeZone: "Europe/Prague" }) : "neuvedeno"}.</p>`
       : `<p class="warn">Celý seznam zde aktuálně nekoupíte. Chybí ${r.missing.length} z ${d.list.length} položek nebo nemají čerstvou nabídku skladem.</p><details><summary>Chybějící položky</summary><ul>${r.missing.map((s) => `<li>${h(P[s]?.t || s)}</li>`).join("")}</ul></details>`}
