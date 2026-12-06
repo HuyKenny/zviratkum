@@ -1,6 +1,6 @@
 /* Shared visual layer: clear shopping paths, calm pet-focused branding, no runtime dependency. */
 :root{--paper:#fbfcf9;--card:#fff;--ink:#20372c;--muted:#5e6d63;--line:#e1e7de;--pine:#24533f;--pine-2:#173e2c;--moss:#edf3e8;--carrot:#b64b24;--carrot-2:#983b19;--sun:#eebd61;--r:14px}
-html{scroll-behavior:smooth;scroll-padding-top:145px}
+html{scroll-behavior:auto;scroll-padding-top:145px}
 body{background:var(--paper)}
 .wrap{max-width:1232px;padding-left:28px;padding-right:28px}
 main.wrap{padding-top:2px;min-height:45vh}
@@ -202,7 +202,7 @@ html.js .card .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
 .product-reassurance .icon{width:17px;height:17px;color:var(--pine)}
 .p-main>.text-link{font-size:.8rem}
 .p-main .note{font-size:.83rem;margin-top:20px}
-.product section{scroll-margin-top:153px;margin-top:36px}
+.product section{scroll-margin-top:16px;margin-top:36px}
 .product section>h2{font-size:1.5rem}
 .product-offers>.section-heading{margin-bottom:12px}
 .product-offers .eyebrow{font-size:.67rem}
@@ -332,7 +332,7 @@ html.js .card .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
  .hero-copy{width:100%;padding:27px 22px 7px}.hero h1{font-size:2.3rem;letter-spacing:-.035em;margin-bottom:17px}
  .hero .eyebrow{font-size:.61rem;margin-bottom:12px}.hero .lead{font-size:.89rem;line-height:1.65;margin-bottom:19px;max-width:40ch}
  .hero-actions{gap:9px}.hero-actions .btn{font-size:.78rem;padding:11px 12px;min-height:45px}
- .hero-note{font-size:.63rem;margin-top:13px;gap:4px}.hero-note .icon{width:13px;height:13px}
+ .hero-note{font-size:.7rem;margin-top:13px;gap:4px}.hero-note .icon{width:13px;height:13px}.hero-note span{display:inline;padding:0 2px}
  .hero-visual{width:100%;align-self:center;justify-content:center;height:208px;margin-top:5px;overflow:hidden}
  .hero-visual>img{height:100%;width:100%;object-fit:contain;max-height:none}
  .hero-label{right:12px;bottom:14px;padding:8px 10px;gap:6px;background:#fffdf6e8;box-shadow:none}
@@ -369,7 +369,7 @@ html.js .card .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
  .fl{padding:15px;gap:12px}.fl>div{min-width:120px;flex-basis:120px}.fl .chk{padding-bottom:0}.fl select{font-size:.85rem}
  .fl .fl-n{font-size:.78rem}.empty-state{padding:20px}.empty-state h2{font-size:1.2rem}.empty-state p{font-size:.86rem}
  .empty-state .btn{font-size:.82rem}.pg-app main>h1,.pg-editorial main>h1,.pg-text main h1{margin-top:22px}
- .p-top{grid-template-columns:1fr;gap:23px;margin-top:14px}.p-img{max-width:270px;margin:auto;width:100%}.pimg-l{padding:23px;border-radius:15px}
+ .p-top{grid-template-columns:1fr;gap:23px;margin-top:14px}.p-img{max-width:220px;margin:auto;width:100%}.pimg-l{padding:20px;border-radius:15px}
  .p-main{padding:0}.p-main h1{font-size:1.8rem;max-width:none}.product-tags{margin-bottom:16px}.product-tags li{font-size:.72rem}
  .product-price{padding-top:16px;margin-bottom:17px}.big-price b{font-size:2.1rem}.big-price .unit{font-size:.88rem}
  .offer-jump{width:100%;min-width:0;font-size:.9rem}.p-main .acts{display:grid!important;grid-template-columns:1fr 1fr;gap:7px}

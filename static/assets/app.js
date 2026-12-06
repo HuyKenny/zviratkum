@@ -609,6 +609,13 @@ function toolError(root, message) {
   const out = $("[data-form-error]", root);
   if (out) { out.textContent = message; out.hidden = !message; if (message) out.focus(); } else toast(message);
 }
+function focusEditField(root, selector) {
+  const field = $(selector, root); if (!field) return;
+  // Editing starts from a record below the form. Bring the newly rendered
+  // field into view immediately, without an animated scroll racing the input.
+  field.focus({ preventScroll: true });
+  field.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+}
 function productPickerHTML(id, slug = "", title = "") {
   return `<div class="product-picker" data-picker><label for="${id}-q">Produkt z našeho katalogu</label><input id="${id}-q" type="search" data-product-search autocomplete="off" placeholder="Napište název a vyberte výsledek" value="${h(title)}"><input type="hidden" name="slug" value="${h(slug)}"><ul class="pick" data-product-pick aria-label="Výsledky hledání"></ul><p class="hint" data-picker-status>${slug ? "Vybraný produkt je připravený." : "Začněte alespoň dvěma písmeny názvu."}</p></div>`;
 }
@@ -653,6 +660,7 @@ async function appExpenses(root, month = today().slice(0, 7), editId = null) {
     if (t.dataset.expDelete && confirm("Smazat tento výdaj?")) { const dd = load(); dd.expenses = dd.expenses.filter((x) => x.id !== t.dataset.expDelete); if (save(dd)) appExpenses(root, month); }
   };
   bindData(root, (r) => appExpenses(r, month));
+  if (editing) focusEditField(root, "#expense-amount");
 }
 
 async function appDiary(root, editId = null) {
@@ -678,6 +686,7 @@ async function appDiary(root, editId = null) {
     if (t.dataset.diaryIcs) { const dd = load(), x = dd.diary.find((x) => x.id === t.dataset.diaryIcs); if (x) download(L.icsEvent({ date: x.date, title: x.title, description: [x.pet ? petName(dd, x.pet) : "", x.note].filter(Boolean).join(". "), uid: `${x.id}@zviratkum.cz` }), "text/calendar;charset=utf-8", "zviratkum-termin.ics"); }
   };
   bindData(root, appDiary);
+  if (editing) focusEditField(root, "#diary-title");
 }
 
 async function appWatch(root) {
@@ -731,6 +740,7 @@ async function appNotes(root, editId = null) {
     if (t.dataset.noteDelete && confirm("Smazat tuto zkušenost?")) { const dd = load(); dd.notes = dd.notes.filter((n) => n.id !== t.dataset.noteDelete); if (save(dd)) appNotes(root); }
   };
   bindData(root, appNotes);
+  if (editing) focusEditField(root, "#note-text");
 }
 
 async function appScan(root) {

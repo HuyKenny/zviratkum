@@ -147,6 +147,12 @@ try {
     } catch (error) {
       scenarios.push({ name, ok: false });
       problem(`Scenario ${name}: ${String(error.message || error).slice(0, 250)}`);
+      try {
+        const label = name.replace(/[^a-z0-9]+/gi, "-").toLowerCase().slice(0, 90);
+        await page.screenshot({ path: `${outDir}/failure-${cur.w}-${label}.png`, fullPage: true });
+      } catch (screenshotError) {
+        problem(`Failure screenshot unavailable: ${String(screenshotError.message || screenshotError).slice(0, 150)}`);
+      }
     }
   }
 
@@ -310,14 +316,17 @@ try {
     await visit("/vydaje/");
     await fill("#expense-amount", "249,90");
     await fill("#expense-title", "CI stelivo");
-    await page.click('#expense-form button[type="submit"]');
+    await clickVisible('#expense-form button[type="submit"]');
     await page.waitForSelector("[data-exp-edit]");
     check(await page.$eval(".tool-records", (node) => node.textContent.includes("CI stelivo") && /249,90\s*Kč/.test(node.textContent)), "Expense total or label was not saved correctly");
     await page.reload({ waitUntil: "networkidle0" });
     await page.waitForSelector("[data-exp-edit]");
-    await page.click("[data-exp-edit]");
+    await clickVisible("[data-exp-edit]");
+    await page.waitForFunction(() =>
+      document.querySelector('#expense-form button[type="submit"]')?.textContent.trim() === "Uložit změnu" &&
+      Number(document.querySelector("#expense-amount")?.value.replace(",", ".")) === 249.9);
     await fill("#expense-amount", "199,50");
-    await page.click('#expense-form button[type="submit"]');
+    await clickVisible('#expense-form button[type="submit"]');
     await page.waitForFunction(() => /199,50\s*Kč/.test(document.querySelector(".tool-records")?.textContent || ""));
     check((await page.$$("[data-exp-edit]")).length === 1, "Editing duplicated the expense");
     await inspectLayout();
