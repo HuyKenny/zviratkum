@@ -1,0 +1,573 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-06",
+  "sources": [
+    {
+      "name": "Super zoo: Drobní savci",
+      "url": "https://www.superzoo.cz/drobni-savci/"
+    },
+    {
+      "name": "Super zoo: Potřeby pro krmení drobných savců",
+      "url": "https://www.superzoo.cz/drobni-savci/potreby-pro-krmeni/"
+    },
+    {
+      "name": "Super zoo: Ptáci",
+      "url": "https://www.superzoo.cz/ptaci/"
+    },
+    {
+      "name": "Super zoo: Vybavení klece",
+      "url": "https://www.superzoo.cz/papousci/vybaveni-klece/"
+    },
+    {
+      "name": "Super zoo: Akvarijní technika",
+      "url": "https://www.superzoo.cz/akvaristika/akvarijni-technika/"
+    },
+    {
+      "name": "Zvířecí potřeby: Akvaristika",
+      "url": "https://www.zvireci-potreby.cz/potreby-pro-akvaristiku/"
+    },
+    {
+      "name": "Zvířecí potřeby: Vnitřní filtry",
+      "url": "https://www.zvireci-potreby.cz/vnitrni-filtry/"
+    },
+    {
+      "name": "Super zoo: Teraristika",
+      "url": "https://www.superzoo.cz/teraristika/"
+    },
+    {
+      "name": "Super zoo: Terarijní technika",
+      "url": "https://www.superzoo.cz/teraristika/terarijni-technika/"
+    },
+    {
+      "name": "Cleverhorse: Kůň",
+      "url": "https://www.cleverhorse.cz/Kun-c31_0_1.htm"
+    },
+    {
+      "name": "Cleverhorse: Jezdec",
+      "url": "https://www.cleverhorse.cz/Jezdec-c12_0_1.htm"
+    },
+    {
+      "name": "Líhně: Krmítka a napáječky",
+      "url": "https://www.lihne.cz/krmitka-a-napajecky/"
+    }
+  ],
+  "selections": [
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "krmivo",
+      "slug": "seno",
+      "label": "Seno pro drobné savce",
+      "icon": "food",
+      "intro": "Seno porovnejte podle hmotnosti balení, uvedeného původu a přidaných složek. U vybraného výrobku ověřte, pro které zvíře je určený a jak jej skladovat po otevření.",
+      "pattern": "\\bseno\\b",
+      "exclude": "\\b(?:jesl\\w*|seník\\w*|držák\\w*|zásobník\\w*)\\b"
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-kraliky",
+      "label": "Krmivo pro králíky",
+      "icon": "food",
+      "intro": "Krmivo pro králíky vybírejte podle věku zvířete, složení a určení uvedeného výrobcem. Porovnejte cenu za kilogram a rozlišujte kompletní a doplňkové krmivo podle obalu.",
+      "pattern": "\\b(?:pro\\s+(?:zakrslé\\s+)?králík\\w*|for\\s+rabbits?)\\b",
+      "exclude": "\\b(?:seno|seník\\w*|jesl\\w*)\\b|\\bpro\\s+(?:fretk\\w*|morč\\w*|křečk\\w*)\\b"
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-morcata",
+      "label": "Krmivo pro morčata",
+      "icon": "food",
+      "intro": "Krmivo pro morčata porovnejte podle deklarovaného složení, velikosti balení a věkového určení. Obsah vitaminů i doporučenou dávku ověřte na konkrétním obalu, protože se receptury liší.",
+      "pattern": "\\b(?:pro\\s+morč\\w*|morčat\\w*|guinea\\s+pigs?)\\b",
+      "exclude": "\\b(?:seno|seník\\w*|jesl\\w*)\\b"
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-krecky",
+      "label": "Krmivo pro křečky",
+      "icon": "food",
+      "intro": "Krmivo pro křečky porovnejte podle konkrétního druhu zvířete uvedeného výrobcem a složení směsi. U balení sledujte cenu za kilogram, způsob uzavření a doporučenou dobu spotřeby po otevření.",
+      "pattern": "\\b(?:pro\\s+(?:zakrslé\\s+)?křečk\\w*|křečč\\w*|hamsters?)\\b"
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "klece",
+      "slug": "klece",
+      "label": "Klece pro drobné savce",
+      "icon": "habitat",
+      "intro": "Klece pro drobné savce porovnejte podle využitelné plochy dna, rozteče mříží a velikosti vstupů. Před nákupem ověřte určení pro konkrétní druh a přístup ke dnu při čištění.",
+      "pattern": "\\bklec\\w*\\b",
+      "exclude": "\\b(?:do|pro)\\s+klec\\w*\\b|\\b(?:náhradn\\w*|příslušenstv\\w*|transportní|přepravní|cestovní)\\b"
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "pelisky",
+      "slug": "domecky",
+      "label": "Domky a úkryty pro drobné savce",
+      "icon": "habitat",
+      "intro": "Domky a úkryty porovnejte podle vnitřních rozměrů, velikosti vstupů a materiálu. Ověřte možnost vyjmutí střechy nebo otevření domku, aby se dal pohodlně kontrolovat a čistit.",
+      "pattern": "\\b(?:domeč\\w*|domk\\w*|úkryt\\w*)\\b"
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "misky",
+      "slug": "napajecky",
+      "label": "Napáječky pro drobné savce",
+      "icon": "bowl",
+      "intro": "Napáječky porovnejte podle objemu, typu pítka a způsobu uchycení na ubikaci. Zkontrolujte rozměry držáku a možnost rozebrání částí, které přicházejí do styku s vodou.",
+      "pattern": "\\b(?:napáječ\\w*|pítk\\w*)\\b",
+      "exclude": "\\b(?:náhradní|držák\\w*|těsnění)\\b"
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "misky",
+      "slug": "seniky-a-jeslicky",
+      "label": "Seníky a jesličky na seno",
+      "icon": "feeder",
+      "intro": "Seníky a jesličky porovnejte podle způsobu zavěšení, objemu a přístupu ke krmivu. Rozměry otvorů i konstrukci vybírejte pro konkrétní zvíře a jeho ubikaci.",
+      "pattern": "\\b(?:seník\\w*|jeslič\\w*|jesle)\\b"
+    },
+    {
+      "species": [
+        "ptaci"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-andulky",
+      "label": "Krmivo pro andulky",
+      "icon": "food",
+      "intro": "Krmivo pro andulky porovnejte podle složení směsi, velikosti balení a věkového určení. Údaj o kompletnosti a dávkování čerpejte z obalu konkrétní receptury.",
+      "pattern": "\\b(?:andulk\\w*|budgies?)\\b"
+    },
+    {
+      "species": [
+        "ptaci"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-venkovni-ptactvo",
+      "label": "Krmivo pro venkovní ptactvo",
+      "icon": "food",
+      "intro": "Krmivo pro venkovní ptactvo porovnejte podle uvedených druhů ptáků, složení a formy krmení. Ověřte vhodný typ krmítka a podmínky skladování, aby šlo balení prakticky využít.",
+      "pattern": "\\b(?:venkovní\\s+ptactvo|venkovní\\s+ptáky|volně\\s+žijící\\s+pt\\w*|zimní\\s+krmení|lojov\\w*\\s+(?:koule|koláč\\w*))\\b"
+    },
+    {
+      "species": [
+        "ptaci"
+      ],
+      "parent": "klece",
+      "slug": "bidylka",
+      "label": "Bidýlka pro ptáky",
+      "icon": "habitat",
+      "intro": "Bidýlka porovnejte podle průměru, povrchu, délky a způsobu upevnění. Rozměry přizpůsobte druhu ptáka a vnitřnímu prostoru klece podle doporučení výrobce.",
+      "pattern": "\\b(?:bidýlk\\w*|bidélk\\w*|bidl\\w*)\\b"
+    },
+    {
+      "species": [
+        "ptaci"
+      ],
+      "parent": "klece",
+      "slug": "budky-a-hnizda",
+      "label": "Budky a hnízda pro ptáky",
+      "icon": "habitat",
+      "intro": "Budky a hnízda porovnejte podle vnitřních rozměrů, velikosti otvoru a určeného druhu ptáka. Zkontrolujte způsob upevnění a přístup pro kontrolu a čištění.",
+      "pattern": "\\b(?:budk\\w*|hnízd\\w*)\\b",
+      "exclude": "\\b(?:hnízdní\\s+materiál|materiál\\s+do\\s+hnízd|výstelk\\w*)\\b"
+    },
+    {
+      "species": [
+        "ptaci"
+      ],
+      "parent": "klece",
+      "slug": "koupelny",
+      "label": "Koupelny pro ptáky",
+      "icon": "habitat",
+      "intro": "Koupelny pro ptáky porovnejte podle rozměrů nádoby a kompatibility se vstupem do klece. Před nákupem ověřte způsob zavěšení a snadné vyjmutí při výměně vody.",
+      "pattern": "\\b(?:koupeln\\w*|koupac\\w*\\s+(?:misk\\w*|dom\\w*))\\b"
+    },
+    {
+      "species": [
+        "ptaci"
+      ],
+      "parent": "misky",
+      "slug": "krmitka",
+      "label": "Krmítka pro ptáky",
+      "icon": "feeder",
+      "intro": "Krmítka pro ptáky porovnejte podle umístění, objemu a způsobu doplňování krmiva. Rozlišujte modely do klece a venkovní provedení, která mají odlišné uchycení i nároky na čištění.",
+      "pattern": "\\bkrmítk\\w*\\b",
+      "exclude": "\\b(?:náhradní|držák\\w*)\\b"
+    },
+    {
+      "species": [
+        "ptaci"
+      ],
+      "parent": "hracky",
+      "slug": "houpacky-a-zebriky",
+      "label": "Houpačky a žebříky pro ptáky",
+      "icon": "toy",
+      "intro": "Houpačky a žebříky porovnejte podle délky, materiálu a rozteče jednotlivých příček. Zkontrolujte připevnění a prostor, který pomůcka potřebuje při pohybu v kleci.",
+      "pattern": "\\b(?:houpačk\\w*|žebřík\\w*)\\b"
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "akvaria",
+      "slug": "akvaria-a-sety",
+      "label": "Akvária a akvarijní sety",
+      "icon": "habitat",
+      "intro": "Akvária a sety porovnejte podle rozměrů, objemu a techniky zahrnuté v balení. U vybraného setu ověřte parametry filtru a osvětlení i nároky na podklad pod akváriem.",
+      "pattern": "\\bakvári(?:um|a)\\b|\\bakvarijní\\s+(?:set\\w*|komplet\\w*)\\b",
+      "exclude": "\\b(?:do|pro|pod|na)\\s+akvári\\w*\\b|\\b(?:náhradn\\w*|skříňk\\w*|stojan\\w*|podložk\\w*|kryt\\w*|pozadí|dekorac\\w*)\\b"
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "akvaria",
+      "slug": "filtry",
+      "label": "Akvarijní filtry",
+      "icon": "habitat",
+      "intro": "Akvarijní filtry porovnejte podle provedení, průtoku a výrobcem uvedeného rozsahu objemu nádrže. K pořizovací ceně připočtěte cenu výměnných náplní a ověřte prostor pro instalaci.",
+      "pattern": "\\b(?:filtr\\w*|biofiltr\\w*)\\b",
+      "exclude": "\\b(?:nápl[nň]\\w*|vložk\\w*|molitan\\w*|náhradn\\w*|rotor\\w*|těsnění|hadic\\w*|přísavk\\w*|filtrační\\s+(?:hmot\\w*|materiál\\w*))\\b"
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "akvaria",
+      "slug": "filtracni-naplne",
+      "label": "Filtrační náplně do akvárií",
+      "icon": "habitat",
+      "intro": "Filtrační náplně porovnejte podle konkrétního filtru, rozměrů a počtu kusů v balení. Ověřte, zda výrobce uvádí výměnnou vložku, sypané médium nebo jiný typ materiálu.",
+      "pattern": "\\b(?:filtrační\\s+(?:nápl[nň]\\w*|hmot\\w*|molitan\\w*|vložk\\w*|materiál\\w*)|nápl[nň]\\w*\\s+(?:do|pro)\\s+filtr\\w*)\\b"
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "akvaria",
+      "slug": "osvetleni",
+      "label": "Akvarijní osvětlení",
+      "icon": "habitat",
+      "intro": "Akvarijní osvětlení porovnejte podle délky nádrže, způsobu uchycení a možnosti regulace. Zkontrolujte obsah balení včetně napájení a kompatibilitu s krytem nebo držáky akvária.",
+      "pattern": "\\b(?:osvětlení|zářivk\\w*|LED\\s+(?:světlo|ramp\\w*))\\b",
+      "exclude": "\\b(?:náhradní\\s+držák|adaptér|kabel\\w*)\\b"
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "akvaria",
+      "slug": "topeni",
+      "label": "Akvarijní topítka",
+      "icon": "habitat",
+      "intro": "Akvarijní topítka porovnejte podle výkonu, rozměrů a rozsahu nastavení teploty. Ověřte doporučený objem nádrže a způsob instalace popsaný výrobcem.",
+      "pattern": "\\b(?:topítk\\w*|ohřívač\\w*|akvarijní\\s+topení)\\b"
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "akvaria",
+      "slug": "vzduchovani",
+      "label": "Vzduchování do akvárií",
+      "icon": "habitat",
+      "intro": "Vzduchovací techniku porovnejte podle výkonu, počtu výstupů a možností regulace. V obsahu balení ověřte hadičku, vzduchovací kámen a další díly potřebné pro zamýšlené zapojení.",
+      "pattern": "\\b(?:vzduchovac\\w*|kompresor\\w*)\\b"
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "akvaria",
+      "slug": "pisky-a-substraty",
+      "label": "Akvarijní písky a substráty",
+      "icon": "habitat",
+      "intro": "Písky a substráty porovnejte podle zrnitosti, materiálu a množství v balení. Potřebné množství stanovte z rozměrů dna a zamýšlené vrstvy a ověřte určení pro daný typ nádrže.",
+      "pattern": "\\b(?:písk\\w*|písek|štěrk\\w*|substrát\\w*)\\b"
+    },
+    {
+      "species": [
+        "teraristika"
+      ],
+      "parent": "akvaria",
+      "slug": "teraria",
+      "label": "Terária",
+      "icon": "habitat",
+      "intro": "Terária porovnejte podle vnitřních rozměrů, větrání a způsobu otevírání. Před nákupem ověřte určení pro konkrétní druh i možnosti instalace potřebné techniky.",
+      "pattern": "\\bterári(?:um|a)\\b",
+      "exclude": "\\b(?:do|pro|pod|na)\\s+terári\\w*\\b|\\b(?:náhradn\\w*|stojan\\w*|podložk\\w*|kryt\\w*|pozadí|dekorac\\w*)\\b"
+    },
+    {
+      "species": [
+        "teraristika"
+      ],
+      "parent": "akvaria",
+      "slug": "osvetleni",
+      "label": "Osvětlení do terárií",
+      "icon": "habitat",
+      "intro": "Osvětlení do terárií porovnejte podle deklarovaného typu záření, výkonu a použité patice. Požadavky zvířete i vzdálenost instalace ověřte pro konkrétní druh a návod výrobce.",
+      "pattern": "\\b(?:osvětlení|zářivk\\w*|výbojk\\w*|UVB?|žárovk\\w*)\\b",
+      "exclude": "\\b(?:topn\\w*|infrared|infračerven\\w*)\\b"
+    },
+    {
+      "species": [
+        "teraristika"
+      ],
+      "parent": "akvaria",
+      "slug": "topeni",
+      "label": "Topení do terárií",
+      "icon": "habitat",
+      "intro": "Topení do terárií porovnejte podle provedení, výkonu a výrobcem povoleného způsobu instalace. Ověřte kompatibilní regulaci a podmínky použití pro materiál a rozměry terária.",
+      "pattern": "\\b(?:topn\\w*\\s+(?:podložk\\w*|kabel\\w*|kámen|kamen\\w*|žárovk\\w*)|topení|ohřívač\\w*|žárovk\\w*\\s+(?:infrared|infračerven\\w*))\\b"
+    },
+    {
+      "species": [
+        "teraristika"
+      ],
+      "parent": "akvaria",
+      "slug": "mlhovace-a-destovace",
+      "label": "Mlhovače a dešťovače",
+      "icon": "habitat",
+      "intro": "Mlhovače a dešťovače porovnejte podle objemu nádržky, výkonu a možností časování. Zkontrolujte vedení hadic, počet trysek a přístup k nádobě při doplňování a čištění.",
+      "pattern": "\\b(?:mlhovač\\w*|dešťovač\\w*|rosič\\w*)\\b",
+      "exclude": "\\b(?:náhradní|trysk\\w*|hadic\\w*)\\b"
+    },
+    {
+      "species": [
+        "teraristika"
+      ],
+      "parent": "akvaria",
+      "slug": "substraty",
+      "label": "Terarijní substráty",
+      "icon": "habitat",
+      "intro": "Terarijní substráty porovnejte podle materiálu, struktury a objemu balení. Vhodnost pro chovaný druh a postup přípravy ověřte v popisu konkrétního výrobku.",
+      "pattern": "\\b(?:substrát\\w*|rašelin\\w*|vermikulit\\w*|lignocel\\w*)\\b"
+    },
+    {
+      "species": [
+        "teraristika"
+      ],
+      "parent": "akvaria",
+      "slug": "termostaty-a-mereni",
+      "label": "Termostaty, teploměry a vlhkoměry",
+      "icon": "habitat",
+      "intro": "Termostaty a měřidla porovnejte podle měřených veličin, rozsahu a umístění čidla. U termostatu ověřte povolený příkon a kompatibilitu se zapojeným topným zařízením.",
+      "pattern": "\\b(?:termostat\\w*|teploměr\\w*|vlhkoměr\\w*|hygrometr\\w*)\\b"
+    },
+    {
+      "species": [
+        "kone"
+      ],
+      "parent": "jezdectvi",
+      "slug": "sedla",
+      "label": "Sedla pro koně",
+      "icon": "harness",
+      "intro": "Sedla porovnejte podle jezdeckého využití, rozměrů posedlí a uvedené konstrukce. Vhodnost konkrétního sedla pro koně a jezdce ověřte při odborném napasování.",
+      "pattern": "\\bsedl(?:o|a)\\b",
+      "exclude": "\\b(?:pod\\s+sedlo|dečk\\w*|podsedl\\w*|obal\\w*|stojan\\w*|náhradn\\w*)\\b"
+    },
+    {
+      "species": [
+        "kone"
+      ],
+      "parent": "jezdectvi",
+      "slug": "podsedlove-decky",
+      "label": "Podsedlové dečky a čabraky",
+      "icon": "harness",
+      "intro": "Podsedlové dečky a čabraky porovnejte podle tvaru sedla, rozměrů a síly materiálu. Zkontrolujte způsob uchycení a pokyny pro praní a sušení.",
+      "pattern": "\\b(?:podsedlov\\w*|čabrak\\w*|dečk\\w*\\s+pod\\s+sedlo)\\b"
+    },
+    {
+      "species": [
+        "kone"
+      ],
+      "parent": "jezdectvi",
+      "slug": "uzdecky-a-udidla",
+      "label": "Uzdečky a udidla",
+      "icon": "harness",
+      "intro": "Uzdečky a udidla porovnejte podle konstrukce, uvedených rozměrů a materiálu. U kompletu ověřte obsah balení a vhodnost jednotlivých částí pro konkrétního koně.",
+      "pattern": "\\b(?:uzdečk\\w*|uzda|uzdy|udidl\\w*)\\b",
+      "exclude": "\\b(?:obal\\w*|stojan\\w*|věšák\\w*)\\b"
+    },
+    {
+      "species": [
+        "kone"
+      ],
+      "parent": "jezdectvi",
+      "slug": "ohlavky-a-voditka",
+      "label": "Ohlávky a vodítka pro koně",
+      "icon": "collar",
+      "intro": "Ohlávky a vodítka porovnejte podle velikosti, rozsahu nastavení a typu zapínání. U vodítka navíc ověřte délku, materiál a provedení karabiny.",
+      "pattern": "\\b(?:ohlávk\\w*|vodítk\\w*)\\b"
+    },
+    {
+      "species": [
+        "kone"
+      ],
+      "parent": "jezdectvi",
+      "slug": "deky",
+      "label": "Deky pro koně",
+      "icon": "clothing",
+      "intro": "Deky pro koně porovnejte podle účelu použití, velikosti a zapínání. Gramáž, voděodolnost a další vlastnosti berte z údajů konkrétního modelu a zohledněte podmínky ustájení.",
+      "pattern": "\\b(?:deka|deky|termodek\\w*|odpocovac\\w*)\\b",
+      "exclude": "\\b(?:podsedlov\\w*|čabrak\\w*|dečk\\w*\\s+pod|westernov\\w*)\\b"
+    },
+    {
+      "species": [
+        "kone"
+      ],
+      "parent": "jezdectvi",
+      "slug": "chranice-a-bandaze",
+      "label": "Chrániče a bandáže pro koně",
+      "icon": "harness",
+      "intro": "Chrániče a bandáže pro koně porovnejte podle určení pro přední či zadní nohy, velikosti a způsobu zapínání. Rozlišujte modely pro práci a přepravu a ověřte správné nasazení podle výrobce.",
+      "pattern": "\\b(?:chránič\\w*|bandáž\\w*|kamaš\\w*)\\b",
+      "exclude": "\\b(?:pro\\s+jezdce|jezdecká\\s+vesta|páteřák\\w*|bezpečnostní\\s+vest\\w*)\\b"
+    },
+    {
+      "species": [
+        "kone"
+      ],
+      "parent": "jezdectvi",
+      "slug": "lonzovani",
+      "label": "Lonžovací potřeby",
+      "icon": "training",
+      "intro": "Lonžovací potřeby porovnejte podle délky, materiálu a způsobu připnutí. U obnosků a obřišníků ověřte velikost, rozsah nastavení a kompatibilitu s další výstrojí.",
+      "pattern": "\\b(?:lonž\\w*|obřišník\\w*|obnosek|obnosk\\w*)\\b"
+    },
+    {
+      "species": [
+        "kone"
+      ],
+      "parent": "jezdectvi",
+      "slug": "pro-jezdce",
+      "label": "Oblečení a vybavení jezdce",
+      "icon": "clothing",
+      "intro": "Vybavení jezdce porovnejte podle účelu, rozměrů a tabulky velikostí konkrétní značky. U ochranných pomůcek ověřte uvedené normy, možnosti seřízení a správné usazení při zkoušení.",
+      "pattern": "\\b(?:rajtk\\w*|jezdeck\\w*\\s+(?:přilb\\w*|helm\\w*|rukavic\\w*|kalhot\\w*|bot\\w*|vest\\w*|bund\\w*|tričk\\w*))\\b"
+    },
+    {
+      "species": [
+        "farma"
+      ],
+      "parent": "misky",
+      "slug": "krmitka",
+      "label": "Krmítka pro drůbež",
+      "icon": "feeder",
+      "intro": "Krmítka pro drůbež porovnejte podle kapacity, způsobu plnění a ochrany zásobníku. Výšku a provedení přizpůsobte druhu a věku zvířat podle určení výrobce.",
+      "pattern": "(?=.*\\bkrmítk\\w*\\b)(?=.*\\b(?:drůbež\\w*|slepic\\w*|nosnic\\w*|kuřat\\w*|kachn\\w*|krůt\\w*|husy|husí|holub\\w*)\\b)"
+    },
+    {
+      "species": [
+        "farma"
+      ],
+      "parent": "misky",
+      "slug": "napajecky",
+      "label": "Napáječky pro drůbež",
+      "icon": "bowl",
+      "intro": "Napáječky pro drůbež porovnejte podle objemu, způsobu doplňování a typu výpusti. U připojených modelů zkontrolujte požadavky na tlak vody, závity a přístup pro čištění.",
+      "pattern": "(?=.*\\bnapáječ\\w*\\b)(?=.*\\b(?:drůbež\\w*|slepic\\w*|nosnic\\w*|kuřat\\w*|kachn\\w*|krůt\\w*|husy|husí|holub\\w*)\\b)",
+      "exclude": "\\b(?:náhradní|těsnění|držák\\w*)\\b"
+    },
+    {
+      "species": [
+        "farma"
+      ],
+      "parent": "klece",
+      "slug": "kurniky",
+      "label": "Kurníky",
+      "icon": "habitat",
+      "intro": "Kurníky porovnejte podle vnitřních rozměrů, přístupu ke hnízdům a způsobu čištění. Ověřte materiál, uzavírání vstupů a požadavky na umístění a montáž.",
+      "pattern": "\\bkurník\\w*\\b",
+      "exclude": "\\b(?:do|pro|na)\\s+kurník\\w*\\b|\\b(?:dvířk\\w*|otvírač\\w*|otevírač\\w*|náhradní|podestýl\\w*)\\b"
+    },
+    {
+      "species": [
+        "farma"
+      ],
+      "parent": "lihne",
+      "slug": "lihne",
+      "label": "Líhně na vejce",
+      "icon": "habitat",
+      "intro": "Líhně porovnejte podle kapacity pro konkrétní druh vajec a způsobu otáčení. Ověřte rozsah regulace, dodané proložky a možnosti kontroly hodnot během provozu.",
+      "pattern": "\\b(?:líheň|líhně|inkubátor\\w*)\\b",
+      "exclude": "\\b(?:do|pro)\\s+líhn\\w*\\b|\\b(?:náhradn\\w*|proložk\\w*|motor\\w*|teploměr\\w*|prosvěcovač\\w*)\\b"
+    },
+    {
+      "species": [
+        "farma"
+      ],
+      "parent": "lihne",
+      "slug": "prosvecovace",
+      "label": "Prosvěcovače vajec",
+      "icon": "habitat",
+      "intro": "Prosvěcovače vajec porovnejte podle zdroje světla, napájení a velikosti otvoru pro vejce. U vybraného modelu ověřte kompatibilitu s druhem vajec a obsah balení.",
+      "pattern": "\\bprosvěcovač\\w*\\b"
+    },
+    {
+      "species": [
+        "farma"
+      ],
+      "parent": "lihne",
+      "slug": "odchovny",
+      "label": "Odchovny a topné desky",
+      "icon": "habitat",
+      "intro": "Odchovny a topné desky porovnejte podle rozměrů, regulace a možnosti nastavení výšky. Kapacitu a provozní podmínky ověřte pro konkrétní druh a věk mláďat.",
+      "pattern": "\\b(?:odchovn\\w*|topn\\w*\\s+(?:desk\\w*|panel\\w*))\\b"
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "pece",
+      "slug": "toalety",
+      "label": "Toalety pro drobné savce",
+      "icon": "litter",
+      "intro": "Toalety pro drobné savce porovnejte podle půdorysu, výšky vstupu a možnosti uchycení. Ověřte kompatibilní náplň, přístup při čištění a rozměry místa v ubikaci.",
+      "pattern": "\\b(?:toalet\\w*|záchod\\w*)\\b",
+      "exclude": "\\b(?:lopatk\\w*|sáčk\\w*|předložk\\w*|podložk\\w*|čistič\\w*|dezinfek\\w*)\\b"
+    },
+    {
+      "species": [
+        "ptaci"
+      ],
+      "parent": "doplnky",
+      "slug": "sepiove-kosti",
+      "label": "Sépiové kosti pro ptáky",
+      "icon": "food",
+      "intro": "Sépiové kosti porovnejte podle rozměru, hmotnosti a počtu kusů v balení. Zkontrolujte určení pro konkrétní druh ptáka a to, zda balení obsahuje vhodný držák.",
+      "pattern": "\\bsépiov\\w*\\s+kost\\w*\\b",
+      "exclude": "\\b(?:držák\\w*\\s+(?:na|pro)|náhradní\\s+držák)\\b"
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "pece",
+      "slug": "udrzba-akvaria",
+      "label": "Pomůcky na údržbu akvária",
+      "icon": "grooming",
+      "intro": "Pomůcky na údržbu akvária porovnejte podle dosahu, způsobu použití a typu čištěného povrchu. U magnetů a škrabek ověřte kompatibilitu s materiálem a tloušťkou stěny nádrže.",
+      "pattern": "\\b(?:odkalovač\\w*|škrabk\\w*|stěrk\\w*|čisticí\\s+magnet\\w*|čistící\\s+magnet\\w*)\\b"
+    }
+  ]
+}

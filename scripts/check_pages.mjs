@@ -34,7 +34,7 @@ const editorialPaths = [
 const mandatoryPages = [
   "/", "/nastroje/", "/kalkulacka-krmeni/", "/pruvodce/", "/seznam/", "/porovnat/", "/moji-mazlicci/",
   "/vydaje/", "/denik/", "/hlidani/", "/skenovat/", "/zkusenosti/",
-  "/obchody/", "/jak-to-funguje/", "/kontakt/", "/ochrana-osobnich-udaju/",
+  "/obchody/", "/kategorie/", "/jak-to-funguje/", "/kontakt/", "/ochrana-osobnich-udaju/",
   `/hledat/?q=${encodeURIComponent(searchRows[0]?.[1] || "krmivo")}`,
   ...editorialPaths, ...prods,
 ];
@@ -472,6 +472,94 @@ try {
     check(await page.$eval("#q", (input) => document.activeElement === input), "Search recovery did not focus the editable query");
     check(await page.$eval("main", (main) => !!main.querySelector('a[href="/#druhy"]') && !!main.querySelector('a[href="/pruvodce/"]')), "Empty search has no route back to browsing or guided selection");
     await inspectLayout();
+  });
+
+  await scenario("complete category directory reaches useful child content without JavaScript", async () => {
+    const child = "/psi/granule/pro-stenata/", parent = "/psi/granule/";
+    try {
+      // The directory, native disclosures and buying criteria are published HTML.
+      // They must remain navigable even before the client app becomes available.
+      await page.setJavaScriptEnabled(false);
+      for (const width of [375, 390]) {
+        cur.w = width;
+        await page.setViewport({ width, height: 900, isMobile: true, hasTouch: true });
+        await visit("/kategorie/");
+        await page.waitForSelector(".category-directory", { visible: true });
+        const directory = await page.$eval(".category-directory", (node, target) => {
+          const groups = [...node.querySelectorAll(".category-directory-species")];
+          const links = [...node.querySelectorAll("a[href]")];
+          const childLink = links.find((link) => link.getAttribute("href") === target);
+          const disclosure = childLink?.closest("details.category-directory-group");
+          if (disclosure) disclosure.setAttribute("data-ci-category-group", "");
+          return {
+            groups: groups.length, headings: groups.every((group) => group.querySelector("h2")),
+            targetPresent: !!childLink, inDisclosure: !!disclosure,
+            localLinks: links.every((link) => new URL(link.href).origin === location.origin),
+          };
+        }, child);
+        check(directory.groups > 0 && directory.headings && directory.localLinks,
+          "Category directory has missing species headings or non-local browsing links");
+        check(directory.targetPresent && directory.inDisclosure,
+          "Published puppy-food child is not present in the server-rendered category directory");
+        await inspectLayout();
+        await clickVisible("[data-ci-category-group] > summary");
+        await page.waitForSelector(`.category-directory a[href="${child}"]`, { visible: true });
+        await inspectLayout();
+        await Promise.all([
+          page.waitForNavigation({ waitUntil: "networkidle0" }),
+          clickVisible(`.category-directory a[href="${child}"]`),
+        ]);
+        cur.p = new URL(page.url()).pathname;
+        check(cur.p === child, "Directory child link opened the wrong category");
+        await page.waitForSelector(".category-buying-guide#jak-vybrat");
+        const guide = await page.$eval(".category-buying-guide#jak-vybrat", (node) => {
+          const criteria = [...node.querySelectorAll(".category-criteria > .category-criterion")];
+          const questions = [...node.querySelectorAll(".category-questions > .category-question")];
+          return {
+            criteria: criteria.length, questions: questions.length,
+            usefulCriteria: criteria.every((criterion) => criterion.querySelector("h3")?.textContent.trim() &&
+              criterion.querySelectorAll("p").length >= 2 && criterion.querySelector("strong")?.textContent.includes("Ověřte")),
+            usefulQuestions: questions.every((question) => question.querySelector("summary")?.textContent.trim() &&
+              question.querySelector("p")?.textContent.trim()),
+            childSpecific: /štěň|štěn|puppy|junior/i.test(node.textContent),
+          };
+        });
+        check(guide.criteria === 3 && guide.questions === 2 && guide.usefulCriteria && guide.usefulQuestions && guide.childSpecific,
+          "Child buying guide lacks three specific criteria and two answered questions");
+        check(await page.$eval(".category-stats", (stats) => {
+          const products = document.querySelector("#produkty");
+          return !!products && !!(stats.compareDocumentPosition(products) & Node.DOCUMENT_POSITION_FOLLOWING);
+        }), "Compact category overview must appear before the products");
+        await inspectLayout();
+        await clickVisible(".category-question > summary");
+        await page.waitForSelector("details.category-question[open] p", { visible: true });
+        await inspectLayout();
+
+        const product = await page.$eval("#grid .card-a[href]", (link) => link.getAttribute("href"));
+        check(/^\/produkt\/[a-z0-9-]+\/$/.test(product), "Child category has no static product link");
+        await Promise.all([
+          page.waitForNavigation({ waitUntil: "networkidle0" }),
+          clickVisible(`#grid .card-a[href="${product}"]`),
+        ]);
+        cur.p = new URL(page.url()).pathname;
+        check(cur.p === product, "Child product link opened the wrong destination");
+        await page.waitForSelector(".p-main h1");
+        await visit(child);
+        check(await page.$(`main a[href="${parent}"]`), "Child category has no visible route to its parent");
+        await Promise.all([
+          page.waitForNavigation({ waitUntil: "networkidle0" }),
+          clickVisible(`main a[href="${parent}"]`),
+        ]);
+        cur.p = new URL(page.url()).pathname;
+        check(cur.p === parent, "Child parent link opened the wrong destination");
+        await page.waitForSelector("#produkty");
+        await inspectLayout();
+      }
+    } finally {
+      await page.setJavaScriptEnabled(true);
+      cur.w = 360;
+      await page.setViewport({ width: 360, height: 900, isMobile: true, hasTouch: true });
+    }
   });
 
   await scenario("category navigation reaches a distinct child listing", async () => {

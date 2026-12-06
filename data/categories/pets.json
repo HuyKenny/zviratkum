@@ -1,0 +1,627 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-06",
+  "sources": [
+    {
+      "name": "Super zoo: venčení psů",
+      "url": "https://www.superzoo.cz/psi/venceni-psu/"
+    },
+    {
+      "name": "Super zoo: cestování se psem",
+      "url": "https://www.superzoo.cz/psi/cestovani-se-psem/"
+    },
+    {
+      "name": "Super zoo: péče o psa",
+      "url": "https://www.superzoo.cz/potreby-pro-psy/pece-o-psa/"
+    },
+    {
+      "name": "Super zoo: stelivo pro kočky",
+      "url": "https://www.superzoo.cz/kocky/stelivo-pro-kocky/"
+    },
+    {
+      "name": "Super zoo: hračky pro kočky",
+      "url": "https://www.superzoo.cz/kocky/hracky/"
+    },
+    {
+      "name": "Zoohit: potřeby pro psy",
+      "url": "https://www.zoohit.cz/shop/psi"
+    },
+    {
+      "name": "Zoohit: potřeby pro kočky",
+      "url": "https://www.zoohit.cz/shop/kocky"
+    },
+    {
+      "name": "Reedog: obojky, vodítka, postroje",
+      "url": "https://www.reedog.cz/obojky-voditka-postroje/"
+    },
+    {
+      "name": "Zvířecí-potřeby: náhubky pro psy",
+      "url": "https://www.zvireci-potreby.cz/nahubky-pro-psy/"
+    },
+    {
+      "name": "Zvířecí-potřeby: toalety a steliva pro kočky",
+      "url": "https://www.zvireci-potreby.cz/toalety-steliva-pro-kocky/"
+    }
+  ],
+  "selections": [
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "venceni",
+      "slug": "stopovaci-voditka",
+      "label": "Stopovací vodítka pro psy",
+      "icon": "leash",
+      "intro": "Dlouhá stopovací vodítka porovnejte podle délky, šířky a materiálu. U konkrétní varianty zkontrolujte karabinu i doporučené zatížení výrobce.",
+      "pattern": "(?=.*\\bvodítk\\w*\\b)(?=.*\\bstopovac\\w*\\b)|\\bstopovačk\\w*\\b",
+      "exclude": "\\b(?:antiparazit\\w*|insekticid\\w*|repelent\\w*|elektronick\\w*|proti\\s*štěk\\w*|proti\\s+(?:blech\\w*|klíšť\\w*))\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "venceni",
+      "slug": "prepinaci-voditka",
+      "label": "Přepínací vodítka pro psy",
+      "icon": "leash",
+      "intro": "Přepínací vodítka umožňují měnit délku podle umístění karabin a kroužků. Porovnejte nastavitelný rozsah, šířku popruhu a provedení úchytů.",
+      "pattern": "(?=.*\\bvodítk\\w*\\b)(?=.*\\bpřepínac\\w*\\b)",
+      "exclude": "\\b(?:antiparazit\\w*|insekticid\\w*|repelent\\w*|elektronick\\w*|proti\\s*štěk\\w*|proti\\s+(?:blech\\w*|klíšť\\w*))\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "venceni",
+      "slug": "samonavijeci-voditka",
+      "label": "Samonavíjecí vodítka pro psy",
+      "icon": "leash",
+      "intro": "U samonavíjecích vodítek porovnejte délku a provedení pásku nebo lanka. Před nákupem ověřte hmotnostní limit konkrétní velikosti a způsob ovládání brzdy.",
+      "pattern": "(?=.*\\bvodítk\\w*\\b)(?=.*\\b(?:samonavíjec\\w*|navíjec\\w*)\\b)",
+      "exclude": "\\b(?:antiparazit\\w*|insekticid\\w*|repelent\\w*|elektronick\\w*|proti\\s*štěk\\w*|proti\\s+(?:blech\\w*|klíšť\\w*))\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "venceni",
+      "slug": "svitici-obojky",
+      "label": "Svíticí obojky pro psy",
+      "icon": "collar",
+      "intro": "Svíticí a LED obojky porovnejte podle obvodu, způsobu nabíjení a výdrže uváděné výrobcem. U nabídky ověřte, zda jde o obojek pro připnutí vodítka, nebo doplňkový světelný kroužek.",
+      "pattern": "(?=.*\\b(?:obojek|obojk\\w*)\\b)(?=.*\\b(?:svít[ií]c\\w*|LED)\\b)",
+      "exclude": "\\b(?:antiparazit\\w*|insekticid\\w*|repelent\\w*|elektronick\\w*|výcvikov\\w*|proti\\s*štěk\\w*|proti\\s+(?:blech\\w*|klíšť\\w*))\\b|\\b(?:přívěsek|přívěsk\\w*|klip\\w*|náhradní)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "venceni",
+      "slug": "nahubky",
+      "label": "Náhubky pro psy",
+      "icon": "collar",
+      "intro": "Náhubky vybírejte podle naměřeného obvodu a délky čenichu v tabulce výrobce. Porovnejte materiál, způsob zapínání a účel konkrétního modelu.",
+      "pattern": "\\bnáhub(?:ek|k\\w*)\\b",
+      "exclude": "\\b(?:náhradní|popruh\\w*\\s+(?:k|pro|na)\\s+náhub|podložk\\w*\\s+(?:k|pro|pod)\\s+náhub)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "vycvik",
+      "slug": "pamlskovniky",
+      "label": "Pamlskovníky pro psy",
+      "icon": "training",
+      "intro": "Pamlskovníky uchovají odměny při procházce nebo tréninku po ruce. Porovnejte objem, zavírání, způsob připnutí a možnost vymytí vnitřní části.",
+      "pattern": "\\bpamlskovník\\w*\\b",
+      "exclude": "\\b(?:náhradní|hračk\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "vycvik",
+      "slug": "klikry",
+      "label": "Klikry pro psy",
+      "icon": "training",
+      "intro": "Klikry porovnejte podle tvaru tlačítka, způsobu držení a možnosti připnutí. U sad ověřte, zda cena zahrnuje jen klikr, nebo i další pomůcky.",
+      "pattern": "\\b(?:klikr\\w*|clicker\\w*)\\b",
+      "exclude": "\\b(?:elektronick\\w*\\s+oboj|náhradní)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "obleceni",
+      "slug": "bundy",
+      "label": "Bundy pro psy",
+      "icon": "clothing",
+      "intro": "Psí bundy porovnejte podle rozměrů, podšívky a způsobu zapínání. Velikost ověřte podle délky zad a obvodu hrudníku v tabulce dané značky.",
+      "pattern": "\\bbund(?:a|y|u|ou)\\b",
+      "exclude": "\\b(?:hračk\\w*|pamlskovník\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "obleceni",
+      "slug": "plastenky",
+      "label": "Pláštěnky pro psy",
+      "icon": "clothing",
+      "intro": "Pláštěnky pro psy vybírejte podle střihu, krytí těla a otvoru pro připnutí vodítka. Porovnejte rozměry a údaje výrobce o materiálu i údržbě.",
+      "pattern": "\\bpláštěnk\\w*\\b",
+      "exclude": "\\b(?:na|pro)\\s+(?:kočárek|kočárky|přepravk\\w*|batoh\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "obleceni",
+      "slug": "svetry",
+      "label": "Svetry pro psy",
+      "icon": "clothing",
+      "intro": "Svetry pro psy porovnejte podle délky zad, obvodu hrudníku a pružnosti úpletu. U každé varianty zkontrolujte tabulku velikostí a pokyny pro praní.",
+      "pattern": "\\b(?:svetr|svetry|svetřík\\w*|svetříčk\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "obleceni",
+      "slug": "boticky",
+      "label": "Botičky pro psy",
+      "icon": "clothing",
+      "intro": "Botičky vybírejte podle změřené tlapky a tabulky výrobce. Porovnejte materiál, zapínání a počet kusů v balení, protože pár a sada čtyř kusů mají odlišnou cenu.",
+      "pattern": "\\b(?:botičk\\w*|bot(?:a|y|ičky))\\b",
+      "exclude": "\\b(?:hračk\\w*|žvýkac\\w*|buvol\\w*|pamlsk\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "cestovani",
+      "slug": "autosedacky",
+      "label": "Autosedačky pro psy",
+      "icon": "travel",
+      "intro": "Autosedačky pro psy porovnejte podle rozměrů, nosnosti a upevnění do vozidla. U konkrétního modelu ověřte přiložené příslušenství a pokyny k použití.",
+      "pattern": "\\bautosedačk\\w*\\b",
+      "exclude": "\\b(?:potah\\w*|náhradní|adaptér\\w*|podložk\\w*\\s+(?:do|pro|na)\\s+autosedačk)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "cestovani",
+      "slug": "kocarky",
+      "label": "Kočárky pro psy",
+      "icon": "travel",
+      "intro": "Kočárky pro psy porovnejte podle vnitřního prostoru, nosnosti a rozměrů po složení. Při výběru ověřte provedení kol, přístup do kabiny a možnost čištění.",
+      "pattern": "\\bkočár(?:ek|k\\w*)\\b",
+      "exclude": "\\b(?:náhradní|pláštěnk\\w*|adaptér\\w*|příslušenství|držák\\w*|kolo\\s+(?:ke|k|pro)\\s+kočár)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "cestovani",
+      "slug": "rampy",
+      "label": "Rampy pro psy do auta",
+      "icon": "travel",
+      "intro": "Nájezdové rampy porovnejte podle délky, šířky a povoleného zatížení. Před nákupem ověřte způsob opření o vozidlo a rozměry rampy při skladování.",
+      "pattern": "\\b(?:ramp(?:a|y|u|ou)|nájezdov\\w*\\s+(?:plošin\\w*|můst\\w*))\\b",
+      "exclude": "\\b(?:agility|houpačk\\w*|náhradní|potah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "cestovani",
+      "slug": "potahy-do-auta",
+      "label": "Potahy do auta pro psy",
+      "icon": "travel",
+      "intro": "Potahy do auta porovnejte podle rozměrů a určení na sedadla nebo do zavazadlového prostoru. Zkontrolujte otvory pro pásy, uchycení a možnosti praní.",
+      "pattern": "\\b(?:autopotah\\w*|potah\\w*[^.!?]{0,35}\\b(?:do auta|na (?:auto)?sedačk\\w*|do kufru)|(?:do auta|autosedačk\\w*)[^.!?]{0,25}\\bpotah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "cestovani",
+      "slug": "pasy-do-auta",
+      "label": "Pásy do auta pro psy",
+      "icon": "travel",
+      "intro": "Pásy a připínací adaptéry pro psy porovnejte podle nastavitelné délky a typu koncovky. Kompatibilitu s vozidlem i použití s konkrétním postrojem ověřte u výrobce.",
+      "pattern": "\\b(?:bezpečnostní|automobilov\\w*)\\s+pás\\w*\\b|\\bpás\\w*\\s+do\\s+auta\\b",
+      "exclude": "\\b(?:obojek|obojk\\w*|vodítk\\w*\\s+na\\s+běhání|břišní)\\b"
+    },
+    {
+      "species": [
+        "pes",
+        "kocka"
+      ],
+      "parent": "cestovani",
+      "slug": "prepravky",
+      "label": "Přepravky pro {animal}",
+      "icon": "travel",
+      "intro": "Přepravky porovnejte podle vnitřních rozměrů, nosnosti a způsobu otevírání. Před cestou ověřte požadavky konkrétního dopravce a přesné provedení vybrané varianty.",
+      "pattern": "\\b(?:přepravk\\w*|(?:přepravní|transportní)\\s+(?:box\\w*|klec\\w*))\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|dvířka\\s+(?:do|pro)|potah\\w*\\s+(?:na|pro)|rošt\\w*\\s+(?:do|pro))\\b"
+    },
+    {
+      "species": [
+        "pes",
+        "kocka"
+      ],
+      "parent": "cestovani",
+      "slug": "tasky",
+      "label": "Přepravní tašky a batohy pro {animal}",
+      "icon": "travel",
+      "intro": "Přepravní tašky a batohy porovnejte podle nosnosti, vnitřního prostoru a větrání. Zkontrolujte způsob nošení, zavírání a možnost vyjmutí nebo praní vnitřní podložky.",
+      "pattern": "\\b(?:(?:přepravní|transportní|cestovní)\\s+(?:tašk\\w*|batoh\\w*)|(?:tašk\\w*|batoh\\w*)\\s+(?:pro|na)\\s+(?:psy|psa|kočky|kočku|mazlíčk\\w*))\\b",
+      "exclude": "\\b(?:pamlskovník\\w*|náhradní|na krmivo|na pamlsky|na exkrementy)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "hracky",
+      "slug": "cmuchaci-koberecky",
+      "label": "Čmuchací koberečky pro psy",
+      "icon": "toy",
+      "intro": "Čmuchací koberečky porovnejte podle rozměrů, členění a materiálu. U každého výrobku ověřte způsob čištění a doporučený postup používání.",
+      "pattern": "\\b(?:čmuchac\\w*|čichac\\w*)\\s+(?:kobereč\\w*|koberc\\w*|podlož\\w*)\\b",
+      "exclude": "\\b(?:náhradní|pamlskovník\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "hracky",
+      "slug": "frisbee",
+      "label": "Frisbee a létající talíře pro psy",
+      "icon": "toy",
+      "intro": "Létající talíře a frisbee porovnejte podle průměru, hmotnosti a materiálu. Vybírejte výrobek výslovně určený pro psy a před hrou kontrolujte jeho stav.",
+      "pattern": "\\b(?:frisbee|frisbi|létajíc\\w*\\s+(?:talíř\\w*|disk\\w*))\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "hracky",
+      "slug": "na-pamlsky",
+      "label": "Hračky na pamlsky pro psy",
+      "icon": "toy",
+      "intro": "Hračky s prostorem na pamlsky porovnejte podle velikosti otvoru a způsobu plnění. Zkontrolujte doporučenou velikost odměn, rozměry hračky a možnosti mytí.",
+      "pattern": "\\b(?:hračk\\w*|míč\\w*|koul\\w*|válec|hlavolam\\w*)[^.!?]{0,55}\\b(?:na|pro)\\s+pamlsk\\w*\\b|\\bplnic\\w*\\s+hračk\\w*\\b",
+      "exclude": "\\bpamlskovník\\w*\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "pece",
+      "slug": "sacky-na-exkrementy",
+      "label": "Sáčky na psí exkrementy",
+      "icon": "grooming",
+      "intro": "Sáčky na psí exkrementy porovnejte podle počtu kusů, rozměrů a provedení role. U náhradních náplní ověřte, zda rozměr role odpovídá vašemu zásobníku.",
+      "pattern": "\\bsáčk\\w*[^.!?]{0,40}\\b(?:exkrement\\w*|výkal\\w*)\\b",
+      "exclude": "\\b(?:zásobník\\w*|pouzdro|držák\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "pece",
+      "slug": "podlozky-pro-stenata",
+      "label": "Hygienické podložky pro štěňata",
+      "icon": "grooming",
+      "intro": "Hygienické podložky porovnejte podle rozměrů, počtu kusů a způsobu použití. Rozlišujte jednorázová a pratelná provedení a zkontrolujte pokyny výrobce.",
+      "pattern": "(?=.*\\bpodložk\\w*\\b)(?=.*\\b(?:hygienick\\w*|absorpčn\\w*|sav\\w*|štěň\\w*|tréninkov\\w*)\\b)",
+      "exclude": "\\b(?:chladic\\w*|chladíc\\w*|krmení|misk\\w*|lízac\\w*|čmuchac\\w*|autosedačk\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes",
+        "kocka"
+      ],
+      "parent": "pece",
+      "slug": "kleste-na-drapky",
+      "label": "Kleště a nůžky na drápky pro {animal}",
+      "icon": "grooming",
+      "intro": "Kleště a nůžky na drápky porovnejte podle velikosti a tvaru ostří. Ověřte určení nástroje, ergonomii držadla a návod výrobce k použití.",
+      "pattern": "(?=.*\\b(?:kleště|klešt\\w*|nůžk\\w*)\\b)(?=.*\\bdrápk\\w*\\b)",
+      "exclude": "\\b(?:náhradní|hračk\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes",
+        "kocka"
+      ],
+      "parent": "pece",
+      "slug": "hrabla",
+      "label": "Hrabla a vyčesávací nástroje pro {animal}",
+      "icon": "grooming",
+      "intro": "Hrabla a vyčesávací nástroje porovnejte podle šířky hlavice a provedení zubů. Vhodnost pro typ a délku srsti ověřte podle určení konkrétního nástroje.",
+      "pattern": "\\b(?:hrabl\\w*|vyčesávac\\w*\\s+(?:nástroj\\w*|hřeben\\w*|kartáč\\w*))\\b",
+      "exclude": "\\b(?:náhradní|na zahradu|akvári\\w*|steliv\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes",
+        "kocka"
+      ],
+      "parent": "misky",
+      "slug": "lizaci-podlozky",
+      "label": "Lízací podložky pro {animal}",
+      "icon": "bowl",
+      "intro": "Lízací podložky porovnejte podle rozměrů, členění povrchu a materiálu. Ověřte způsob upevnění, možnosti mytí a pokyny k plnění.",
+      "pattern": "\\b(?:lízac\\w*\\s+podlož\\w*|lick[\\s-]?mat\\w*|lickimat\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes",
+        "kocka"
+      ],
+      "parent": "misky",
+      "slug": "filtry-do-fontan",
+      "label": "Filtry do fontán pro {animal}",
+      "icon": "fountain",
+      "intro": "Náhradní filtry do fontán porovnejte podle ceny za kus a počtu kusů v balení. Před objednáním ověřte přesné označení kompatibilní fontány.",
+      "pattern": "\\b(?:filtr(?:y|ů|em)?|filtrační\\s+vložk\\w*)\\s+(?:(?:do|pro|k)\\s+)?fontán\\w*\\b|\\bnáhradní\\s+filtr\\w*[^.!?]{0,35}\\bfontán\\w*\\b",
+      "exclude": "\\bfontán\\w*\\s+(?:s|včetně)\\s+(?:náhradními?\\s+)?filtr\\w*\\b"
+    },
+    {
+      "species": [
+        "pes",
+        "kocka"
+      ],
+      "parent": "misky",
+      "slug": "zpomalovaci-misky",
+      "label": "Zpomalovací misky pro {animal}",
+      "icon": "bowl",
+      "intro": "Zpomalovací misky porovnejte podle objemu, rozměrů a členění vnitřního prostoru. Zkontrolujte materiál, stabilitu a možnosti čištění.",
+      "pattern": "(?=.*\\bmisk\\w*\\b)(?=.*\\b(?:zpomalovac\\w*|proti\\s+hltání|slow[\\s-]?feed\\w*)\\b)"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "pamlsky",
+      "slug": "susene-usi",
+      "label": "Sušené uši pro psy",
+      "icon": "treats",
+      "intro": "Sušené uši porovnejte podle uvedeného živočišného druhu a velikosti balení. Zkontrolujte složení, hmotnost nebo počet kusů a doporučené podávání na obalu.",
+      "pattern": "\\b(?:sušen\\w*\\s+(?:\\w+\\s+){0,2}(?:uš[ií]|ucho)|(?:uš[ií]|ucho)\\b[^.!?]{0,35}\\bsušen\\w*)\\b",
+      "exclude": "\\b(?:pamlskovník\\w*|hračk\\w*|misk\\w*|dávkovač\\w*|zásobník\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "pamlsky",
+      "slug": "zvykaci-tycinky",
+      "label": "Žvýkací tyčinky pro psy",
+      "icon": "treats",
+      "intro": "Žvýkací tyčinky porovnejte podle velikosti, složení a počtu kusů v balení. Určení pro konkrétního psa a doporučené množství ověřte na obalu.",
+      "pattern": "(?=.*\\btyčink\\w*\\b)(?=.*\\bžvýkac\\w*\\b)",
+      "exclude": "\\b(?:pamlskovník\\w*|hračk\\w*|misk\\w*|dávkovač\\w*|zásobník\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes",
+        "kocka"
+      ],
+      "parent": "mokre-krmivo",
+      "slug": "pastiky",
+      "label": "Paštiky pro {animal}",
+      "icon": "wet-food",
+      "intro": "Paštiky porovnejte podle receptury, hmotnosti balení a ceny za kilogram. Na obalu ověřte, zda jde o kompletní nebo doplňkové krmivo a pro jaký věk je určeno.",
+      "pattern": "\\bpaštik\\w*\\b",
+      "exclude": "\\b(?:pamlskovník\\w*|hračk\\w*|misk\\w*|dávkovač\\w*|zásobník\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "pro-dospele-kocky",
+      "label": "Granule pro dospělé kočky",
+      "icon": "food",
+      "intro": "Granule s výslovným určením pro dospělé kočky porovnejte podle receptury a ceny za kilogram. U konkrétního balení ověřte složení, věkové určení a dávkování uvedené výrobcem.",
+      "pattern": null,
+      "fields": {
+        "life_stage": "dospely"
+      }
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "pro-seniory",
+      "label": "Granule pro kočičí seniory",
+      "icon": "food",
+      "intro": "Granule označené výrobcem jako senior porovnejte podle receptury a velikosti balení. Doporučený věk a denní dávku ověřte u konkrétního výrobku.",
+      "pattern": null,
+      "fields": {
+        "life_stage": "senior"
+      }
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "pro-kastrovane-kocky",
+      "label": "Granule pro kastrované kočky",
+      "icon": "food",
+      "intro": "Granule označené pro kastrované kočky porovnejte podle receptury, balení a ceny za kilogram. Věkové určení a doporučené množství ověřte na obalu.",
+      "pattern": "\\b(?:kastrovan\\w*|sterili[sz]\\w*)\\b",
+      "exclude": "\\b(?:nekastrovan\\w*|nesterili[sz]\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "stelivo",
+      "slug": "hrudkujici",
+      "label": "Hrudkující stelivo pro kočky",
+      "icon": "litter",
+      "intro": "Hrudkující steliva porovnejte podle materiálu, velikosti balení a ceny za stejnou jednotku. Zkontrolujte zrnitost, uvedenou parfemaci a pokyny pro používání i likvidaci.",
+      "pattern": "\\bhrudkujíc\\w*\\b",
+      "exclude": "\\bnehrudkujíc\\w*\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "stelivo",
+      "slug": "bentonitove",
+      "label": "Bentonitové stelivo pro kočky",
+      "icon": "litter",
+      "intro": "Bentonitová steliva porovnejte podle zrnitosti, parfemace a velikosti balení. Ceny v litrech a kilogramech sledujte odděleně a vlastnosti ověřte u konkrétního výrobku.",
+      "pattern": "\\bbentonit\\w*\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "stelivo",
+      "slug": "silikagelove",
+      "label": "Silikagelové stelivo pro kočky",
+      "icon": "litter",
+      "intro": "Silikagelová a silikátová steliva porovnejte podle velikosti granulí a objemu balení. Doporučené množství a postup výměny ověřte podle pokynů výrobce.",
+      "pattern": "\\b(?:silikagel\\w*|silikát\\w*|silikat\\w*|silica(?:\\s+gel)?)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "stelivo",
+      "slug": "rostlinne",
+      "label": "Rostlinné stelivo pro kočky",
+      "icon": "litter",
+      "intro": "Rostlinná steliva porovnejte podle uvedeného materiálu, například tofu, kukuřice nebo dřeva. Zkontrolujte způsob použití a likvidace na obalu a porovnávejte ceny ve stejných jednotkách.",
+      "pattern": "\\b(?:rostlinn\\w*|tofu|kukuřičn\\w*|dřevit\\w*|dřevěn\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "pece",
+      "slug": "toalety",
+      "label": "Toalety pro kočky",
+      "icon": "litter",
+      "intro": "Kočičí toalety porovnejte podle vnitřních rozměrů, výšky vstupu a provedení. Ověřte prostor potřebný pro umístění toalety a způsob jejího čištění.",
+      "pattern": "\\b(?:toalet\\w*|záchod\\w*)\\b",
+      "exclude": "\\b(?:lopatk\\w*|sáčk\\w*|vůn\\w*|odstraňovač\\w*|čistič\\w*|dezinfek\\w*|osvěžovač\\w*|předložk\\w*|podložk\\w*|náhradní|čistic\\w*|čistíc\\w*)\\b|\\bfiltr\\w*\\s+(?:do|pro|k)\\s+(?:kočičí\\s+)?toalet\\w*\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "pece",
+      "slug": "kryte-toalety",
+      "label": "Kryté toalety pro kočky",
+      "icon": "litter",
+      "intro": "Kryté kočičí toalety porovnejte podle vnitřní výšky, rozměrů vstupu a způsobu sejmutí krytu. U vybraného modelu ověřte, zda balení obsahuje dvířka nebo filtr.",
+      "pattern": "(?=.*\\b(?:toalet\\w*|záchod\\w*)\\b)(?=.*\\b(?:kryt[áéýou]\\w*|uzavřen\\w*)\\b)",
+      "exclude": "\\b(?:lopatk\\w*|sáčk\\w*|vůn\\w*|odstraňovač\\w*|čistič\\w*|dezinfek\\w*|osvěžovač\\w*|předložk\\w*|podložk\\w*|náhradní|čistic\\w*|čistíc\\w*)\\b|\\b(?:nekryt\\w*|otevřen\\w*)\\b|\\bfiltr\\w*\\s+(?:do|pro|k)\\s+(?:kočičí\\s+)?toalet\\w*\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "pece",
+      "slug": "automaticke-toalety",
+      "label": "Automatické toalety pro kočky",
+      "icon": "litter",
+      "intro": "Automatické a samočisticí toalety porovnejte podle rozměrů, napájení a nároků na údržbu. Ověřte povolený typ steliva, hmotnostní limity a dostupnost náhradních dílů.",
+      "pattern": "(?=.*\\b(?:toalet\\w*|záchod\\w*)\\b)(?=.*\\b(?:automatick\\w*|samočistic\\w*|samočistíc\\w*)\\b)",
+      "exclude": "\\b(?:lopatk\\w*|sáčk\\w*|vůn\\w*|odstraňovač\\w*|čistič\\w*|dezinfek\\w*|osvěžovač\\w*|předložk\\w*|podložk\\w*|náhradní|čistic\\w*|čistíc\\w*)\\b|\\bfiltr\\w*\\s+(?:do|pro|k)\\s+(?:kočičí\\s+)?toalet\\w*\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "pece",
+      "slug": "lopatky",
+      "label": "Lopatky na stelivo pro kočky",
+      "icon": "litter",
+      "intro": "Lopatky na stelivo porovnejte podle rozměru otvorů, šířky a délky rukojeti. Pro konkrétní stelivo ověřte, zda jeho zrnitost odpovídá velikosti sítka.",
+      "pattern": "\\blopatk\\w*[^.!?]{0,35}\\b(?:steliv\\w*|toalet\\w*|kočkolit\\w*|exkrement\\w*)\\b|\\blopatk\\w*\\s+pro\\s+kočk\\w*\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "pece",
+      "slug": "predlozky-pred-toalety",
+      "label": "Předložky před kočičí toalety",
+      "icon": "litter",
+      "intro": "Předložky před kočičí toalety porovnejte podle rozměrů, povrchu a provedení vrstev. Zkontrolujte způsob vysypání zachyceného steliva a pokyny k čištění.",
+      "pattern": "\\b(?:předložk\\w*|podložk\\w*)[^.!?]{0,45}\\b(?:toalet\\w*|záchod\\w*|steliv\\w*)\\b",
+      "exclude": "\\b(?:hygienick\\w*|absorpčn\\w*|sav\\w*|lízac\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "hracky",
+      "slug": "udice",
+      "label": "Udice a škádlítka pro kočky",
+      "icon": "toy",
+      "intro": "Udice a škádlítka pro kočky porovnejte podle délky prutu, provedení šňůrky a koncovky. Zkontrolujte možnost výměny přívěsku a pokyny výrobce pro společnou hru.",
+      "pattern": "\\b(?:udic\\w*|škádlít\\w*|prut[^.!?]{0,25}\\b(?:peř\\w*|pírk\\w*|myš\\w*))\\b",
+      "exclude": "\\b(?:náhradní|rybářsk\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "hracky",
+      "slug": "tunely",
+      "label": "Tunely pro kočky",
+      "icon": "toy",
+      "intro": "Tunely pro kočky porovnejte podle délky, průměru vstupů a počtu odboček. Ověřte materiál a rozměry po složení, pokud budete tunel uklízet.",
+      "pattern": "\\btunel\\w*\\b",
+      "exclude": "\\b(?:náhradní|akvári\\w*|terári\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "hracky",
+      "slug": "mysky",
+      "label": "Myšky pro kočky",
+      "icon": "toy",
+      "intro": "Hračky ve tvaru myšky porovnejte podle velikosti, materiálu a způsobu pohybu. U konkrétní varianty zkontrolujte případné napájení a návod k použití.",
+      "pattern": "\\b(?:myš|myši|myška|myšky|myšku|myšek|mouse|mice)\\b",
+      "exclude": "\\b(?:krmn\\w*|mražen\\w*|živ\\w*|sušen\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "pamlsky",
+      "slug": "pasty",
+      "label": "Pamlskové pasty pro kočky",
+      "icon": "treats",
+      "intro": "Pamlskové pasty porovnejte podle složení, velikosti tuby a ceny za stejnou hmotnost. Ověřte určení a doporučené množství uvedené na obalu.",
+      "pattern": "\\b(?:past(?:a|y|u|ou)|paste|maltpaste)\\b",
+      "exclude": "\\b(?:pamlskovník\\w*|hračk\\w*|misk\\w*|dávkovač\\w*|zásobník\\w*)\\b|\\b(?:zubní|dentáln\\w*|kartáč\\w*|léčiv\\w*|veterinárn\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "pelisky",
+      "slug": "skrabaci-desky",
+      "label": "Škrabací desky a podložky pro kočky",
+      "icon": "habitat",
+      "intro": "Škrabací desky a podložky porovnejte podle plochy, materiálu a způsobu umístění. Zkontrolujte rozměry i možnost upevnění a vyberte provedení pro dostupný prostor.",
+      "pattern": "\\bškrábac\\w*\\s+(?:desk\\w*|podložk\\w*|karton\\w*|kobereč\\w*)\\b",
+      "exclude": "\\b(?:náhradní|sloupek|sloupk\\w*)\\b"
+    }
+  ]
+}

@@ -19,22 +19,22 @@ SPECIES_LABEL = {s: l for s, l, _ in SPECIES}
 CATEGORIES = [  # (id, label, regex), first match wins - equipment before food, because "dávkovač krmiva" or
     # "hračka na pamlsky" is equipment, while food titles rarely name equipment
     # riding and horse tack first: "deka pro koně" is tack, not a pet bed
-    ("jezdectvi", "Jezdecké potřeby", r"\b(uzdeč\w*|udidl\w*|sedl(?:o|a|em|u|ový|ová)|sedlov\w*|podsedl\w*|čabrak\w*|třmen\w*|podbřišník\w*|ohlávk\w*|chrániče? (?:na |pro )?(?:šlach|kopyt|nohy)\w*|bandáž\w*|deky? (?:pro|na) koně|deky pro koně|odpocovací\w*|výběhov\w* de[kc]\w*|krční díl\w*|pad(?:y)? pod sedlo|otěž\w*|lonž\w*|bičík\w*|jezdeck\w*)\b"),
-    ("akvaria", "Akvária, terária a technika", r"\b(akvári(?:um|a|í|ích)|terári(?:um|a|í|ích)|filtr\w*|čerpadl\w*|vzduchovac\w*|topítk\w*|ohřívač\w*|výbojk\w*|zářivk\w*|osvětlení|dekorace do (?:akvári|terári)\w*|štěrk\w*|substrát\w*)\b"),
+    ("jezdectvi", "Jezdecké potřeby", r"\b(uzdeč\w*|udidl\w*|sedl(?:o|a|em|u|ový|ová)|sedlov\w*|podsedl\w*|čabrak\w*|třmen\w*|podbřišník\w*|ohlávk\w*|chrániče? (?:na |pro )?(?:šlach|kopyt|nohy)\w*|bandáž\w*|kamaš\w*|deky? (?:pro|na) koně|deky pro koně|odpocovací\w*|výběhov\w* de[kc]\w*|krční díl\w*|pad(?:y)? pod sedlo|otěž\w*|lonž\w*|obřišník\w*|obnos(?:ek|k\w*)|bičík\w*|jezdeck\w*|rajtk\w*)\b"),
+    ("akvaria", "Akvária, terária a technika", r"\b(akvári(?:um|a|í|ích)|terári(?:um|a|í|ích)|filtr\w*|biofiltr\w*|čerpadl\w*|vzduchovac\w*|kompresor\w*|topítk\w*|ohřívač\w*|výbojk\w*|zářivk\w*|osvětlení|žárovk\w*|termostat\w*|teploměr\w*|vlhkoměr\w*|hygrometr\w*|mlhovač\w*|dešťovač\w*|rosič\w*|topn\w*\s+(?:podložk\w*|kabel\w*|kámen|kamen\w*)|dekorace do (?:akvári|terári)\w*|štěrk\w*|písk\w*|písek|substrát\w*|rašelin\w*|vermikulit\w*|lignocel\w*)\b"),
     ("lihne", "Líhně a odchovny", r"\b(líhe\w*|líhn\w*|odchovn\w*|inkubátor\w*|prosvěcovač\w*)\b"),
-    ("klece", "Klece, voliéry a výběhy", r"\b(klec\w*|voliér\w*|výběh\w*|ohrádk\w*|kurník\w*|králíkárn\w*|bidl\w*|hnízd\w*|budk\w*)\b"),
+    ("klece", "Klece, voliéry a výběhy", r"\b(klec\w*|voliér\w*|výběh\w*|ohrádk\w*|kurník\w*|králíkárn\w*|bidl\w*|bidýlk\w*|bidélk\w*|hnízd\w*|budk\w*)\b"),
     ("stelivo", "Steliva a podestýlky", r"\b(stelivo|steliva|podestýl\w*|kočkolit\w*)\b"),
     ("obleceni", "Oblečky", r"\b(obleč\w*|pláštěnk\w*|svetr\w*|svetř\w*|botičk\w*|kombinéz\w*|bund(?:a|y|u|ou)|mikina|mikiny|mikinou)\b"),
-    ("cestovani", "Cestování a přeprava", r"\b(přepravk\w*|autosedačk\w*|autopotah\w*|ramp(?:a|y|u|ou)|(?:přepravní|transportní|cestovní)\s+(?:tašk\w*|box\w*|batoh\w*)|(?:bezpečnostní|automobilový)\s+pás\w*|potah\w*\s+(?:do auta|na (?:auto)?sedačk\w*))\b"),
+    ("cestovani", "Cestování a přeprava", r"\b(přepravk\w*|kočárk\w*|kočárek|autosedačk\w*|autopotah\w*|ramp(?:a|y|u|ou)|(?:přepravní|transportní|cestovní)\s+(?:tašk\w*|box\w*|batoh\w*|klec\w*)|(?:bezpečnostní|automobilový)\s+pás\w*|potah\w*\s+(?:do auta|na (?:auto)?sedačk\w*))\b"),
     ("boudy-kotce", "Boudy a kotce", r"\b(boud\w*|kotec|kotc\w*)\b"),
     ("dvirka", "Dvířka a zábrany", r"\b(dvíř\w*|zábran\w*|bezpečnostní\s+brank\w*)\b"),
-    ("vycvik", "Výcvikové pomůcky", r"\b(klikr\w*|clicker\w*|píšťal\w*|ohradní\w*|agility)\b"),
-    ("hracky", "Hračky", r"\b(hračk\w*|míček|aport\w*|kousací)\b"),
-    ("misky", "Misky, fontány a dávkovače", r"\b(misk\w*|fontán\w*|dávkovač\w*|napáječ\w*|zásobník\w*|krmítk\w*|podložk\w* na krmení)\b"),
-    ("venceni", "Obojky, postroje a vodítka", r"\b(obojk\w*|obojek|postroj\w*|vodítk\w*|venčení|kšír\w*)\b"),
-    ("pelisky", "Pelíšky a škrabadla", r"\b(pelíš\w*|pelech\w*|matrac\w*|škrab\w*|domeček\w*|deka)\b"),
+    ("vycvik", "Výcvikové pomůcky", r"\b(klikr\w*|clicker\w*|píšťal\w*|ohradní\w*|agility|pamlskovník\w*)\b"),
+    ("hracky", "Hračky", r"\b(hračk\w*|míček|aport\w*|kousací|čmuchac\w*\s+(?:kobereč\w*|koberc\w*|podložk\w*))\b"),
+    ("misky", "Misky, fontány a dávkovače", r"\b(misk\w*|fontán\w*|dávkovač\w*|napáječ\w*|pítk\w*|zásobník\w*|krmítk\w*|seník\w*|jeslič\w*|jesle|lízac\w*\s+(?:podložk\w*|misk\w*)|podložk\w* na krmení)\b"),
+    ("venceni", "Obojky, postroje a vodítka", r"\b(obojk\w*|obojek|postroj\w*|vodítk\w*|venčení|kšír\w*|náhubk\w*|náhubek)\b"),
+    ("pelisky", "Pelíšky a škrabadla", r"\b(pelíš\w*|pelech\w*|matrac\w*|škrab\w*|domeč\w*|domk\w*|úkryt\w*|deka)\b"),
     ("pece", "Péče a hygiena", r"\b(šampon\w*|kartáč\w*|hřeb\w*|péče|hygien\w*|drápk\w*|sáčk\w* na exkrement\w*|toalet\w*)\b"),
-    ("doplnky", "Vitamíny a doplňky stravy", r"\b(vitamín\w*|doplň\w* stravy|doplňk\w* výživy|minerál\w*|liz(?:y|u)?|lizov\w*|kloubní výživ\w*|probiotik\w*)\b"),
+    ("doplnky", "Vitamíny a doplňky stravy", r"\b(vitamín\w*|doplň\w* stravy|doplňk\w* výživy|minerál\w*|sépiov\w*\s+kost\w*|liz(?:y|u)?|lizov\w*|kloubní výživ\w*|probiotik\w*)\b"),
     ("pamlsky", "Pamlsky", r"\b(pamls\w*|snack\w*|tyčink\w*|pochout\w*|treats?)\b"),
     ("mokre-krmivo", "Konzervy a kapsičky", r"\b(konzerv\w*|kapsič\w*|kapsa|paštik\w*|vaničk\w*|polévk\w*|mokré krmivo|mokrá strava)\b"),
     ("granule", "Granule", r"\b(granul\w*|suché krmivo)\b"),
@@ -88,19 +88,44 @@ _TITLE_SPECIES = [
     ("ryby", "", r"\b(akv[aá]ri\w*|jezírk\w*)\b"),
     ("teraristika", "", r"\b(ter[aá]ri\w*|plazi|želva|gekon|agama)\b"),
     ("kone", "", SPECIES[6][2]),
-    ("farma", "", SPECIES[7][2]),
+    ("farma", "", r"\b(?:drůbež|nosnic\w*|hospodářsk\w*\s+zvíř\w*|kurník\w*|líhe\w*|líhn\w*)\b"),
 ]
 _DOG_CAT_PAIR = r"\b(?:psy\s*(?:[,/&]|a|i)\s*kočky|kočky\s*(?:[,/&]|a|i)\s*psy|dogs?\s*(?:[,/&]|and)\s*cats?|cats?\s*(?:[,/&]|and)\s*dogs?)\b"
+_FOOD_WORDS = r"\b(?:krmiv\w*|granul\w*|konzerv\w*|kapsič\w*|paštik\w*|snack\w*|pamls\w*|pochout\w*|maso|masem|masov\w*|receptur\w*|příchu\w*|sušen\w*|mražen\w*)\b"
+_RECIPE_ADJECTIVES = r"\b(?:králič\w*|koňsk\w*|kachní\w*|krůtí\w*|kuřecí\w*|drůbeží\w*|husí|kozí|ovčí|rybí)\b"
+
+
+def _without_food_adjectives(text):
+    # A turkey/rabbit/horse recipe names an ingredient, not the animal eating it.
+    # Explicit targets such as 'pro koně' remain intact and are checked first.
+    if re.search(_FOOD_WORDS, text, re.I):
+        return re.sub(_RECIPE_ADJECTIVES, "", text, flags=re.I)
+    return text
 
 
 def _path_species(segment):
     segment = re.sub(r"\bdog\s+fantasy\b", "", segment, flags=re.I)
+    if re.fullmatch(_RECIPE_ADJECTIVES, segment.strip(), re.I):
+        return set()
+    segment = _without_food_adjectives(segment)
     found = _matches(SPECIES, segment)
     if "ryby" in found and not re.search(
         r"\b(?:akv[aá]ri\w*|jezírk\w*|pro\s+ryb(?:y|ky|ičky))\b|^\s*ryb(?:y|ky|ičky)\s*$", segment, re.I
     ):
         # A deeper 'Rybí receptury' food branch is not an aquarium category.
         found.remove("ryby")
+    if "farma" in found and not re.search(
+        r"\b(?:hospodářsk\w*\s+zvíř\w*|kurník\w*|líhe\w*|líhn\w*|pro\s+(?:drůbež|slepice|nosnice|kuřata|kachny|husy|krůty|holuby|ovce|kozy|skot|prasata))\b"
+        r"|^\s*(?:drůbež|slepice|nosnice|kuřata|kachny|husy|krůty|holubi|ovce|kozy|skot|prasata)\s*$",
+        segment, re.I,
+    ):
+        # A flavour such as 'Krůtí', 'Kachní' or 'Kozí' cannot override 'Kočky'.
+        found.remove("farma")
+    if "hlodavci" in found and re.search(r"\bkrálí\w*\b", segment, re.I) and not re.search(
+        r"\b(?:hlodav\w*|drobní\s+savci|morč\w*|křeč\w*|potkan\w*|činčil\w*|osmák\w*|myš\w*|fretk\w*|pro\s+králík\w*)\b|^\s*králí(?:k|ci|ky)\s*$",
+        segment, re.I,
+    ):
+        found.remove("hlodavci")
     return found
 
 
@@ -110,7 +135,7 @@ def intended_species(title):
     This intentionally does not infer a target from a merchant's broad path,
     brand, model name or food ingredient. Order follows the public species list.
     """
-    title = re.sub(r"\bkočičí\s+mát\w*\b", "", title or "", flags=re.I)
+    title = _without_food_adjectives(re.sub(r"\bkočičí\s+mát\w*\b", "", title or "", flags=re.I))
     intended = _matches(_TITLE_TARGETS, title)
     if re.search(_DOG_CAT_PAIR, title, re.I):
         intended.update(("pes", "kocka"))
@@ -123,10 +148,23 @@ def _species(segs, title):
         # The current product model supports one species. A genuinely shared
         # product stays unknown instead of being assigned to whichever rule is first.
         return intended[0] if len(intended) == 1 else None
-    title_text = re.sub(r"\bdog\s+fantasy\b|\bkočičí\s+mát\w*\b", "", title, flags=re.I)
+    title_text = _without_food_adjectives(re.sub(r"\bdog\s+fantasy\b|\bkočičí\s+mát\w*\b", "", title, flags=re.I))
     title_matches = _matches(_TITLE_SPECIES, title_text)
-    for segment in reversed(segs):
+    if re.search(_FOOD_WORDS, title, re.I):
+        # Bare prey/meat names in food titles need a documented animal category
+        # or an explicit 'pro ...' phrase; a flavour alone is not target evidence.
+        title_matches.difference_update(("hlodavci", "ptaci", "kone", "farma"))
+    for position in range(len(segs) - 1, -1, -1):
+        segment = segs[position]
         path_matches = _path_species(segment)
+        if position and re.search(_FOOD_WORDS, " | ".join(segs[:position]), re.I):
+            ancestors = set().union(*(_path_species(s) for s in segs[:position]))
+            explicit = set(intended_species(segment))
+            # 'Teraristika | Mražené krmivo | Myši' and
+            # 'Kočky | Konzervy | Králík' describe prey/flavour at the leaf.
+            for candidate in path_matches & {"hlodavci", "ptaci", "ryby", "kone", "farma"}:
+                if ancestors - {candidate} and candidate not in ancestors and candidate not in explicit:
+                    path_matches.discard(candidate)
         if len(path_matches) == 1:
             return next(iter(path_matches))
         if path_matches:
@@ -134,6 +172,38 @@ def _species(segs, title):
             # walking further up to a generic dog branch would reintroduce the bug.
             return next(iter(title_matches)) if len(title_matches) == 1 else None
     return next(iter(title_matches)) if len(title_matches) == 1 else None
+
+
+def _specific_equipment_category(species, title):
+    """Unambiguous equipment identities outrank broad merchant food branches.
+
+    Scope specialist equipment to its documented animal; a lamp or thermometer
+    by itself does not establish a terrarium, and a travel bowl stays a bowl.
+    """
+    rules = [
+        ("cestovani", r"\b(?:(?:přepravní|transportní|cestovní)\s+klec\w*|klec\w*\s+(?:přepravní|transportní|cestovní)|kočárek|kočárk\w*)\b"),
+        ("vycvik", r"\bpamlskovník\w*\b"),
+        ("misky", r"\b(?:seník\w*|jeslič\w*|jesle|lízac\w*\s+(?:podložk\w*|misk\w*))\b"),
+        ("hracky", r"\bčmuchac\w*\s+(?:kobereč\w*|koberc\w*|podložk\w*)\b"),
+        ("venceni", r"\b(?:náhubek|náhubk\w*)\b"),
+    ]
+    if species in ("pes", "kocka", "hlodavci"):
+        rules.append(("pece", r"\b(?:lopatk\w*|předložk\w*)[^.!?]{0,45}\b(?:steliv\w*|toalet\w*|kočkolit\w*|exkrement\w*)\b|\bpodložk\w*\s+(?:před|pod)\s+(?:kočičí\s+)?toalet\w*\b"))
+    if species == "ptaci":
+        rules += [
+            ("klece", r"\b(?:bidýlk\w*|bidélk\w*|koupeln\w*|koupac\w*\s+(?:misk\w*|dom\w*))\b"),
+            ("hracky", r"\b(?:houpačk\w*|žebřík\w*)\b"),
+        ]
+    if species in ("ryby", "teraristika"):
+        rules.append(("akvaria", r"\b(?:topn\w*\s+(?:podložk\w*|kabel\w*|kámen|kamen\w*|žárovk\w*)|mlhovač\w*|dešťovač\w*|rosič\w*|termostat\w*|teploměr\w*|vlhkoměr\w*|hygrometr\w*)\b"))
+    if species == "ryby":
+        rules.append(("pece", r"\b(?:odkalovač\w*|škrabk\w*|stěrk\w*|čisticí\s+magnet\w*|čistící\s+magnet\w*)\b"))
+    if species == "farma":
+        rules.append(("lihne", r"\b(?:odchovn\w*|topn\w*\s+(?:desk\w*|panel\w*))\b"))
+    for category, pattern in rules:
+        if re.search(pattern, title, re.I):
+            return category
+    return None
 
 
 def classify(path, title, desc="", title_first=False):
@@ -155,6 +225,7 @@ def classify(path, title, desc="", title_first=False):
         category = _first(rules, txt)
         if category:
             break
+    category = _specific_equipment_category(species, title) or category
     if species == "kone" and category in ("pelisky", "obleceni", "venceni", "mokre-krmivo"):
         category = "jezdectvi"         # horse rugs, halters, lead ropes and saddle-pad "kapsy" are tack
     # Feed pasta can sit under a merchant's dry-food/granules branch. Its explicit
