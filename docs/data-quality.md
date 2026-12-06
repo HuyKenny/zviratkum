@@ -28,8 +28,9 @@ packs actually bought. The daily amount always comes from the user. Equal grams 
 ## Classification
 
 Species, category, life stage and dog size come from the shop's category path (deepest segment first) and the title.
-Food type (complete / complementary / treat) only when the text says so. Veterinary diets are flagged, excluded from the
-guide and get a short note. No health score of any kind.
+Food type (complete / complementary / treat) only when the text says so. Explicit veterinary diet wording is flagged,
+excluded from the guide and gets a short note. Marketing terms such as "hypoallergenic" alone do not prove a veterinary diet.
+This classifier is not a diagnosis or a complete safety filter. No health score of any kind.
 
 ## Freshness
 
@@ -41,11 +42,18 @@ structured data (`AggregateOffer`). Pages whose offers are all stale stay reacha
 | Feature | State | Condition |
 |---|---|---|
 | Price history chart | on, shows a chart from 5 daily observations (empty state before) | real observations only, 180 days kept in the encrypted state |
-| Similar products | off | needs verified comparable attributes |
+| Similar products | on, only where category and attributes allow | same species/category; food also needs the same declared complete/complementary type, units, and known life stage/dog size. No nutritional equivalence claim |
 | Compatible accessories | off | needs exact model data from manufacturers |
-| Small packs / samples | off | needs real offers with shipping terms |
-| Equipment guide | off | needs editorial content per species |
+| Small packs | on, page appears only with real eligible offers | total pack weight at most 500 g, complete dog/cat food; ordinary paid packs, no claim of free samples or shipping included |
 | Split basket (2 shops) | off | needs verified shipping per shop |
 
 Shipping per shop is `null` in `data/shops.json` until verified (`{"priceH", "freeFromH", "maxWeightG", "verified"}`);
 until then the list shows goods totals and "dopravu ověřte v obchodě" and never names a cheapest final purchase.
+
+Editorial guides, breed profiles and equipment checklists are now core content. The registry `data/editorial.json` records
+primary sources and review dates. Build-time linking includes only existing category URLs and actual matching products.
+Editorial product cards are examples for comparison, never fabricated tests or a guarantee of suitability.
+
+Browser tools re-evaluate offer timestamps. EAN lookup validates the check digit and shows all exact catalogue matches,
+including ambiguous conflicting variants; it does not guess. Private notes are not public reviews and never generate ratings
+or `AggregateRating` structured data.

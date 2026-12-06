@@ -7,16 +7,19 @@ The repository is PUBLIC. In CI the secret VALUES come from the environment (Git
     python3 scripts/verify_no_secrets.py           # repo tracked files + dist/
     python3 scripts/verify_no_secrets.py --repo    # only files git would commit
 """
+import base64
 import json
 import os
 import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import quote, quote_plus
 
 APP = Path(__file__).resolve().parent.parent
 DIST = Path(os.environ.get("ZV_DIST") or APP / "dist")
-SECRET_NAMES = ["CJ_API_KEY", "CLOUDFLARE_API_TOKEN", "CF_API_TOKEN_ZVIRATKUM", "STATE_KEY", "CF_API_KEY", "CF_GLOBAL_API_KEY"]
+SECRET_NAMES = ["CJ_API_KEY", "CLOUDFLARE_API_TOKEN", "CF_API_TOKEN_ZVIRATKUM", "STATE_KEY", "CF_API_KEY", "CF_GLOBAL_API_KEY",
+                "GH_TOKEN", "GITHUB_TOKEN"]
 # public by design: CJ_PID / CID (in every affiliate link / not usable without the key), IndexNow key (served as a file)
 PATTERNS = [
     (r"-----BEGIN [A-Z ]*PRIVATE KEY-----", "private key"),
@@ -26,7 +29,6 @@ PATTERNS = [
     (r"(?i)\b(api[_-]?key|apikey|secret|password|passwd|token)\b\s*[:=]\s*['\"][A-Za-z0-9_\-/+=]{16,}['\"]", "hard-coded credential"),
     (r"(?i)[?&](apiKey|api-key|token|access_token|hash)=[A-Za-z0-9_\-]{16,}", "credential in URL"),
 ]
-ALLOW_URL = re.compile(r"(anrdoezrs\.net|jdoqocy\.com|tkqlhce\.com|dpbolvw\.net|kqzyfj\.com)")
 
 
 def secret_values():
@@ -67,33 +69,53 @@ def secret_values():
 
 
 def files(repo_only):
-    out = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=APP, capture_output=True, text=True).stdout.split()
+    result = subprocess.run(["git", "ls-files", "-coz", "--exclude-standard"], cwd=APP, capture_output=True, text=True)
+    if result.returncode:
+        sys.exit("cannot enumerate repository files for secret scanning")
+    out = [name for name in result.stdout.split("\0") if name]
     fs = [APP / f for f in out]
     if not repo_only and DIST.exists():
-        fs += [p for p in DIST.rglob("*") if p.is_file() and p.suffix in (".html", ".json", ".txt", ".js", ".css", ".xml", ".map", "")]
-    return fs
+        fs += [p for p in DIST.rglob("*") if p.is_file() or p.is_symlink()]
+    return list(dict.fromkeys(fs))
+
+
+def encoded_values(vals):
+    """The same credential may be URL-escaped or base64-encoded by a build tool."""
+    result = {}
+    for name, value in vals.items():
+        if not isinstance(value, str) or len(value) < 10:
+            continue
+        result[name] = {value.encode(), quote(value, safe="").encode(), quote_plus(value, safe="").encode(),
+                        base64.b64encode(value.encode())}
+    return result
 
 
 def main():
     repo_only = "--repo" in sys.argv
-    vals = secret_values()
+    vals = encoded_values(secret_values())
     bad = []
     for f in files(repo_only):
-        try:
-            text = f.read_text()
-        except (UnicodeDecodeError, IsADirectoryError, FileNotFoundError):
-            continue
         rel = f.relative_to(APP) if f.is_relative_to(APP) else Path("dist") / f.relative_to(DIST)
-        for name, v in vals.items():
-            if v in text:
+        is_public = f.is_relative_to(DIST)
+        if f.is_symlink():
+            bad.append(f"{rel}: symlink is not a scannable public asset")
+            continue
+        if is_public:
+            public_name = f.relative_to(DIST).as_posix()
+            if (f.name.startswith(".env") or f.name == ".dev.vars" or f.name == "state.enc"
+                    or f.suffix in (".pem", ".key", ".p12", ".sqlite", ".sqlite3", ".db", ".sql", ".gpg")
+                    or public_name.startswith(("data/raw/", "data/state/", ".git/"))):
+                bad.append(f"{rel}: private file type/path in public output")
+        try:
+            data = f.read_bytes()
+        except (IsADirectoryError, FileNotFoundError):
+            continue
+        for name, forms in vals.items():
+            if any(value in data for value in forms):
                 bad.append(f"{rel}: contains the value of {name}")
-        if str(rel).startswith("dist/"):
-            text = ALLOW_URL.sub("", text)
+        text = data.decode("utf-8", errors="replace")
         for rx, what in PATTERNS:
             for m in re.finditer(rx, text):
-                ctx = text[max(0, m.start() - 80):m.start()]
-                if str(rel).startswith("dist/") and ("url=" in ctx or "click" in ctx):
-                    continue
                 bad.append(f"{rel}: looks like a {what}")
                 break
     if bad:

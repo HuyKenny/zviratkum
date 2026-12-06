@@ -31,7 +31,7 @@ CATEGORY_LABEL = {c: l for c, l, _ in CATEGORIES}
 FOOD_CATS = {"granule", "mokre-krmivo", "krmivo", "pamlsky"}
 
 FOOD_TYPE_LABEL = {"kompletni": "Kompletní krmivo", "doplnkove": "Doplňkové krmivo", "pamlsek": "Pamlsek"}
-VET = r"\b(veterinární diet\w*|veterinary diet|vet diet|renal|urinary|gastrointestinal|hypoallergenic|hepatic|diabetic)\b"
+VET = r"\b(veterinárn\w*\s+(?:diet\w*|krmiv\w*)|veterinary(?:\s+diet\w*)?|vet\s+diet\w*|prescription\s+diet\w*)\b"
 STAGE = [("mlady", "Mládě", r"\b(štěn\w*|koťat\w*|kotě|puppy|kitten|junior)\b"),
          ("senior", "Senior", r"\b(senior\w*|mature|7\+|11\+)\b"),
          ("dospely", "Dospělý", r"\b(adult|dospěl\w*)\b")]

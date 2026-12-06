@@ -1,0 +1,150 @@
+"""Meaningful editorial data, recommendation and publishing checks; no network."""
+import copy
+import json
+import sys
+import tempfile
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+
+APP = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(APP / "scripts"))
+from zv import editorial as E  # noqa: E402
+from zv.html import Site  # noqa: E402
+
+
+def product(slug, category="hracky", species="pes", fresh=True, eligible=True, title=None, price=10000, vet=False):
+    return {"slug": slug, "title": title or f"Hračka {slug}", "species": species, "category": category,
+            "fresh": fresh, "min_h": price, "vet_diet": vet, "offers": [{"eligible": eligible}]}
+
+
+class MemoryOut:
+    def __init__(self):
+        self.pages = {}
+        self.sitemap = []
+
+    def page(self, path, html, index=False):
+        self.pages[path] = html
+        if index:
+            self.sitemap.append(path)
+
+
+class Elements(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.elements = []
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        self.elements.append((tag, dict(attrs)))
+
+
+class Editorial(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = E.load_editorial()
+
+    def test_curated_pages_have_sources_and_real_crosslinks(self):
+        self.assertEqual(len(self.data["guides"]), 4)
+        self.assertEqual(len(self.data["checklists"]), 2)
+        self.assertEqual(len(self.data["breeds"]), 4)
+        for key in E.COLLECTIONS:
+            for item in self.data[key]:
+                self.assertTrue(E.used_sources(item), item["slug"])
+                self.assertTrue(item.get("sections") or item.get("items"), item["slug"])
+        for item in self.data["breeds"]:
+            self.assertTrue(any("fci_" in source_id for source_id in item["sources"]))
+            self.assertFalse(set(item["categories"]) & E.T.FOOD_CATS)
+
+    def test_build_rejects_bad_sources_and_crosslinks(self):
+        for change in ("source", "link", "slug"):
+            data = copy.deepcopy(self.data)
+            if change == "source":
+                data["sources"]["dog_toys"]["url"] = "javascript:alert(1)"
+            elif change == "link":
+                data["guides"][0]["related"].append("poradna/nonexistent")
+            else:
+                data["guides"][0]["slug"] = "../../outside"
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "editorial.json"
+                path.write_text(json.dumps(data), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    E.load_editorial(path)
+
+    def test_examples_are_fresh_correct_species_and_not_food(self):
+        item = self.data["guides"][0]
+        variants = [product("ok"), product("old", fresh=False), product("unavailable", eligible=False),
+                    product("cat", species="kocka"), product("food", category="granule"), product("vet", vet=True)]
+        self.assertEqual([v["slug"] for v in E.select_products(item, variants)], ["ok"])
+
+    def test_scratching_guide_does_not_show_beds_or_dog_products(self):
+        item = next(i for i in self.data["guides"] if i["slug"] == "jak-vybrat-skrabadlo")
+        variants = [product("bed", "pelisky", "kocka", title="Pelíšek pro kočky"),
+                    product("scratch", "pelisky", "kocka", title="Škrabadlo pro kočky"),
+                    product("wrong", "pelisky", "pes", title="Škrabadlo")]
+        self.assertEqual([v["slug"] for v in E.select_products(item, variants)], ["scratch"])
+
+    def test_examples_are_capped_and_include_several_categories(self):
+        item = self.data["checklists"][0]
+        variants = [product(f"toy-{i}", price=1000 + i) for i in range(10)]
+        variants += [product("bowl", "misky", price=30000), product("bed", "pelisky", price=40000)]
+        selected = E.select_products(item, variants)
+        self.assertEqual(len(selected), 6)
+        self.assertEqual({v["category"] for v in selected}, {"misky", "pelisky", "hracky"})
+        self.assertEqual(len({v["slug"] for v in selected}), 6)
+
+    def test_category_links_use_only_actual_published_paths(self):
+        item = self.data["checklists"][0]
+        html = E.category_links(item, {"/psi/hracky/"})
+        self.assertIn('href="/psi/hracky/"', html)
+        self.assertNotIn('href="/psi/misky/"', html)
+        self.assertEqual(E.category_links(item, set()), "")
+        variants = [product(str(i)) for i in range(5)]
+        self.assertNotIn("/psi/hracky/", E.listing_paths_for(variants))
+        self.assertIn("/psi/hracky/", E.listing_paths_for(variants + [product("six")]))
+
+    def test_full_library_is_ssr_indexable_and_sourced(self):
+        out = MemoryOut()
+        site = Site("production", "", [], "test")
+        report = E.build_editorial_pages(out, site, [product("real-toy")], {}, listing_paths=set())
+        self.assertEqual(len(out.pages), 13)
+        self.assertEqual(set(report["pages"]), set(out.sitemap))
+        guide = out.pages["/poradna/odolne-hracky-pro-psa/"]
+        self.assertIn('content="index,follow"', guide)
+        self.assertIn('href="https://zviratkum.cz/poradna/odolne-hracky-pro-psa/"', guide)
+        self.assertIn("Nejdřív si všimněte", guide)
+        self.assertIn('data-list="real-toy"', guide)
+        self.assertIn('href="https://www.dogstrust.org.uk/', guide)
+        self.assertIn('"@type": "Article"', guide)
+        self.assertNotIn('"reviewRating"', guide)
+        self.assertNotIn('"author"', guide)
+        self.assertIn("Plemeno není předpis krmiva", out.pages["/plemena/jorksirsky-terier/"])
+
+    def test_empty_catalogue_keeps_useful_content_without_fake_products(self):
+        out = MemoryOut()
+        E.build_editorial_pages(out, Site("staging", "", [], "test"), [], {}, listing_paths=set())
+        guide = out.pages["/poradna/jak-vybrat-skrabadlo/"]
+        self.assertIn("teď nemáme vhodné aktuální nabídky", guide)
+        self.assertNotIn('data-list="', guide)
+        self.assertIn('content="noindex,follow"', guide)
+
+    def test_checklists_have_no_presets_and_persistence_is_opt_in(self):
+        html = E.render_checklist(self.data["checklists"][0], set())
+        inputs = [attrs for tag, attrs in Elements(html).elements if tag == "input"]
+        checkboxes = [attrs for attrs in inputs if attrs.get("type") == "checkbox"]
+        self.assertEqual(len(checkboxes), 8)  # 7 real checklist items + persistence opt-in
+        self.assertFalse(any("checked" in attrs for attrs in checkboxes))
+        self.assertEqual(sum("data-checklist-persist" in attrs for attrs in inputs), 1)
+        self.assertEqual(sum("data-checklist-note" in attrs for attrs in inputs), 7)
+        self.assertNotIn("<script", html)
+
+    def test_untrusted_catalogue_text_is_escaped(self):
+        variant = product('slug" onclick="bad', title="<img src=x onerror=bad>")
+        html = E.fallback_card(variant, {})
+        self.assertNotIn("<img", html)
+        self.assertIn("&lt;img", html)
+        self.assertNotIn('onclick="bad', html)
+
+
+if __name__ == "__main__":
+    unittest.main()

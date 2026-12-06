@@ -1,9 +1,8 @@
 {
-  "_doc": "Phase-2 features stay off until their data conditions hold (docs/data-quality.md). Off = no button, no page, no link.",
+  "_doc": "Features require real supporting data (docs/data-quality.md). Small packs are ordinary paid products, never promised free samples. Off = no button, no page, no link.",
   "price_history_chart": true,
-  "similar_products": false,
+  "similar_products": true,
   "compatible_accessories": false,
-  "samples_small_packs": false,
-  "equipment_guide": false,
+  "samples_small_packs": true,
   "split_basket_two_shops": false
 }

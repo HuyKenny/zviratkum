@@ -33,7 +33,37 @@ export function unitPriceH(priceH, size) {
 
 export function isStale(offer, now = Date.now(), hours = STALE_HOURS_DEFAULT) {
   const t = Date.parse(offer.at);
-  return !Number.isFinite(t) || now - t > hours * 3600e3 || !!offer.st;
+  return !Number.isFinite(t) || t > now + 300e3 || now - t > hours * 3600e3 || !!offer.st;
+}
+
+export const CJ_PID = "101951839";
+const CJ_HOSTS = new Set(["anrdoezrs.net", "jdoqocy.com", "tkqlhce.com", "dpbolvw.net", "kqzyfj.com"]);
+export function cjUrl(value) {
+  try {
+    const u = new URL(value);
+    const host = u.hostname.replace(/^www\./, "");
+    return u.protocol === "https:" && !u.username && !u.password && !u.port && CJ_HOSTS.has(host)
+      && new RegExp(`^/click-${CJ_PID}-[0-9]+(?:[/?]|$)`).test(u.pathname) ? u.href : null;
+  } catch { return null; }
+}
+export function offerFor(product, shop = null, now = Date.now(), hours = STALE_HOURS_DEFAULT) {
+  return (product?.o || []).filter((o) => (!shop || o.s === shop) && o.a === "in_stock"
+    && Number.isSafeInteger(o.p) && o.p > 0 && !isStale(o, now, hours)).sort((a, b) => a.p - b.p)[0] || null;
+}
+
+// Recompute all price-derived fields together: a build-time low price cannot survive
+// after its offer expires while another (more expensive) shop remains current.
+export function liveProductRow(product, now = Date.now(), hours = STALE_HOURS_DEFAULT) {
+  const p = product || {};
+  const offers = (Array.isArray(p.o) ? p.o : []).filter((o) => o.a === "in_stock"
+    && Number.isSafeInteger(o.p) && o.p > 0 && !isStale(o, now, hours));
+  const m = offers.length ? Math.min(...offers.map((o) => o.p)) : null;
+  return { ...p, n: new Set(offers.map((o) => o.s)).size, f: !!offers.length, m, u: m ? unitPriceH(m, p.z) : null };
+}
+
+export function calculatorProductValues(product, now = Date.now(), hours = STALE_HOURS_DEFAULT) {
+  const p = liveProductRow(product, now, hours);
+  return { price: p.m !== null ? (p.m / 100).toFixed(2) : "", pack: p.z?.unit === "g" && Number.isFinite(p.z.total) && p.z.total > 0 ? String(p.z.total) : "" };
 }
 
 // Shipping for one shop and a goods total. shipping = null (unknown) or a VERIFIED object
@@ -55,7 +85,7 @@ export function listTotals(items, products, shops, now = Date.now(), staleHours 
     let goods = 0, missing = [], oldest = null, weight = 0, weightKnown = true;
     for (const it of valid) {
       const p = products[it.slug];
-      const o = p && p.o.find((x) => x.s === sid && x.a === "in_stock" && !isStale(x, now, staleHours));
+      const o = offerFor(p, sid, now, staleHours);
       if (!o) { missing.push(it.slug); continue; }
       goods += o.p * it.qty;
       const at = Date.parse(o.at);
@@ -81,10 +111,11 @@ export function listTotals(items, products, shops, now = Date.now(), staleHours 
 export function supplyEstimate({ opened, packG, dailyG, reserveDays = 0 }) {
   const g = Number(packG), d = Number(dailyG), r = Math.max(0, Math.floor(Number(reserveDays) || 0));
   const t = Date.parse(opened + "T00:00:00Z");
-  if (!(g > 0) || !(d > 0) || !Number.isFinite(t)) return null;
+  if (!(g > 0) || !(d > 0) || !Number.isFinite(g + d) || !validDate(opened) || !Number.isFinite(t)) return null;
   const days = Math.floor(g / d);
   const runOut = new Date(t + days * 86400e3);
   const orderBy = new Date(runOut.getTime() - r * 86400e3);
+  if (!Number.isFinite(runOut.getTime()) || !Number.isFinite(orderBy.getTime())) return null;
   const iso = (x) => x.toISOString().slice(0, 10);
   return { days, runOut: iso(runOut), orderBy: iso(orderBy) };
 }
@@ -92,59 +123,175 @@ export function supplyEstimate({ opened, packG, dailyG, reserveDays = 0 }) {
 const icsEsc = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/[\r\n]+/g, " ");
 
 export function icsEvent({ date, title, description = "", uid }) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("bad date");
+  if (!validDate(date)) throw new Error("Neplatné datum připomínky.");
   const d = date.replace(/-/g, "");
   const next = new Date(Date.parse(date + "T00:00:00Z") + 86400e3).toISOString().slice(0, 10).replace(/-/g, "");
   const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
   return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//zviratkum.cz//zasoby//CS", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
     `UID:${icsEsc(uid || d + "@zviratkum.cz")}`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${next}`,
-    `SUMMARY:${icsEsc(title)}`, `DESCRIPTION:${icsEsc(description)}`, "BEGIN:VALARM", "TRIGGER:-PT9H", "ACTION:DISPLAY",
-    `DESCRIPTION:${icsEsc(title)}`, "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n");
+    `SUMMARY:${icsEsc(title)}`, `DESCRIPTION:${icsEsc(description)}`, "BEGIN:VALARM", "TRIGGER:PT9H", "ACTION:DISPLAY",
+    `DESCRIPTION:${icsEsc(title)}`, "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].map(foldIcs).join("\r\n");
+}
+
+function foldIcs(line) {
+  // RFC 5545 folds at 75 UTF-8 bytes, not JS characters; never split a multibyte character.
+  let out = "", n = 0;
+  for (const c of line) {
+    const bytes = new TextEncoder().encode(c).length;
+    if (n + bytes > 75) { out += "\r\n "; n = 1; }
+    out += c; n += bytes;
+  }
+  return out;
+}
+
+export function validDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value) || +value.slice(0, 4) < 1900 || +value.slice(0, 4) > 2199) return false;
+  const t = Date.parse(value + "T00:00:00Z");
+  return Number.isFinite(t) && new Date(t).toISOString().slice(0, 10) === value;
 }
 
 // ---- local data: one versioned object in localStorage; import validates strictly (untrusted file)
 export const STORE_KEY = "zv-data-v1";
+export const DATA_VERSION = 2;
+export const MAX_IMPORT_BYTES = 2_000_000;
+export const DATA_LIMITS = { pets: 12, list: 100, compare: 4, expenses: 2000, diary: 1000, watch: 100, notes: 1000, checklists: 30 };
+export const EXPENSE_CATEGORIES = { krmivo: "Krmivo a pamlsky", vybava: "Výbava", hygiena: "Hygiena a stelivo", veterina: "Veterinář", sluzby: "Služby", ostatni: "Ostatní" };
 export const SPECIES = ["pes", "kocka", "hlodavci", "ptaci", "ryby", "teraristika"];
 export const STAGES = ["mlady", "dospely", "senior"];
 const SLUG = /^[a-z0-9-]{1,90}$/;
 
-export function emptyData() { return { v: 1, list: [], compare: [], pets: [] }; }
+export function emptyData() { return { v: DATA_VERSION, list: [], compare: [], pets: [], expenses: [], diary: [], watch: [], notes: [], checklists: [], compareDailyG: null }; }
 
 const str = (x, n) => (typeof x === "string" ? x.replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, n) : "");
-const num = (x, lo, hi) => { const n = Number(x); return Number.isFinite(n) && n >= lo && n <= hi ? n : null; };
+const num = (x, lo, hi) => { if (x === null || x === undefined || x === "" || typeof x === "boolean" || typeof x === "object") return null; const n = Number(x); return Number.isFinite(n) && n >= lo && n <= hi ? n : null; };
+const int = (x, lo, hi) => { const n = num(x, lo, hi); return Number.isInteger(n) ? n : null; };
+const slug = (x) => typeof x === "string" && SLUG.test(x) ? x : null;
+const idOf = (x, fallback) => str(x, 64).replace(/[^a-z0-9_-]/gi, "") || fallback;
+const records = (d, key) => Array.isArray(d[key]) ? d[key] : [];
+const uniqueId = (id, rows) => { let candidate = id, n = 1; while (rows.some((x) => x.id === candidate)) candidate = `${id.slice(0, 48)}_${n++}`; return candidate; };
+
+export function parseMoney(value) {
+  if (typeof value !== "string" && typeof value !== "number") return null;
+  const s = String(value).trim().replace(/\s/g, "").replace(",", ".");
+  if (!/^\d{1,7}(?:\.\d{1,2})?$/.test(s)) return null;
+  const [whole, fraction = ""] = s.split(".");
+  const h = Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
+  return h > 0 && h <= 100_000_000 ? h : null;
+}
 
 export function sanitizeData(d) {
   const out = emptyData();
-  if (!d || typeof d !== "object" || d.v !== 1) return out;
-  const pets = Array.isArray(d.pets) ? d.pets.slice(0, 12) : [];
-  for (const p of pets) {
+  if (!d || typeof d !== "object" || ![1, DATA_VERSION].includes(d.v)) return out;
+  const pets = records(d, "pets").slice(0, DATA_LIMITS.pets);
+  for (const [i, p] of pets.entries()) {
     if (!p || typeof p !== "object") continue;
-    const id = str(p.id, 20) || Math.random().toString(36).slice(2, 10);
-    const products = (Array.isArray(p.products) ? p.products : []).slice(0, 20).map((x) => ({
-      slug: SLUG.test(x && x.slug) ? x.slug : null, dailyG: num(x && x.dailyG, 0.1, 5000), opened: /^\d{4}-\d{2}-\d{2}$/.test(x && x.opened) ? x.opened : null,
+    let id = idOf(p.id, `pet${i}`);
+    while (out.pets.some((x) => x.id === id)) id += "x";
+    const products = (Array.isArray(p.products) ? p.products : []).slice(0, 100).map((x) => ({
+      slug: slug(x && x.slug), dailyG: num(x && x.dailyG, 0.1, 5000), opened: validDate(x && x.opened) ? x.opened : null,
       packG: num(x && x.packG, 1, 100000), reserveDays: num(x && x.reserveDays, 0, 60) ?? 3 })).filter((x) => x.slug);
-    out.pets.push({ id: id.replace(/[^a-z0-9]/gi, ""), nick: str(p.nick, 40), species: SPECIES.includes(p.species) ? p.species : null,
+    out.pets.push({ id, nick: str(p.nick, 40), species: SPECIES.includes(p.species) ? p.species : null,
       stage: STAGES.includes(p.stage) ? p.stage : null, weightKg: num(p.weightKg, 0.01, 150), budgetH: num(p.budgetH, 0, 10_000_000), products });
   }
-  const list = Array.isArray(d.list) ? d.list.slice(0, 100) : [];
+  const list = records(d, "list").slice(0, DATA_LIMITS.list);
   for (const it of list) {
-    if (!it || !SLUG.test(it.slug)) continue;
+    if (!it || !slug(it.slug)) continue;
     const qty = num(it.qty, 1, 99);
     const pet = typeof it.pet === "string" && out.pets.some((p) => p.id === it.pet) ? it.pet : null;
     if (qty && !out.list.some((x) => x.slug === it.slug)) out.list.push({ slug: it.slug, qty: Math.floor(qty), pet });
   }
-  out.compare = (Array.isArray(d.compare) ? d.compare : []).filter((s) => SLUG.test(s)).slice(0, 4);
+  out.compare = [...new Set(records(d, "compare").filter((s) => slug(s)))].slice(0, 4);
+  const petRef = (p) => typeof p === "string" && out.pets.some((x) => x.id === p) ? p : null;
+  for (const [i, e] of records(d, "expenses").slice(0, DATA_LIMITS.expenses).entries()) {
+    if (!e || !validDate(e.date) || !int(e.amountH, 1, 100_000_000)) continue;
+    out.expenses.push({ id: uniqueId(idOf(e.id, `expense${i}`), out.expenses), date: e.date, amountH: int(e.amountH, 1, 100_000_000), pet: petRef(e.pet),
+      title: str(e.title, 120), category: Object.hasOwn(EXPENSE_CATEGORIES, e.category) ? e.category : "ostatni" });
+  }
+  for (const [i, e] of records(d, "diary").slice(0, DATA_LIMITS.diary).entries()) {
+    if (!e || !validDate(e.date) || !str(e.title, 120)) continue;
+    out.diary.push({ id: uniqueId(idOf(e.id, `diary${i}`), out.diary), date: e.date, title: str(e.title, 120), note: str(e.note, 2000), pet: petRef(e.pet), done: e.done === true });
+  }
+  for (const w of records(d, "watch").slice(0, DATA_LIMITS.watch)) {
+    if (!w || !slug(w.slug) || out.watch.some((x) => x.slug === w.slug)) continue;
+    out.watch.push({ slug: w.slug, targetH: int(w.targetH, 1, 100_000_000), stock: w.stock !== false });
+  }
+  for (const [i, n] of records(d, "notes").slice(0, DATA_LIMITS.notes).entries()) {
+    if (!n || !slug(n.slug) || !validDate(n.date) || !str(n.text, 2000)) continue;
+    out.notes.push({ id: uniqueId(idOf(n.id, `note${i}`), out.notes), slug: n.slug, pet: petRef(n.pet), date: n.date,
+      text: str(n.text, 2000), again: ["ano", "ne", "nevim"].includes(n.again) ? n.again : "nevim" });
+  }
+  out.compareDailyG = num(d.compareDailyG, 0.1, 5000);
+  for (const c of records(d, "checklists").slice(0, DATA_LIMITS.checklists)) if (c && slug(c.key) && Array.isArray(c.items) && !out.checklists.some((x) => x.key === c.key)) {
+    const notes = {};
+    if (c.notes && typeof c.notes === "object" && !Array.isArray(c.notes)) for (const [key, value] of Object.entries(c.notes).slice(0, 100)) if (slug(key) && str(value, 240)) Object.defineProperty(notes, key, { value: str(value, 240), enumerable: true });
+    out.checklists.push({ key: c.key, items: [...new Set(c.items.filter((x) => slug(x)))].slice(0, 100), notes });
+  }
   return out;
 }
 
 export function exportData(d) { return JSON.stringify({ ...sanitizeData(d), exported: new Date().toISOString().slice(0, 10) }, null, 1); }
 
 export function importData(text) {
-  if (typeof text !== "string" || text.length > 200_000) throw new Error("Soubor je příliš velký nebo prázdný.");
+  if (typeof text !== "string" || !text.length || new TextEncoder().encode(text).length > MAX_IMPORT_BYTES) throw new Error("Soubor je příliš velký nebo prázdný (nejvýš 2 MB).");
   let d;
   try { d = JSON.parse(text); } catch { throw new Error("Soubor není platný export ze Zvířátkům."); }
-  if (!d || d.v !== 1) throw new Error("Soubor není platný export ze Zvířátkům.");
+  if (!d || ![1, DATA_VERSION].includes(d.v) || !Array.isArray(d.list) || !Array.isArray(d.pets)) throw new Error("Soubor není podporovaný export ze Zvířátkům.");
+  for (const [key, limit] of Object.entries(DATA_LIMITS)) if (records(d, key).length > (key === "compare" ? 100 : limit)) throw new Error(`Export obsahuje příliš mnoho záznamů (${key}). Stávající data zůstala zachována.`);
   return sanitizeData(d);
+}
+
+// Additive import: preserve current records, clone conflicting IDs and remap their pet references.
+export function mergeData(current, incoming) {
+  const a = sanitizeData(current), b = sanitizeData(incoming), mapped = Object.create(null);
+  const identicalImport = (x, y) => (x.id === y.id || x.id.startsWith(y.id.slice(0, 48) + "_import")) && JSON.stringify({ ...x, id: "" }) === JSON.stringify({ ...y, id: "" });
+  for (const p of b.pets) {
+    const same = a.pets.find((x) => identicalImport(x, p));
+    if (same) { mapped[p.id] = same.id; continue; }
+    let id = p.id, n = 1;
+    while (a.pets.some((x) => x.id === id)) id = `${p.id.slice(0, 48)}_import${n++}`;
+    mapped[p.id] = id; a.pets.push({ ...p, id });
+  }
+  const withPet = (x) => ({ ...x, pet: mapped[x.pet] || null });
+  for (const item of b.list.map(withPet)) {
+    const old = a.list.find((x) => x.slug === item.slug);
+    if (!old) a.list.push(item); else { old.qty = Math.max(old.qty, item.qty); old.pet ||= item.pet; }
+  }
+  a.compare = [...new Set([...a.compare, ...b.compare])].slice(0, 4);
+  for (const key of ["expenses", "diary", "notes"]) for (const row of b[key].map(withPet)) {
+    if (a[key].some((x) => identicalImport(x, row))) continue;
+    let id = row.id, n = 1;
+    while (a[key].some((x) => x.id === id)) id = `${row.id.slice(0, 48)}_import${n++}`;
+    a[key].push({ ...row, id });
+  }
+  for (const w of b.watch) if (!a.watch.some((x) => x.slug === w.slug)) a.watch.push(w);
+  for (const c of b.checklists) { const old = a.checklists.find((x) => x.key === c.key); if (old) { old.items = [...new Set([...old.items, ...c.items])]; old.notes = { ...c.notes, ...old.notes }; } else a.checklists.push(c); }
+  a.compareDailyG ??= b.compareDailyG;
+  for (const [key, limit] of Object.entries(DATA_LIMITS)) if (a[key].length > limit) throw new Error(`Po spojení by bylo příliš mnoho záznamů (${key}). Nic jsme nezměnili.`);
+  return sanitizeData(a);
+}
+
+export function expenseTotals(data, month) {
+  const rows = sanitizeData(data).expenses.filter((e) => e.date.slice(0, 7) === month);
+  const byPet = Object.create(null), byCategory = Object.create(null);
+  for (const e of rows) { byPet[e.pet || "unassigned"] = (byPet[e.pet || "unassigned"] || 0) + e.amountH; byCategory[e.category] = (byCategory[e.category] || 0) + e.amountH; }
+  return { totalH: rows.reduce((sum, e) => sum + e.amountH, 0), byPet, byCategory, rows };
+}
+
+export function watchStatus(rule, product, now = Date.now(), hours = STALE_HOURS_DEFAULT) {
+  if (!product) return { state: "missing", ready: false, offer: null };
+  const offer = offerFor(product, null, now, hours);
+  if (!offer) return { state: "unavailable", ready: false, offer: null };
+  const priceMet = rule.targetH !== null && rule.targetH !== undefined && offer.p <= rule.targetH;
+  return { state: priceMet ? "target" : rule.targetH ? "above" : "available", ready: rule.targetH ? priceMet : rule.stock === true, offer };
+}
+
+export function normalizeGtin(value) {
+  if (typeof value !== "string") return null;
+  const s = value.trim().replace(/[\s-]/g, "");
+  if (!/^(?:\d{8}|\d{12}|\d{13}|\d{14})$/.test(s) || /^0+$/.test(s)) return null;
+  let sum = 0;
+  for (let i = s.length - 2, weight = 3; i >= 0; i--, weight = weight === 3 ? 1 : 3) sum += Number(s[i]) * weight;
+  return (10 - sum % 10) % 10 === Number(s.at(-1)) ? s.padStart(14, "0") : null;
 }
 
 export function toggleCompare(d, slug) {
