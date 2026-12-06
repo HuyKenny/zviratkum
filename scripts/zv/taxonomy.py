@@ -5,7 +5,7 @@ Only documented text decides; nothing is inferred from breed or price. Unknown s
 import re
 
 SPECIES = [  # (id, label, regex) - order matters only for display
-    ("pes", "Psi", r"\b(psi|psy|psa|psů|pes|psí|psího|psům|štěn\w*|puppy|dog\w*)\b"),
+    ("pes", "Psi", r"\b(psi|psy|psa|psů|pes|psí|psího|psům|štěn\w*|puppy|dogs?)\b"),
     ("kocka", "Kočky", r"\b(kočk\w*|kočič\w*|koťat\w*|kotě|kitten|cat|cats)\b"),
     ("hlodavci", "Hlodavci a králíci", r"\b(hlodav\w*|králí\w*|morč\w*|křeč\w*|potkan\w*|činčil\w*|osmák\w*|myš\w*|drobní savci|fretk\w*)\b"),
     ("ptaci", "Ptáci", r"\b(ptáci|ptactv\w*|ptač\w*|papouš\w*|andul\w*|kanár\w*|korel\w*|exot\w*)\b"),
@@ -17,6 +17,11 @@ SPECIES_LABEL = {s: l for s, l, _ in SPECIES}
 CATEGORIES = [  # (id, label, regex), first match wins - equipment before food, because "dávkovač krmiva" or
     # "hračka na pamlsky" is equipment, while food titles rarely name equipment
     ("stelivo", "Steliva a podestýlky", r"\b(stelivo|steliva|podestýl\w*|kočkolit\w*)\b"),
+    ("obleceni", "Oblečky", r"\b(obleč\w*|pláštěnk\w*|svetr\w*|svetř\w*|botičk\w*|kombinéz\w*|bund(?:a|y|u|ou)|mikina|mikiny|mikinou)\b"),
+    ("cestovani", "Cestování a přeprava", r"\b(přepravk\w*|autosedačk\w*|autopotah\w*|ramp(?:a|y|u|ou)|(?:přepravní|transportní|cestovní)\s+(?:tašk\w*|box\w*|batoh\w*)|(?:bezpečnostní|automobilový)\s+pás\w*|potah\w*\s+(?:do auta|na (?:auto)?sedačk\w*))\b"),
+    ("boudy-kotce", "Boudy a kotce", r"\b(boud\w*|kotec|kotc\w*)\b"),
+    ("dvirka", "Dvířka a zábrany", r"\b(dvíř\w*|zábran\w*|bezpečnostní\s+brank\w*)\b"),
+    ("vycvik", "Výcvikové pomůcky", r"\b(klikr\w*|clicker\w*|píšťal\w*|ohradní\w*|agility)\b"),
     ("hracky", "Hračky", r"\b(hračk\w*|míček|aport\w*|kousací)\b"),
     ("misky", "Misky, fontány a dávkovače", r"\b(misk\w*|fontán\w*|dávkovač\w*|napáječ\w*|zásobník\w*|krmítk\w*|podložk\w* na krmení)\b"),
     ("venceni", "Obojky, postroje a vodítka", r"\b(obojk\w*|obojek|postroj\w*|vodítk\w*|venčení|kšír\w*)\b"),
@@ -49,14 +54,85 @@ def _first(rules, text):
     return None
 
 
+def _matches(rules, text):
+    """All documented species, so a shared dog/cat path cannot default to dogs."""
+    return {rid for rid, _, rx in rules if re.search(rx, text, re.I)}
+
+
+# Intended-use phrases are stronger than a shop's broad or erroneous category.
+# In particular, a fish ingredient or the brand Dog Fantasy is not intended use.
+_TARGET_MODIFIERS = r"(?:(?:malé|velké|střední|dospělé|mladé|starší|malá|velká|dospělá|všechna|akvarijní|jezírkové)\s+){0,3}"
+_TITLE_TARGETS = [
+    ("pes", "", rf"\b(?:pro\s+{_TARGET_MODIFIERS}(?:psy|psa|štěňata|štěně)|for\s+(?:dogs?|puppies)|psí(?:ho|m|ch|mi)?)\b"),
+    ("kocka", "", rf"\b(?:pro\s+{_TARGET_MODIFIERS}(?:kočky|kočku|koťata|kotě)|for\s+(?:cats?|kittens?)|kočičí(?:ho|m|ch|mi)?)\b"),
+    ("hlodavci", "", rf"\bpro\s+{_TARGET_MODIFIERS}(?:hlodavce|králíky|králíka|morčata|morče|křečky|křečka|potkany|činčily|osmáky|myši|fretky)\b"),
+    ("ptaci", "", rf"\bpro\s+{_TARGET_MODIFIERS}(?:ptáky|ptactvo|papoušky|papouška|andulky|kanáry|kanárky|korely)\b"),
+    ("ryby", "", rf"\bpro\s+{_TARGET_MODIFIERS}(?:ryby|rybky)\b"),
+    ("teraristika", "", rf"\bpro\s+{_TARGET_MODIFIERS}(?:plazy|želvy|gekon[yak]\w*|agamy|terarijní\s+zvířata)\b"),
+]
+_TITLE_SPECIES = [
+    ("pes", "", r"\b(psi|psy|psa|psů|pes|psí|psího|psům|štěn\w*|puppy|dogs?)\b"),
+    ("kocka", "", SPECIES[1][2]),
+    ("hlodavci", "", r"\b(hlodav\w*|králík|králíci|morče|morčata|křeček|potkan|činčila|osmák|fretka)\b"),
+    ("ptaci", "", r"\b(ptáci|ptactv\w*|ptač\w*|papoušek|andulka|kanár|kanárek|korela)\b"),
+    ("ryby", "", r"\b(akvari\w*|jezírk\w*)\b"),
+    ("teraristika", "", r"\b(terari\w*|plazi|želva|gekon|agama)\b"),
+]
+_DOG_CAT_PAIR = r"\b(?:psy\s*(?:[,/&]|a|i)\s*kočky|kočky\s*(?:[,/&]|a|i)\s*psy|dogs?\s*(?:[,/&]|and)\s*cats?|cats?\s*(?:[,/&]|and)\s*dogs?)\b"
+
+
+def _path_species(segment):
+    segment = re.sub(r"\bdog\s+fantasy\b", "", segment, flags=re.I)
+    found = _matches(SPECIES, segment)
+    if "ryby" in found and not re.search(
+        r"\b(?:akvari\w*|jezírk\w*|pro\s+ryb(?:y|ky|ičky))\b|^\s*ryb(?:y|ky|ičky)\s*$", segment, re.I
+    ):
+        # A deeper 'Rybí receptury' food branch is not an aquarium category.
+        found.remove("ryby")
+    return found
+
+
+def intended_species(title):
+    """Ordered species explicitly targeted by a title, including shared products.
+
+    This intentionally does not infer a target from a merchant's broad path,
+    brand, model name or food ingredient. Order follows the public species list.
+    """
+    title = re.sub(r"\bkočičí\s+mát\w*\b", "", title or "", flags=re.I)
+    intended = _matches(_TITLE_TARGETS, title)
+    if re.search(_DOG_CAT_PAIR, title, re.I):
+        intended.update(("pes", "kocka"))
+    return tuple(species for species, _, _ in SPECIES if species in intended)
+
+
+def _species(segs, title):
+    intended = intended_species(title)
+    if intended:
+        # The current product model supports one species. A genuinely shared
+        # product stays unknown instead of being assigned to whichever rule is first.
+        return intended[0] if len(intended) == 1 else None
+    title_text = re.sub(r"\bdog\s+fantasy\b|\bkočičí\s+mát\w*\b", "", title, flags=re.I)
+    title_matches = _matches(_TITLE_SPECIES, title_text)
+    for segment in reversed(segs):
+        path_matches = _path_species(segment)
+        if len(path_matches) == 1:
+            return next(iter(path_matches))
+        if path_matches:
+            # A broad 'Psi a kočky' segment needs specific product evidence;
+            # walking further up to a generic dog branch would reintroduce the bug.
+            return next(iter(title_matches)) if len(title_matches) == 1 else None
+    return next(iter(title_matches)) if len(title_matches) == 1 else None
+
+
 def classify(path, title, desc="", title_first=False):
     """-> dict with species, category, food_type, life_stage, dog_size, vet_diet; each value or None (= unknown).
-    The shop's category path decides first; the title only when the path says nothing."""
+    Explicit species intended use wins; otherwise the deepest unambiguous path
+    decides. Category uses the deepest path first unless title_first is enabled."""
     path, title, desc = path or "", title or "", desc or ""
-    species = _first(SPECIES, path) or _first(SPECIES, title)
     # the deepest category segment is the most specific ("Krmivo a pamlsky pro psy | Granule pro psy" = granule),
     # then the title, then the whole path
     segs = [x.strip() for x in re.split(r"\s*[|>]\s*", path) if x.strip()]
+    species = _species(segs, title)
     category = None
     order = ([segs[-1]] if segs else []) + [title, path]
     if title_first:            # shops whose category tree is unreliable (data/shops.json "title_first")

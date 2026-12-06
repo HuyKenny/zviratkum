@@ -76,8 +76,18 @@ jobs:
           CJ_API_KEY: ${{ secrets.CJ_API_KEY }}
           CJ_CID: ${{ secrets.CJ_CID }}
           CJ_PID: ${{ secrets.CJ_PID }}
+      - name: Refresh discovery when its configuration changes
+        if: github.event_name == 'push' && env.DRY != 'true'
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
+            if ! git diff --quiet "$BEFORE_SHA" HEAD -- data/keywords.json; then
+              echo 'REFRESH_CATALOGUE=true' >> "$GITHUB_ENV"
+            fi
+          fi
       - name: Import offers (bounded by config/limits.json)
-        if: env.DRY != 'true' && env.QUICK != 'true' && (github.event_name == 'schedule' || inputs.fetch)
+        if: env.DRY != 'true' && env.QUICK != 'true' && (github.event_name == 'schedule' || inputs.fetch || env.REFRESH_CATALOGUE == 'true')
         timeout-minutes: 25
         continue-on-error: true      # a failed import keeps the previous offers; they age into "stale" and the build says so
         run: python3 scripts/fetch.py

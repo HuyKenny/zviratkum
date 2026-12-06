@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 APP = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(APP / "scripts"))
 from zv import catalog as C, settings as S, taxonomy as T, units as U  # noqa: E402
+from zv import listings as L  # noqa: E402
 from zv.html import Site, esc, czk, jsonld, icon, SITE, OPERATOR  # noqa: E402
 from zv.recommendations import comparable_products, small_food_packs  # noqa: E402
 from zv.editorial import build_editorial_pages, load_editorial  # noqa: E402
@@ -30,13 +31,9 @@ PRAGUE = ZoneInfo("Europe/Prague")
 MIN_LIST = 6                 # a listing page needs at least this many products, otherwise it is not published
 PER_PAGE = 36
 SHARDS = 16
-SPECIES_SLUG = {"pes": "psi", "kocka": "kocky", "hlodavci": "hlodavci", "ptaci": "ptaci", "ryby": "akvaristika", "teraristika": "teraristika"}
+SPECIES_SLUG = L.SPECIES_SLUG
 CAT_SLUG = {c: c for c in T.CATEGORY_LABEL}
-CAT_TITLE = {  # listing H1 per species
-    "granule": "Granule pro {sp}", "mokre-krmivo": "Konzervy a kapsičky pro {sp}", "krmivo": "Krmiva pro {sp}", "pamlsky": "Pamlsky pro {sp}",
-    "stelivo": "Steliva pro {sp}", "misky": "Misky, fontány a dávkovače pro {sp}", "pelisky": "Pelíšky a škrabadla pro {sp}",
-    "hracky": "Hračky pro {sp}", "venceni": "Obojky, postroje a vodítka pro {sp}", "pece": "Péče a hygiena pro {sp}"}
-SP_DAT = {"pes": "psy", "kocka": "kočky", "hlodavci": "hlodavce", "ptaci": "ptáky", "ryby": "ryby", "teraristika": "terarijní zvířata"}
+SP_DAT = L.SP_DAT
 FOOD_G = {"granule", "mokre-krmivo", "krmivo"}
 LOAD_EAGER, LOAD_LAZY = 'fetchpriority="high"', 'loading="lazy"'
 
@@ -188,8 +185,11 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
                   f'<thead><tr><th scope="col">Obchod</th><th scope="col">Cena</th><th scope="col">Za {esc(v.get("ulabel") or "jednotku")}</th>'
                   f'<th scope="col">Dostupnost</th><th scope="col">Doprava</th><th scope="col">Aktualizováno</th><th scope="col"><span class="sr">Odkaz</span></th></tr></thead>'
                   f'<tbody>{"".join(rows)}</tbody></table></div>')
-    facts = [("Druh zvířete", T.SPECIES_LABEL.get(v["species"]) or "neuvedeno"),
-             ("Kategorie", T.CATEGORY_LABEL.get(v["category"]) or "neuvedeno")]
+    intended = T.intended_species(v["title"])
+    species_label = ", ".join(T.SPECIES_LABEL[sp] for sp in intended) if len(intended) > 1 else T.SPECIES_LABEL.get(v["species"])
+    category_label = (L.category_title(v["species"], v["category"]) if v["species"] in SPECIES_SLUG and v["category"]
+                      else T.CATEGORY_LABEL.get(v["category"]))
+    facts = [("Druh zvířete", species_label or "neuvedeno"), ("Kategorie", category_label or "neuvedeno")]
     if v["category"] in T.FOOD_CATS:
         facts.append(("Typ krmiva", T.FOOD_TYPE_LABEL.get(v["food_type"]) or "neuvedeno"))
     facts += [("Životní fáze", T.STAGE_LABEL.get(v["life_stage"]) or "neuvedeno")]
@@ -294,7 +294,7 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
     return site.layout(f'/produkt/{v["slug"]}/', title.replace(" ", " ")[:70], descr.replace(" ", " ")[:160], body, crumbs=crumbs, index=bool(elig), extra_head=head, page_class="pg-product")
 
 
-def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key):
+def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key, *, description="", navigation="", help_html="", title=None, products_heading=None):
     items = sorted(items, key=lambda v: (not v["fresh"], -len([o for o in v["offers"] if o["eligible"]]), v["u_min"] or 10**12, v["title"]))
     pages = [items[i:i + PER_PAGE] for i in range(0, len(items), PER_PAGE)] or [[]]
     for n, chunk in enumerate(pages, 1):
@@ -304,12 +304,17 @@ def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key):
             pager = '<nav class="pager" aria-label="Stránkování"><ul>' + "".join(
                 (f'<li><span aria-current="page">{i}</span></li>' if i == n else f'<li><a href="{path if i == 1 else path + "strana/" + str(i) + "/"}">{i}</a></li>')
                 for i in range(1, len(pages) + 1)) + '</ul></nav>'
-        body = (f'<h1>{esc(h1)}{"" if n == 1 else f" – strana {n}"}</h1><div class="lead">{intro}</div>'
+        page_heading = h1 if n == 1 else f"{h1}: strana {n}"
+        body = (f'<header class="catalog-header"><p class="eyebrow">Srovnání cen českých obchodů</p><h1>{esc(page_heading)}</h1><p class="lead">{esc(intro)}</p>'
+                f'<a class="catalog-skip" href="#produkty">Přejít na produkty ({len(items)}) {icon("arrow-right")}</a></header>'
+                f'{navigation if n == 1 else ""}'
+                f'<section aria-labelledby="produkty"><div class="section-heading catalog-products-heading"><h2 id="produkty">{esc(products_heading or "Porovnání cen a nabídek")}</h2><span class="section-hint">{len(items)} produktů</span></div>'
                 f'<div class="filters js-only" data-list-key="{esc(list_key)}" data-total="{len(items)}"></div>'
                 f'<p class="muted small">Řadíme podle počtu obchodů s aktuální nabídkou a pak podle ceny za jednotku. Provize pořadí neovlivňuje.</p>'
-                f'<ul class="grid" id="grid">{"".join(card(v, shops) for v in chunk)}</ul>{pager}')
-        title = f'{h1} – srovnání cen' + ("" if n == 1 else f", strana {n}")
-        out.page(p, site.layout(p, title, f'{h1}: {len(items)} produktů z českých e‑shopů, ceny za kilogram a za den krmení.', body,
+                f'<ul class="grid" id="grid">{"".join(card(v, shops) for v in chunk)}</ul>{pager}</section>{help_html if n == 1 else ""}')
+        page_title = (title or f'{h1}: srovnání cen') + ("" if n == 1 else f", strana {n}") + ' | Zvířátkům.cz'
+        page_description = (description or f'{h1}: porovnejte ceny a nabídky českých obchodů.') + ("" if n == 1 else f" Strana {n}.")
+        out.page(p, site.layout(p, page_title, page_description, body,
                                 crumbs=crumbs if n == 1 else crumbs + [(f"Strana {n}", p)], index=True, page_class="pg-list"), index=True)
     out.write(f'/data/l/{list_key}.json', json.dumps([client_row(v) for v in items], ensure_ascii=False, separators=(",", ":")))
 
@@ -355,13 +360,7 @@ def main():
                                     for p in sorted((APP / "static/assets").glob("*")) if p.is_file())).hexdigest()[:12]
 
     # listings: species hubs + species x category, only with real content
-    lists = {}
-    for v in variants:
-        if v["species"] in SPECIES_SLUG:
-            lists.setdefault((v["species"], None), []).append(v)
-            if v["category"]:
-                lists.setdefault((v["species"], v["category"]), []).append(v)
-    lists = {k: items for k, items in lists.items() if len(items) >= MIN_LIST}
+    lists = L.primary_lists(variants, MIN_LIST)
     species_live = [sp for sp, _, _ in T.SPECIES if (sp, None) in lists]
     nav = [(T.SPECIES_LABEL[sp], f'/{SPECIES_SLUG[sp]}/') for sp in species_live]
     nav += [("Průvodce výběrem", "/pruvodce/"), ("Poradna", "/poradna/"),
@@ -386,24 +385,37 @@ def main():
     for v in variants:
         out.page(f'/produkt/{v["slug"]}/', product_page(site, v, shops, limits, features, by_slug, built_iso, species_live), index=v["fresh"])
 
-    # species hubs + listings
+    # Species hubs, stable parent URLs and finite useful subcategories.
+    category_report = {}
     for sp in species_live:
         base = f'/{SPECIES_SLUG[sp]}/'
-        cats = [(c, lists[(sp, c)]) for c, _, _ in T.CATEGORIES if (sp, c) in lists]
-        chips = "".join(f'<li><a href="{base}{CAT_SLUG[c]}/">{esc(T.CATEGORY_LABEL[c])} <span>{len(it)}</span></a></li>' for c, it in cats)
-        intro = (f'Srovnání cen pro {SP_DAT[sp]} z obchodů, se kterými spolupracujeme. U krmiv a steliv přepočítáváme cenu na kilogram nebo litr.'
-                 f'<div class="chips-row"><ul class="chips" data-scroll>{chips}</ul></div>')
-        listing_pages(site, out, base, T.SPECIES_LABEL[sp], intro, lists[(sp, None)], shops,
-                      [("Úvod", "/"), (T.SPECIES_LABEL[sp], base)], SPECIES_SLUG[sp])
+        cats = [(c, lists[(sp, c)]) for c in L.CATEGORY_ORDER if (sp, c) in lists]
+        children = L.child_lists(sp, lists, MIN_LIST)
+        entries = L.category_entries(sp, lists, children)
+        listing_pages(site, out, base, L.HUB_H1[sp], L.hub_intro(sp), lists[(sp, None)], shops,
+                      [("Úvod", "/"), (L.HUB_H1[sp], base)], SPECIES_SLUG[sp],
+                      description=L.description(sp), title=f'Potřeby pro {SP_DAT[sp]}: srovnání cen',
+                      products_heading=f'Srovnání cen potřeb pro {SP_DAT[sp]}',
+                      navigation=L.category_navigation(entries, f'Kategorie potřeb pro {SP_DAT[sp]}'), help_html=L.hub_help(sp, lists))
+        category_report[sp] = {"products": len(lists[(sp, None)]), "tiles": len(entries),
+                               "categories": {c: len(items) for c, items in cats},
+                               "subcategories": {x["path"]: len(x["items"]) for x in children}}
         for c, items in cats:
             path = f'{base}{CAT_SLUG[c]}/'
-            h1 = CAT_TITLE[c].format(sp=SP_DAT[sp])
-            intro = {"granule": "Porovnejte granule podle ceny za kilogram. Pokud známe hmotnost balení, můžete u produktu zadat dávku a spočítat náklady na krmení.",
-                     "mokre-krmivo": "Konzervy, kapsičky a vaničky. U multipacků počítáme s obsahem všech kusů.",
-                     "stelivo": "Steliva prodávaná na litry i na kilogramy. Litry na kilogramy nepřevádíme, hustota se liší.",
-                     "pamlsky": "Porovnejte nabídky pamlsků. Určení a doporučené množství ověřte na obalu."}.get(c, "Nabídky z českých e‑shopů na jednom místě.")
+            h1 = L.category_title(sp, c)
+            intro = L.CATEGORY_INTROS[c]
+            subnav = L.category_navigation(L.category_entries(sp, lists, children, c), 'Vyberte podkategorii')
             listing_pages(site, out, path, h1, intro, items, shops,
-                          [("Úvod", "/"), (T.SPECIES_LABEL[sp], base), (h1, path)], f'{SPECIES_SLUG[sp]}-{c}')
+                          [("Úvod", "/"), (L.HUB_H1[sp], base), (h1, path)], f'{SPECIES_SLUG[sp]}-{c}',
+                          description=L.description(sp, c), navigation=subnav)
+        for child in children:
+            parent = child["parent"]
+            back = f'<p class="category-back"><a href="{base}{parent}/">Všechny: {esc(L.category_title(sp, parent))}</a></p>'
+            listing_pages(site, out, child["path"], child["label"], child["intro"], child["items"], shops,
+                          [("Úvod", "/"), (L.HUB_H1[sp], base), (L.category_title(sp, parent), f'{base}{parent}/'), (child["label"], child["path"])],
+                          f'{SPECIES_SLUG[sp]}-{parent}-{child["slug"]}', description=L.description(sp, parent, child["label"]), navigation=back)
+    out.write('/data/categories.json', json.dumps(category_report, ensure_ascii=False, separators=(',', ':')))
+    print('category coverage: ' + json.dumps(category_report, ensure_ascii=False, separators=(',', ':')))
 
     editorial_report = build_editorial_pages(out, site, variants, shops, card_fn=card,
                                              listing_paths=set(out.sitemap))

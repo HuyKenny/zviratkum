@@ -24,6 +24,7 @@ import os
 import signal
 import sys
 import time
+from collections import deque
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -95,15 +96,19 @@ def _alarm(signum, frame):
 
 
 def fetch_shop(client, shop, keywords, limits, cid, pid, now_iso):
+    """Fetch every configured keyword, then sample unique offers fairly across its result buckets.
+
+    A full early bucket must not consume the shop cap before later equipment queries run. The caller only
+    commits after this function returns, so a failed late query still preserves the previous shop cache.
+    """
     per_kw = min(int(keywords.get("per_keyword", 100)), 1000)
-    got, rejected = {}, {}
+    candidates, rejected, buckets = {}, {}, deque()
     cap = limits["max_offers_per_partner"]
     for kw in keywords["keywords"]:
-        if len(got) >= cap:
-            break
         q = ('{ shoppingProducts(companyId:%s, partnerIds:[%s], currency:"CZK", keywords:[%s], limit:%d){ resultList{ %s } } }'
              % (gql_str(cid), gql_str(shop["advertiser"]), gql_str(kw), per_kw, FIELDS % pid))
         data = client.gql(q)
+        bucket = {}
         for p in (data.get("shoppingProducts") or {}).get("resultList") or []:
             o, why = OF.normalize_cj(p, shop, pid, now_iso)
             if not o:
@@ -112,10 +117,21 @@ def fetch_shop(client, shop, keywords, limits, cid, pid, now_iso):
             if not settings.path_ok(shop, o["cat"]):
                 rejected["category"] = rejected.get("category", 0) + 1
                 continue
-            got.setdefault(o["oid"], o)
-            if len(got) >= cap:
-                break
+            candidates.setdefault(o["oid"], o)
+            bucket.setdefault(o["oid"], None)
+        if bucket:
+            buckets.append(deque(bucket))
         client.sleep(0.6)
+    got = {}
+    while buckets and len(got) < cap:
+        bucket = buckets.popleft()
+        while bucket:
+            oid = bucket.popleft()
+            if oid not in got:
+                got[oid] = candidates[oid]
+                break
+        if bucket:
+            buckets.append(bucket)
     return list(got.values()), rejected
 
 

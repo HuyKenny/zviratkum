@@ -1,7 +1,7 @@
 {
   "_doc": "Hard caps for one import + build run. Every key is required: a missing key stops the run (no limit never means unlimited). Values chosen 6. 12. 2026 from the audit: Workers static assets Free = 20 000 files per version, CJ answers 403 to bursts. See docs/operations.md.",
   "max_partners": 6,
-  "max_products": 1500,
+  "max_products": 3000,
   "max_offers": 3000,
   "max_offers_per_partner": 800,
   "max_api_calls": 400,

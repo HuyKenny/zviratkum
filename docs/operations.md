@@ -12,9 +12,12 @@ stored in GitHub or Cloudflare. Export/import is manual and local. No login, ema
 
 ## Capacity
 
-The build is capped at 12,000 files / 400 MB and the importer at 1,500 variants, 3,000 offers, 6 partners, 400 API calls and
+The build is capped at 12,000 files / 400 MB and the importer at 3,000 variants, 3,000 offers, 6 partners, 400 API calls and
 20 minutes. Every limit in `config/limits.json` is mandatory. Individual upload files are checked against the static-asset limit.
 The design uses static assets and standard public GitHub runners; do not enable paid features to fix a capacity error.
+The variant cap matches the existing offer cap so new equipment does not displace existing products merely because it has
+no package weight. API, offer, file, byte and execution-time budgets remain enforced. The 28 discovery queries are sampled
+fairly per shop; they are still a bounded catalogue sample, not the complete inventory of every merchant.
 
 Official references, reviewed 6 December 2026:
 
@@ -25,7 +28,8 @@ Official references, reviewed 6 December 2026:
 
 ## Triggers and gates
 
-Merges to `main` rebuild and deploy from the saved catalogue. Daily `37 1 * * *` runs also import fresh offers (02:37 CET,
+Merges to `main` rebuild and deploy from the saved catalogue; a change to `data/keywords.json` also refreshes the catalogue
+within the same bounded import. Daily `37 1 * * *` runs also import fresh offers (02:37 CET,
 03:37 CEST). Manual `workflow_dispatch` accepts `fetch`, `quick` and `dry_run`. Quick mode skips import and browser checks;
 normal pushes run all gates. CJ website identity and current partner relationships are verified for every publishing run.
 The website PID must be `101951839`, an active website property in the correct publisher account with the exact website host.
