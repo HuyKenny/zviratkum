@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-06",
+  "sources": {
+    "dog_toys": {"name": "Dogs Trust: Puppy biting and mouthing", "url": "https://www.dogstrust.org.uk/dog-advice/training/unwanted-behaviours/mouthing-nipping-and-biting", "supports": "Volba velikosti hraček, dohled při hře, výměna poškozených hraček a střídání hraček."},
+    "dog_enrichment": {"name": "Dogs Trust: Enrichment activities", "url": "https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/enrichment/enrichment-activities-for-dogs", "supports": "Výběr aktivity podle konkrétního psa a sledování jeho zájmu či frustrace."},
+    "dog_checklist": {"name": "Dogs Trust: Puppy checklist", "url": "https://www.dogstrust.org.uk/dog-advice/puppy/checklist", "supports": "Základní výbava pro příchod psa, bezpečnost a velikost hraček."},
+    "cat_scratch": {"name": "Cats Protection: Cats and scratching", "url": "https://www.cats.org.uk/help-and-advice/cat-behaviour/scratching", "supports": "Stabilita a výška škrabadla, vodorovné škrábání a umístění u používaného místa."},
+    "cat_litter": {"name": "Cats Protection: Cats and toileting", "url": "https://www.cats.org.uk/help-and-advice/cat-behaviour/toileting", "supports": "Preference steliva, neparfémované stelivo, velikost a klidné umístění toalety, počet toalet."},
+    "cat_home": {"name": "Cats Protection: Preparing your home for a cat", "url": "https://www.cats.org.uk/help-and-advice/getting-a-cat/preparing-for-a-cat", "supports": "Příprava klidného prostoru, oddělené misky, toaleta, škrabadlo a známé krmivo."},
+    "harness_measure": {"name": "Ruffwear: How to measure for your dog's gear", "url": "https://ruffwear.com/blogs/explored/the-size-is-right-how-to-measure-for-your-dogs-gear", "supports": "Měření obvodu nejširší části hrudníku a použití tabulky konkrétního výrobce."},
+    "harness_fit": {"name": "Dogs Trust: Teach your dog to wear a harness", "url": "https://www.dogstrust.org.uk/dog-advice/training/outdoors/harness-training", "supports": "Kontrola posunu postroje, možnosti vyvléknutí, způsobu oblékání a opotřebení."},
+    "fci_lab": {"name": "FCI: standard č. 122, Labrador Retriever", "url": "https://www.fci.be/Nomenclature/Standards/122g08-en.pdf", "supports": "Původ, zařazení mezi retrívry, popis krátké husté srsti a podsady."},
+    "fci_golden": {"name": "FCI: standard č. 111, Golden Retriever", "url": "https://www.fci.be/Nomenclature/Standards/111g08-en.pdf", "supports": "Původ, zařazení mezi retrívry, rovná nebo zvlněná srst s hustou podsadou."},
+    "fci_border": {"name": "FCI: standard č. 297, Border Collie", "url": "https://www.fci.be/Nomenclature/Standards/297g01-en.pdf", "supports": "Původ, ovčácké zařazení, dvě délky srsti a popis pracovního zaměření plemene."},
+    "fci_york": {"name": "FCI: standard č. 86, Yorkshire Terrier", "url": "https://www.fci.be/Nomenclature/Standards/086g03-en.pdf", "supports": "Původ, skupina teriérů, sekce toy teriérů a popis dlouhé rovné srsti."}
+  },
+  "guides": [
+    {
+      "slug": "odolne-hracky-pro-psa",
+      "title": "Pes ničí hračky: jak vybírat podle způsobu hry",
+      "summary": "Porovnejte velikost, určení a konstrukci. Označení odolná samo o sobě neříká, co hračka vydrží u vašeho psa.",
+      "species": "pes",
+      "categories": ["hracky"],
+      "product_terms": ["hračk", "hrack", "míček", "micek", "aport", "kousací"],
+      "selection_note": "Ukazujeme hračky zařazené pro psy s aktuální nabídkou. Shoda kategorie ani slova v názvu nepotvrzuje odolnost. Výrobky jsme mechanicky netestovali; velikost a určení ověřte v obchodě.",
+      "sections": [
+        {"heading": "Nejdřív si všimněte, co se s hračkou děje", "paragraphs": ["Jiné požadavky má pes, který nosí míček, a jiné ten, který ze švu vytahuje výplň. Před dalším nákupem si napište, jak hračka selhala: utržené ucho, rozkousaný povrch, prasklý spoj nebo příliš malý kus. Je to užitečnější informace než samotná cena staré hračky.", "Dogs Trust doporučuje přizpůsobit zábavu konkrétnímu psovi a sledovat, zda o ni má zájem nebo při ní není frustrovaný. Dražší ani složitější hračka proto automaticky nepřinese lepší hru."], "sources": ["dog_enrichment"]},
+        {"heading": "Čtyři údaje, které porovnat před nákupem", "bullets": ["Rozměr: hledejte skutečné centimetry a určení výrobce. Fotografie bez měřítka nestačí.", "Způsob použití: rozlišujte hračku na přetahování, aportování, žvýkání a plnění krmivem.", "Konstrukce: zkontrolujte spoje, drobné přídavné části a dostupný návod. Hračka musí být vhodně velká, aby ji pes nemohl spolknout.", "Údržba: předem zjistěte způsob čištění a kontrolujte, zda jsou plnicí otvory dostupné k vyčištění."], "sources": ["dog_checklist"]},
+        {"heading": "První použití je zkouška pod dohledem", "paragraphs": ["Novou hračku nejdřív nabídněte při společné hře. Pravidelně prohlížejte povrch a poškozenou hračku vyměňte. Nápis nezničitelná není důvod nechat psa bez dozoru.", "Nemusíte rovnou kupovat sadu. Vyzkoušejte jeden kus vhodné velikosti a poznamenejte si, zda ho pes používá a kdy se objevilo poškození. Několik hraček můžete střídat; není nutné neustále přidávat nové."], "sources": ["dog_toys"]},
+        {"heading": "Jak poznat smysluplnou úsporu", "paragraphs": ["Do nákupního seznamu si uložte konkrétní osvědčený model a velikost. Při dalším nákupu porovnejte stejnou variantu. Dvě podobně vypadající hračky nemusí mít stejný rozměr ani materiál.", "Pokud výdrž u vašeho psa neznáme, nepočítáme cenu za měsíc používání a nesestavujeme žebříček nejodolnějších hraček. Níže je nabídka k vlastnímu posouzení, nikoli výsledek testu."], "sources": []}
+      ],
+      "related": ["vybava/pro-psa", "poradna/jak-zmerit-psa-na-postroj"]
+    },
+    {
+      "slug": "jak-vybrat-skrabadlo",
+      "title": "Jak vybrat škrabadlo, které kočka může využít",
+      "summary": "Rozhoduje stabilita, prostor pro protažení, směr škrábání a umístění. Počet pater není jediný důležitý parametr.",
+      "species": "kocka",
+      "categories": ["pelisky"],
+      "product_terms": ["škrab", "skrab"],
+      "selection_note": "Z kategorie pelíšků a škrabadel vybíráme jen kočičí produkty, jejichž název zmiňuje škrabadlo. Aktuální nabídka nepotvrzuje stabilitu ani vhodnou velikost. Tyto vlastnosti ověřte podle rozměrů a návodu výrobce.",
+      "sections": [
+        {"heading": "Podívejte se, kde a jak kočka škrábe", "paragraphs": ["Škrábání patří k běžnému kočičímu chování. Než koupíte vysoký strom, všimněte si, zda kočka používá svislou hranu pohovky, nebo raději vodorovný koberec. Cats Protection doporučuje nabídnout vodorovnou podložku kočkám, které dávají přednost tomuto směru.", "Nové škrabadlo zkuste umístit u místa, které kočka již používá, nebo poblíž místa odpočinku. Užitečné vybavení musí být také tam, kde ho kočka najde."], "sources": ["cat_scratch"]},
+        {"heading": "Co změřit doma a co hledat u produktu", "bullets": ["Prostor na podlaze: zapište dostupnou šířku a hloubku. Porovnávejte základnu, nejen celkovou výšku stromu.", "Prostor pro protažení: svislá škrábací část má kočce umožnit protáhnout se. Výšku celého výrobku nezaměňujte s délkou použitelného sloupku.", "Stabilitu: hledejte pevnou základnu a montážní návod. Je-li předepsáno ukotvení, předem ověřte možnost jeho provedení.", "Odpočívadla: u pelíšků a plošin ověřte vnitřní rozměry. Vnější průměr s lemem není celý použitelný prostor."], "sources": ["cat_scratch"]},
+        {"heading": "Nakupovat více pater nemusí být první krok", "paragraphs": ["Pokud potřebujete vyřešit škrábání na jednom konkrétním místě, začněte posouzením odpovídajícího sloupku nebo podložky. Rozsáhlý strom může přidat místa k odpočinku, ale samotná výška neprokazuje, že kočce vyhovuje škrábací povrch.", "Před objednáním si projděte i údržbu: lze textil vyčistit, najdete náhradní sloupek a vejde se výrobek do zamýšleného prostoru? Cenu náhradních dílů přičtěte jen tehdy, když jsou pro daný model skutečně dostupné."], "sources": []},
+        {"heading": "Po sestavení sledujte používání", "paragraphs": ["Zkontrolujte spoje podle návodu a pozorujte, zda se výrobek při používání nekýve. Když kočka dál chodí na původní místo, znovu posuďte umístění, orientaci a povrch. Neznamená to automaticky, že musíte koupit dražší škrabadlo.", "Do seznamu přidejte až konkrétní model, který rozměrově dává smysl. U zobrazených nabídek neposuzujeme chování jednotlivé kočky ani nezaručujeme, že přestane škrábat nábytek."], "sources": []}
+      ],
+      "related": ["vybava/pro-kocku", "poradna/jak-vybrat-stelivo"]
+    },
+    {
+      "slug": "jak-vybrat-stelivo",
+      "title": "Jak vybrat stelivo a porovnat jeho skutečné náklady",
+      "summary": "Oddělte to, co vyhovuje kočce, od ceny balení. Litry a kilogramy nejsou zaměnitelné a spotřebu je potřeba sledovat doma.",
+      "species": "kocka",
+      "categories": ["stelivo"],
+      "product_terms": ["steliv", "kočkolit", "kockolit", "podestýl", "podestyl"],
+      "selection_note": "Ukazujeme produkty zařazené jako stelivo pro kočky. Prašnost, pohlcování zápachu ani reálnou spotřebu jsme neměřili. Cenu za litr srovnávejte s cenou za litr, cenu za kilogram s cenou za kilogram.",
+      "sections": [
+        {"heading": "Začněte tím, na co je kočka zvyklá", "paragraphs": ["Pokud znáte používaný typ steliva, poznamenejte si ho ještě před nákupem. Cats Protection upozorňuje, že kočky často preferují známý materiál, a doporučuje vyhnout se parfémovaným stelivům. Lidský dojem příjemné vůně není měřítkem toho, co přijme kočka.", "Při hodnocení výsledku neměňte současně stelivo, typ toalety i její místo. Jinak bude těžší zjistit, co z nové sestavy kočce vyhovuje."], "sources": ["cat_litter"]},
+        {"heading": "Srovnávejte stejné jednotky", "paragraphs": ["Balení 10 l nelze bez znalosti hustoty přepočítat na 10 kg. U každého produktu proto ponecháváme jednotku uvedenou obchodem. Jednotková cena usnadní porovnání velikostí téhož steliva, ale sama neříká, které vydrží déle.", "Modelový výpočet: balení za 300 Kč, které vám podle vlastního záznamu vystačilo 20 dní, vychází na 15 Kč za den a 450 Kč za 30 dní. Jde o výpočet z vaší spotřeby, nikoli o odhad výdrže konkrétní značky."], "sources": []},
+        {"heading": "Veďte si jednoduchý záznam", "bullets": ["Zapište datum otevření, cenu, přesný název a velikost balení.", "Poznamenejte počet toalet a koček. Bez toho bude srovnání mezi domácnostmi zavádějící.", "Sledujte vlastní zkušenost s vynášením, čištěním a viditelným prachem. Neoznačujte ji za laboratorní měření.", "Až balení spotřebujete, vydělte cenu skutečným počtem dní. Pro další nákup si uložte stejnou variantu."], "sources": []},
+        {"heading": "Někdy je potřeba posoudit i toaletu", "paragraphs": ["Cats Protection doporučuje klidné a přístupné místo oddělené od jídla, vody a odpočinku. Toaleta má nabídnout dostatek místa k otočení; organizace uvádí jednu toaletu na kočku a jednu navíc pro domácnost.", "Tento nákupní průvodce nevyhodnocuje příčiny změn v močení nebo vyprazdňování. Při náhlé změně chování řešte stav s veterinářem místo automatického střídání produktů."], "sources": ["cat_litter"]}
+      ],
+      "related": ["vybava/pro-kocku", "poradna/jak-vybrat-skrabadlo"]
+    },
+    {
+      "slug": "jak-zmerit-psa-na-postroj",
+      "title": "Jak změřit psa na postroj a ověřit správnou velikost",
+      "summary": "Vyberte podle měření a tabulky konkrétního modelu. Samotné plemeno, hmotnost nebo označení M vhodnou velikost nepotvrdí.",
+      "species": "pes",
+      "categories": ["venceni"],
+      "product_terms": ["postroj", "kšír", "ksir"],
+      "selection_note": "Z vybavení na venčení vybíráme jen produkty s označením postroje v názvu. Neznáme vaše měření ani kompletní velikostní tabulky, proto u žádného výrobku nepotvrzujeme, že vašemu psovi sedne.",
+      "sections": [
+        {"heading": "Připravte si metr a tabulku modelu", "paragraphs": ["Výrobce Ruffwear pro své postroje používá obvod nejširší části hrudníku za předníma nohama. Měří krejčovským metrem; lze použít i provázek a jeho délku následně změřit. Jde o postup tohoto výrobce, ne o jednotnou tabulku všech značek.", "Nejdříve otevřete návod konkrétního postroje. Pokud požaduje další rozměry, zapište je samostatně. Přeměřte psa před nákupem i tehdy, když jste u jiného výrobce dříve objednali velikost M."], "sources": ["harness_measure"]},
+        {"heading": "Nákupní kontrola před odesláním objednávky", "bullets": ["Máte skutečný obvod a další požadované rozměry, nikoli pouze hmotnost psa?",
+          "Odpovídá tabulka přesně vybranému modelu a velikosti v nabídce?",
+          "Jak výrobce řeší hodnotu na hranici dvou velikostí? Bez jeho pokynu automaticky nevolte větší ani menší.",
+          "Vyhovuje způsob oblékání? Některé postroje se převlékají přes hlavu, jiné se rozepínají kolem krku i těla.",
+          "Jsou dostupné podmínky výměny velikosti a montážní či nastavovací návod?"], "sources": ["harness_fit"]},
+        {"heading": "Po nasazení zkontrolujte postroj v pohybu", "paragraphs": ["Dogs Trust doporučuje ověřit, že postroj dobře sedí, při pohybu se neposouvá a pes se z něj nemůže vyvléknout. Kontrolujte také opotřebení popruhů a zapínání. Úpravu dotažení proveďte podle návodu konkrétního výrobku.", "Zkoušku proveďte v bezpečném prostředí. Změřené číslo je začátek výběru, ale skutečné usazení na těle musíte ověřit na psovi. Při růstu nebo změně tělesných rozměrů kontrolu zopakujte."], "sources": ["harness_fit"]},
+        {"heading": "Co vám pomůže srovnávač a co zbývá ověřit", "paragraphs": ["Srovnávač pomůže najít cenu stejné varianty a uložit výrobek pro příště. Bez ověřených rozměrů neumí bezpečně slíbit kompatibilitu jen podle plemene.", "Každodenní venčicí postroj zároveň nepovažujte automaticky za vybavení pro přepravu v autě nebo konkrétní sport. Pro takové použití hledejte výslovné určení výrobce. Z názvu produktu jej nedoplňujeme."], "sources": []}
+      ],
+      "related": ["vybava/pro-psa", "poradna/odolne-hracky-pro-psa"]
+    }
+  ],
+  "checklists": [
+    {
+      "slug": "pro-psa",
+      "title": "První výbava pro psa: nákupní checklist",
+      "summary": "Praktický seznam pro přípravu domácnosti. Zaškrtněte, co už máte, upravte poznámky a dokupte jen chybějící věci.",
+      "species": "pes",
+      "categories": ["misky", "pelisky", "venceni", "hracky", "pece"],
+      "selection_note": "Produkty jsou příklady základního vybavení pro psy s aktuální nabídkou. Z jednotlivých kategorií vybíráme průběžně, aby celý výběr nezaplnil jeden druh výrobku. Rozměry, způsob použití a variantu ověřte před přidáním do seznamu.",
+      "intro": "Než objednáte, zjistěte, co pes už používá a co dostanete s ním. Pelíšek, misky nebo oblíbená hračka nemusí být nové. Výbavu vybírejte podle skutečných rozměrů a věku psa. Tento seznam neobsahuje doporučení léků ani termíny veterinární péče.",
+      "items": [
+        {"id": "misky", "label": "Miska na vodu a miska na krmivo", "note": "Zkontrolovat stabilitu, rozměr a možnost mytí.", "category": "misky"},
+        {"id": "misto", "label": "Klidné místo na odpočinek", "note": "Změřit místo doma a použitelnou plochu pelíšku, prověřit praní potahu.", "category": "pelisky"},
+        {"id": "venceni", "label": "Vodítko a dobře padnoucí vybavení na venčení", "note": "Přeměřit psa, použít tabulku vybraného modelu a zkontrolovat zapínání.", "category": "venceni"},
+        {"id": "hracky", "label": "Několik vhodně velkých hraček", "note": "Vybrat podle způsobu hry a první použití sledovat.", "category": "hracky"},
+        {"id": "krmivo", "label": "Zjistit přesné dosavadní krmivo", "note": "Zapsat značku, recepturu a balení. Z tohoto checklistu neodvozovat novou dietu.", "category": null},
+        {"id": "uklid", "label": "Sáčky na exkrementy a úklidové potřeby", "note": "Ověřit určení a návod čisticího přípravku, uložit ho mimo dosah psa.", "category": "pece"},
+        {"id": "domov", "label": "Připravit domácnost a cestu domů", "note": "Uklidit kabely a nebezpečné předměty, předem promyslet bezpečnou přepravu.", "category": null}
+      ],
+      "sources": ["dog_checklist", "harness_fit"],
+      "related": ["poradna/jak-zmerit-psa-na-postroj", "poradna/odolne-hracky-pro-psa"]
+    },
+    {
+      "slug": "pro-kocku",
+      "title": "První výbava pro kočku: nákupní checklist",
+      "summary": "Připravte klidný prostor, toaletu a základní výbavu. Seznam lze zaškrtat a doplnit vlastními poznámkami.",
+      "species": "kocka",
+      "categories": ["misky", "stelivo", "pelisky", "hracky", "pece"],
+      "selection_note": "Jde o příklady vybavení pro kočky s aktuální nabídkou, ne o povinnou sadu. Výběr rozkládáme mezi dostupné kategorie. Počet potřebných kusů a rozměry přizpůsobte domácnosti a konkrétní kočce.",
+      "intro": "Před příchodem zjistěte, na jaké krmivo a stelivo je kočka zvyklá. Cats Protection doporučuje připravit klidný vlastní prostor s oddělenými zdroji vody, jídla, odpočinku a toalety. Praktickým úkrytem může být i vhodná krabice, takže nemusíte vše řešit nákupem.",
+      "items": [
+        {"id": "misky", "label": "Oddělené misky na vodu a krmivo", "note": "Najít klidná místa a ověřit možnost snadného čištění.", "category": "misky"},
+        {"id": "toaleta", "label": "Toaleta, lopatka a místo pro úklid", "note": "Toaleta má umožnit otočení. Umístění oddělit od jídla a vody.", "category": "pece"},
+        {"id": "stelivo", "label": "Známé stelivo v přiměřeném balení", "note": "Zapsat přesný typ a jednotku balení. Nový typ nekupovat hned do velké zásoby.", "category": "stelivo"},
+        {"id": "skrabadlo", "label": "Stabilní škrabadlo nebo škrábací podložka", "note": "Vybrat orientaci, místo a prostor pro protažení, ověřit montáž.", "category": "pelisky"},
+        {"id": "ukryt", "label": "Klidné místo na spaní a úkryt", "note": "Připravit místo, kam kočku nebudete vyrušovat. Zkontrolovat bezpečnost prostoru.", "category": "pelisky"},
+        {"id": "hracky", "label": "Několik hraček ke společné hře", "note": "Ověřit určení a návod. Není potřeba kupovat celou sadu najednou.", "category": "hracky"},
+        {"id": "prepravka", "label": "Přepravka pro cestu domů", "note": "Předem prověřit rozměr, zavírání a pokyny pro přepravu.", "category": null},
+        {"id": "krmivo", "label": "Zjistit dosavadní krmivo a zajistit zásobu", "note": "Zapsat přesný produkt; tento seznam neurčuje výživové potřeby kočky.", "category": null}
+      ],
+      "sources": ["cat_home", "cat_litter", "cat_scratch"],
+      "related": ["poradna/jak-vybrat-stelivo", "poradna/jak-vybrat-skrabadlo"]
+    }
+  ],
+  "breeds": [
+    {
+      "slug": "labradorsky-retrivr",
+      "title": "Labradorský retrívr",
+      "summary": "Základ podle standardu FCI a praktické otázky při výběru postroje, pelíšku a hraček.",
+      "species": "pes",
+      "categories": ["venceni", "pelisky", "hracky"],
+      "facts": [["FCI", "Standard č. 122"], ["Původ podle FCI", "Velká Británie"], ["Zařazení", "Skupina 8, sekce 1: retrívři"], ["Srst podle standardu", "Krátká a hustá s podsadou odolnou vůči počasí"]],
+      "sources": ["fci_lab"],
+      "sections": [
+        {"heading": "Co je popis plemene a co individuální výběr", "paragraphs": ["FCI řadí labradora mezi retrívry a jeho standard popisuje silnou stavbu, aktivitu a krátkou hustou srst. Standard vyjadřuje plemenný ideál; konkrétní pes se může rozměry, návyky i preferencemi lišit.", "Pro nákup vybavení použijte vlastní měření. Označení pro labradora není náhradou tabulky velikostí postroje ani vnitřního rozměru pelíšku."], "sources": ["fci_lab"]},
+        {"heading": "Před nákupem si zapište", "bullets": ["Obvod hrudníku a další míry požadované výrobcem postroje.", "Kolik místa pes využívá při odpočinku a kolik místa máte doma.", "Způsob hry: nošení, přetahování nebo kousání. U vybavení do vody ověřte výslovné určení výrobce.", "Způsob čištění pelíšku a hraček. Praktická údržba bývá důležitější než plemenný motiv na obalu."], "sources": []}
+      ],
+      "related": ["poradna/jak-zmerit-psa-na-postroj", "poradna/odolne-hracky-pro-psa", "vybava/pro-psa"]
+    },
+    {
+      "slug": "zlaty-retrivr",
+      "title": "Zlatý retrívr",
+      "summary": "Základ podle FCI a nákupní kontrola rozměrů, údržby a vybavení pro běžný den.",
+      "species": "pes",
+      "categories": ["pelisky", "venceni", "hracky"],
+      "facts": [["FCI", "Standard č. 111"], ["Původ podle FCI", "Velká Británie"], ["Zařazení", "Skupina 8, sekce 1: retrívři"], ["Srst podle standardu", "Rovná nebo zvlněná, s osrstěním a hustou voděodolnou podsadou"]],
+      "sources": ["fci_golden"],
+      "sections": [
+        {"heading": "Co převzít ze standardu", "paragraphs": ["Standard FCI popisuje aktivního, vyváženého retrívra a rovnou nebo zvlněnou srst s hustou podsadou. Jde o popis plemene, nikoli o individuální návod k péči o konkrétního psa.", "Při výběru výbavy proto řešte měřitelné vlastnosti výrobku. U pelíšku je užitečné znát použitelnou plochu i možnost vyprat potah; při výběru postroje potřebujete míry psa."], "sources": ["fci_golden"]},
+        {"heading": "Praktický seznam k porovnání", "bullets": ["Pelíšek: vnitřní délka a šířka, vyjímatelná výplň a návod na údržbu.", "Postroj: tabulka přesného modelu, nastavitelnost a možnost výměny velikosti.", "Hračky: určení pro konkrétní styl hry a skutečný rozměr, nikoli pouze obrázek retrívra na obalu.", "Péče o srst: před nákupem pomůcky ověřte její určení a správné použití. Samotný název plemene vhodnost kartáče nepotvrdí."], "sources": []}
+      ],
+      "related": ["vybava/pro-psa", "poradna/jak-zmerit-psa-na-postroj", "poradna/odolne-hracky-pro-psa"]
+    },
+    {
+      "slug": "border-kolie",
+      "title": "Border kolie",
+      "summary": "Ovčácké plemeno podle FCI. Při nákupu zvažte konkrétní aktivitu, nastavení obtížnosti a skutečné míry psa.",
+      "species": "pes",
+      "categories": ["hracky", "venceni", "pelisky"],
+      "facts": [["FCI", "Standard č. 297"], ["Původ podle FCI", "Velká Británie"], ["Zařazení", "Skupina 1, sekce 1: ovčáci"], ["Srst podle standardu", "Středně dlouhá a krátká varianta, s hustou krycí srstí a podsadou"]],
+      "sources": ["fci_border"],
+      "sections": [
+        {"heading": "Pracovní popis není počet hodin aktivity", "paragraphs": ["FCI označuje border kolii jako ovčácké plemeno a ve standardu zdůrazňuje pracovní zaměření a vnímavost. Z tohoto popisu nelze vypočítat univerzální počet hodin pohybu ani seznam povinných sportů.", "Při výběru hračky začněte činností, kterou chcete se svým psem dělat. Hlavolam, přetahovadlo a aport mají rozdílné použití; více funkcí na obalu neznamená automaticky lepší volbu."], "sources": ["fci_border"]},
+        {"heading": "Co posuzovat u vybavení", "bullets": ["U hlavolamu dostupnost návodu, možnost čištění a nastavování obtížnosti.", "U společné hry skutečný zájem psa. Pokud je úkol frustrující, zjednodušte jej místo nákupu složitějšího výrobku.", "U postroje konkrétní míry a určení pro zamýšlenou činnost. Venčicí model automaticky nepokládáme za sportovní.", "U odpočinku rozměr a umístění pelíšku. Klidné místo naplánujte společně s vybavením pro aktivitu."], "sources": ["dog_enrichment"]}
+      ],
+      "related": ["poradna/odolne-hracky-pro-psa", "poradna/jak-zmerit-psa-na-postroj", "vybava/pro-psa"]
+    },
+    {
+      "slug": "jorksirsky-terier",
+      "title": "Jorkšírský teriér",
+      "summary": "Základ podle FCI a kontrola jemných detailů výbavy: rozměry, zapínání, údržba a velikost hraček.",
+      "species": "pes",
+      "categories": ["venceni", "pelisky", "hracky"],
+      "facts": [["FCI", "Standard č. 86"], ["Původ podle FCI", "Velká Británie"], ["Zařazení", "Skupina 3, sekce 4: toy teriéři"], ["Srst podle standardu", "Dlouhá, rovná, po stranách těla stejnoměrně splývající"]],
+      "sources": ["fci_york"],
+      "sections": [
+        {"heading": "Malé plemeno neznamená jednotnou velikost", "paragraphs": ["FCI řadí jorkšírského teriéra mezi toy teriéry a popisuje dlouhou rovnou srst a kompaktní stavbu. Uživatel však nakupuje pro konkrétního psa, ne pro průměrný obrázek standardu.", "Písmena XS nebo S mezi značkami nepřenášejte. Vedle obvodu a tabulky konkrétního postroje se podívejte i na rozměr přezek a karabiny. Pokud výrobce potřebné údaje neposkytuje, vhodnost z fotografie nepotvrzujeme."], "sources": ["fci_york"]},
+        {"heading": "Otázky před objednávkou", "bullets": ["Máte aktuální míry psa a víte, jak se vybraný postroj obléká?",
+          "Je u hračky uveden skutečný rozměr a způsob použití? Malá hračka nemusí být automaticky vhodná.",
+          "Jak se čistí pelíšek a vejde se pes na jeho vnitřní plochu v obvyklé poloze?",
+          "Je pomůcka na srst určena pro srst vašeho psa a máte návod? Výstavní popis srsti sám o sobě není postup úpravy."], "sources": []}
+      ],
+      "related": ["poradna/jak-zmerit-psa-na-postroj", "poradna/odolne-hracky-pro-psa", "vybava/pro-psa"]
+    }
+  ]
+}

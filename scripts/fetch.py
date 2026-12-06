@@ -48,12 +48,18 @@ def gql_str(s):
     return json.dumps(str(s), ensure_ascii=False)
 
 
-def verified_shops(shops):
+def verified_shops(shops, pid=None):
     """Drop shops partners.py found not joined / not active. Without a report (first run) the allowlist stands."""
     p = STATE / "partners.json"
     if not p.exists():
         return shops, {}
-    rep = json.loads(p.read_text())
+    try:
+        rep = json.loads(p.read_text())
+    except (ValueError, OSError):
+        sys.exit("partner verification report unreadable")
+    identity = rep.get("pid") or {}
+    if not identity.get("ok") or str(identity.get("id", "")) != str(pid or settings.EXPECTED_PID):
+        sys.exit("partner report has no verified website PID")
     ok = {a for a, v in rep.get("advertisers", {}).items() if v.get("joined") and v.get("active")}
     out, skipped = [], {}
     for s in shops:
@@ -69,7 +75,7 @@ def previous_count(shop_id):
     if not p.exists():
         return 0
     try:
-        return json.loads(gzip.decompress(p.read_bytes()))["count"]
+        return len(json.loads(gzip.decompress(p.read_bytes()))["offers"])
     except Exception:
         return 0
 
@@ -176,14 +182,20 @@ def main(argv=None):
     cid, pid = os.environ.get("CJ_CID", ""), os.environ.get("CJ_PID", "")
     if not cid.isdigit() or not pid.isdigit():
         sys.exit("CJ_CID / CJ_PID missing or not numeric")
+    if pid != settings.EXPECTED_PID:
+        sys.exit("CJ_PID differs from the verified website property; import refused")
     RAW.mkdir(parents=True, exist_ok=True)
     STATE.mkdir(parents=True, exist_ok=True)
-    lock = open(RAW / ".lock", "w")
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
-        sys.exit("another import is running")
-    shops, skipped = verified_shops(shops)
+    with open(RAW / ".lock", "w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            sys.exit("another import is running")
+        return run_import(shops, keywords, limits, cid, pid)
+
+
+def run_import(shops, keywords, limits, cid, pid):
+    shops, skipped = verified_shops(shops, pid)
     client = cj.Client(os.environ["CJ_API_KEY"], limits, transport=TRANSPORT, sleep=SLEEP)
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     report = {"started": now_iso, "pid_checked": pid == settings.EXPECTED_PID, "shops": {}, "skipped": skipped}
@@ -221,14 +233,17 @@ def main(argv=None):
             report["gtin_pass"] = gtin_pass(client, shops, results, limits, cid, pid, now_iso)
         except cj.BudgetExceeded as e:
             report["gtin_pass"] = {"stopped": str(e)}       # keyword results stay valid; the extra offers are simply fewer
-    total = 0
+    # Kept data from failed/skipped/non-requested shops still consumes the offer
+    # budget. Count the resulting dataset, not just this run's successful writes.
+    total = sum(previous_count(s["id"]) for s in settings.shops())
     for shop in shops:
         r = report["shops"].get(shop["id"])
         if shop["id"] not in results:
             continue
         got = results[shop["id"]]
         prev = previous_count(shop["id"])
-        if total + len(got) > limits["max_offers"]:
+        next_total = total - prev + len(got)
+        if next_total > limits["max_offers"]:
             r["status"] = "kept_previous:max_offers"
         elif not got:
             r["status"] = "kept_previous:empty"
@@ -238,7 +253,7 @@ def main(argv=None):
             write_atomic(RAW / f"{shop['id']}.json.gz", {"shop": shop["id"], "fetched_at": now_iso, "complete": True,
                                                           "count": len(got), "offers": got})
             r["status"] = "ok"
-            total += len(got)
+            total = next_total
         r["offers"] = len(got)
     report["api_calls"] = client.calls
     report["finished"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

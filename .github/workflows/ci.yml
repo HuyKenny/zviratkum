@@ -32,3 +32,27 @@ jobs:
         run: |
           ZV_SYNTHETIC=1 ZV_ENV=staging python3 scripts/build.py
           python3 scripts/verify_no_secrets.py
+      - name: Browser smoke gate (synthetic data, no credentials)
+        timeout-minutes: 10
+        run: |
+          npm i --no-save --no-package-lock --silent --ignore-scripts puppeteer-core@23.11.1 >/dev/null
+          node scripts/serve.mjs 8765 >/tmp/zv-smoke-server.log 2>&1 &
+          smoke_server_pid=$!
+          trap 'kill "$smoke_server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://localhost:8765/ >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --silent --fail http://localhost:8765/ >/dev/null
+          CHROME_PATH=$(command -v google-chrome || command -v chromium) node scripts/check_pages.mjs http://localhost:8765 /tmp/zv-ci-shots
+      - name: Browser smoke summary
+        if: always()
+        run: |
+          if [ -f /tmp/zv-ci-shots/report.json ]; then
+            echo '### Synthetic browser check' >> "$GITHUB_STEP_SUMMARY"
+            echo '```json' >> "$GITHUB_STEP_SUMMARY"
+            cat /tmp/zv-ci-shots/report.json >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi

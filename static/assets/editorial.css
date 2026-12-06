@@ -1,0 +1,20 @@
+/* Editorial pages use the catalogue's existing palette and card system. */
+.editorial-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.editorial-card{padding:18px}
+.editorial-card h2{margin:0;font-size:1.2rem}
+.editorial-card p{margin:4px 0 0;color:var(--muted)}
+.pg-editorial .article>header{padding-top:12px}
+.pg-editorial .article>header h1{max-width:28ch}
+.pg-editorial .article section{margin-bottom:24px}
+.editorial-sources li{margin-bottom:12px}
+.editorial-sources li p{margin:2px 0}
+.editorial-checklist{max-width:80ch}
+.editorial-check-items{list-style:none;padding:0}
+.editorial-check-item{padding:14px 0;border-top:1px solid var(--line)}
+.editorial-check-label{display:flex;align-items:flex-start;gap:10px;font-size:1rem}
+.editorial-check-label input{flex:0 0 20px;margin-top:3px}
+.editorial-check-item .hint{margin:4px 0 8px}
+.editorial-check-item input[type=text]{width:100%}
+.editorial-check-controls{flex-wrap:wrap;gap:10px;align-items:center}
+.editorial-check-controls .radio{margin:0;font-size:.95rem}
+@media(max-width:520px){.editorial-grid{grid-template-columns:1fr}}

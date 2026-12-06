@@ -13,7 +13,7 @@ import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 APP = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(APP / "scripts"))
@@ -29,13 +29,33 @@ def safe_xml(body):
 
 
 def check_pid(client, cid, pid):
-    q = '{ promotionalProperties(publisherId: %s) { resultList { id name status propertyTypeDetails { type } } } }' % json.dumps(cid)
-    data = client.gql(q, url=cj.ACCOUNTS_URL)
-    for p in (data.get("promotionalProperties") or {}).get("resultList") or []:
-        if str(p.get("id")) == str(pid):
-            return {"id": str(pid), "name": p.get("name"), "status": p.get("status"),
-                    "type": (p.get("propertyTypeDetails") or {}).get("type"),
-                    "ok": p.get("status") == "ACTIVE" and "zviratkum" in (p.get("name") or "").lower()}
+    # A name containing "zviratkum" does not prove which website owns a PID.
+    # Search by ID, then verify the exact returned ID, account, type and URL.
+    for offset in range(0, 900, 100):
+        q = ('{ promotionalProperties(publisherId: %s, search: %s, status: ACTIVE, limit: 100, offset: %d) '
+             '{ totalCount resultList { id publisherId name status propertyTypeDetails '
+             '{ type ... on PromotionalPropertyWebsiteDetails { websiteUrl } } } } }') % (json.dumps(cid), json.dumps(pid), offset)
+        data = client.gql(q, url=cj.ACCOUNTS_URL)
+        page = data.get("promotionalProperties") or {}
+        rows = page.get("resultList") or []
+        for p in rows:
+            if str(p.get("id")) != str(pid):
+                continue
+            detail = p.get("propertyTypeDetails") or {}
+            website = detail.get("websiteUrl") or ""
+            try:
+                parsed = urlsplit(website if "://" in website else "https://" + website)
+                domain_ok = (parsed.scheme in ("http", "https") and parsed.hostname in ("zviratkum.cz", "www.zviratkum.cz")
+                             and not parsed.username and not parsed.password and parsed.port in (None, 80, 443))
+            except (TypeError, ValueError):
+                domain_ok = False
+            return {"id": str(pid), "name": str(p.get("name") or "")[:120], "status": p.get("status"),
+                    "type": detail.get("type"), "website": website[:250],
+                    "ok": (p.get("status") == "ACTIVE" and str(p.get("publisherId")) == str(cid)
+                           and detail.get("type") == "WEBSITE" and domain_ok)}
+        total = page.get("totalCount")
+        if not rows or len(rows) < 100 or (isinstance(total, int) and offset + len(rows) >= total):
+            break
     return {"id": str(pid), "ok": False, "status": "not found in our account"}
 
 

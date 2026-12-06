@@ -12,7 +12,11 @@
 
 `scripts/partners.py` re-verifies the PID (Promotional Properties API, `accounts.api.cj.com/graphql`) and every allowlisted
 advertiser (Advertiser Lookup, `advertiser-ids=<allowlist>`, `relationship-status=joined`, `account-status=Active`) before
-each nightly import. A shop that is no longer joined + active is skipped; an unverified PID stops the run.
+each publishing run, including a rebuild without import. Website identity is checked against the exact website URL host,
+property type, active status, publisher ID and expected PID, with bounded pagination. A shop that is no longer joined + active
+is skipped, including its previously cached offers; an unverified PID stops the run.
+
+Official query schema: [CJ Promotional Properties](https://docs.cj.com/docs/pub-promotionalproperties-api).
 
 ## Partners (allowlist `data/shops.json`)
 

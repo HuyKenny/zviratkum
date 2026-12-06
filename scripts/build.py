@@ -21,6 +21,8 @@ APP = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(APP / "scripts"))
 from zv import catalog as C, settings as S, taxonomy as T, units as U  # noqa: E402
 from zv.html import Site, esc, czk, jsonld, SITE, OPERATOR  # noqa: E402
+from zv.recommendations import comparable_products, small_food_packs  # noqa: E402
+from zv.editorial import build_editorial_pages  # noqa: E402
 
 DIST = Path(os.environ.get("ZV_DIST") or APP / "dist")
 STATE = APP / "data/state"
@@ -79,6 +81,28 @@ def load_state():
     return json.loads(gzip.decompress(p.read_bytes())) if p.exists() else {}
 
 
+def approved_shops(shops, synthetic=False, env="local", now=None):
+    """Never re-publish cached offers of a disabled or no-longer-joined advertiser."""
+    enabled = {sid: s for sid, s in shops.items() if s.get("enabled")}
+    if synthetic or env != "production":
+        return enabled
+    now = now or datetime.now(timezone.utc)
+    p = STATE / "partners.json"
+    if not p.exists():
+        raise SystemExit("partner verification missing: run scripts/partners.py before publishing")
+    report = json.loads(p.read_text())
+    checked = C.parse_time(report.get("checked"))
+    if checked is None or not 0 <= (now - checked).total_seconds() <= 24 * 3600:
+        raise SystemExit("partner verification is stale or invalid: verify before publishing")
+    pid = report.get("pid") or {}
+    if pid.get("ok") is not True or str(pid.get("id")) != S.EXPECTED_PID:
+        raise SystemExit("CJ website identity is not verified: refusing to publish")
+    advertisers = report.get("advertisers") or {}
+    return {sid: shop for sid, shop in enabled.items()
+            if advertisers.get(str(shop["advertiser"]), {}).get("joined") is True
+            and advertisers.get(str(shop["advertiser"]), {}).get("active") is True}
+
+
 def local_time(iso):
     t = C.parse_time(iso)
     return t.astimezone(PRAGUE).strftime("%-d. %-m. %Y %H:%M") if t else "neznámo"
@@ -125,7 +149,7 @@ def card(v, shops):
     unit = f'<span class="unit">{unit_txt(v)}</span>' if best and v.get("u_min") else ""
     n = len([o for o in v["offers"] if o["eligible"]])
     shops_txt = f'{n} obchod{"y" if 1 < n < 5 else "ů" if n >= 5 else ""}' if n else "nabídky zastaralé"
-    return (f'<li class="card"><a href="/produkt/{esc(v["slug"])}/" class="card-a">{img_tag(v)}'
+    return (f'<li class="card" data-price-at="{esc(best["at"] if best else "")}"><a href="/produkt/{esc(v["slug"])}/" class="card-a">{img_tag(v)}'
             f'<span class="ttl">{esc(v["title"])}</span></a>'
             f'<span class="meta">{price}{unit}<span class="shops">{shops_txt}</span></span>'
             f'<span class="acts js-only"><button type="button" class="btn-s" data-compare="{esc(v["slug"])}">Porovnat</button>'
@@ -144,18 +168,18 @@ def history_svg(h):
             f'<figcaption>Nejnižší cena, kterou jsme zaznamenali: {czk(lo)} · nejvyšší {czk(hi)} · {len(pts)} denních záznamů od {cz_date(h[0][0])}.</figcaption></figure>')
 
 
-def product_page(site, v, shops, limits, features, by_slug, built_iso):
+def product_page(site, v, shops, limits, features, by_slug, built_iso, species_live=None):
     elig = [o for o in v["offers"] if o["eligible"]]
     rows = []
     for o in v["offers"]:
         sh = shops.get(o["shop"], {})
-        status = {"in_stock": "Skladem", "out_of_stock": "Není skladem", "preorder": "Na objednávku"}.get(o["av"], "Dostupnost neuvedena")
+        status = {"in_stock": "Při načtení skladem", "out_of_stock": "Při načtení vyprodáno", "preorder": "Při načtení na objednávku"}.get(o["av"], "Dostupnost neuvedena")
         if o["stale"]:
             status = "Zastaralá data"
         ship = f'v feedu {czk(o["ship"])}, ověřte v obchodě' if o.get("ship") else "ověřte v obchodě"
         u = f'{czk(o["u"])}/{v["ulabel"]}' if o.get("u") and v.get("ulabel") else "–"
         was = f' <s>{czk(o["was"])}</s>' if o.get("was") else ""
-        rows.append(f'<tr class="{"stale" if o["stale"] else ""}"><th scope="row">{esc(sh.get("name", o["shop"]))}</th>'
+        rows.append(f'<tr class="{"stale" if o["stale"] else ""}" data-offer-at="{esc(o["at"])}"><th scope="row">{esc(sh.get("name", o["shop"]))}</th>'
                     f'<td class="num" data-l="Cena"><b>{czk(o["p"])}</b>{was}</td><td class="num" data-l="Za jednotku">{u}</td><td data-l="Dostupnost">{esc(status)}</td><td data-l="Doprava">{esc(ship)}</td>'
                     f'<td data-l="Aktualizováno"><time datetime="{esc(o["at"])}">{local_time(o["at"])}</time></td>'
                     f'<td class="go-c"><a class="btn go" href="{esc(o["go"])}" rel="sponsored nofollow noopener" target="_blank" data-shop="{esc(o["shop"])}">Přejít do obchodu</a></td></tr>')
@@ -178,8 +202,10 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso):
             u += f' · {czk(v["alt_u_min"])}/l'
         facts.append(("Nejnižší cena za jednotku", u))
     facts.append(("Značka", esc(v["brand"]) or "neuvedeno"))
-    facts.append(("EAN", esc(v["gtin"].lstrip("0")) if v.get("gtin") else "neuvedeno"))
-    facts_html = "".join(f'<tr><th scope="row">{k}</th><td>{val if k in ("Balení", "Značka", "EAN") else esc(val)}</td></tr>' for k, val in facts)
+    # Stored GTIN is normalised to 14 digits. Do not lstrip all zeroes: an EAN or
+    # UPC can legitimately begin with zero, and its displayed checksum would break.
+    facts.append(("Čárový kód (GTIN)", esc(v["gtin"]) if v.get("gtin") else "neuvedeno"))
+    facts_html = "".join(f'<tr><th scope="row">{k}</th><td>{val if k in ("Balení", "Značka", "Čárový kód (GTIN)") else esc(val)}</td></tr>' for k, val in facts)
     notes = []
     if v["vet_diet"]:
         notes.append('<p class="note">Podle názvu jde o veterinární dietu. Takové krmivo se obvykle podává na doporučení veterináře; tady jen srovnáváme ceny, vhodnost pro vaše zvíře neposuzujeme.</p>')
@@ -188,9 +214,9 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso):
     calc = ""
     best = elig[0] if elig else None
     if v["category"] in FOOD_G and v["size"] and v["size"]["unit"] == "g" and best:
-        calc = (f'<section class="calc js-only" data-calc data-price="{best["p"]}" data-pack="{v["size"]["total"]}" data-slug="{esc(v["slug"])}" aria-labelledby="calc-h">'
+        calc = (f'<section class="calc js-only" data-calc data-price-at="{esc(best["at"])}" data-price="{best["p"]}" data-pack="{v["size"]["total"]}" data-slug="{esc(v["slug"])}" aria-labelledby="calc-h">'
                 f'<h2 id="calc-h">Kolik vás krmení stojí</h2>'
-                f'<p class="hint">Počítáme z nejnižší aktuální ceny {czk(best["p"])} za {esc(size_txt(v["size"]))}. Denní dávku zadáváte vy, podle obalu nebo podle toho, kolik zvíře opravdu sní.</p>'
+                f'<p class="hint">Počítáme z ceny {czk(best["p"])} za {esc(size_txt(v["size"]))}, zaznamenané {local_time(best["at"])}. Denní dávku zadáváte vy, podle obalu nebo podle toho, kolik zvíře opravdu sní.</p>'
                 f'<label for="calc-g">Denní dávka v gramech</label><input id="calc-g" type="number" inputmode="decimal" min="1" max="5000" step="1">'
                 f'<output class="calc-out" for="calc-g" aria-live="polite"></output>'
                 f'<p class="hint">Výpočet ze zadané spotřeby. Stejné gramy dvou různých krmiv neznamenají stejnou výživu.</p></section>')
@@ -211,6 +237,17 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso):
     if v["desc"]:
         desc = (f'<section class="prose"><h2>Popis od obchodu {esc(shops.get(v["desc_shop"], {}).get("name", ""))}</h2><p>{esc(v["desc"])}</p>'
                 '<p class="muted">Složení a dávkování si ověřte na obalu nebo u výrobce; text přebíráme od obchodu.</p></section>')
+    alternatives = ""
+    if features.get("similar_products"):
+        candidates = comparable_products(v, by_slug.values())
+        if candidates:
+            explanation = ('Shoduje se uvedený druh zvířete, kategorie a typ krmiva. Pokud u výchozího produktu známe životní fázi nebo velikost psa, shodují se i tyto údaje. '
+                           'Složení, energie a snášenlivost se mohou lišit; nejde o ověření nutriční rovnocennosti.'
+                           if v["category"] in T.FOOD_CATS else
+                           'Další produkty pro stejný druh zvířete ve stejné kategorii. Pokud známe jednotku balení, vybíráme jen stejnou jednotku. Rozměry a kompatibilitu ověřte u konkrétního výrobku.')
+            alternatives = ('<section><h2>Další možnosti k porovnání</h2><p class="hint">'
+                            + explanation + ' Řadíme podle ceny za stejnou jednotku, nebo podle ceny balení, pokud jednotka není známá.</p><ul class="grid">'
+                            + ''.join(card(x, shops) for x in candidates) + '</ul></section>')
     head = ""
     if elig:
         prices = [o["p"] for o in elig]
@@ -222,27 +259,28 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso):
         if v["brand"]:
             ld["brand"] = {"@type": "Brand", "name": v["brand"]}
         if v.get("gtin"):
-            g = v["gtin"].lstrip("0")
-            ld["gtin" + ("13" if len(g) == 13 else "8" if len(g) == 8 else "12" if len(g) == 12 else "14")] = g if len(g) in (8, 12, 13) else v["gtin"]
+            ld["gtin14"] = v["gtin"]
         head = jsonld(ld)
     stale_banner = "" if elig else '<p class="warn">Žádná nabídka teď není aktuální (obchod produkt nemá skladem, nebo jsme ceny dlouho neobnovili). Neuvádíme proto nejnižší cenu.</p>'
     price_line = (f'<p class="big-price">od <b>{czk(v["min_h"])}</b> <span class="unit">{unit_txt(v)}</span></p>'
-                  f'<p class="muted small">Nejnižší cena ze {len(elig)} aktuálních nabídek, data z {local_time(min(o["at"] for o in elig))}. Platí cena v obchodě.</p>') if elig else stale_banner
+                  f'<p class="muted small">Nejnižší zaznamenaná cena ze {len(elig)} nabídek. Nejstarší zahrnutá data z {local_time(min(o["at"] for o in elig))}. Platí cena v obchodě.</p>') if elig else stale_banner
     sp = v["species"]
     crumbs = [("Úvod", "/")]
-    if sp in SPECIES_SLUG:
+    if sp in SPECIES_SLUG and (species_live is None or sp in species_live):
         crumbs.append((T.SPECIES_LABEL[sp], f'/{SPECIES_SLUG[sp]}/'))
     crumbs.append((v["title"], f'/produkt/{v["slug"]}/'))
     body = (f'<article class="product" data-slug="{esc(v["slug"])}"><div class="p-top"><div class="p-img">{img_tag(v, 480, "pimg-l", eager=True)}</div>'
-            f'<div class="p-main"><h1>{esc(v["title"])}</h1>{price_line}'
+            f'<div class="p-main" data-price-at="{esc(best["at"] if best else "")}"><h1>{esc(v["title"])}</h1>{price_line}'
             f'<div class="acts js-only"><button type="button" class="btn" data-compare="{esc(v["slug"])}">Porovnat</button>'
-            f'<button type="button" class="btn alt" data-list="{esc(v["slug"])}">Přidat do seznamu</button></div>'
+            f'<button type="button" class="btn alt" data-list="{esc(v["slug"])}">Přidat do seznamu</button>'
+            f'<button type="button" class="btn-s" data-watch="{esc(v["slug"])}">Hlídat cenu</button>'
+            f'<button type="button" class="btn-s" data-note="{esc(v["slug"])}">Moje zkušenost</button></div>'
             f'<table class="spec">{facts_html}</table>{"".join(notes)}</div></div>'
             f'<section><h2>Kde koupit</h2>{offers_tbl}<p class="muted small">Dopravu ani podmínky dopravy zdarma zatím neověřujeme; před objednáním je zkontrolujte v obchodě. '
             f'Nabídky starší než {limits["stale_after_hours"]} hodin označujeme jako zastaralé a nepočítáme je do nejnižší ceny.</p></section>'
-            f'{calc}{sib_html}{hist}{desc}</article>')
+            f'{calc}{sib_html}{hist}{alternatives}{desc}</article>')
     title = f'{v["title"]} – srovnání cen' + (f' od {czk(v["min_h"])}' if elig else "")
-    descr = (f'{v["title"]}: {len(elig)} aktuálních nabídek od {czk(v["min_h"])}' + (f', {unit_txt(v)}' if v.get("u_min") else "") + '. Cena za kilogram, za den krmení a dostupnost v obchodech.') if elig \
+    descr = (f'{v["title"]}: {len(elig)} zaznamenaných nabídek od {czk(v["min_h"])}' + (f', {unit_txt(v)}' if v.get("u_min") else "") + '. Porovnání ceny, parametrů a dostupnosti v obchodech.') if elig \
         else f'{v["title"]}: přehled nabídek. Aktuální cenu teď neznáme.'
     return site.layout(f'/produkt/{v["slug"]}/', title.replace(" ", " ")[:70], descr.replace(" ", " ")[:160], body, crumbs=crumbs, index=bool(elig), extra_head=head, page_class="pg-product")
 
@@ -257,7 +295,7 @@ def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key):
             pager = '<nav class="pager" aria-label="Stránkování"><ul>' + "".join(
                 (f'<li><span aria-current="page">{i}</span></li>' if i == n else f'<li><a href="{path if i == 1 else path + "strana/" + str(i) + "/"}">{i}</a></li>')
                 for i in range(1, len(pages) + 1)) + '</ul></nav>'
-        body = (f'<h1>{esc(h1)}{"" if n == 1 else f" – strana {n}"}</h1><p class="lead">{intro}</p>'
+        body = (f'<h1>{esc(h1)}{"" if n == 1 else f" – strana {n}"}</h1><div class="lead">{intro}</div>'
                 f'<div class="filters js-only" data-list-key="{esc(list_key)}" data-total="{len(items)}"></div>'
                 f'<p class="muted small">Řadíme podle počtu obchodů s aktuální nabídkou a pak podle ceny za jednotku. Provize pořadí neovlivňuje.</p>'
                 f'<ul class="grid" id="grid">{"".join(card(v, shops) for v in chunk)}</ul>{pager}')
@@ -270,7 +308,7 @@ def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key):
 def client_row(v):
     """Slim public product record for the browser (list, compare, guide, filters). No raw feed fields."""
     return {"s": v["slug"], "t": v["title"], "b": v["brand"], "i": v["img"], "sp": v["species"], "c": v["category"], "ft": v["food_type"],
-            "ls": v["life_stage"], "ds": v["dog_size"], "vd": v["vet_diet"], "z": v["size"], "ul": v["ulabel"], "m": v["min_h"], "u": v["u_min"],
+            "ls": v["life_stage"], "ds": v["dog_size"], "vd": v["vet_diet"], "z": v["size"], "ul": v["ulabel"], "m": v["min_h"], "u": v["u_min"], "gtin": v.get("gtin"),
             "n": len([o for o in v["offers"] if o["eligible"]]), "f": v["fresh"],
             "o": [{"s": o["shop"], "p": o["p"], "a": o["av"], "g": o["go"], "e": o["eligible"], "st": o["stale"], "at": o["at"], "sh": o.get("ship")} for o in v["offers"]]}
 
@@ -284,7 +322,7 @@ def text_page(site, path, title, desc, inner, crumbs_title, index=True, cls="pg-
 
 
 def app_page(site, path, title, desc, h1, lead, app, crumbs_title, noscript):
-    body = (f'<h1>{esc(h1)}</h1><p class="lead">{lead}</p><div id="app" data-app="{esc(app)}"></div>'
+    body = (f'<h1>{esc(h1)}</h1><p class="lead">{lead}</p><div id="app" data-app="{esc(app)}"><p class="js-only" role="status">Načítáme nástroj…</p></div>'
             f'<noscript><p class="warn">{noscript}</p></noscript>')
     return site.layout(path, title, desc, body, crumbs=[("Úvod", "/"), (crumbs_title, path)], index=app in ("calc", "guide"), page_class=f"pg-app pg-{app}")
 
@@ -293,8 +331,8 @@ def main():
     synthetic = os.environ.get("ZV_SYNTHETIC") == "1"
     env = os.environ.get("ZV_ENV", "local")
     limits, features = S.limits(), S.features()
-    shops = S.all_shops()
-    raw = load_raw(synthetic)
+    shops = approved_shops(S.all_shops(), synthetic=synthetic, env=env)
+    raw = {sid: data for sid, data in load_raw(synthetic).items() if sid in shops}
     if not raw:
         sys.exit("no offers in data/raw - nothing to build (the last deployed version stays live)")
     prev = {} if synthetic else load_state()
@@ -304,8 +342,8 @@ def main():
     by_slug = {v["slug"]: v for v in variants}
     built = datetime.now(timezone.utc)
     built_iso = built.strftime("%Y-%m-%dT%H:%M:%SZ")
-    asset_v = hashlib.sha1((APP / "static/assets/app.js").read_bytes() + (APP / "static/assets/site.css").read_bytes()
-                           + (APP / "static/assets/lib.js").read_bytes()).hexdigest()[:8]
+    asset_v = hashlib.sha256(b''.join(p.name.encode() + b'\0' + p.read_bytes()
+                                    for p in sorted((APP / "static/assets").glob("*")) if p.is_file())).hexdigest()[:12]
 
     # listings: species hubs + species x category, only with real content
     lists = {}
@@ -317,19 +355,27 @@ def main():
     lists = {k: items for k, items in lists.items() if len(items) >= MIN_LIST}
     species_live = [sp for sp, _, _ in T.SPECIES if (sp, None) in lists]
     nav = [(T.SPECIES_LABEL[sp], f'/{SPECIES_SLUG[sp]}/') for sp in species_live]
-    nav += [("Kalkulačka krmení", "/kalkulacka-krmeni/"), ("Průvodce výběrem", "/pruvodce/")]
-    site = Site(env, os.environ.get("GA4_ID", ""), nav, asset_v)
+    nav += [("Průvodce výběrem", "/pruvodce/"), ("Poradna", "/poradna/"),
+            ("Výbava", "/vybava/"), ("Plemena", "/plemena/"), ("Nástroje", "/nastroje/")]
+    site = Site(env, os.environ.get("GA4_ID", ""), nav, asset_v, built_iso)
 
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir()
     shutil.copytree(APP / "static", DIST, dirs_exist_ok=True)
+    # Version the entire module graph: app.js imports lib.js relatively. A query
+    # string on app.js alone would leave the old lib.js cached for a year.
+    asset_files = list((DIST / "assets").iterdir())
+    hashed_assets = DIST / "assets" / asset_v
+    hashed_assets.mkdir()
+    for asset in asset_files:
+        asset.rename(hashed_assets / asset.name)
     out = Out()
     out.files = sum(1 for p in DIST.rglob("*") if p.is_file())
 
     # product pages
     for v in variants:
-        out.page(f'/produkt/{v["slug"]}/', product_page(site, v, shops, limits, features, by_slug, built_iso), index=v["fresh"])
+        out.page(f'/produkt/{v["slug"]}/', product_page(site, v, shops, limits, features, by_slug, built_iso, species_live), index=v["fresh"])
 
     # species hubs + listings
     for sp in species_live:
@@ -337,18 +383,31 @@ def main():
         cats = [(c, lists[(sp, c)]) for c, _, _ in T.CATEGORIES if (sp, c) in lists]
         chips = "".join(f'<li><a href="{base}{CAT_SLUG[c]}/">{esc(T.CATEGORY_LABEL[c])} <span>{len(it)}</span></a></li>' for c, it in cats)
         intro = (f'Srovnání cen pro {SP_DAT[sp]} z obchodů, se kterými spolupracujeme. U krmiv a steliv přepočítáváme cenu na kilogram nebo litr.'
-                 f'<span class="chips-row"><ul class="chips" data-scroll>{chips}</ul></span>')
+                 f'<div class="chips-row"><ul class="chips" data-scroll>{chips}</ul></div>')
         listing_pages(site, out, base, T.SPECIES_LABEL[sp], intro, lists[(sp, None)], shops,
                       [("Úvod", "/"), (T.SPECIES_LABEL[sp], base)], SPECIES_SLUG[sp])
         for c, items in cats:
             path = f'{base}{CAT_SLUG[c]}/'
             h1 = CAT_TITLE[c].format(sp=SP_DAT[sp])
-            intro = {"granule": "Granule seřazené podle ceny za kilogram. Kolik vás krmení stojí na den, spočítá kalkulačka u každého produktu.",
+            intro = {"granule": "Porovnejte granule podle ceny za kilogram. Pokud známe hmotnost balení, můžete u produktu zadat dávku a spočítat náklady na krmení.",
                      "mokre-krmivo": "Konzervy, kapsičky a vaničky. U multipacků počítáme s obsahem všech kusů.",
                      "stelivo": "Steliva prodávaná na litry i na kilogramy. Litry na kilogramy nepřevádíme, hustota se liší.",
-                     "pamlsky": "Pamlsky a doplňková krmiva. Nejde o kompletní stravu."}.get(c, "Nabídky z českých e‑shopů na jednom místě.")
+                     "pamlsky": "Porovnejte nabídky pamlsků. Určení a doporučené množství ověřte na obalu."}.get(c, "Nabídky z českých e‑shopů na jednom místě.")
             listing_pages(site, out, path, h1, intro, items, shops,
                           [("Úvod", "/"), (T.SPECIES_LABEL[sp], base), (h1, path)], f'{SPECIES_SLUG[sp]}-{c}')
+
+    editorial_report = build_editorial_pages(out, site, variants, shops, card_fn=card,
+                                             listing_paths=set(out.sitemap))
+    small_packs = small_food_packs(variants) if features.get("samples_small_packs") else []
+    if small_packs:
+        small_body = ('<h1>Malá balení krmiva</h1><p class="lead">Kompletní krmiva pro psy a kočky v balení do 500 g. '
+                      'Menší balení může pomoci vyzkoušet, zda zvíře nové krmivo přijímá. Nejde o vzorky zdarma ani o záruku snášenlivosti.</p>'
+                      '<p>Porovnejte druh zvířete, životní fázi, složení a cenu za kilogram. '
+                      'Režim změny krmiva ověřte u výrobce; při zdravotních potížích u veterináře. Multipack počítáme podle celkové hmotnosti.</p>'
+                      f'<ul class="grid">{"".join(card(v, shops) for v in small_packs[:72])}</ul>')
+        out.page('/mala-baleni/', site.layout('/mala-baleni/', 'Malá balení krmiva do 500 g',
+                 'Porovnání malých balení kompletních krmiv pro psy a kočky. Skutečné nabídky, hmotnost a cena za kilogram.',
+                 small_body, crumbs=[('Úvod', '/'), ('Malá balení', '/mala-baleni/')]), index=True)
 
     # client data: product shards, search index, guide data, shops
     shards = {}
@@ -357,6 +416,11 @@ def main():
     for k, rows in shards.items():
         out.write(f'/data/p/{k}.json', json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
     out.write("/data/search.json", json.dumps([[v["slug"], v["title"], v["min_h"], v["img"]] for v in variants], ensure_ascii=False, separators=(",", ":")))
+    eans = {}
+    for v in variants:
+        if v.get("gtin"):
+            eans.setdefault(v["gtin"], []).append(v["slug"])
+    out.write("/data/ean.json", json.dumps(eans, ensure_ascii=False, separators=(",", ":")))
     out.write("/data/guide.json", json.dumps([client_row(v) for v in variants if v["category"] in T.FOOD_CATS | {"stelivo"} and v["fresh"]],
                                             ensure_ascii=False, separators=(",", ":")))
     pub_shops = {sid: {"name": s["name"], "domain": s["domain"], "shipping": s.get("shipping")} for sid, s in shops.items() if s.get("enabled")}
@@ -374,7 +438,12 @@ def main():
             f'<li><h2><a href="/kalkulacka-krmeni/">Přepočítat cenu krmení</a></h2><p>Zadejte denní dávku a uvidíte cenu za den, měsíc a rok i to, na jak dlouho balení vystačí.</p></li>'
             f'<li><h2><a href="/seznam/">Znovu nakoupit seznam</a></h2><p>Uložte si osvědčené produkty a zjistěte, kde máte celý nákup pohromadě a za kolik.</p></li></ol></section>'
             f'<section id="druhy"><h2>Podle zvířete</h2><ul class="hubs">{hubs}</ul></section>'
-            f'<section><h2>Nejvíc srovnávané produkty</h2><p class="muted small">Produkty, které teď máme u více obchodů zároveň.</p><ul class="grid">{"".join(card(v, shops) for v in multi)}</ul></section>'
+            f'<section><h2>Pomoc s výběrem i každodenní péčí</h2><ul class="hubs">'
+            f'<li><a href="/poradna/"><b>Co vybrat a proč</b><span>Postroje, hračky, škrabadla a stelivo</span></a></li>'
+            f'<li><a href="/vybava/"><b>Výbava nového mazlíčka</b><span>Seznam, který si postupně odškrtnete</span></a></li>'
+            f'<li><a href="/hlidani/"><b>Moje hlídané ceny</b><span>Cílová cena a kontrola při návštěvě</span></a></li>'
+            f'<li><a href="/nastroje/"><b>Výdaje, deník a EAN</b><span>Praktické nástroje bez registrace</span></a></li></ul></section>'
+            f'<section><h2>Produkty ve více obchodech</h2><p class="muted small">Produkty, které teď máme u více obchodů zároveň.</p><ul class="grid">{"".join(card(v, shops) for v in multi)}</ul></section>'
             f'<section class="prose"><h2>Jak čteme ceny</h2><p>Ceny obnovujeme jednou denně z partnerských feedů obchodů. U každé nabídky ukazujeme, kdy jsme ji načetli; po {limits["stale_after_hours"]} hodinách ji označíme jako zastaralou. '
             f'Řadíme podle ceny, ne podle provize. <a href="/jak-to-funguje/">Jak to funguje a z čeho žijeme</a>.</p></section>')
     home_ld = jsonld({"@context": "https://schema.org", "@type": "WebSite", "name": "Zvířátkům", "url": SITE + "/",
@@ -383,6 +452,38 @@ def main():
                               home, index=True, extra_head=home_ld, page_class="pg-home"), index=True)
 
     # tools (client-side; personal data never leaves the browser)
+    tools = [
+        ('/pruvodce/', 'Průvodce výběrem', 'Užší výběr podle potřeb zvířete a údajů, které o produktu máme.'),
+        ('/kalkulacka-krmeni/', 'Kalkulačka krmení', 'Cena za den, měsíc a rok z vaší denní dávky.'),
+        ('/seznam/', 'Nákupní seznam', 'Uložené produkty, součet po obchodech a odkazy k nákupu.'),
+        ('/moji-mazlicci/', 'Moji mazlíčci', 'Produkty jednotlivých zvířat a odhad, kdy dojde balení.'),
+        ('/hlidani/', 'Hlídání ceny a dostupnosti', 'Cílové ceny a kontrola nabídek při další návštěvě.'),
+        ('/vydaje/', 'Výdaje za mazlíčky', 'Vlastní nákupy a přehled za měsíc i za jednotlivá zvířata.'),
+        ('/denik/', 'Deník a připomínky', 'Vaše poznámky, zvolené termíny a export do kalendáře.'),
+        ('/skenovat/', 'Hledání podle čárového kódu', 'Zadejte EAN z obalu, nebo použijte kameru podporovaného prohlížeče.'),
+        ('/zkusenosti/', 'Moje zkušenosti', 'Soukromé poznámky k produktům, které se vám osvědčily.'),
+        ('/vybava/', 'Seznam výbavy', 'Praktické checklisty pro nového psa nebo kočku.'),
+    ]
+    if small_packs:
+        tools.append(('/mala-baleni/', 'Malá balení krmiva', 'Kompletní krmiva pro psy a kočky do 500 g.'))
+    tools_body = ('<h1>Nástroje pro život s mazlíčky</h1><p class="lead">Vyberte produkt, spočítejte náklady a mějte své poznámky pohromadě. '
+                  'Nástroje jsou zdarma a nevyžadují účet.</p><p>Osobní záznamy se ukládají jen v tomto prohlížeči. '
+                  'Pro přenos na jiné zařízení použijte export a import. Po vymazání dat prohlížeče se bez vlastní zálohy neobnoví.</p>'
+                  '<ul class="hubs">' + ''.join(f'<li><a href="{path}"><b>{esc(label)}</b><span>{esc(desc)}</span></a></li>'
+                  for path, label, desc in tools) + '</ul>')
+    out.page('/nastroje/', site.layout('/nastroje/', 'Nástroje pro majitele mazlíčků',
+             'Kalkulačka krmení, nákupní seznam, hlídání cen, výdaje, deník a hledání podle EAN. Zdarma a bez registrace.',
+             tools_body, crumbs=[('Úvod', '/'), ('Nástroje', '/nastroje/')]), index=True)
+    new_apps = [
+        ('/vydaje/', 'expenses', 'Výdaje za mazlíčky', 'Zapište si vlastní nákupy a sledujte výdaje po měsících, kategoriích a zvířatech. Částky vyplňujete ručně, nejde o bankovní napojení.'),
+        ('/denik/', 'diary', 'Deník a připomínky', 'Poznámky k péči a termíny, které si zvolíte sami. Událost si můžete uložit do svého kalendáře. Web neposílá upozornění na pozadí a neurčuje zdravotní plán.'),
+        ('/hlidani/', 'watch', 'Hlídání ceny a dostupnosti', 'Uložte produkt a cílovou cenu. Nabídky zkontrolujeme při otevření této stránky podle posledního načtení katalogu. Hlídání neposílá e-maily ani upozornění na pozadí.'),
+        ('/skenovat/', 'scan', 'Najít produkt podle čárového kódu', 'Zadejte EAN nebo UPC z obalu. V podporovaném prohlížeči můžete zapnout kameru. Vyhledáváme jen v našem katalogu, snímky nikam neodesíláme.'),
+        ('/zkusenosti/', 'notes', 'Moje zkušenosti s produkty', 'Poznamenejte si, co se vašemu zvířeti osvědčilo a co příště vynechat. Jde o vaše soukromé poznámky, které nikdo další nevidí.'),
+    ]
+    for path, app, title, lead in new_apps:
+        out.page(path, app_page(site, path, title, lead, title, esc(lead), app, title,
+                               'Tento nástroj potřebuje JavaScript. Katalog a poradnu můžete procházet i bez něj.'))
     out.page("/kalkulacka-krmeni/", app_page(site, "/kalkulacka-krmeni/", "Kalkulačka krmení – cena za den, měsíc a rok", "Spočítejte, kolik stojí krmení na den, měsíc a rok a na jak dlouho vystačí balení. Výpočet z vámi zadané denní dávky.",
                                              "Kalkulačka krmení", "Cena balení, jeho hmotnost a denní dávka stačí na výpočet ceny za den, 30 dní a rok. Produkt můžete vybrat z našeho srovnání, nebo údaje zadat ručně.",
                                              "calc", "Kalkulačka krmení", "Kalkulačka potřebuje zapnutý JavaScript. Vzorec: cena za den = cena balení ÷ hmotnost balení v gramech × denní dávka v gramech."), index=True)
@@ -426,12 +527,13 @@ def main():
 <h2>Provozovatel</h2><table class="spec"><tr><th>Jméno</th><td>{esc(o["name"])}</td></tr><tr><th>Sídlo</th><td>{esc(o["address"])}</td></tr><tr><th>IČO</th><td>{esc(o["ico"])}</td></tr>
 <tr><th>DPH</th><td>{esc(o["vat"].capitalize())}</td></tr><tr><th>Datová schránka</th><td>{esc(o["ds"])}</td></tr><tr><th>E‑mail</th><td><a href="mailto:{esc(o["email"])}">{esc(o["email"])}</a></td></tr></table>
 <h2>Co nám napsat</h2><p>Chybnou cenu, velikost balení, zařazení nebo nefunkční odkaz. Pošlete prosím odkaz na stránku.</p>''', "Kontakt"))
-    ga_txt = ('<h2>Měření návštěvnosti</h2><p>Google Analytics 4 (Google Ireland Ltd.) běží ve výchozím režimu bez souhlasu: dokud souhlas nedáte, nenastavuje cookies. Po souhlasu měříme, které stránky lidé čtou, kdy použijí kalkulačku, průvodce nebo seznam a na které obchody kliknou. Údaje z profilů mazlíčků ani obsah seznamu neposíláme. Souhlas změníte tlačítkem „Nastavení cookies“ v patičce.</p>'
+    ga_txt = ('<h2>Měření návštěvnosti</h2><p>Google Analytics 4 (Google Ireland Ltd.) načteme teprve po vašem souhlasu. Po souhlasu měříme zobrazení stránek a použití základních funkcí. Údaje z profilů mazlíčků, obsah seznamu, deníku, výdajů ani poznámek do měření neposíláme. Souhlas můžete odmítnout nebo odvolat tlačítkem „Nastavení cookies“ v patičce.</p>'
               if site.ga4 else '<h2>Měření návštěvnosti</h2><p>Měření návštěvnosti teď nepoužíváme.</p>')
     out.page("/ochrana-osobnich-udaju/", text_page(site, "/ochrana-osobnich-udaju/", "Ochrana osobních údajů", "Jak Zvířátkům zachází s osobními údaji, lokálním úložištěm a cookies.", f'''
 <h1>Ochrana osobních údajů a cookies</h1>
 <h2>Správce</h2><p>{esc(o["name"])}, {esc(o["address"])}, IČO {esc(o["ico"])}. Kontakt: <a href="mailto:{esc(o["email"])}">{esc(o["email"])}</a>. Dozorovým úřadem je Úřad pro ochranu osobních údajů (uoou.cz).</p>
-<h2>Seznam, porovnání a mazlíčci</h2><p>Tyto údaje ukládá jen váš prohlížeč (localStorage) na tomto zařízení. Na náš server se neposílají, nejsou v odkazech do obchodů ani v měření. Smažete je tlačítkem „Smazat vše“ na stránkách <a href="/seznam/">Seznam</a> a <a href="/moji-mazlicci/">Moji mazlíčci</a>, nebo vymazáním dat webu v prohlížeči. Přezdívka zvířete je nepovinná. Jméno, adresu ani zdravotní dokumentaci nechceme.</p>
+<h2>Vaše osobní nástroje</h2><p>Seznam, porovnání, mazlíčky, výdaje, deník, hlídané ceny, vlastní zkušenosti a uložené checklisty drží jen váš prohlížeč (localStorage) na tomto zařízení. Na náš server se jejich obsah neposílá, není v odkazech do obchodů ani v měření. Smažete jej tlačítkem „Smazat všechna lokální data“ na stránkách <a href="/seznam/">Seznam</a> a <a href="/moji-mazlicci/">Moji mazlíčci</a>, nebo vymazáním dat webu v prohlížeči. Export uloží kopii do souboru na vašem zařízení. Import soubor zpracuje pouze v prohlížeči. Bez vlastní zálohy nelze smazaná data obnovit.</p>
+<h2>Čárové kódy a kamera</h2><p>Kameru spouštíte sami tlačítkem a povolením v prohlížeči. Čárové kódy se rozpoznávají přímo na zařízení. Obraz neukládáme ani neodesíláme. Pokud prohlížeč rozpoznávání nepodporuje nebo kameru nepovolíte, zadejte kód ručně.</p>
 {ga_txt}
 <h2>Odkazy do obchodů</h2><p>Odkazy vedou přes partnerskou síť CJ, která si může uložit cookie, aby obchod poznal, že jste přišli od nás. Do odkazu nevkládáme žádné údaje o vás ani o vašem zvířeti.</p>''', "Ochrana osobních údajů"))
 
@@ -457,6 +559,7 @@ def main():
     headers = (f"/*\n  Content-Security-Policy: {csp}\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
                "  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()\n  X-Frame-Options: DENY\n"
                + ("" if env == "production" else "  X-Robots-Tag: noindex, nofollow\n")
+               + "/skenovat/*\n  ! Permissions-Policy\n  Permissions-Policy: camera=(self), microphone=(), geolocation=(), interest-cohort=()\n"
                + "/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n"
                "/data/*\n  Cache-Control: public, max-age=1800\n")
     out.write("/_headers", headers)

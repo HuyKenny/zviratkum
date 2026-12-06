@@ -25,11 +25,12 @@ def jsonld(obj):
 
 
 class Site:
-    def __init__(self, env, ga4_id, nav, asset_v):
+    def __init__(self, env, ga4_id, nav, asset_v, built_iso=""):
         self.env = env                  # "production" | "staging" | "local"
         self.ga4 = ga4_id or ""
         self.nav = nav                  # [(label, href)] - only sections with real content
         self.v = asset_v
+        self.built_iso = built_iso
 
     def layout(self, path, title, desc, body, crumbs=None, index=True, extra_head="", page_class=""):
         robots = "index,follow" if index and self.env == "production" else "noindex,follow"
@@ -60,12 +61,15 @@ class Site:
 <meta property="og:type" content="website">
 <meta property="og:locale" content="cs_CZ">
 <meta name="theme-color" content="#24533f">
+<meta name="zv-built" content="{esc(self.built_iso)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/body.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v={self.v}">
+<link rel="stylesheet" href="/assets/{self.v}/site.css">
+<link rel="stylesheet" href="/assets/{self.v}/tools.css">
+<link rel="stylesheet" href="/assets/{self.v}/editorial.css">
 {ga}{extra_head}
-<script type="module" src="/assets/app.js?v={self.v}"></script>
+<script type="module" src="/assets/{self.v}/app.js"></script>
 </head>
 <body class="{esc(page_class)}">
 <a class="skip" href="#main">Přeskočit na obsah</a>
@@ -93,8 +97,8 @@ class Site:
 <footer class="foot">
  <div class="wrap foot-in">
   <div><p class="foot-logo">Zvířátkům</p><p>Srovnáváme ceny chovatelských potřeb v českých e‑shopech, přepočítáváme je na kilogram i na den krmení a pomáháme opakovaně nakoupit to, co se osvědčilo. Nic neprodáváme.</p></div>
-  <div><h2>Nástroje</h2><ul><li><a href="/kalkulacka-krmeni/">Kalkulačka krmení</a></li><li><a href="/pruvodce/">Průvodce výběrem</a></li><li><a href="/seznam/">Můj nákupní seznam</a></li><li><a href="/moji-mazlicci/">Moji mazlíčci</a></li></ul></div>
-  <div><h2>Zvířátkům</h2><ul><li><a href="/jak-to-funguje/">Jak to funguje a z čeho žijeme</a></li><li><a href="/obchody/">Obchody</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a></li>{'<li><button type="button" class="linkbtn" id="consent-open">Nastavení cookies</button></li>' if self.ga4 else ""}</ul></div>
+  <div><h2>Nástroje</h2><ul><li><a href="/nastroje/">Všechny nástroje</a></li><li><a href="/kalkulacka-krmeni/">Kalkulačka krmení</a></li><li><a href="/seznam/">Můj nákupní seznam</a></li><li><a href="/hlidani/">Hlídání ceny a dostupnosti</a></li><li><a href="/vydaje/">Výdaje za mazlíčky</a></li><li><a href="/denik/">Deník a připomínky</a></li><li><a href="/skenovat/">Hledání podle čárového kódu</a></li></ul></div>
+  <div><h2>Zvířátkům</h2><ul><li><a href="/poradna/">Praktická poradna</a></li><li><a href="/vybava/">Výbava pro nového mazlíčka</a></li><li><a href="/plemena/">Průvodce plemeny</a></li><li><a href="/jak-to-funguje/">Jak to funguje a z čeho žijeme</a></li><li><a href="/obchody/">Obchody</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a></li>{'<li><button type="button" class="linkbtn" id="consent-open">Nastavení cookies</button></li>' if self.ga4 else ""}</ul></div>
  </div>
  <p class="wrap foot-note">Odkazy do obchodů jsou partnerské: při nákupu můžeme dostat provizi, cena pro vás se nemění a pořadí nabídek neovlivňuje. Provozovatel: {esc(OPERATOR["name"])}, IČO {esc(OPERATOR["ico"])}.</p>
 </footer>
