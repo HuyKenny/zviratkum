@@ -17,7 +17,7 @@ from .listings import SP_DAT
 
 APP = Path(__file__).resolve().parents[2]
 DATA = APP / "data/editorial.json"
-SPECIES_SLUG = {"pes": "psi", "kocka": "kocky", "hlodavci": "hlodavci", "ptaci": "ptaci", "ryby": "akvaristika", "teraristika": "teraristika"}
+from .listings import SPECIES_SLUG  # noqa: E402  one source of truth for species URLs
 COLLECTIONS = {
     "guides": ("poradna", "Poradna při výběru"),
     "checklists": ("vybava", "Výbava pro nového mazlíčka"),

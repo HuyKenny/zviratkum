@@ -134,8 +134,8 @@ const catalogFetch = (path) => fetch(L.catalogURL(path, CATALOG_BUILD));
 const shardCache = {};
 async function shardOf(slug) {
   const buf = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(slug));
-  const last = new Uint8Array(buf).at(-1) & 15;
-  return "0" + last.toString(16);
+  const last = new Uint8Array(buf).at(-1) & 63;          // = SHARDS (64) in scripts/build.py
+  return last.toString(16).padStart(2, "0");
 }
 async function products(slugs) {
   const out = Object.create(null);
@@ -193,7 +193,7 @@ document.addEventListener("click", (e) => {
   if (go) {
     const currentOffer = go.closest("[data-primary-offer]");
     const at = go.dataset.offerAt || currentOffer?.dataset.priceAt;
-    if (!L.cjUrl(go.href) || (at && L.isStale({ at }, Date.now(), catalogStaleHours))) {
+    if (!L.partnerUrl(go.href) || (at && L.isStale({ at }, Date.now(), catalogStaleHours))) {
       e.preventDefault();
       if (freshnessMeta) applyPriceFreshness(freshnessMeta);
       toast("Tato nabídka potřebuje nové ověření. Prohlédněte si všechny nabídky produktu.");
@@ -565,7 +565,7 @@ async function appList(root) {
 }
 function merchantLink(offer, label, placement, primary = false) {
   const current = L.partnerOffer({ o: offer ? [offer] : [] }, null, Date.now(), catalogStaleHours);
-  const url = current && L.cjUrl(current.g);
+  const url = current && L.partnerUrl(current.g);
   const where = L.shopClickParams(null, placement).placement;
   return url ? `<a class="${primary ? "btn" : "btn-s"} go" href="${h(url)}" target="_blank" rel="sponsored nofollow noopener" data-shop="${h(current.s)}" data-offer-at="${h(current.at)}"${where ? ` data-placement="${where}"` : ""}>${h(label)} <span class="sr">(nové okno)</span></a>` : '<span class="hint">Přímý odkaz není k dispozici.</span>';
 }

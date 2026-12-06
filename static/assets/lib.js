@@ -54,6 +54,19 @@ export function cjUrl(value) {
       && new RegExp(`^/click-${CJ_PID}-[0-9]+(?:[/?]|$)`).test(u.pathname) ? u.href : null;
   } catch { return null; }
 }
+
+// eHub: our publisher's click link (a_aid is public, in every eHub link) with an 8-hex campaign id and an https destination.
+export const EHUB_AID = "052443b7";
+export function ehubUrl(value) {
+  try {
+    const u = new URL(value);
+    if (u.protocol !== "https:" || u.username || u.password || u.port || u.hostname !== "ehub.cz" || u.pathname !== "/system/scripts/click.php") return null;
+    if (u.searchParams.get("a_aid") !== EHUB_AID || !/^[0-9a-f]{8}$/.test(u.searchParams.get("a_bid") || "")) return null;
+    const dest = new URL(u.searchParams.get("desturl") || "");
+    return dest.protocol === "https:" && !dest.username && !dest.password ? u.href : null;
+  } catch { return null; }
+}
+export const partnerUrl = (value) => cjUrl(value) || ehubUrl(value);
 export function offerFor(product, shop = null, now = Date.now(), hours = STALE_HOURS_DEFAULT) {
   return (product?.o || []).filter((o) => (!shop || o.s === shop) && o.a === "in_stock"
     && Number.isSafeInteger(o.p) && o.p > 0 && !isStale(o, now, hours)).sort((a, b) => a.p - b.p)[0] || null;
@@ -62,7 +75,7 @@ export function offerFor(product, shop = null, now = Date.now(), hours = STALE_H
 // Purchase actions need both a current offer and a verified partner link. Keep
 // this separate from price comparisons, which may also show an unlinked offer.
 export function partnerOffer(product, shop = null, now = Date.now(), hours = STALE_HOURS_DEFAULT) {
-  return offerFor({ o: (product?.o || []).filter((offer) => offer.e === true && cjUrl(offer.g)) }, shop, now, hours);
+  return offerFor({ o: (product?.o || []).filter((offer) => offer.e === true && partnerUrl(offer.g)) }, shop, now, hours);
 }
 
 const SHOP_PLACEMENTS = new Set(["product_primary", "product_offer", "product_sticky", "compare", "calculator", "shopping_list", "watch"]);

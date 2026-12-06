@@ -1,0 +1,186 @@
+"""eHub shop feeds: normalisation, link safety, import guards, product selection under the file cap, new species."""
+import gzip
+import io
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+APP = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(APP / "scripts"))
+from zv import catalog as C, feeds as F, settings as S, taxonomy as T  # noqa: E402
+import fetch_feeds  # noqa: E402
+
+SHOP = {"id": "zvireci-potreby", "domain": "zvireci-potreby.cz", "network": "ehub", "a_bid": "b9123dcf", "feed_key": "eh_x",
+        "img_hosts": ["cdn.myshoptet.com"], "include": None, "exclude": "(?i)veterin|antiparazit"}
+NOW = "2026-12-06T10:00:00Z"
+
+HEUREKA = """<?xml version="1.0" encoding="utf-8"?><SHOP>
+<SHOPITEM><ITEM_ID>A1</ITEM_ID><PRODUCTNAME>Brit Care Adult Lamb 3 kg</PRODUCTNAME><URL>http://www.zvireci-potreby.cz/brit-3kg/</URL>
+<IMGURL>https://cdn.myshoptet.com/a.jpg</IMGURL><PRICE_VAT>549,00</PRICE_VAT><EAN>8595602510207</EAN><MANUFACTURER>Brit</MANUFACTURER>
+<CATEGORYTEXT>Psi | Krmivo pro psy | Granule</CATEGORYTEXT><DELIVERY_DATE>0</DELIVERY_DATE></SHOPITEM>
+<SHOPITEM><ITEM_ID>A2</ITEM_ID><PRODUCTNAME>Cizí doména</PRODUCTNAME><URL>https://evil.example/x</URL><PRICE_VAT>100</PRICE_VAT>
+<CATEGORYTEXT>Psi</CATEGORYTEXT></SHOPITEM>
+<SHOPITEM><ITEM_ID>A3</ITEM_ID><PRODUCTNAME>Antiparazitní obojek</PRODUCTNAME><URL>https://www.zvireci-potreby.cz/o/</URL><PRICE_VAT>300</PRICE_VAT>
+<CATEGORYTEXT>Psi | Antiparazitika</CATEGORYTEXT></SHOPITEM>
+<SHOPITEM><ITEM_ID>A4</ITEM_ID><PRODUCTNAME>Pelech 80 cm</PRODUCTNAME><URL>https://www.zvireci-potreby.cz/p/</URL><PRICE_VAT>999</PRICE_VAT>
+<IMGURL>https://tracker.example/pixel.gif</IMGURL><CATEGORYTEXT>Psi | Pelechy</CATEGORYTEXT><DELIVERY_DATE>14</DELIVERY_DATE></SHOPITEM>
+</SHOP>""".encode()
+
+GOOGLE = """<?xml version="1.0"?><rss xmlns:g="http://base.google.com/ns/1.0"><channel>
+<item><g:id>G1</g:id><g:title>Kapsička 85 g</g:title><g:link>https://zvireci-potreby.cz/k/?a=1&amp;b=2</g:link>
+<g:price>29.90 CZK</g:price><g:sale_price>24.90 CZK</g:sale_price><g:availability>in stock</g:availability><g:gtin>4006144140303</g:gtin>
+<g:product_type>Kočky &gt; Kapsičky</g:product_type></item>
+<item><g:id>G2</g:id><g:title>Eurová cena</g:title><g:link>https://zvireci-potreby.cz/e/</g:link><g:price>2.00 EUR</g:price></item>
+</channel></rss>""".encode()
+
+
+def offers_of(blob, shop=SHOP):
+    out, why = [], []
+    for kind, d in F.iter_items(io.BytesIO(blob)):
+        o, r = F.normalize_feed(kind, d, shop, NOW)
+        (out.append(o) if o else why.append(r))
+    return out, why
+
+
+class Normalize(unittest.TestCase):
+    def test_heureka_item_becomes_an_ehub_offer_on_the_shop_domain(self):
+        offers, why = offers_of(HEUREKA)
+        o = offers[0]
+        self.assertEqual(o["p"], 54900)
+        self.assertEqual(o["gtin"], "08595602510207")
+        self.assertEqual(o["av"], "in_stock")
+        self.assertTrue(o["go"].startswith("https://ehub.cz/system/scripts/click.php?a_aid=052443b7&a_bid=b9123dcf&desturl=https%3A%2F%2Fwww.zvireci-potreby.cz"))
+        self.assertTrue(F.ehub_click_ok(o["go"], SHOP))
+        self.assertIn("url_host", why)                      # a product on a foreign domain is dropped
+        self.assertIsNone(o["ship"])                        # no invented shipping
+
+    def test_untrusted_image_host_is_dropped_and_long_delivery_is_not_in_stock(self):
+        offers, _ = offers_of(HEUREKA)
+        bed = next(o for o in offers if o["oid"] == "A4")
+        self.assertEqual(bed["img"], "")
+        self.assertEqual(bed["av"], "preorder")
+
+    def test_google_item_sale_price_and_currency(self):
+        offers, why = offers_of(GOOGLE)
+        self.assertEqual(len(offers), 1)
+        self.assertEqual((offers[0]["p"], offers[0]["was"]), (2490, 2990))
+        self.assertEqual(offers[0]["cat"], "Kočky | Kapsičky")
+        self.assertIn("currency", why)
+
+    def test_click_link_check_rejects_other_campaigns_and_destinations(self):
+        good = F.ehub_link(SHOP, "https://www.zvireci-potreby.cz/x/")
+        self.assertTrue(F.ehub_click_ok(good, SHOP))
+        self.assertFalse(F.ehub_click_ok(good, dict(SHOP, a_bid="deadbeef")))
+        self.assertFalse(F.ehub_click_ok(F.ehub_link(SHOP, "https://evil.example/"), SHOP))
+        with self.assertRaises(ValueError):
+            F.ehub_link(dict(SHOP, a_bid="guess"), "https://www.zvireci-potreby.cz/")
+
+
+class ShopConfig(unittest.TestCase):
+    def test_every_feed_shop_has_a_campaign_id_feed_key_and_logo(self):
+        shops = S.shops(network="ehub")
+        self.assertGreaterEqual(len(shops), 10)
+        for s in shops:
+            self.assertRegex(s["a_bid"], r"^[0-9a-f]{8}$")
+            self.assertTrue(s["feed_key"].startswith("eh_"))
+            self.assertTrue(s.get("logo"), s["id"])
+            self.assertNotIn("http", json.dumps(s.get("feed_key")))      # feed URLs never live in the repo
+
+    def test_cj_list_is_unchanged_for_the_cj_import(self):
+        self.assertTrue(all(s["network"] == "cj" for s in S.shops()))
+
+    def test_unknown_network_or_guessed_campaign_is_refused(self):
+        with self.assertRaises(SystemExit):
+            S.check_shop({"id": "x", "domain": "x.cz", "network": "ehub", "a_bid": "", "feed_key": "eh_x"})
+        with self.assertRaises(SystemExit):
+            S.check_shop({"id": "x", "domain": "x.cz", "network": "awin"})
+
+
+class ImportGuards(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.patches = [mock.patch.object(fetch_feeds, "RAW", root / "raw"), mock.patch.object(fetch_feeds, "STATE", root / "state")]
+        for p in self.patches:
+            p.start()
+        (root / "raw").mkdir()
+        (root / "state").mkdir()
+        self.limits = dict(S.limits())
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+        self.tmp.cleanup()
+
+    def run_with(self, blob):
+        with mock.patch.object(fetch_feeds, "download", lambda url, mb, t: io.BytesIO(blob)):
+            return fetch_feeds.run([SHOP], {"eh_x": "https://feed.example/x.xml"}, self.limits)
+
+    def test_writes_offers_and_keeps_them_when_the_next_feed_shrinks(self):
+        self.assertEqual(self.run_with(HEUREKA), 0)
+        p = fetch_feeds.RAW / "zvireci-potreby.json.gz"
+        first = json.loads(gzip.decompress(p.read_bytes()))
+        self.assertEqual(first["count"], 2)                   # foreign domain + antiparasitic dropped
+        self.limits["shrink_guard"] = 0.9
+        self.run_with(GOOGLE)                                 # 1 offer < 90 % of 2
+        rep = json.loads((fetch_feeds.STATE / "feed-report.json").read_text())
+        self.assertTrue(rep["shops"]["zvireci-potreby"]["status"].startswith("kept_previous:shrunk"))
+        self.assertEqual(json.loads(gzip.decompress(p.read_bytes()))["count"], 2)
+
+    def test_download_error_keeps_previous_data_and_logs_no_url(self):
+        def boom(url, mb, t):
+            raise OSError("cannot reach " + url)
+        with mock.patch.object(fetch_feeds, "download", boom), mock.patch("sys.stderr", new_callable=io.StringIO) as err:
+            code = fetch_feeds.run([SHOP], {"eh_x": "https://feed.example/secret-token-123456789"}, self.limits)
+        self.assertEqual(code, 3)
+        self.assertNotIn("secret-token", err.getvalue())
+
+    def test_missing_feed_url_is_skipped(self):
+        fetch_feeds.run([SHOP], {}, self.limits)
+        rep = json.loads((fetch_feeds.STATE / "feed-report.json").read_text())
+        self.assertEqual(rep["shops"]["zvireci-potreby"]["status"], "kept_previous:no_feed_url")
+
+
+def variant(i, shops, sp="pes", cat="granule"):
+    return {"key": f"k{i}", "title": f"P{i:04d}", "species": sp, "category": cat, "size": None, "img": "x", "fresh": True,
+            "offers": [{"shop": s, "eligible": True} for s in shops]}
+
+
+class Selection(unittest.TestCase):
+    def test_comparable_products_first_with_a_reserve_for_single_shop_categories(self):
+        multi = [variant(i, ["a", "b"]) for i in range(100)]
+        horses = [variant(1000 + i, ["h"], "kone", "jezdectvi") for i in range(50)]
+        fish = [variant(2000 + i, ["f"], "ryby", "akvaria") for i in range(50)]
+        got = C.select(multi + horses + fish, 100, reserve=0.2)
+        self.assertEqual(len(got), 100)
+        self.assertEqual(sum(1 for v in got if len(v["offers"]) > 1), 80)
+        self.assertEqual(sum(1 for v in got if v["species"] == "kone"), 10)
+        self.assertEqual(sum(1 for v in got if v["species"] == "ryby"), 10)
+
+    def test_one_big_shop_does_not_crowd_out_the_others_in_a_bucket(self):
+        big = [variant(i, ["big"]) for i in range(100)]
+        small = [variant(500 + i, ["small"]) for i in range(5)]
+        got = C.select(big + small, 20, reserve=1.0)
+        self.assertEqual(sum(1 for v in got if v["offers"][0]["shop"] == "small"), 5)
+
+
+class NewSpecies(unittest.TestCase):
+    def test_horses_and_farm_animals(self):
+        self.assertEqual(T.classify("Kůň | Uzdečky a udidla", "Waldhausen uzdečka Pony")["species"], "kone")
+        self.assertEqual(T.classify("Kůň | Deky pro koně", "HKM deka výběhová")["category"], "jezdectvi")
+        c = T.classify("Drůbež / Holubi / Exoti", "Krmítko pro drůbež 5 kg")
+        self.assertEqual((c["species"], c["category"]), ("farma", "misky"))
+        self.assertEqual(T.classify("Líhně / Odchovny", "Líheň Brinsea Mini II pro drůbež")["category"], "lihne")
+
+    def test_tack_and_aquarium_categories_stay_with_their_animals(self):
+        self.assertEqual(T.classify("Psi | Vodítka", "Ohlávka Halti pro psy")["category"], "venceni")
+        self.assertEqual(T.classify("Kočky | Fontány", "Filtr do fontány pro kočky")["category"], "misky")
+        c = T.classify("Akvária", "Vnitřní filtr 300 l/h do akvária")
+        self.assertEqual((c["species"], c["category"]), ("ryby", "akvaria"))
+
+
+if __name__ == "__main__":
+    unittest.main()

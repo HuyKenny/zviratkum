@@ -50,7 +50,7 @@ class Site:
                 {"@type": "ListItem", "position": i + 1, "name": t, "item": SITE + h} for i, (t, h) in enumerate(crumbs)]})
         cur = ' aria-current="page"'
         nav_icons = {"/psi/": "dog", "/kocky/": "cat", "/hlodavci/": "rabbit", "/ptaci/": "bird",
-                     "/akvaristika/": "fish", "/teraristika/": "reptile"}
+                     "/akvaristika/": "fish", "/teraristika/": "reptile", "/kone/": "horse", "/drubez-a-hospodarska-zvirata/": "hen"}
         nav = "".join(f'<li class="{"nav-species" if h in nav_icons else "nav-help"}"><a href="{esc(h)}"'
                       f'{cur if path.startswith(h) and h != "/" else ""}>'
                       f'{icon(nav_icons[h]) if h in nav_icons else ""}{esc(t)}</a></li>' for t, h in self.nav)

@@ -8,7 +8,8 @@ APP = Path(__file__).resolve().parent.parent.parent
 EXPECTED_PID = "101951839"      # CJ promotional property "Zviratkum.cz" (verified 6. 12. 2026, docs/cj-integration.md)
 REQUIRED_LIMITS = ("max_partners", "max_products", "max_offers", "max_offers_per_partner", "max_api_calls", "max_gtin_queries", "max_import_seconds",
                    "max_partner_seconds", "max_response_bytes", "max_retries", "max_build_files", "max_build_bytes",
-                   "stale_after_hours", "drop_after_days", "shrink_guard", "history_days", "history_min_points", "max_db_operations")
+                   "stale_after_hours", "drop_after_days", "shrink_guard", "history_days", "history_min_points", "max_db_operations",
+                   "max_feed_shops", "max_offers_per_feed_shop", "max_feed_bytes", "max_feed_seconds")
 
 
 def _load(rel):
@@ -30,11 +31,25 @@ def features():
     return _load("config/features.json")
 
 
-def shops(only=None):
+def check_shop(s):
+    """CJ: numeric advertiser CID (verified by partners.py). eHub: 8-hex public campaign id (a_bid, resolved from the eHub
+    publisher API, never guessed) + the key of its feed URL in FEEDS_JSON."""
+    if s.get("network") == "cj":
+        ok = str(s.get("advertiser", "")).isdigit()
+    elif s.get("network") == "ehub":
+        ok = bool(re.fullmatch(r"[0-9a-f]{8}", s.get("a_bid") or "")) and bool(re.fullmatch(r"eh_[a-z0-9]+", s.get("feed_key") or ""))
+    else:
+        ok = False
+    if not ok or not re.fullmatch(r"[a-z0-9-]{2,32}", s.get("id") or "") or not s.get("domain"):
+        raise SystemExit(f"shop {s.get('id')}: unsupported network or missing ids")
+
+
+def shops(only=None, network="cj"):
+    """Enabled shops of one network (default CJ: the CJ import and the partner check only see CJ shops)."""
     all_ = [s for s in _load("data/shops.json")["shops"] if s.get("enabled")]
     for s in all_:
-        if s.get("network") != "cj" or not str(s.get("advertiser", "")).isdigit():
-            raise SystemExit(f"shop {s.get('id')}: only CJ shops with a numeric advertiser id are supported")
+        check_shop(s)
+    all_ = [s for s in all_ if network is None or s["network"] == network]
     if only:
         all_ = [s for s in all_ if s["id"] in only]
     return all_

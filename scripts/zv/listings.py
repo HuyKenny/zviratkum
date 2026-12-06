@@ -9,22 +9,28 @@ import re
 from . import taxonomy as T
 from .html import esc, icon
 
-SPECIES_SLUG = {"pes": "psi", "kocka": "kocky", "hlodavci": "hlodavci", "ptaci": "ptaci", "ryby": "akvaristika", "teraristika": "teraristika"}
-SP_DAT = {"pes": "psy", "kocka": "kočky", "hlodavci": "hlodavce a králíky", "ptaci": "ptáky", "ryby": "akvarijní ryby", "teraristika": "terarijní zvířata"}
+SPECIES_SLUG = {"pes": "psi", "kocka": "kocky", "hlodavci": "hlodavci", "ptaci": "ptaci", "ryby": "akvaristika", "teraristika": "teraristika",
+                "kone": "kone", "farma": "drubez-a-hospodarska-zvirata"}
+SP_DAT = {"pes": "psy", "kocka": "kočky", "hlodavci": "hlodavce a králíky", "ptaci": "ptáky", "ryby": "akvarijní ryby", "teraristika": "terarijní zvířata",
+          "kone": "koně", "farma": "drůbež a hospodářská zvířata"}
 HUB_H1 = {sp: f"Chovatelské potřeby pro {name}" for sp, name in SP_DAT.items()}
-HUB_H1.update(ryby="Akvaristika a potřeby pro akvarijní ryby", teraristika="Teraristika a potřeby pro plazy")
-CATEGORY_ORDER = ("krmivo", "granule", "mokre-krmivo", "pamlsky", "stelivo", "hracky", "pelisky", "venceni", "misky", "pece", "obleceni", "cestovani", "boudy-kotce", "vycvik", "dvirka")
+HUB_H1.update(ryby="Akvaristika a potřeby pro akvarijní ryby", teraristika="Teraristika a potřeby pro plazy",
+              kone="Potřeby pro koně a jezdectví", farma="Potřeby pro drůbež a hospodářská zvířata")
+CATEGORY_ORDER = ("krmivo", "granule", "mokre-krmivo", "pamlsky", "doplnky", "stelivo", "hracky", "pelisky", "venceni", "misky", "pece", "obleceni",
+                  "cestovani", "boudy-kotce", "klece", "akvaria", "jezdectvi", "lihne", "vycvik", "dvirka")
 CATEGORY_NAMES = {
     "krmivo": "Krmivo", "granule": "Granule", "mokre-krmivo": "Konzervy a kapsičky", "pamlsky": "Pamlsky",
     "hracky": "Hračky", "pelisky": "Pelíšky a deky", "misky": "Misky, fontány a krmítka",
     "venceni": "Obojky, postroje a vodítka", "pece": "Hygiena a péče", "obleceni": "Oblečky",
     "vycvik": "Výcvikové pomůcky", "cestovani": "Cestování a přeprava", "boudy-kotce": "Boudy a kotce",
-    "dvirka": "Dvířka a zábrany", "stelivo": "Steliva a podestýlky",
+    "dvirka": "Dvířka a zábrany", "stelivo": "Steliva a podestýlky", "doplnky": "Vitamíny a doplňky stravy",
+    "klece": "Klece, voliéry a výběhy", "akvaria": "Akvária, terária a technika", "jezdectvi": "Jezdecké potřeby", "lihne": "Líhně a odchovny",
 }
 CATEGORY_ICONS = {
     "krmivo": "food", "granule": "food", "mokre-krmivo": "wet-food", "pamlsky": "treats", "hracky": "toy",
     "pelisky": "bed", "misky": "bowl", "venceni": "collar", "pece": "grooming", "obleceni": "clothing",
     "vycvik": "training", "cestovani": "travel", "boudy-kotce": "habitat", "dvirka": "habitat", "stelivo": "litter",
+    "doplnky": "food", "klece": "habitat", "akvaria": "habitat", "jezdectvi": "collar", "lihne": "habitat",
 }
 CATEGORY_INTROS = {
     "krmivo": "Porovnejte suché a mokré krmivo podle typu, velikosti balení a ceny. U známé hmotnosti uvádíme také cenu za kilogram.",
@@ -42,6 +48,11 @@ CATEGORY_INTROS = {
     "boudy-kotce": "Porovnejte boudy a kotce podle ceny a rozměrů. Ověřte materiál, velikost vstupu a podmínky doručení u obchodu.",
     "dvirka": "Porovnejte dvířka, průchody a zábrany. Před nákupem zkontrolujte rozměry otvoru, způsob montáže a kompatibilitu příslušenství.",
     "stelivo": "Porovnejte ceny steliv a podestýlek. Litry a kilogramy uvádíme zvlášť, protože jejich přepočet závisí na materiálu.",
+    "doplnky": "Vitamíny, minerály a doplňky stravy z obchodů na jednom místě. Porovnejte cenu a velikost balení; dávkování a vhodnost ověřte na obalu, při potížích u veterináře.",
+    "klece": "Klece, voliéry, výběhy a ohrádky. Porovnejte ceny stejného modelu a před nákupem ověřte rozměry, rozteč mřížek a materiál.",
+    "akvaria": "Akvária, terária, filtry, topítka, osvětlení a dekorace. Porovnejte ceny a zkontrolujte objem, příkon a rozměry, pro které je technika určená.",
+    "jezdectvi": "Uzdečky, sedla, deky, ohlávky, chrániče a další výstroj. Porovnejte ceny stejné varianty a velikost ověřte v tabulce výrobce.",
+    "lihne": "Líhně, odchovny a jejich příslušenství. Porovnejte kapacitu vajec, způsob obracení a regulaci teploty i vlhkosti.",
 }
 
 
@@ -68,6 +79,16 @@ SPECIES_INTROS = {
 
 # "How to choose" copy shown below the products on page 1 of each main category.
 CATEGORY_GUIDE = {
+    "doplnky": ["Doplňky stravy nejsou léky a nenahrazují vyvážené krmivo. Vybírejte přípravky určené pro dané zvíře a dávkujte podle obalu.",
+                "Porovnávejte cenu za balení i počet dávek. Při zdravotních potížích se poraďte s veterinářem; léčiva a antiparazitika na webu nesrovnáváme."],
+    "klece": ["Klec vybírejte podle dospělé velikosti zvířete: má se v ní pohodlně pohybovat, ne jen otočit. Rozměry najdete v parametrech u obchodu.",
+              "Rozteč mřížek musí odpovídat velikosti zvířete. U venkovních výběhů a kurníků zkontrolujte materiál, střechu a zabezpečení proti predátorům."],
+    "akvaria": ["Technika se dimenzuje podle objemu nádrže: filtr, topítko i osvětlení mají uvedený rozsah litrů. Zkontrolujte ho u každého výrobku.",
+                "U terárií ověřte typ větrání, rozměry a to, zda se hodí pro pouštní, nebo tropické druhy podle pokynů výrobce."],
+    "jezdectvi": ["Velikost uzdeček, ohlávek a dek uvádějí výrobci po svém (pony, cob, full nebo v centimetrech). Před nákupem porovnejte tabulku výrobce s mírami koně.",
+                  "Stejný model se prodává v řadě velikostí a barev. Každou variantu vedeme zvlášť, aby se ceny nemíchaly."],
+    "lihne": ["Líhně se liší kapacitou, způsobem obracení vajec (ruční, automatické) a regulací vlhkosti. Vybírejte podle druhu drůbeže a počtu vajec.",
+              "Ověřte dostupnost náhradních dílů a příslušenství, jako jsou proložky pro různé velikosti vajec."],
     "krmivo": ["Nejdřív si ujasněte, jestli hledáte kompletní krmivo, tedy hlavní jídlo, nebo doplňkové krmivo k němu. Údaj je na obalu a v popisu produktu; když ho obchod neuvádí, píšeme „neuvedeno“.",
                "Ceny porovnávejte na kilogram, ne za balení. Větší pytel bývá levnější na kilogram, ale vyplatí se jen tehdy, když ho stihnete spotřebovat, než otevřené krmivo ztratí kvalitu.",
                "Při změně krmiva přecházejte postupně a dávkujte podle tabulky výrobce. Při zdravotních potížích se poraďte s veterinářem; veterinární diety na webu jen označujeme."],
@@ -117,6 +138,8 @@ def category_title(sp, category):
         name = "Pelíšky a škrabadla"
     if category == "pelisky" and sp == "hlodavci":
         name = "Pelíšky a domečky"
+    if category == "akvaria":
+        name = {"ryby": "Akvária a technika", "teraristika": "Terária a technika"}.get(sp, name)
     return f"{name} pro {SP_DAT[sp]}"
 
 
@@ -350,7 +373,9 @@ def category_help(sp, category, items, children):
 
 def hub_intro(sp):
     what = {"pes": "Granule, konzervy, pamlsky, hračky, pelíšky, obojky i postroje pro psy",
-            "kocka": "Granule, kapsičky, stelivo, škrabadla, hračky i fontány pro kočky"}.get(sp, f"Krmivo a chovatelské potřeby pro {SP_DAT[sp]}")
+            "kocka": "Granule, kapsičky, stelivo, škrabadla, hračky i fontány pro kočky",
+            "kone": "Uzdečky, sedla, deky, ohlávky, krmiva a péče o koně",
+            "farma": "Krmiva, krmítka, napáječky, líhně a vybavení chovu drůbeže a hospodářských zvířat"}.get(sp, f"Krmivo a chovatelské potřeby pro {SP_DAT[sp]}")
     return f"{what} z českých e-shopů na jednom místě. Vyberte kategorii, porovnejte ceny obchodů a nakupte přímo u prodejce."
 
 

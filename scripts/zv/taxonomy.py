@@ -9,13 +9,20 @@ SPECIES = [  # (id, label, regex) - order matters only for display
     ("kocka", "Kočky", r"\b(kočk\w*|kočič\w*|koťat\w*|kotě|kitten|cat|cats)\b"),
     ("hlodavci", "Hlodavci a králíci", r"\b(hlodav\w*|králí\w*|morč\w*|křeč\w*|potkan\w*|činčil\w*|osmák\w*|myš\w*|drobní savci|fretk\w*)\b"),
     ("ptaci", "Ptáci", r"\b(ptáci|ptactv\w*|ptač\w*|papouš\w*|andul\w*|kanár\w*|korel\w*|exot\w*)\b"),
-    ("ryby", "Akvaristika", r"\b(akvari\w*|ryb\w*|jezírk\w*)\b"),
-    ("teraristika", "Teraristika", r"\b(terari\w*|plaz\w*|želv\w*|gekon\w*|agam\w*)\b"),
+    ("ryby", "Akvaristika", r"\b(akv[aá]ri\w*|ryb\w*|jezírk\w*)\b"),
+    ("teraristika", "Teraristika", r"\b(ter[aá]ri\w*|plaz\w*|želv\w*|gekon\w*|agam\w*)\b"),
+    ("kone", "Koně", r"\b(kůň|koně|koní|koním|koňsk\w*|hřebc\w*|hříbě\w*|jezdec\w*|jezdeck\w*|jezdectv\w*|equine|horses?)\b"),
+    ("farma", "Drůbež a hospodářská zvířata", r"\b(drůbe\w*|slepi\w*|kuřat\w*|nosnic\w*|kachn\w*|hus(?:y|a|í)|krůt\w*|holub\w*|ovc\w*|koz(?:y|a|í)|skot\w*|prasa\w*|prasat\w*|hospodářsk\w*|kurník\w*|líhe\w*|líhn\w*)\b"),
 ]
 SPECIES_LABEL = {s: l for s, l, _ in SPECIES}
 
 CATEGORIES = [  # (id, label, regex), first match wins - equipment before food, because "dávkovač krmiva" or
     # "hračka na pamlsky" is equipment, while food titles rarely name equipment
+    # riding and horse tack first: "deka pro koně" is tack, not a pet bed
+    ("jezdectvi", "Jezdecké potřeby", r"\b(uzdeč\w*|udidl\w*|sedl(?:o|a|em|u|ový|ová)|sedlov\w*|podsedl\w*|čabrak\w*|třmen\w*|podbřišník\w*|ohlávk\w*|chrániče? (?:na |pro )?(?:šlach|kopyt|nohy)\w*|bandáž\w*|deky? (?:pro|na) koně|deky pro koně|odpocovací\w*|výběhov\w* de[kc]\w*|krční díl\w*|pad(?:y)? pod sedlo|otěž\w*|lonž\w*|bičík\w*|jezdeck\w*)\b"),
+    ("akvaria", "Akvária, terária a technika", r"\b(akvári(?:um|a|í|ích)|terári(?:um|a|í|ích)|filtr\w*|čerpadl\w*|vzduchovac\w*|topítk\w*|ohřívač\w*|výbojk\w*|zářivk\w*|osvětlení|dekorace do (?:akvári|terári)\w*|štěrk\w*|substrát\w*)\b"),
+    ("lihne", "Líhně a odchovny", r"\b(líhe\w*|líhn\w*|odchovn\w*|inkubátor\w*|prosvěcovač\w*)\b"),
+    ("klece", "Klece, voliéry a výběhy", r"\b(klec\w*|voliér\w*|výběh\w*|ohrádk\w*|kurník\w*|králíkárn\w*|bidl\w*|hnízd\w*|budk\w*)\b"),
     ("stelivo", "Steliva a podestýlky", r"\b(stelivo|steliva|podestýl\w*|kočkolit\w*)\b"),
     ("obleceni", "Oblečky", r"\b(obleč\w*|pláštěnk\w*|svetr\w*|svetř\w*|botičk\w*|kombinéz\w*|bund(?:a|y|u|ou)|mikina|mikiny|mikinou)\b"),
     ("cestovani", "Cestování a přeprava", r"\b(přepravk\w*|autosedačk\w*|autopotah\w*|ramp(?:a|y|u|ou)|(?:přepravní|transportní|cestovní)\s+(?:tašk\w*|box\w*|batoh\w*)|(?:bezpečnostní|automobilový)\s+pás\w*|potah\w*\s+(?:do auta|na (?:auto)?sedačk\w*))\b"),
@@ -27,6 +34,7 @@ CATEGORIES = [  # (id, label, regex), first match wins - equipment before food, 
     ("venceni", "Obojky, postroje a vodítka", r"\b(obojk\w*|obojek|postroj\w*|vodítk\w*|venčení|kšír\w*)\b"),
     ("pelisky", "Pelíšky a škrabadla", r"\b(pelíš\w*|pelech\w*|matrac\w*|škrab\w*|domeček\w*|deka)\b"),
     ("pece", "Péče a hygiena", r"\b(šampon\w*|kartáč\w*|hřeb\w*|péče|hygien\w*|drápk\w*|sáčk\w* na exkrement\w*|toalet\w*)\b"),
+    ("doplnky", "Vitamíny a doplňky stravy", r"\b(vitamín\w*|doplň\w* stravy|doplňk\w* výživy|minerál\w*|liz(?:y|u)?|lizov\w*|kloubní výživ\w*|probiotik\w*)\b"),
     ("pamlsky", "Pamlsky", r"\b(pamls\w*|snack\w*|tyčink\w*|pochout\w*|treats?)\b"),
     ("mokre-krmivo", "Konzervy a kapsičky", r"\b(konzerv\w*|kapsič\w*|kapsa|paštik\w*|vaničk\w*|polévk\w*|mokré krmivo|mokrá strava)\b"),
     ("granule", "Granule", r"\b(granul\w*|suché krmivo)\b"),
@@ -69,14 +77,18 @@ _TITLE_TARGETS = [
     ("ptaci", "", rf"\bpro\s+{_TARGET_MODIFIERS}(?:ptáky|ptactvo|papoušky|papouška|andulky|kanáry|kanárky|korely)\b"),
     ("ryby", "", rf"\bpro\s+{_TARGET_MODIFIERS}(?:ryby|rybky)\b"),
     ("teraristika", "", rf"\bpro\s+{_TARGET_MODIFIERS}(?:plazy|želvy|gekon[yak]\w*|agamy|terarijní\s+zvířata)\b"),
+    ("kone", "", rf"\b(?:pro\s+{_TARGET_MODIFIERS}(?:koně|koníky|hříbata|pony)|for\s+horses?|koňsk\w*)\b"),
+    ("farma", "", rf"\bpro\s+{_TARGET_MODIFIERS}(?:drůbež|slepice|nosnice|kuřata|kachny|husy|krůty|holuby|ovce|kozy|skot|prasata|hospodářská\s+zvířata)\b"),
 ]
 _TITLE_SPECIES = [
     ("pes", "", r"\b(psi|psy|psa|psů|pes|psí|psího|psům|štěn\w*|puppy|dogs?)\b"),
     ("kocka", "", SPECIES[1][2]),
     ("hlodavci", "", r"\b(hlodav\w*|králík|králíci|morče|morčata|křeček|potkan|činčila|osmák|fretka)\b"),
     ("ptaci", "", r"\b(ptáci|ptactv\w*|ptač\w*|papoušek|andulka|kanár|kanárek|korela)\b"),
-    ("ryby", "", r"\b(akvari\w*|jezírk\w*)\b"),
-    ("teraristika", "", r"\b(terari\w*|plazi|želva|gekon|agama)\b"),
+    ("ryby", "", r"\b(akv[aá]ri\w*|jezírk\w*)\b"),
+    ("teraristika", "", r"\b(ter[aá]ri\w*|plazi|želva|gekon|agama)\b"),
+    ("kone", "", SPECIES[6][2]),
+    ("farma", "", SPECIES[7][2]),
 ]
 _DOG_CAT_PAIR = r"\b(?:psy\s*(?:[,/&]|a|i)\s*kočky|kočky\s*(?:[,/&]|a|i)\s*psy|dogs?\s*(?:[,/&]|and)\s*cats?|cats?\s*(?:[,/&]|and)\s*dogs?)\b"
 
@@ -85,7 +97,7 @@ def _path_species(segment):
     segment = re.sub(r"\bdog\s+fantasy\b", "", segment, flags=re.I)
     found = _matches(SPECIES, segment)
     if "ryby" in found and not re.search(
-        r"\b(?:akvari\w*|jezírk\w*|pro\s+ryb(?:y|ky|ičky))\b|^\s*ryb(?:y|ky|ičky)\s*$", segment, re.I
+        r"\b(?:akv[aá]ri\w*|jezírk\w*|pro\s+ryb(?:y|ky|ičky))\b|^\s*ryb(?:y|ky|ičky)\s*$", segment, re.I
     ):
         # A deeper 'Rybí receptury' food branch is not an aquarium category.
         found.remove("ryby")
@@ -137,10 +149,14 @@ def classify(path, title, desc="", title_first=False):
     order = ([segs[-1]] if segs else []) + [title, path]
     if title_first:            # shops whose category tree is unreliable (data/shops.json "title_first")
         order = [title] + order
+    # tack and aquarium technology only exist for their animals: a dog head-halter is walking gear, a fountain filter a bowl
+    rules = [r for r in CATEGORIES if not (r[0] == "jezdectvi" and species != "kone") and not (r[0] == "akvaria" and species not in ("ryby", "teraristika"))]
     for txt in order:
-        category = _first(CATEGORIES, txt)
+        category = _first(rules, txt)
         if category:
             break
+    if species == "kone" and category in ("pelisky", "obleceni", "venceni", "mokre-krmivo"):
+        category = "jezdectvi"         # horse rugs, halters, lead ropes and saddle-pad "kapsy" are tack
     # Feed pasta can sit under a merchant's dry-food/granules branch. Its explicit
     # product name identifies general feed, not granules or nutritional completeness.
     if category in (None, "granule") and re.search(r"\bkrmn\w*\s+těstovin\w*\b", title, re.I):
