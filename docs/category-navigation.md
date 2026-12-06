@@ -39,6 +39,8 @@ lowest current price (categories) or the number of shops (hubs). Pagination is c
 48 products per page); page 1 is always linked by its root URL, pages 2+ keep self-canonicals but are not in the sitemap.
 Shop logos are local WebP files in `static/img/shops/` (from the kuponmat library via `scripts/portfolio/shop-logos.py`
 in the workspace) and appear in the offers table, cards, shopping list, home page and `/obchody/`.
+The Dr. Max logo was replaced on 6 December 2026 with the owner's supplied 1280 x 437 WebP, preserving its original bytes
+and transparency. Its content-versioned filename prevents reuse of the earlier image from browser caches.
 
 References reviewed 6 December 2026:
 
