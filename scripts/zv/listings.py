@@ -6,6 +6,7 @@ No arbitrary filter combinations or claims inferred from product descriptions.
 """
 import json
 import re
+import unicodedata
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
@@ -167,7 +168,11 @@ def _base_selections(sp):
 def _additional_selections():
     """A reviewed finite tree, independent of volatile feed taxonomy and URL filters."""
     rows = {sp: [] for sp in SPECIES_SLUG}
-    for path in sorted((Path(__file__).resolve().parents[2] / "data/categories").glob("*.json")):
+    # Existing URLs win equal-product-set ties even when a newly added file has
+    # an earlier alphabetical name. New reviewed files remain deterministic.
+    legacy = {"other.json": 0, "pets.json": 1}
+    paths = (Path(__file__).resolve().parents[2] / "data/categories").glob("*.json")
+    for path in sorted(paths, key=lambda p: (0, legacy[p.name]) if p.name in legacy else (1, p.name)):
         data = json.loads(path.read_text(encoding="utf-8"))
         if data.get("version") != 1:
             raise ValueError(f"unsupported category rules: {path.name}")
@@ -186,7 +191,26 @@ def _additional_selections():
             for key in ("pattern", "exclude"):
                 if spec.get(key):
                     _regex(spec[key])
-            if not spec.get("pattern") and not spec.get("fields"):
+            for key in ("brands", "all_patterns"):
+                if key not in spec:
+                    continue
+                values = spec[key]
+                if not isinstance(values, list) or not values or any(not isinstance(value, str) or not value.strip() for value in values):
+                    raise ValueError(f"invalid category {key}: {path.name}")
+                for value in values:
+                    if key == "all_patterns":
+                        _regex(value)
+                    elif not _brand_key(value):
+                        raise ValueError(f"invalid category brand: {path.name}")
+            if "demand" in spec:
+                demand = spec["demand"]
+                if (not isinstance(demand, dict) or not isinstance(demand.get("keyword"), str)
+                        or not demand["keyword"].strip() or type(demand.get("volume")) is not int
+                        or demand["volume"] < 0 or demand.get("source") != "ahrefs"
+                        or not isinstance(demand.get("checked"), str)):
+                    raise ValueError(f"invalid category demand evidence: {path.name}")
+                date.fromisoformat(demand["checked"])
+            if not any(spec.get(key) for key in ("pattern", "fields", "brands", "all_patterns")):
                 raise ValueError(f"category has no matching evidence: {path.name}")
             for sp in spec["species"]:
                 if sp not in rows:
@@ -199,6 +223,24 @@ def _additional_selections():
 @lru_cache(maxsize=None)
 def _regex(pattern):
     return re.compile(pattern, re.I)
+
+
+@lru_cache(maxsize=2048)
+def _brand_key(value):
+    """Spelling normalization only: Brit, Brit Care and Brit Premium stay distinct."""
+    return "".join(char for char in unicodedata.normalize("NFKC", value).casefold() if char.isalnum())
+
+
+@lru_cache(maxsize=512)
+def _brand_keys(values):
+    return frozenset(_brand_key(value) for value in values)
+
+
+@lru_cache(maxsize=2048)
+def _brand_context(key):
+    # Allow punctuation/spacing differences without accepting a substring of
+    # another brand: Hill's == Hills, RoyalCanin == Royal Canin, Brit != Britax.
+    return re.compile(r"(?<!\w)" + r"[\W_]*".join(re.escape(char) for char in key) + r"(?!\w)", re.I)
 
 
 @lru_cache(maxsize=None)
@@ -214,28 +256,77 @@ def matches_selection(product, spec):
     """Match explicit product names or structured evidence, never incidental description text."""
     if any(product.get(field) != value for field, value in spec.get("fields", {}).items()):
         return False
+    brand = _brand_key(product.get("brand") or "") if spec.get("brands") else ""
+    if spec.get("brands") and brand not in _brand_keys(tuple(spec["brands"])):
+        return False
     title = product.get("title", "")
     exclude = _regex(spec["exclude"]) if spec.get("exclude") else None
     if exclude and exclude.search(title):
         return False
-    if not spec.get("pattern"):
+    patterns = tuple(_regex(value) for value in spec.get("all_patterns", ()))
+    if spec.get("pattern"):
+        patterns += (_regex(spec["pattern"]),)
+    if not patterns:
         return True
-    pattern = _regex(spec["pattern"])
-    return any(pattern.search(candidate) and (not exclude or not exclude.search(candidate))
-               for candidate in (title, *product.get("category_titles", ())))
+    for index, candidate in enumerate((title, *product.get("category_titles", ()))):
+        # A merchant alias may describe a different brand even on a bad shared
+        # GTIN. Its extra evidence must keep the canonical product's brand context.
+        if index and brand and not _brand_context(brand).search(candidate):
+            continue
+        if (not exclude or not exclude.search(candidate)) and all(pattern.search(candidate) for pattern in patterns):
+            return True
+    return False
 
 
-def child_lists(sp, lists, minimum=6):
-    result, signatures = [], set()
+def child_lists(sp, lists, minimum=6, *, diagnostics=None):
+    """Publish distinct, supplied selections and optionally report every decision.
+
+    Diagnostics contain aggregate counts and reviewed metadata only, never raw
+    feed titles, offers or credentials. Existing callers retain the same result.
+    """
+    result, signatures = [], {}
+    parent_fresh = {}
     for spec in selections(sp):
         parent = lists.get((sp, spec["parent"]), [])
         selected = [v for v in parent if matches_selection(v, spec)]
         signature = frozenset(v["slug"] for v in selected)
-        if sum(bool(v.get("fresh")) for v in selected) < minimum or len(signature) >= len(parent) or signature in signatures:
+        fresh = sum(bool(v.get("fresh")) for v in selected)
+        path = f'/{SPECIES_SLUG[sp]}/{spec["parent"]}/{spec["slug"]}/'
+        if not parent:
+            reason = "parent_not_published"
+        elif not selected:
+            reason = "no_matches"
+        elif fresh < minimum:
+            reason = "below_minimum"
+        elif len(signature) >= len(parent):
+            reason = "same_as_parent"
+        elif signature in signatures:
+            reason = "duplicate"
+        else:
+            reason = "published"
+        if diagnostics is not None:
+            if spec["parent"] not in parent_fresh:
+                parent_fresh[spec["parent"]] = sum(bool(v.get("fresh")) for v in parent)
+            row = dict(path=path, parent=spec["parent"], slug=spec["slug"], label=spec["label"], reason=reason,
+                       parent_count=len(parent), parent_fresh=parent_fresh[spec["parent"]],
+                       matched_count=len(selected), fresh_count=fresh, minimum=minimum)
+            if reason == "duplicate":
+                row["duplicate_of"] = signatures[signature]
+            if spec.get("demand"):
+                row["demand"] = dict(spec["demand"])
+            diagnostics.append(row)
+        if reason != "published":
             continue
-        signatures.add(signature)
-        result.append(dict(spec, items=selected, path=f'/{SPECIES_SLUG[sp]}/{spec["parent"]}/{spec["slug"]}/'))
+        signatures[signature] = path
+        result.append(dict(spec, items=selected, path=path))
     return result
+
+
+def selection_diagnostics(sp, lists, minimum=6):
+    """Return the supplied catalogue's publication decisions for all reviewed rules."""
+    rows = []
+    child_lists(sp, lists, minimum, diagnostics=rows)
+    return rows
 
 
 def canonical_parent(sp, category, lists):
@@ -264,10 +355,10 @@ def category_entries(sp, lists, children, parent=None):
     if parent == "krmivo":
         ids = [category for category in ("granule", "mokre-krmivo") if (sp, category) in lists]
         return ([dict(title=short_name(sp, c), path=f"{base}{c}/", items=lists[(sp, c)], icon=CATEGORY_ICONS[c], subs=[]) for c in ids]
-                + [dict(title=_short_child(sp, x["label"]), path=x["path"], items=x["items"], icon=x["icon"], subs=[])
+                + [dict(title=_short_child(sp, x["label"]), path=x["path"], items=x["items"], icon=x["icon"], subs=[], brand=bool(x.get("brands")))
                    for x in children if x["parent"] == parent])
     if parent:
-        return [dict(title=_short_child(sp, x["label"]), path=x["path"], items=x["items"], icon=x["icon"], subs=[])
+        return [dict(title=_short_child(sp, x["label"]), path=x["path"], items=x["items"], icon=x["icon"], subs=[], brand=bool(x.get("brands")))
                 for x in children if x["parent"] == parent]
     entries = []
     for c in (category for category in CATEGORY_ORDER if (sp, category) in lists):
@@ -297,11 +388,15 @@ def _thumbnail(items):
     return best["img"] if best else ""
 
 
-def category_navigation(entries, heading, heading_id="categories-h"):
+def category_navigation(entries, heading, heading_id="categories-h", *, max_visible=None):
     if not entries:
         return ""
+    brands = sorted((entry for entry in entries if entry.get("brand")), key=lambda entry: entry["title"].casefold())
+    types = [entry for entry in entries if not entry.get("brand")]
+    visible = types[:max_visible] if max_visible else types
+    more = types[len(visible):]
     cards = []
-    for entry in entries:
+    for entry in visible:
         thumbnail = _thumbnail(entry["items"])
         art = (f'<img src="{esc(thumbnail)}" alt="" width="48" height="48" loading="lazy" decoding="async" referrerpolicy="no-referrer">' if thumbnail else
                f'<svg viewBox="0 0 32 32" aria-hidden="true"><use href="/img/ui/category-icons.svg#{esc(entry["icon"])}"/></svg>')
@@ -310,8 +405,18 @@ def category_navigation(entries, heading, heading_id="categories-h"):
         cards.append(f'<li class="category-item"><a class="category-tile" href="{esc(entry["path"])}"><span class="category-art">{art}</span>'
                      f'<span class="category-copy"><span class="category-name">{esc(entry["title"])}</span>'
                      f'<span class="category-count">{len(entry["items"])} produktů</span></span></a>{sub_html}</li>')
+    def disclosure(rows, label, kind):
+        if not rows:
+            return ""
+        links = ''.join(f'<li><a href="{esc(entry["path"])}"><span>{esc(entry["title"])}</span>'
+                        f'<span class="category-count">{len(entry["items"])} produktů</span></a></li>' for entry in rows)
+        return (f'<details class="category-more category-more-{kind}"><summary>{esc(label)} ({len(rows)})</summary>'
+                f'<ul class="category-link-grid">{links}</ul></details>')
+
+    grid = f'<ul class="category-grid">{"".join(cards)}</ul>' if cards else ''
     return (f'<nav class="category-browser" aria-labelledby="{esc(heading_id)}"><div class="section-heading"><h2 id="{esc(heading_id)}">{esc(heading)}</h2></div>'
-            f'<ul class="category-grid">{"".join(cards)}</ul></nav>')
+            f'{grid}{disclosure(more, "Další podkategorie", "types")}'
+            f'{disclosure(brands, "Vybrat podle značky a řady", "brands")}</nav>')
 
 
 def intro(sp, category):
@@ -459,11 +564,17 @@ def category_directory(lists, children_by_species):
             children = [c for c in children_by_species.get(sp, []) if c["parent"] == category]
             parent_link = f'<a href="{base}{category}/">{esc(short_name(sp, category))}</a>'
             if children:
+                brands = sorted((c for c in children if c.get("brands")), key=lambda c: c["label"].casefold())
+                types = [c for c in children if not c.get("brands")]
                 links = ''.join(f'<li><a href="{esc(c["path"])}">{esc(_short_child(sp, c["label"]))}</a>'
-                                f'<span>{len(c["items"])} produktů</span></li>' for c in children)
+                                f'<span>{len(c["items"])} produktů</span></li>' for c in types)
+                brand_links = ''.join(f'<li><a href="{esc(c["path"])}">{esc(_short_child(sp, c["label"]))}</a>'
+                                      f'<span>{len(c["items"])} produktů</span></li>' for c in brands)
+                brand_group = (f'<details class="category-directory-brands"><summary>Značky a řady ({len(brands)})</summary>'
+                               f'<ul>{brand_links}</ul></details>') if brands else ''
                 groups.append(f'<details class="category-directory-group"><summary>{esc(short_name(sp, category))}'
                               f'<span>Podkategorie: {len(children)}</span></summary><ul><li>{parent_link}'
-                              f'<span>Všechny produkty</span></li>{links}</ul></details>')
+                              f'<span>Všechny produkty</span></li>{links}</ul>{brand_group}</details>')
             else:
                 groups.append(f'<div class="category-directory-single">{parent_link}'
                               f'<span>{len(lists[(sp, category)])} produktů</span></div>')

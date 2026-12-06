@@ -1,0 +1,2391 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-06",
+  "sources": {},
+  "profiles": {
+    "demand_equipment_pes_pelisky_schudky": {
+      "intro": "Schůdky pro psy porovnejte podle celkové výšky a rozměrů jednotlivých stupňů. Před nákupem změřte místo u postele nebo pohovky i prostor pro rozložení.",
+      "criteria": [
+        {
+          "label": "Výška nástupu",
+          "why": "Rozhoduje rozdíl mezi podlahou a cílovou plochou.",
+          "check": "Celkovou výšku a počet stupňů."
+        },
+        {
+          "label": "Hloubka stupňů",
+          "why": "Stejně vysoké schůdky mohou mít jiný sklon.",
+          "check": "Výšku a využitelnou hloubku každého stupně."
+        },
+        {
+          "label": "Konstrukce a povrch",
+          "why": "Skládání a potah ovlivní používání doma.",
+          "check": "Nosnost, rozměry po složení a pokyny pro čištění."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Stačí znát výšku postele?",
+          "answer": "Změřte také prostor před ní a šířku místa, kam schůdky postavíte."
+        },
+        {
+          "question": "Je textilní potah součástí schůdků?",
+          "answer": "Zkontrolujte obsah balení. Samostatný náhradní potah neobsahuje konstrukci."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_hracky_bazeny": {
+      "intro": "Bazény pro psy vybírejte podle průměru, výšky stěny a potřebné plochy. Porovnejte způsob složení, vypouštění a opravy materiálu podle údajů výrobce.",
+      "criteria": [
+        {
+          "label": "Plocha a vstup",
+          "why": "Vnější průměr a výška stěny popisují různé části bazénu.",
+          "check": "Rozměry rozloženého bazénu a výšku okraje."
+        },
+        {
+          "label": "Složení a skladování",
+          "why": "Pevná, skládací a nafukovací provedení se ukládají jinak.",
+          "check": "Rozměry po složení a předepsaný postup skladování."
+        },
+        {
+          "label": "Vypouštění a údržba",
+          "why": "Umístění výpusti určuje způsob vyprazdňování.",
+          "check": "Výpusť, pokyny pro čištění a dostupné opravné díly."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je krycí plachta vždy v balení?",
+          "answer": "Obsah balení ověřte zvlášť. Plachta nebo opravná sada může být samostatná položka."
+        },
+        {
+          "question": "Jak porovnat dva stejně velké bazény?",
+          "answer": "Porovnejte i výšku stěny, konstrukci dna, způsob vypouštění a přepravní rozměry."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_pelisky_chladici_podlozky": {
+      "intro": "Chladicí podložky porovnejte podle rozměrů, konstrukce a způsobu přípravy. Ověřte pokyny výrobce pro používání, čištění a skladování konkrétního modelu.",
+      "criteria": [
+        {
+          "label": "Využitelná plocha",
+          "why": "Rozměr složeného výrobku neodpovídá rozložené ploše.",
+          "check": "Délku a šířku při používání."
+        },
+        {
+          "label": "Příprava podložky",
+          "why": "Různé konstrukce mohou vyžadovat odlišný postup před použitím.",
+          "check": "Zda výrobce předepisuje naplnění, chlazení nebo jinou přípravu."
+        },
+        {
+          "label": "Potah a spojení vrstev",
+          "why": "Údržba závisí na materiálu a provedení švů.",
+          "check": "Povolené čištění, možnost skládání a postup při poškození."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je chladicí podložka elektrická?",
+          "answer": "Záleží na modelu. Zkontrolujte princip použití a případné požadavky na napájení."
+        },
+        {
+          "question": "Mohu podložku dát do pračky?",
+          "answer": "Použijte pouze způsob čištění povolený pro konkrétní výrobek."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_pelisky_ortopedicke": {
+      "intro": "V tomto výběru jsou pelíšky v názvu nabídky výslovně označené jako ortopedické. Porovnejte skutečnou výplň, její tloušťku a využitelné rozměry.",
+      "criteria": [
+        {
+          "label": "Materiál výplně",
+          "why": "Obchodní označení samo nepopisuje všechny vrstvy.",
+          "check": "Deklarovaný druh pěny a skladbu výplně."
+        },
+        {
+          "label": "Plocha pro ležení",
+          "why": "Vnější rozměr může zahrnovat zvýšený okraj.",
+          "check": "Vnitřní plochu a výšku jednotlivých částí."
+        },
+        {
+          "label": "Potah a praní",
+          "why": "Potah a výplň mohou mít jiný způsob údržby.",
+          "check": "Snímatelnost, povolenou teplotu praní a nabídku náhradních potahů."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Určuje slovo ortopedický vhodnost pro konkrétní zdravotní potíž?",
+          "answer": "Název kategorie to neurčuje. Srovnáváme deklarované provedení a ceny výrobků."
+        },
+        {
+          "question": "Je paměťová pěna v celém pelíšku?",
+          "answer": "Ověřte skladbu a tloušťku jednotlivých vrstev u přesné varianty."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_pelisky_xxl": {
+      "intro": "Pelíšky s označením XXL porovnejte podle skutečných rozměrů v centimetrech. Velikostní označení se mezi výrobci liší a samo neurčuje využitelnou plochu.",
+      "criteria": [
+        {
+          "label": "Vnější a vnitřní rozměry",
+          "why": "Silný okraj zabírá část půdorysu.",
+          "check": "Plochu pro ležení i celkové rozměry."
+        },
+        {
+          "label": "Tvar a umístění",
+          "why": "Obdélník a ovál stejné délky potřebují jiný prostor.",
+          "check": "Šířku nejširšího místa a rozměry místa doma."
+        },
+        {
+          "label": "Přeprava a údržba",
+          "why": "Rozměrný pelíšek může mít samostatně vyjímatelné části.",
+          "check": "Rozebrání, velikost potahu a podmínky doručení."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Má XXL vždy stejné rozměry?",
+          "answer": "Ne. Porovnávejte konkrétní rozměry dané značky a modelu."
+        },
+        {
+          "question": "Zařazujete sem každý velký pelíšek?",
+          "answer": "Výběr vychází z výslovného označení XXL v názvu, nikoli z odhadu podle fotografie."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_pelisky_pratelne": {
+      "intro": "Pratelné pelíšky vybírejte podle toho, která část se skutečně smí prát. Porovnejte praní celého výrobku s modelem, u něhož je pratelný pouze potah.",
+      "criteria": [
+        {
+          "label": "Pratelná část",
+          "why": "Označení může patřit potahu, vložce nebo celému výrobku.",
+          "check": "Přesný rozsah praní v návodu."
+        },
+        {
+          "label": "Pokyny pro praní",
+          "why": "Povolená teplota a způsob sušení se liší.",
+          "check": "Teplotu, prací program a podmínky sušení."
+        },
+        {
+          "label": "Vyjímání výplně",
+          "why": "Rozdělené komory a zipy ovlivňují rozebrání.",
+          "check": "Přístup k výplni a způsob opětovného sestavení."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Znamená pratelný potah i pratelnou výplň?",
+          "answer": "Ověřte každou část zvlášť. Pokyn pro potah se automaticky nevztahuje na výplň."
+        },
+        {
+          "question": "Mohu pelíšek sušit v sušičce?",
+          "answer": "Rozhoduje označení údržby konkrétního výrobku."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_klece_klece": {
+      "intro": "Klece pro psy porovnejte podle vnitřních rozměrů, otevírání a konstrukce podlahy. Rozlište kompletní klec od samostatné vany, potahu nebo náhradních dílů.",
+      "criteria": [
+        {
+          "label": "Vnitřní prostor",
+          "why": "Rozměry obalu nebo složené konstrukce nepopisují prostor uvnitř.",
+          "check": "Vnitřní délku, šířku a výšku."
+        },
+        {
+          "label": "Dvířka a umístění",
+          "why": "Boční a čelní vstup vyžadují prostor pro otevření.",
+          "check": "Počet dvířek a směr otevírání."
+        },
+        {
+          "label": "Skládání a spodní vana",
+          "why": "Některé části se pro úklid nebo převoz vyjímají.",
+          "check": "Mechanismus složení, přístup k vaně a obsah balení."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je každá klec určena také do auta?",
+          "answer": "Zkontrolujte deklarované použití a způsob upevnění. Rozměr klece sám tuto vlastnost nepotvrzuje."
+        },
+        {
+          "question": "Jak poznám nabídku samostatného potahu?",
+          "answer": "V názvu a obsahu nabídky ověřte, zda je součástí i konstrukce klece."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_klece_ohradky": {
+      "intro": "Ohrádky pro psy vybírejte podle rozměrů po sestavení, počtu dílů a určeného prostředí. Ověřte konstrukci vstupu a způsob spojování panelů.",
+      "criteria": [
+        {
+          "label": "Plocha sestavy",
+          "why": "Počet panelů bez jejich rozměrů neříká výslednou plochu.",
+          "check": "Šířku panelu, výšku a povolené tvary sestavení."
+        },
+        {
+          "label": "Vstup a spoje",
+          "why": "Branka a spojovací díly ovlivňují každodenní obsluhu.",
+          "check": "Rozměr průchodu, zavírání a obsah spojovacího materiálu."
+        },
+        {
+          "label": "Umístění",
+          "why": "Vnitřní a venkovní použití může mít odlišné podmínky.",
+          "check": "Určení výrobce, kotvení a ochranu podlahy."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Lze spojit dvě balení ohrádky?",
+          "answer": "Ověřte kompatibilitu panelů a omezení sestavy u daného výrobce."
+        },
+        {
+          "question": "Je ohrádka dodávána se dnem?",
+          "answer": "Spodní podložka a kryt mohou být samostatným příslušenstvím; zkontrolujte obsah nabídky."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_dvirka_zabrany": {
+      "intro": "Zábrany pro psy porovnejte podle šířky průchodu a způsobu montáže. Před nákupem změřte otvor v místě, kde bude zábrana upevněná.",
+      "criteria": [
+        {
+          "label": "Rozsah šířky",
+          "why": "Uváděná šířka může záviset na přiložených nástavcích.",
+          "check": "Minimální a maximální rozměr kompletní sestavy."
+        },
+        {
+          "label": "Montážní povrch",
+          "why": "Rozpěrné a šroubované provedení vyžaduje jiné upevnění.",
+          "check": "Povolený způsob montáže a vhodný podklad podle návodu."
+        },
+        {
+          "label": "Otevírání",
+          "why": "Práh, madlo a směr otevření ovlivňují průchod.",
+          "check": "Výšku, rozměr branky a prostor při otevření."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je rozšiřovací díl celou zábranou?",
+          "answer": "Ne. Zkontrolujte, zda nabídka obsahuje základní rám a všechny potřebné díly."
+        },
+        {
+          "question": "Lze zábranu použít v každém otvoru?",
+          "answer": "Porovnejte rozměry a montážní podmínky konkrétního modelu."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_dvirka_dvirka": {
+      "intro": "Průchodová dvířka vybírejte podle velikosti otvoru a materiálu, do kterého se montují. Rozměry výřezu, rámu a samotného průchodu porovnávejte odděleně.",
+      "criteria": [
+        {
+          "label": "Průchozí otvor",
+          "why": "Vnější rám je větší než prostor pro průchod.",
+          "check": "Vnitřní šířku a výšku otvoru."
+        },
+        {
+          "label": "Montáž",
+          "why": "Dveře, stěna a sklo mohou vyžadovat různé díly.",
+          "check": "Rozměr výřezu, tloušťku podkladu a potřebný adaptér."
+        },
+        {
+          "label": "Zavírání",
+          "why": "Možnosti uzamčení se mezi modely liší.",
+          "check": "Směry průchodu a ovládání zámku."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Jsou uvedené rozměry rozměrem otvoru?",
+          "answer": "Ověřte, zda jde o rám, montážní výřez nebo využitelný průchod."
+        },
+        {
+          "question": "Je montážní tunel v balení?",
+          "answer": "Délku tunelu i přiložené díly ověřte u konkrétní sady."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_venceni_znamky": {
+      "intro": "Psí známky a adresáře porovnejte podle rozměrů, materiálu a způsobu připevnění. U gravírovaných modelů zkontrolujte, zda cena zahrnuje také zvolený text.",
+      "criteria": [
+        {
+          "label": "Provedení údaje",
+          "why": "Gravírovaný text a vložený papírek mají odlišné provedení.",
+          "check": "Počet znaků, prostor pro text a způsob jeho zadání."
+        },
+        {
+          "label": "Rozměry a uchycení",
+          "why": "Známka musí pasovat na zvolené uchycení.",
+          "check": "Délku, šířku, hmotnost a přiložený kroužek."
+        },
+        {
+          "label": "Cena personalizace",
+          "why": "Základní cena nemusí obsahovat všechny úpravy.",
+          "check": "Cenu gravírování, druhou stranu a obsah balení."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je gravírování zahrnuté v porovnávané ceně?",
+          "answer": "Ověřte podmínky konkrétní nabídky při zadávání textu."
+        },
+        {
+          "question": "Je adresář totéž co GPS přívěsek?",
+          "answer": "Adresář slouží k uložení údajů. Funkce sledování vyžaduje výslovně popsané zařízení."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_pece_zubni_pasty": {
+      "intro": "Zubní pasty vybírejte s výslovným určením pro dané zvíře. Porovnejte obsah tuby, složení uvedené výrobcem a způsob aplikace podle návodu.",
+      "criteria": [
+        {
+          "label": "Určení výrobku",
+          "why": "Podobný obal neříká, pro koho je pasta určena.",
+          "check": "Druh zvířete uvedený výrobcem."
+        },
+        {
+          "label": "Objem a aplikace",
+          "why": "Velikost tuby a způsob použití ovlivňují praktické srovnání.",
+          "check": "Množství v balení a doporučený postup."
+        },
+        {
+          "label": "Obsah sady",
+          "why": "Pasta může být nabízena samostatně nebo s pomůckou.",
+          "check": "Zda cena zahrnuje kartáček či jiný aplikátor."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je v kategorii také lidská zubní pasta?",
+          "answer": "Vybírejte pouze výrobek deklarovaný pro konkrétní zvíře a ověřte jeho označení u obchodu."
+        },
+        {
+          "question": "Lze pastu použít bez kartáčku?",
+          "answer": "Způsob aplikace se řídí návodem konkrétního výrobku."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_pece_zubni_kartacky": {
+      "intro": "Zubní kartáčky porovnejte podle velikosti hlavice a způsobu držení. U sad ověřte počet kusů a případné přiložené náhradní části.",
+      "criteria": [
+        {
+          "label": "Tvar hlavice",
+          "why": "Prstový a rukojeťový model se drží jinak.",
+          "check": "Délku, šířku a provedení kontaktní části."
+        },
+        {
+          "label": "Materiál",
+          "why": "Štětiny a jiné povrchy mají vlastní pokyny k použití.",
+          "check": "Materiál, určení a návod výrobce."
+        },
+        {
+          "label": "Balení a výměna",
+          "why": "Cena sady nemusí odpovídat ceně jednoho kartáčku.",
+          "check": "Počet kusů a dostupnost samostatných náhrad."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je návlek na prst zubní kartáček?",
+          "answer": "Některé modely mají toto provedení; ověřte funkci a materiál konkrétního výrobku."
+        },
+        {
+          "question": "Obsahuje balení i pastu?",
+          "answer": "Zkontrolujte přesný obsah sady a velikost případné tuby."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_pece_strihaci_strojky": {
+      "intro": "Stříhací strojky pro psy porovnejte podle určení pro srst a přiložených hlavic. Ověřte napájení, délku střihu a dostupnost náhradních dílů.",
+      "criteria": [
+        {
+          "label": "Určení a hlavice",
+          "why": "Strojek a samostatná hlavice nejsou stejná nabídka.",
+          "check": "Kompletní obsah a typ kompatibilních hlavic."
+        },
+        {
+          "label": "Délka střihu",
+          "why": "Délka může záviset na hlavici nebo nástavci.",
+          "check": "Rozsah délek a nástavce zahrnuté v ceně."
+        },
+        {
+          "label": "Napájení a péče",
+          "why": "Akumulátorový a síťový provoz mají jiné vybavení.",
+          "check": "Způsob napájení, kabel a pokyny k čištění a údržbě."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je každá hlavice vhodná pro každý strojek?",
+          "answer": "Porovnejte přesný typ uchycení a seznam kompatibilních modelů."
+        },
+        {
+          "question": "Musím dokoupit nástavce?",
+          "answer": "Ověřte délky v základní sadě a cenu potřebného příslušenství."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_pece_nuzky_na_srst": {
+      "intro": "Nůžky na srst vybírejte podle délky a provedení ostří. Rozlište rovné, zahnuté a efilační modely podle deklarovaného použití.",
+      "criteria": [
+        {
+          "label": "Tvar ostří",
+          "why": "Rovné a tvarované provedení má odlišnou konstrukci.",
+          "check": "Délku stříhací části a způsob zakončení."
+        },
+        {
+          "label": "Efilační zuby",
+          "why": "Efilační nůžky mají další parametr v provedení zubů.",
+          "check": "Počet a uspořádání zubů u konkrétního modelu."
+        },
+        {
+          "label": "Úchop a údržba",
+          "why": "Velikost oček a spoj ovlivní manipulaci.",
+          "check": "Rozměry držadla a pokyny k čištění a ošetření."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Jsou nůžky na drápky stejné jako nůžky na srst?",
+          "answer": "Jde o různá určení; ověřte popis nástroje před objednáním."
+        },
+        {
+          "question": "Je pouzdro součástí ceny?",
+          "answer": "Zkontrolujte obsah balení i to, zda nabídka obsahuje jeden nástroj nebo sadu."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_pece_kartace_pro_dlouhou_srst": {
+      "intro": "Kartáče a hřebeny v tomto výběru mají v názvu uvedenou dlouhou srst. Porovnejte provedení zubů, pracovní šířku a konkrétní určení výrobce.",
+      "criteria": [
+        {
+          "label": "Délka a rozteč zubů",
+          "why": "Počet zubů sám neříká jejich rozměry.",
+          "check": "Délku, rozteč a zakončení zubů."
+        },
+        {
+          "label": "Pracovní šířka",
+          "why": "Malá a velká hlavice se používá v jiném prostoru.",
+          "check": "Rozměr pracovní části a držadla."
+        },
+        {
+          "label": "Určení a údržba",
+          "why": "Nástroje pro různé typy srsti mohou mít podobný tvar.",
+          "check": "Výslovné určení a způsob odstranění zachycené srsti."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Stačí označení pro dlouhou srst?",
+          "answer": "Ověřte také konkrétní typ nástroje a doporučený postup výrobce."
+        },
+        {
+          "question": "Je v nabídce kartáč nebo náhradní hlavice?",
+          "answer": "Rozhoduje obsah balení u přesné varianty."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_misky_keramicke": {
+      "intro": "Keramické misky porovnejte podle využitelného objemu a průměru. U dekorovaných modelů ověřte pokyny pro mytí a přesné provedení povrchu.",
+      "criteria": [
+        {
+          "label": "Objem a okraj",
+          "why": "Stejný vnější průměr může patřit miskám různé hloubky.",
+          "check": "Objem, vnitřní průměr a výšku."
+        },
+        {
+          "label": "Povrch a čištění",
+          "why": "Pokyny k mytí se vztahují ke konkrétní úpravě povrchu.",
+          "check": "Povolené ruční nebo strojní mytí."
+        },
+        {
+          "label": "Samostatná miska nebo sada",
+          "why": "Stojánek či druhá miska nemusí být v ceně.",
+          "check": "Počet kusů a případné podložky."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Mohu keramickou misku dávat do myčky?",
+          "answer": "Řiďte se údajem výrobce daného modelu."
+        },
+        {
+          "question": "Je cena za dvě misky na fotografii?",
+          "answer": "Ověřte počet kusů v názvu a obsahu balení."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_misky_skladaci": {
+      "intro": "Skládací misky porovnejte podle rozloženého objemu a rozměrů při sbalení. Zkontrolujte provedení okraje, zavěšení a pokyny pro čištění.",
+      "criteria": [
+        {
+          "label": "Objem při použití",
+          "why": "Sbalená výška nepopisuje kapacitu misky.",
+          "check": "Objem a rozměry po rozložení."
+        },
+        {
+          "label": "Uložení na cestu",
+          "why": "Karabina nebo pouzdro může být samostatným doplňkem.",
+          "check": "Sbalenou velikost a obsah balení."
+        },
+        {
+          "label": "Materiál a údržba",
+          "why": "Různé materiály se skládají a myjí odlišně.",
+          "check": "Materiál, montáž a povolený způsob mytí."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Vejde se složená miska do kapsy?",
+          "answer": "Porovnejte sbalený průměr a tloušťku s dostupným prostorem."
+        },
+        {
+          "question": "Je karabina zahrnutá v ceně?",
+          "answer": "Zkontrolujte konkrétní sadu; fotografie může zobrazovat volitelné příslušenství."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_misky_vyvysene": {
+      "intro": "Vyvýšené misky a misky ve stojanu porovnejte podle skutečné výšky a objemu. U nastavitelných sestav ověřte rozsah poloh i obsah balení.",
+      "criteria": [
+        {
+          "label": "Výška sestavy",
+          "why": "Výška stojanu a výška okraje misky mohou být různé údaje.",
+          "check": "Výšku při používání a případný rozsah nastavení."
+        },
+        {
+          "label": "Vyjímatelné misky",
+          "why": "Průměr otvoru určuje kompatibilitu náhradní misky.",
+          "check": "Počet, objem a způsob vyjmutí misek."
+        },
+        {
+          "label": "Podstava a čištění",
+          "why": "Stojan a misky mohou mít rozdílnou údržbu.",
+          "check": "Půdorys stojanu a pokyny pro jednotlivé materiály."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Obsahuje stojan také misky?",
+          "answer": "Ověřte obsah nabídky, zejména u samostatně prodávaných stojanů."
+        },
+        {
+          "question": "Je každá vyvýšená miska nastavitelná?",
+          "answer": "Nastavení musí být výslovně uvedeno v parametrech modelu."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_boudy_kotce_boudy": {
+      "intro": "Psí boudy porovnejte podle vnitřního prostoru, otvoru a provedení střechy. U rozměrných výrobků ověřte dodání, montáž a případné doplňky.",
+      "criteria": [
+        {
+          "label": "Vnitřní rozměry",
+          "why": "Vnější rozměr zahrnuje stěny a přesahy.",
+          "check": "Délku, šířku, výšku uvnitř a rozměr vstupu."
+        },
+        {
+          "label": "Střecha a přístup",
+          "why": "Otevírání střechy ovlivňuje přístup při úklidu.",
+          "check": "Provedení střechy, podlahy a způsob montáže."
+        },
+        {
+          "label": "Základní sestava",
+          "why": "Clona, vložka a izolační díly mohou být navíc.",
+          "check": "Přesný obsah a podmínky dopravy."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je zateplení součástí každé boudy?",
+          "answer": "Ověřte skladbu stěn a popis konkrétní varianty."
+        },
+        {
+          "question": "Přijde bouda sestavená?",
+          "answer": "Zkontrolujte způsob dodání, rozměry balení a montážní pokyny."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_boudy_kotce_kotce": {
+      "intro": "Kotce pro psy porovnejte podle využitelné plochy a sestavy panelů. Ověřte podklad, kotvení a to, které části dodávka skutečně obsahuje.",
+      "criteria": [
+        {
+          "label": "Půdorys a výška",
+          "why": "Rozměry panelů nemusí odpovídat vnitřní ploše.",
+          "check": "Vnitřní šířku, délku a výšku konstrukce."
+        },
+        {
+          "label": "Střecha a podlaha",
+          "why": "Ne každá sestava má stejné základní vybavení.",
+          "check": "Zastřešení, podlahu a dodávané spoje."
+        },
+        {
+          "label": "Montáž a přístup",
+          "why": "Branka a kotvení mají vlastní montážní požadavky.",
+          "check": "Šířku průchodu, doporučený podklad a podmínky dopravy."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je bouda zahrnutá v ceně kotce?",
+          "answer": "Zkontrolujte seznam dodaných částí; bouda může být samostatná nabídka."
+        },
+        {
+          "question": "Mohu později přidat další panel?",
+          "answer": "Ověřte kompatibilitu systému a povolené rozšíření u výrobce."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_pes_cestovani_klece_do_auta": {
+      "intro": "Klece do auta porovnejte podle skutečných rozměrů zavazadlového prostoru a způsobu upevnění. Ověřte také prostor potřebný k otevření dvířek po vložení klece.",
+      "criteria": [
+        {
+          "label": "Rozměry auta",
+          "why": "Šířka u podlahy nemusí odpovídat šířce otvoru kufru.",
+          "check": "Půdorys, výšku a zkosení konstrukce."
+        },
+        {
+          "label": "Upevnění",
+          "why": "Způsob instalace musí odpovídat konkrétnímu modelu.",
+          "check": "Návod, kotevní body a dodané popruhy."
+        },
+        {
+          "label": "Přístup a sestava",
+          "why": "Jednodveřová a dělená klec mají jiné uspořádání.",
+          "check": "Směr dvířek, přepážky a rozměry obou částí."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Stačí shoda šířky s kufrem?",
+          "answer": "Změřte také výšku vstupu, hloubku a prostor pro otevření dvířek."
+        },
+        {
+          "question": "Je univerzální klec vhodná do každého auta?",
+          "answer": "Rozhodují konkrétní rozměry a montážní podmínky; označení univerzální je nenahrazuje."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_kocka_pelisky_skrabadla_xxl": {
+      "intro": "Škrabadla označená XXL porovnejte podle rozměrů konstrukce a jednotlivých odpočívadel. Velikostní označení nenahrazuje údaje o základně, sloupcích a nosnosti.",
+      "criteria": [
+        {
+          "label": "Základna a výška",
+          "why": "Vysoká konstrukce může mít úzký nebo široký půdorys.",
+          "check": "Rozměry základny a celkovou výšku."
+        },
+        {
+          "label": "Odpočívadla a otvory",
+          "why": "Každé patro má vlastní využitelnou plochu.",
+          "check": "Vnitřní rozměry pelíšků a vstupů do domečků."
+        },
+        {
+          "label": "Sestavení a díly",
+          "why": "Počet dílů ovlivňuje montáž a možnosti výměny.",
+          "check": "Pokyny k upevnění, nosnost a dostupné náhradní části."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Má označení XXL pevně stanovené rozměry?",
+          "answer": "Porovnejte skutečné rozměry konkrétních modelů; samotné označení je neudává."
+        },
+        {
+          "question": "Je fotografie celého škrabadla důkazem obsahu nabídky?",
+          "answer": "Ověřte seznam dodaných dílů a případné samostatně prodávané příslušenství."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_kocka_pelisky_skrabadla_na_zed": {
+      "intro": "Nástěnná škrabadla vybírejte podle rozměrů a způsobu montáže na konkrétní podklad. Před nákupem ověřte, které upevňovací díly jsou součástí sady.",
+      "criteria": [
+        {
+          "label": "Montážní podklad",
+          "why": "Různé stěny vyžadují odpovídající způsob upevnění.",
+          "check": "Povolený podklad a montážní návod."
+        },
+        {
+          "label": "Škrábací plocha",
+          "why": "Vnější konstrukce nemusí být celá určená ke škrábání.",
+          "check": "Rozměr a materiál pracovní plochy."
+        },
+        {
+          "label": "Sestava a výměna",
+          "why": "Panel může být samostatný nebo součást širšího systému.",
+          "check": "Obsah balení, rozteč otvorů a nabídku náhradních ploch."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Jsou vruty a hmoždinky vždy přiložené?",
+          "answer": "Zkontrolujte obsah balení i to, pro jaký podklad jsou případné díly určeny."
+        },
+        {
+          "question": "Lze nahradit opotřebený povrch?",
+          "answer": "Možnost výměny ověřte u konkrétní konstrukce a rozměru."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_kocka_pelisky_zavesne": {
+      "intro": "Závěsné pelíšky pro kočky porovnejte podle způsobu uchycení a využitelné plochy. Ověřte kompatibilitu s místem instalace i deklarovanou nosnost.",
+      "criteria": [
+        {
+          "label": "Místo uchycení",
+          "why": "Model na radiátor a model na okno mají jiné příslušenství.",
+          "check": "Typ montáže a rozměry podporované konstrukce."
+        },
+        {
+          "label": "Plocha a nosnost",
+          "why": "Rozměry rámu nemusí být rozměry látkové plochy.",
+          "check": "Vnitřní rozměry a limit uvedený výrobcem."
+        },
+        {
+          "label": "Potah a díly",
+          "why": "Textilie a závěsy mohou být samostatně vyměnitelné.",
+          "check": "Snímatelnost, praní a dostupnost přísavek nebo úchytů."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Připevním pelíšek na každý radiátor?",
+          "answer": "Porovnejte tvar a rozměry radiátoru s požadavky konkrétního závěsu."
+        },
+        {
+          "question": "Je náhradní látka celým pelíškem?",
+          "answer": "Ověřte, zda nabídka obsahuje také rám a montážní díly."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_kocka_klece_klece": {
+      "intro": "Klece pro kočky porovnejte podle vnitřního uspořádání, rozměrů vstupu a deklarovaného použití. Ověřte, zda cena zahrnuje patra, vanu a další vyobrazené díly.",
+      "criteria": [
+        {
+          "label": "Vnitřní uspořádání",
+          "why": "Počet pater neříká jejich plochu ani rozestupy.",
+          "check": "Rozměry jednotlivých částí a přístup mezi nimi."
+        },
+        {
+          "label": "Otevírání",
+          "why": "Umístění dvířek ovlivňuje přístup při obsluze.",
+          "check": "Velikost otvorů a způsob zavírání."
+        },
+        {
+          "label": "Sestava a úklid",
+          "why": "Vana a patra mohou mít rozdílný způsob vyjímání.",
+          "check": "Obsah balení, rozebrání a povolenou údržbu."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Patří sem přepravní klece?",
+          "answer": "Při cestování ověřte konkrétní přepravní určení a hledejte také nabídku přepravek."
+        },
+        {
+          "question": "Je klec dodávána smontovaná?",
+          "answer": "Zkontrolujte způsob dopravy a montážní pokyny konkrétní nabídky."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_kocka_klece_voliery": {
+      "intro": "Kočičí voliéry a výběhy porovnejte podle kompletního půdorysu a způsobu napojení na okolí. Zkontrolujte montáž, vstupy a dodávané zakrytí.",
+      "criteria": [
+        {
+          "label": "Rozměry sestavy",
+          "why": "Připojovací tunel může být mimo uvedený půdorys.",
+          "check": "Rozměry celé sestavy a jednotlivých průchodů."
+        },
+        {
+          "label": "Montážní místo",
+          "why": "Balkonová a zahradní varianta mohou mít jiné upevnění.",
+          "check": "Určené prostředí, podklad a způsob kotvení."
+        },
+        {
+          "label": "Vstupy a vybavení",
+          "why": "Střecha, dvířka a plošiny nemusí být součástí každé sady.",
+          "check": "Seznam dílů a přístup pro úklid."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je výběh určený na balkon?",
+          "answer": "Takové použití musí potvrdit popis a montážní podmínky konkrétního modelu."
+        },
+        {
+          "question": "Lze sestavu prodloužit tunelem?",
+          "answer": "Ověřte kompatibilní rozšíření a rozměry spojovacích otvorů."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_kocka_venceni_obojky": {
+      "intro": "Běžné obojky pro kočky porovnejte podle nastavitelného obvodu a provedení zapínání. U každého modelu ověřte jeho určení a přiložené doplňky.",
+      "criteria": [
+        {
+          "label": "Rozsah obvodu",
+          "why": "Stejná velikostní zkratka může mít různý rozsah.",
+          "check": "Minimální a maximální obvod v centimetrech."
+        },
+        {
+          "label": "Zapínání",
+          "why": "Konstrukce spony a její použití jsou vlastnosti konkrétního modelu.",
+          "check": "Popis mechanismu a návod výrobce."
+        },
+        {
+          "label": "Materiál a doplňky",
+          "why": "Rolnička, známka nebo ozdoba nemusí být samostatně odnímatelná.",
+          "check": "Šířku, materiál a obsah balení."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je každý kočičí obojek určený k vodítku?",
+          "answer": "Tento účel ověřte u konkrétního modelu; název obojek jej sám nepotvrzuje."
+        },
+        {
+          "question": "Jsou zde antiparazitní obojky?",
+          "answer": "Tato kategorie vybírá běžné obojky; typ a určení výrobku vždy zkontrolujte u obchodu."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_kocka_venceni_postroje": {
+      "intro": "Postroje pro kočky porovnejte podle nastavitelného obvodu a konstrukce popruhů. Velikost vybírejte podle tabulky přesného výrobce a modelu.",
+      "criteria": [
+        {
+          "label": "Míry a nastavení",
+          "why": "Velikostní písmeno bez rozsahu obvodů není úplný údaj.",
+          "check": "Měřicí postup a rozsah každého popruhu."
+        },
+        {
+          "label": "Konstrukce",
+          "why": "Páskový a vestový postroj mají jiné části.",
+          "check": "Materiál, zapínání a umístění připojovacího kroužku."
+        },
+        {
+          "label": "Sada s vodítkem",
+          "why": "Cena může zahrnovat i další vybavení.",
+          "check": "Délku vodítka a všechny součásti balení."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Stačí vybrat postroj podle hmotnosti?",
+          "answer": "Porovnejte především míry požadované výrobcem; samotná hmotnost nemusí popisovat velikost."
+        },
+        {
+          "question": "Je přiložené vodítko stejně dlouhé u všech velikostí?",
+          "answer": "Ověřte délku u konkrétní varianty sady."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_kocka_venceni_voditka": {
+      "intro": "Vodítka pro kočky porovnejte podle délky, materiálu a připojovacího prvku. U kombinovaných sad zkontrolujte i rozměry přiloženého postroje.",
+      "criteria": [
+        {
+          "label": "Délka a šířka",
+          "why": "Délka vodítka a obvod postroje jsou různé údaje.",
+          "check": "Rozměry samotného vodítka."
+        },
+        {
+          "label": "Připojení",
+          "why": "Velikost karabiny určuje způsob spojení s vybavením.",
+          "check": "Typ karabiny a určení podle návodu."
+        },
+        {
+          "label": "Samostatné vodítko nebo sada",
+          "why": "Podobná fotografie může zobrazovat více částí.",
+          "check": "Obsah balení a přesnou velikost případného postroje."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je u vodítka vždy i postroj?",
+          "answer": "Zkontrolujte název a popis nabídky; obojí může být prodáváno samostatně."
+        },
+        {
+          "question": "Lze vodítko připnout ke každému obojku?",
+          "answer": "Ověřte určení obou výrobků a jejich způsob použití."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_kocka_dvirka_na_cip": {
+      "intro": "Dvířka na čip porovnejte podle podporované identifikace a velikosti průchodu. Ověřte napájení, počet uložených identifikátorů a požadované montážní díly.",
+      "criteria": [
+        {
+          "label": "Podporovaný identifikátor",
+          "why": "Implantovaný čip a přívěsek nemusí být podporovány stejně.",
+          "check": "Kompatibilitu systému a obsah sady."
+        },
+        {
+          "label": "Ovládání průchodu",
+          "why": "Směry uzamčení a časové funkce se liší podle modelu.",
+          "check": "Dostupné režimy a způsob jejich nastavení."
+        },
+        {
+          "label": "Montáž a napájení",
+          "why": "Adaptéry a baterie mohou být samostatné položky.",
+          "check": "Tloušťku podkladu, rozměry výřezu a typ napájení."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Fungují dvířka s libovolným čipem?",
+          "answer": "Porovnejte přesný typ identifikace se seznamem podporovaným výrobcem."
+        },
+        {
+          "question": "Je připojení k telefonu nutné?",
+          "answer": "Zkontrolujte, které funkce jsou dostupné přímo na dvířkách a které vyžadují další zařízení."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_kocka_misky_vyhrivane": {
+      "intro": "Vyhřívané misky porovnejte podle objemu, způsobu napájení a deklarovaného prostředí použití. Ověřte, které části lze vyjmout a jak se výrobek čistí.",
+      "criteria": [
+        {
+          "label": "Napájení",
+          "why": "Miska může vyžadovat konkrétní adaptér nebo přívod.",
+          "check": "Napájecí údaje, délku kabelu a obsah sady."
+        },
+        {
+          "label": "Objem a regulace",
+          "why": "Vnější rozměr neříká využitelný objem ani ovládání.",
+          "check": "Objem, režim provozu a dostupná nastavení."
+        },
+        {
+          "label": "Prostředí a údržba",
+          "why": "Výrobce stanovuje podmínky použití a mytí.",
+          "check": "Vnitřní či venkovní určení a oddělitelné části."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je adaptér vždy součástí balení?",
+          "answer": "Ověřte obsah nabídky a přesné napájecí požadavky."
+        },
+        {
+          "question": "Lze celou vyhřívanou misku ponořit do vody?",
+          "answer": "Postup čištění musí odpovídat návodu konkrétního výrobku."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_hlodavci_klece_pro_kraliky": {
+      "intro": "Klece označené pro králíky porovnejte podle vnitřní plochy, vstupů a přiloženého vybavení. U kompletních sad ověřte, kolik prostoru zabírá domek, miska a další části.",
+      "criteria": [
+        {
+          "label": "Vnitřní půdorys",
+          "why": "Vnější rozměr zahrnuje okraj vany a rám.",
+          "check": "Délku a šířku využitelné podlahy."
+        },
+        {
+          "label": "Vstupy a úklid",
+          "why": "Horní a boční otevírání zpřístupňuje jiné části klece.",
+          "check": "Velikost otvorů a způsob sejmutí horní části."
+        },
+        {
+          "label": "Obsah kompletu",
+          "why": "Vyobrazené vybavení může být volitelné.",
+          "check": "Seznam přiložených misek, držáků a domků."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Stačí při srovnání délka klece?",
+          "answer": "Zkontrolujte také šířku, vnitřní rozměry a plochu zabranou vybavením."
+        },
+        {
+          "question": "Je seník v každém balení?",
+          "answer": "Obsah sady ověřte u konkrétní varianty."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_hlodavci_klece_pro_morcata": {
+      "intro": "Klece pro morčata porovnejte podle půdorysu a přístupu k vnitřnímu vybavení. Zvlášť sledujte rozměry podlahy, výšku vany a způsob jejího vyjmutí.",
+      "criteria": [
+        {
+          "label": "Podlaha",
+          "why": "Patra a doplňky mění využitelné uspořádání.",
+          "check": "Vnitřní délku a šířku základní plochy."
+        },
+        {
+          "label": "Vana",
+          "why": "Vysoký okraj a otevírání představují různé konstrukční prvky.",
+          "check": "Výšku okraje a postup rozebrání."
+        },
+        {
+          "label": "Příslušenství",
+          "why": "Sady mohou obsahovat různá krmná a odpočinková místa.",
+          "check": "Rozměry přiložených dílů a jejich způsob uchycení."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Jsou uvedené centimetry vnitřním rozměrem?",
+          "answer": "Ověřte to v parametrech; výrobce může uvádět vnější rám."
+        },
+        {
+          "question": "Obsahuje dvoupatrová klec i propojení pater?",
+          "answer": "Zkontrolujte dodané plošiny, spojovací prvky a montážní návod."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_hlodavci_klece_pro_krecky": {
+      "intro": "Klece pro křečky porovnejte podle vnitřního půdorysu a rozteče mříží. Před nákupem ověřte také prostor pro podestýlku a rozměry dodaného vybavení.",
+      "criteria": [
+        {
+          "label": "Půdorys a vana",
+          "why": "Celková výška klece neříká hloubku spodní části.",
+          "check": "Vnitřní podlahu a výšku vany."
+        },
+        {
+          "label": "Mříže a vstupy",
+          "why": "Rozteč a zavírání jsou samostatné konstrukční údaje.",
+          "check": "Uvedenou rozteč, rozměry dvířek a uzávěry."
+        },
+        {
+          "label": "Vybavení sady",
+          "why": "Kolečko či domek má vlastní rozměry.",
+          "check": "Průměr kolečka a velikosti všech přiložených dílů."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Obsahuje klec kolečko odpovídající svým vnějším rozměrům?",
+          "answer": "Průměr kolečka ověřte zvlášť; velikost klece ho neurčuje."
+        },
+        {
+          "question": "Lze připojit tunely jiné značky?",
+          "answer": "Kompatibilitu spojů a průměry ověřte pro konkrétní systém."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_hlodavci_klece_pro_potkany": {
+      "intro": "Klece pro potkany porovnejte podle rozměrů, přístupu do pater a provedení mříží. Zkontrolujte dodaná patra a možnosti vyjmutí vybavení při úklidu.",
+      "criteria": [
+        {
+          "label": "Prostor a patra",
+          "why": "Počet pater neuvádí jejich využitelnou plochu.",
+          "check": "Rozměry základny, pater a vzájemné uspořádání."
+        },
+        {
+          "label": "Dvířka",
+          "why": "Malé a velké servisní otvory umožňují jiný přístup.",
+          "check": "Rozměry vstupů a otevírání jednotlivých částí."
+        },
+        {
+          "label": "Mříže a upevnění",
+          "why": "Příslušenství potřebuje odpovídající uchycení.",
+          "check": "Rozteč mříží a montážní body pro vybavení."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je hamaka nebo žebřík součástí sady?",
+          "answer": "Ověřte seznam dodaného vybavení a jeho rozměry."
+        },
+        {
+          "question": "Dá se vyjmout celá spodní vana?",
+          "answer": "Postup rozebrání zjistěte v návodu konkrétního modelu."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_hlodavci_klece_pro_cincily": {
+      "intro": "Klece pro činčily porovnejte podle vnitřního prostoru a rozmístění plošin. Ověřte materiály jednotlivých částí i přístup pro úklid.",
+      "criteria": [
+        {
+          "label": "Vnitřní uspořádání",
+          "why": "Celková výška nepopisuje vzdálenost mezi plošinami.",
+          "check": "Rozměry a polohy dodaných pater."
+        },
+        {
+          "label": "Materiály",
+          "why": "Rám, dno a vybavení mohou být vyrobeny z různých materiálů.",
+          "check": "Materiál každé součásti a její deklarované určení."
+        },
+        {
+          "label": "Obsluha",
+          "why": "Přístup k nejvzdálenějším částem závisí na dvířkách.",
+          "check": "Rozměry vstupů, sejmutí částí a pokyny pro čištění."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je výška jediný důležitý rozměr?",
+          "answer": "Porovnejte i vnitřní půdorys a uspořádání vybavení."
+        },
+        {
+          "question": "Lze přemístit všechna patra?",
+          "answer": "Ověřte, které díly jsou nastavitelné a jaké polohy výrobce povoluje."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_hlodavci_klece_pro_fretky": {
+      "intro": "Klece pro fretky porovnejte podle prostoru v patrech a možnosti přístupu při obsluze. Sledujte rozměry vstupů, konstrukci dna a uchycení vybavení.",
+      "criteria": [
+        {
+          "label": "Patra a spojení",
+          "why": "Sestavy se liší počtem plošin i přístupem mezi nimi.",
+          "check": "Rozměry pater, ramp a otvorů."
+        },
+        {
+          "label": "Zavírání",
+          "why": "Velikost dvířek a způsob uzávěru jsou různé vlastnosti.",
+          "check": "Počet vstupů a ovládání zámků."
+        },
+        {
+          "label": "Spodní část",
+          "why": "Vana může být součástí rámu nebo vyjímatelná.",
+          "check": "Výšku, vyjímání a možnosti čištění."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je závěsné vybavení přiložené?",
+          "answer": "Hamaky a úchyty ověřte v obsahu konkrétní nabídky."
+        },
+        {
+          "question": "Jsou kolečka pod klecí v základní ceně?",
+          "answer": "Porovnejte kompletní balení a parametry podstavce."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_hlodavci_klece_vybehy_a_ohradky": {
+      "intro": "Výběhy a ohrádky porovnejte podle sestavené plochy, výšky a určeného prostředí. Ověřte materiál, způsob spojování a případnou dodávku dna nebo zakrytí.",
+      "criteria": [
+        {
+          "label": "Rozměry sestavy",
+          "why": "Počet dílů bez rozměrů neurčuje plochu výběhu.",
+          "check": "Šířku panelu, výšku a povolené uspořádání."
+        },
+        {
+          "label": "Určené zvíře",
+          "why": "Označení pro hlodavce může zahrnovat různé konstrukce.",
+          "check": "Druh uvedený výrobcem a rozteče konstrukce."
+        },
+        {
+          "label": "Zajištění dílů",
+          "why": "Vnitřní a venkovní sestava může vyžadovat jiné upevnění.",
+          "check": "Spoje, kotvení a dodané kryty."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je krycí síť vždy přiložená?",
+          "answer": "Zkontrolujte samostatně zakrytí a seznam přiložených dílů."
+        },
+        {
+          "question": "Mohu ohrádku rozšířit dalším balením?",
+          "answer": "Ověřte kompatibilitu spojů a povolenou konfiguraci výrobce."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_hlodavci_hracky_kolotoce": {
+      "intro": "Kolečka a kolotoče porovnejte podle vnitřního průměru a šířky běhací plochy. Ověřte deklarované určení a způsob instalace do dostupného prostoru.",
+      "criteria": [
+        {
+          "label": "Využitelný rozměr",
+          "why": "Průměr celé sestavy může zahrnovat stojan.",
+          "check": "Vnitřní průměr a šířku běhací plochy."
+        },
+        {
+          "label": "Uchycení",
+          "why": "Stojánek a zavěšení do mříží mají jiné požadavky.",
+          "check": "Rozměry podstavce nebo montážního mechanismu."
+        },
+        {
+          "label": "Rozebrání a čištění",
+          "why": "Povrch a ložisko mohou mít odlišné pokyny k údržbě.",
+          "check": "Materiál a návod pro jednotlivé části."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je průměr kolečka stejný jako výška výrobku?",
+          "answer": "Ne vždy; výška může zahrnovat stojan. Hledejte rozměr samotné běhací části."
+        },
+        {
+          "question": "Lze kolečko namontovat na každou klec?",
+          "answer": "Porovnejte uchycení a potřebný prostor s konkrétní klecí."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_hlodavci_hracky_tunely": {
+      "intro": "Tunely pro drobné savce porovnejte podle vnitřního průměru a délky. Zkontrolujte materiál, tvar spojení a deklarované určení výrobce.",
+      "criteria": [
+        {
+          "label": "Průchozí rozměr",
+          "why": "Vnější průměr zahrnuje stěnu tunelu.",
+          "check": "Nejužší vnitřní otvor a délku."
+        },
+        {
+          "label": "Materiál a tvar",
+          "why": "Ohebné a pevné tunely mají jiné možnosti sestavení.",
+          "check": "Materiál, spojovací konce a povolené uspořádání."
+        },
+        {
+          "label": "Údržba a skladování",
+          "why": "Skládací provedení může mít více spojů.",
+          "check": "Rozebrání, čištění a rozměry při uložení."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Pasují k sobě tunely různých značek?",
+          "answer": "Ověřte průměr a konstrukci spojů; podobný vzhled kompatibilitu nepotvrzuje."
+        },
+        {
+          "question": "Je spojovací koleno celým tunelem?",
+          "answer": "Zkontrolujte počet a typ dílů v nabídce."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_hlodavci_pelisky_hamaky": {
+      "intro": "Hamaky porovnejte podle velikosti plochy a rozteče závěsných bodů. Ověřte obsah balení, nosnost a pokyny pro praní.",
+      "criteria": [
+        {
+          "label": "Plocha a tvar",
+          "why": "Rozměr látky nemusí zahrnovat závěsné popruhy.",
+          "check": "Využitelnou plochu a délku závěsů."
+        },
+        {
+          "label": "Upevnění",
+          "why": "Karabiny a háčky potřebují kompatibilní místo uchycení.",
+          "check": "Počet závěsů, typ spojů a deklarované zatížení."
+        },
+        {
+          "label": "Textilie a údržba",
+          "why": "Vrchní a spodní vrstva mohou mít odlišné materiály.",
+          "check": "Složení, podmínky praní a dostupnost náhradních úchytů."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je hamaka dodávaná s karabinami?",
+          "answer": "Ověřte počet a typ přiložených úchytů."
+        },
+        {
+          "question": "Lze hamaku použít bez klece?",
+          "answer": "Možnost jiného zavěšení musí vycházet z montážních podmínek výrobce."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_hlodavci_pelisky_pro_kraliky": {
+      "intro": "Pelíšky pro králíky porovnejte podle vnitřní plochy a provedení okrajů. Ověřte určení, materiál a možnosti vyjmutí nebo praní jednotlivých částí.",
+      "criteria": [
+        {
+          "label": "Plocha pro ležení",
+          "why": "Okraje mohou zabírat část vnějšího rozměru.",
+          "check": "Vnitřní délku a šířku."
+        },
+        {
+          "label": "Tvar vstupu",
+          "why": "Uzavřený a otevřený pelíšek mají jiný přístup.",
+          "check": "Velikost vstupu a výšku okrajů."
+        },
+        {
+          "label": "Čištění",
+          "why": "Potah a výplň mohou mít různé pokyny.",
+          "check": "Snímatelnost, povolené praní a sušení."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je pelíšek dodávaný i s vložkou?",
+          "answer": "Obsah balení a rozměry vnitřní vložky zkontrolujte zvlášť."
+        },
+        {
+          "question": "Patří do výběru i domečky?",
+          "answer": "Domečky mají vlastní podkategorii; zde hledejte výrobek výslovně označený jako pelíšek nebo lehátko."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_hlodavci_pelisky_pro_morcata": {
+      "intro": "Pelíšky pro morčata porovnejte podle využitelné plochy a výšky vstupu. Sledujte způsob čištění a přesné určení konkrétní varianty.",
+      "criteria": [
+        {
+          "label": "Vnitřní plocha",
+          "why": "Fotografie neudává rozměry prostoru uvnitř okrajů.",
+          "check": "Vnitřní délku, šířku a výšku."
+        },
+        {
+          "label": "Vstup",
+          "why": "Tvar okraje a vstupní otvor jsou odlišné parametry.",
+          "check": "Výšku přístupu a šířku otvoru."
+        },
+        {
+          "label": "Vyjímatelné části",
+          "why": "Vložka nebo potah může být samostatná součást.",
+          "check": "Rozebrání a pokyny pro praní každé části."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Má model pro více druhů stejné rozměry v každé variantě?",
+          "answer": "Porovnejte rozměry vybrané velikosti a určení výrobce."
+        },
+        {
+          "question": "Mohu dokoupit stejnou vložku?",
+          "answer": "Dostupnost a rozměry náhradního dílu ověřte podle označení modelu."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_ptaci_klece_pro_andulky": {
+      "intro": "Klece pro andulky porovnejte podle vnitřních rozměrů a provedení mříží. Zkontrolujte přístup ke krmítkům a způsob vyjmutí spodní části.",
+      "criteria": [
+        {
+          "label": "Vnitřní rozměry",
+          "why": "Výška včetně podstavce není výškou prostoru uvnitř.",
+          "check": "Vnitřní délku, šířku a výšku."
+        },
+        {
+          "label": "Mříže a dvířka",
+          "why": "Rozteč mříží a velikost vstupů jsou různé údaje.",
+          "check": "Rozteč, uzávěry a umístění přístupových otvorů."
+        },
+        {
+          "label": "Krmítka a vana",
+          "why": "Vnější obsluha a vyjímatelná vana mění práci s klecí.",
+          "check": "Dodaná krmítka, bidýlka a způsob úklidu."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Obsahuje klec stojan?",
+          "answer": "Podstavec bývá samostatnou variantou nebo doplňkem; zkontrolujte obsah nabídky."
+        },
+        {
+          "question": "Jsou rozměry krmítek důležité pro náhradní díly?",
+          "answer": "Při výměně porovnejte i jejich uchycení a otvor v kleci."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_ptaci_klece_pro_papousky": {
+      "intro": "Klece označené pro papoušky vybírejte podle určení pro konkrétní druh a skutečných rozměrů. Porovnejte také konstrukci dveří, krmítek a případného podstavce.",
+      "criteria": [
+        {
+          "label": "Určení a mříže",
+          "why": "Papoušci nejsou jedna velikostní skupina.",
+          "check": "Určení výrobce, rozteč mříží a vnitřní prostor."
+        },
+        {
+          "label": "Dveře a krmítka",
+          "why": "Různé přístupové otvory slouží k jiné obsluze.",
+          "check": "Velikost dvířek, zavírání a systém držáků misek."
+        },
+        {
+          "label": "Podstavec a úklid",
+          "why": "Kolečka a záchytný lem mění vnější půdorys.",
+          "check": "Celkové rozměry, vyjímání vany a obsah sestavy."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Stačí obecné označení pro papoušky?",
+          "answer": "Doplňte ho o konkrétní určení a parametry výrobce."
+        },
+        {
+          "question": "Zahrnuje výška i pojízdný podstavec?",
+          "answer": "Ověřte samostatně vnitřní prostor klece a výšku celé sestavy."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_ptaci_klece_pro_korely": {
+      "intro": "Klece pro korely porovnejte podle vnitřního prostoru a uspořádání vybavení. Ověřte rozteč mříží, vstupy a dodaná bidýlka.",
+      "criteria": [
+        {
+          "label": "Tvar prostoru",
+          "why": "Dvě klece stejné výšky mohou mít jiný půdorys.",
+          "check": "Vnitřní šířku, délku a výšku."
+        },
+        {
+          "label": "Vybavení",
+          "why": "Bidýlka a misky zabírají konkrétní místa.",
+          "check": "Počet, rozměry a umístění přiložených dílů."
+        },
+        {
+          "label": "Otevírání a vana",
+          "why": "Údržba závisí na přístupu do spodní části.",
+          "check": "Způsob otevření, vytažení vany a její rozměry."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je horní otevírání běžnou součástí?",
+          "answer": "Tuto konstrukční vlastnost ověřte u konkrétního modelu."
+        },
+        {
+          "question": "Dá se doplnit další bidýlko?",
+          "answer": "Porovnejte způsob uchycení příslušenství s mřížemi a dostupným prostorem."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_ptaci_klece_pro_zebricky": {
+      "intro": "Klece pro zebřičky porovnejte podle vnitřního půdorysu a údajů o mřížích. V nabídce ověřte přesné určení, přístup ke krmítkům a dodané vybavení.",
+      "criteria": [
+        {
+          "label": "Půdorys",
+          "why": "Délka a šířka doplňují údaj o výšce.",
+          "check": "Vnitřní rozměry bez rámu a podstavce."
+        },
+        {
+          "label": "Mříže a otvory",
+          "why": "Rozteč a konstrukce dvířek mají vlastní parametry.",
+          "check": "Uvedené rozteče, rozměry otvorů a zavírání."
+        },
+        {
+          "label": "Obsluha misek",
+          "why": "Přístup k misce může být zvenku nebo zevnitř.",
+          "check": "Typ držáků a obsah sady."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Patří sem každá klec pro drobné ptáky?",
+          "answer": "Zařazení vychází z výslovného označení zebřiček v názvu."
+        },
+        {
+          "question": "Je budka přiložená ke kleci?",
+          "answer": "Zkontrolujte obsah balení; budka může být samostatně prodávaný doplněk."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_ptaci_klece_voliery": {
+      "intro": "Ptačí voliéry porovnejte podle vnitřního prostoru a podmínek montáže. Ověřte určení pro konkrétní ptáky a prostředí, ve kterém má sestava stát.",
+      "criteria": [
+        {
+          "label": "Rozměry a mříže",
+          "why": "Vnější rám neudává všechny využitelné rozměry.",
+          "check": "Vnitřní prostor, rozteč a materiál konstrukce."
+        },
+        {
+          "label": "Prostředí a kotvení",
+          "why": "Venkovní a interiérové modely mají vlastní podmínky.",
+          "check": "Deklarované použití, podklad a montáž."
+        },
+        {
+          "label": "Vstupy a servis",
+          "why": "Servisní otvory ovlivní přístup k vybavení.",
+          "check": "Rozměry vstupu, krmné otvory a možnost čištění."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je každá voliéra určená ven?",
+          "answer": "Venkovní použití ověřte v parametrech výrobce."
+        },
+        {
+          "question": "Lze voliéru rozšířit dalšími panely?",
+          "answer": "Zkontrolujte systém spojů a dostupné kompatibilní části."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_ptaci_hracky_pro_papousky": {
+      "intro": "Hračky označené pro papoušky porovnejte podle rozměrů a způsobu uchycení. Ověřte materiál jednotlivých částí i doporučené použití výrobce.",
+      "criteria": [
+        {
+          "label": "Rozměr a určení",
+          "why": "Kategorie papoušků zahrnuje různě velké druhy.",
+          "check": "Konkrétní určení a rozměry celé hračky."
+        },
+        {
+          "label": "Zavěšení",
+          "why": "Karabina či háček vyžaduje kompatibilní místo.",
+          "check": "Typ uchycení a prostor po zavěšení."
+        },
+        {
+          "label": "Materiály a kontrola",
+          "why": "Sestavená hračka může mít několik materiálů.",
+          "check": "Seznam částí, pokyny k údržbě a kontrole opotřebení."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je závěsný háček v balení?",
+          "answer": "Ověřte obsah konkrétní nabídky a způsob montáže."
+        },
+        {
+          "question": "Rozhoduje při výběru jen délka hračky?",
+          "answer": "Porovnejte i šířku, největší a nejmenší části a deklarované určení."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_ryby_akvaria_vnejsi_filtry": {
+      "intro": "Vnější filtry porovnejte podle deklarovaného použití, rozměrů nádoby a zapojení hadic. Do ceny sestavy započítejte potřebná média a díly, které nejsou součástí balení.",
+      "criteria": [
+        {
+          "label": "Použití a průtok",
+          "why": "Výrobce uvádí parametry pro konkrétní model a uspořádání.",
+          "check": "Deklarovaný rozsah použití a údaj o průtoku."
+        },
+        {
+          "label": "Umístění filtru",
+          "why": "Skříňka musí pojmout nádobu i připojené hadice.",
+          "check": "Rozměry, přístup k víku a požadovanou polohu podle návodu."
+        },
+        {
+          "label": "Obsah a servis",
+          "why": "Filtrační média a hadice mohou mít různé varianty balení.",
+          "check": "Přiložené koše, média, hadice a dostupnost náhradních dílů."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je cena za kompletní filtr?",
+          "answer": "Ověřte seznam součástí; náhradní náplň nebo rotor není kompletní filtrační jednotka."
+        },
+        {
+          "question": "Stačí porovnat uvedené litry za hodinu?",
+          "answer": "Přidejte také určení výrobce, rozměry, výbavu a možnosti pravidelné údržby."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_ryby_akvaria_vnitrni_filtry": {
+      "intro": "Vnitřní filtry porovnejte podle rozměrů v nádrži a způsobu uchycení. Ověřte deklarované použití, přístup k filtrační části a dodané příslušenství.",
+      "criteria": [
+        {
+          "label": "Prostor v nádrži",
+          "why": "Celá jednotka zabírá část vnitřního prostoru.",
+          "check": "Výšku, šířku, hloubku a předepsanou montážní polohu."
+        },
+        {
+          "label": "Uchycení a výstup",
+          "why": "Držák a výstupní tryska mají vlastní konstrukci.",
+          "check": "Typ uchycení, možnosti nastavení a obsah sady."
+        },
+        {
+          "label": "Výměnné části",
+          "why": "Cena náhradních médií a jejich dostupnost patří do srovnání.",
+          "check": "Rozměry vložek a způsob vyjmutí pro údržbu."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Jsou přísavky součástí balení?",
+          "answer": "Ověřte konkrétní držák a všechny díly potřebné k montáži."
+        },
+        {
+          "question": "Je filtrační vložka totožná u různých velikostí?",
+          "answer": "Kompatibilitu ověřte podle přesného modelu filtru."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_ryby_pelisky_dekorace": {
+      "intro": "Akvarijní dekorace porovnejte podle rozměrů, materiálu a určeného použití. Před nákupem změřte místo v nádrži i rozměry průchodů a otvorů.",
+      "criteria": [
+        {
+          "label": "Půdorys",
+          "why": "Vnější délka neříká výšku ani hloubku dekorace.",
+          "check": "Kompletní rozměry a velikost případných otvorů."
+        },
+        {
+          "label": "Materiál a určení",
+          "why": "Podobná ozdoba nemusí mít stejné určení.",
+          "check": "Výslovné použití v akváriu a materiál výrobce."
+        },
+        {
+          "label": "Příprava a údržba",
+          "why": "Jednotlivé materiály mají vlastní pokyny.",
+          "check": "Postup před vložením a povolené čištění."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Dostanu přesně kus z fotografie?",
+          "answer": "U přírodních a kusových výrobků ověřte, zda fotografie zachycuje konkrétní kus nebo příklad."
+        },
+        {
+          "question": "Lze dekoraci rozebrat?",
+          "answer": "Zkontrolujte konstrukci a návod; lepené a pevné části mohou mít jiné podmínky údržby."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_ryby_pelisky_koreny": {
+      "intro": "Kořeny do akvária porovnejte podle typu materiálu, rozměrů a způsobu prodeje. U kusových výrobků ověřte, zda vybíráte zobrazený kus nebo velikostní skupinu.",
+      "criteria": [
+        {
+          "label": "Tvar a rozměry",
+          "why": "Přírodní kusy stejné velikostní skupiny mohou mít jiné tvary.",
+          "check": "Nejdelší rozměr, výšku a skutečnou fotografii nabídky."
+        },
+        {
+          "label": "Deklarovaný materiál",
+          "why": "Název kořen sám neudává původ a zpracování.",
+          "check": "Druh materiálu a určení do akvária."
+        },
+        {
+          "label": "Příprava",
+          "why": "Způsob přípravy může být součástí návodu výrobce.",
+          "check": "Požadovaný postup před použitím a pokyny pro umístění."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je cena za jeden kus nebo hmotnost?",
+          "answer": "Ověřte prodejní jednotku a rozsah rozměrů konkrétní nabídky."
+        },
+        {
+          "question": "Mohu se řídit jen označením S nebo L?",
+          "answer": "Porovnejte i rozměry v centimetrech a informaci o kusových odchylkách."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_ryby_pelisky_kameny": {
+      "intro": "Dekorační kameny do akvária porovnejte podle materiálu, rozměrů a prodejní jednotky. Ověřte určení výrobku a pokyny k přípravě před vložením.",
+      "criteria": [
+        {
+          "label": "Kus nebo hmotnost",
+          "why": "Kilogram směsi a jeden vybraný kámen nejsou stejná nabídka.",
+          "check": "Prodejní jednotku a rozsah velikostí."
+        },
+        {
+          "label": "Materiál",
+          "why": "Obchodní označení nemusí uvádět všechny vlastnosti.",
+          "check": "Deklarovaný materiál a případné informace o vlivu na vodu."
+        },
+        {
+          "label": "Tvar a umístění",
+          "why": "Plochý a členitý kus má jiný půdorys.",
+          "check": "Skutečné rozměry, fotografii a pokyny výrobce."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je fotografie zobrazením dodaného kamene?",
+          "answer": "U přírodních kusů ověřte, zda jde o konkrétní nabídku nebo ilustrační vzorek."
+        },
+        {
+          "question": "Je cena za balení několika kamenů?",
+          "answer": "Počet kusů a čistou hmotnost ověřte zvlášť."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_ryby_akvaria_cerpadla": {
+      "intro": "Akvarijní čerpadla porovnejte podle určení, průtoku a způsobu instalace. Zkontrolujte připojení hadic, rozměry a dostupnost náhradních dílů.",
+      "criteria": [
+        {
+          "label": "Průtok a použití",
+          "why": "Hodnota průtoku je jedním z více parametrů čerpadla.",
+          "check": "Údaje výrobce, požadovanou polohu a způsob provozu."
+        },
+        {
+          "label": "Připojení",
+          "why": "Různé průměry výstupů vyžadují odpovídající hadici.",
+          "check": "Rozměry přípojek a přiložené adaptéry."
+        },
+        {
+          "label": "Údržba a napájení",
+          "why": "Rotor, držák a napájení mají konkrétní provedení.",
+          "check": "Přístup k čištění, napájecí údaje a nabídku dílů."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je čerpadlo i kompletním filtrem?",
+          "answer": "Obsah a funkce sestavy ověřte v popisu; samostatné čerpadlo nemusí obsahovat filtrační část."
+        },
+        {
+          "question": "Je hadice přiložená v ceně?",
+          "answer": "Zkontrolujte obsah balení i kompatibilní průměry."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_ryby_pece_testy_vody": {
+      "intro": "Testy vody vybírejte podle měřeného parametru a formy testu. Porovnejte rozsah měření, počet použití a obsah sady.",
+      "criteria": [
+        {
+          "label": "Měřený parametr",
+          "why": "Název multitest neudává všechny sledované údaje.",
+          "check": "Seznam parametrů a rozsah každého testu."
+        },
+        {
+          "label": "Forma a čtení výsledku",
+          "why": "Kapkový test, proužek a přístroj mají jiný postup.",
+          "check": "Návod, stupnici a potřebné vybavení."
+        },
+        {
+          "label": "Počet měření",
+          "why": "Počet lahviček nemusí odpovídat počtu použití.",
+          "check": "Deklarovaný počet testů, dobu použitelnosti a skladování."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Obsahuje sada test pH i další parametry?",
+          "answer": "Porovnejte přesný seznam měřených veličin na obalu."
+        },
+        {
+          "question": "Je náhradní činidlo kompletní testovací sadou?",
+          "answer": "Ověřte, které pomůcky a stupnice jsou přiložené."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_ryby_pece_odkalovace": {
+      "intro": "Odkalovače porovnejte podle délky pracovní části, hadice a způsobu spuštění. Ověřte příslušenství a přístup do míst, která potřebujete obsluhovat.",
+      "criteria": [
+        {
+          "label": "Délka a průměr",
+          "why": "Zvon a hadice mají samostatné rozměry.",
+          "check": "Délku pracovní části, průměr zvonu a hadice."
+        },
+        {
+          "label": "Spuštění",
+          "why": "Ruční a elektrické provedení mají jiné ovládání.",
+          "check": "Způsob uvedení do provozu a případné napájení."
+        },
+        {
+          "label": "Balení a údržba",
+          "why": "Ventily nebo nástavce nemusí být přiložené.",
+          "check": "Seznam dílů, rozebrání a čištění."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je hadice součástí odkalovače?",
+          "answer": "Ověřte její délku a průměr v obsahu balení."
+        },
+        {
+          "question": "Hodí se stejná délka pro každou nádrž?",
+          "answer": "Porovnejte výšku nádrže a dostupný prostor s rozměry nástroje."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_ryby_pece_sterky_a_magnety": {
+      "intro": "Stěrky a čisticí magnety porovnejte podle určeného povrchu a pracovního dosahu. U magnetických modelů ověřte deklarovanou tloušťku stěny nádrže.",
+      "criteria": [
+        {
+          "label": "Povrch nádrže",
+          "why": "Výrobce může rozlišovat použití na sklo a jiné materiály.",
+          "check": "Povolený materiál a pracovní plochu nástroje."
+        },
+        {
+          "label": "Dosah a rozměr",
+          "why": "Rukojeť a magnetická plocha mají různé parametry.",
+          "check": "Délku držadla, šířku hlavice a tloušťku skla podle výrobce."
+        },
+        {
+          "label": "Náhradní části",
+          "why": "Břity nebo návleky mohou být výměnné.",
+          "check": "Obsah balení a kompatibilní náhrady."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je kovový břit součástí každé stěrky?",
+          "answer": "Ověřte přesné provedení a určený povrch u výrobku."
+        },
+        {
+          "question": "Stačí u magnetu porovnat vnější velikost?",
+          "answer": "Zkontrolujte také určenou tloušťku a materiál stěny nádrže."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_teraristika_pelisky_dekorace": {
+      "intro": "Terarijní dekorace a úkryty porovnejte podle vnitřních rozměrů a otvorů. Ověřte materiál, určené prostředí a pokyny k umístění.",
+      "criteria": [
+        {
+          "label": "Vnitřní prostor",
+          "why": "Vnější rozměr úkrytu zahrnuje sílu stěn.",
+          "check": "Vnitřní rozměry a nejmenší vstupní otvor."
+        },
+        {
+          "label": "Materiál a prostředí",
+          "why": "Jednotlivé materiály mají vlastní podmínky použití.",
+          "check": "Deklarované určení a pokyny k umístění."
+        },
+        {
+          "label": "Přístup při údržbě",
+          "why": "Pevný a rozebíratelný úkryt se čistí jinak.",
+          "check": "Otevírání, vyjímatelné části a povolené čištění."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je rozměr uvedený u dekorace vnitřní?",
+          "answer": "Ověřte, které rozměry výrobce uvádí a jak velký je samotný otvor."
+        },
+        {
+          "question": "Obsahuje přírodní dekorace přesně stejný kus jako fotografie?",
+          "answer": "Zkontrolujte, zda jde o kusovou nabídku nebo velikostní skupinu."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_teraristika_klece_vybehy_pro_zelvy": {
+      "intro": "Výběhy pro želvy porovnejte podle sestavených rozměrů a deklarovaného použití. Ověřte montáž, způsob uzavření a díly dodané v základní sadě.",
+      "criteria": [
+        {
+          "label": "Rozměry sestavy",
+          "why": "Počet panelů bez jejich velikosti neurčuje plochu.",
+          "check": "Vnitřní půdorys, výšku a rozměry vstupů."
+        },
+        {
+          "label": "Zakrytí a spoje",
+          "why": "Horní kryt a boční panely mohou být samostatné díly.",
+          "check": "Obsah balení a systém spojování."
+        },
+        {
+          "label": "Umístění",
+          "why": "Výrobce stanovuje podmínky použití na daném místě.",
+          "check": "Určené prostředí, podklad a způsob upevnění."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je krycí síť vždy součástí sady?",
+          "answer": "Zkontrolujte nabídku zakrytí a konkrétní obsah balení."
+        },
+        {
+          "question": "Mohu spojit výběh s jinou značkou?",
+          "answer": "Kompatibilitu panelů a spojů ověřte u obou systémů."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_farma_klece_vybehy": {
+      "intro": "Výběhy pro drůbež porovnejte podle kompletní plochy a způsobu spojení s kurníkem. Ověřte konstrukci, kotvení a dodané zastřešení nebo síť.",
+      "criteria": [
+        {
+          "label": "Plocha a vstupy",
+          "why": "Půdorys a výška určují různé rozměry sestavy.",
+          "check": "Vnitřní délku, šířku, výšku a rozměry branky."
+        },
+        {
+          "label": "Spojení a montáž",
+          "why": "Rozšíření musí pasovat ke konkrétní konstrukci.",
+          "check": "Připojovací otvor, spoje a požadovaný podklad."
+        },
+        {
+          "label": "Zakrytí",
+          "why": "Střecha či síť mohou být volitelné příslušenství.",
+          "check": "Obsah nabídky a určené podmínky použití."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je kurník součástí výběhu?",
+          "answer": "Zkontrolujte seznam dodaných částí a rozměry celé sestavy."
+        },
+        {
+          "question": "Lze výběh přestavět na jiný půdorys?",
+          "answer": "Povolené konfigurace ověřte v montážním návodu."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_farma_dvirka_dvirka": {
+      "intro": "Dvířka pro kurníky porovnejte podle průchozího otvoru a montážních rozměrů. Ověřte způsob ovládání a to, zda nabídka obsahuje samotná dvířka nebo celou sestavu.",
+      "criteria": [
+        {
+          "label": "Otvor a rám",
+          "why": "Montážní rám a průchozí část mají různé rozměry.",
+          "check": "Šířku a výšku průchodu, rámu a výřezu."
+        },
+        {
+          "label": "Ovládání",
+          "why": "Ruční a automatické provedení může mít odlišné díly.",
+          "check": "Mechanismus, kompatibilní ovladač a obsah balení."
+        },
+        {
+          "label": "Montážní místo",
+          "why": "Vodicí lišty potřebují odpovídající prostor.",
+          "check": "Požadovaný podklad, směr pohybu a instalační rozměry."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Obsahuje cena i automatické otevírání?",
+          "answer": "Ověřte konkrétní balení a přítomnost ovládací jednotky."
+        },
+        {
+          "question": "Stačí znát šířku otvoru kurníku?",
+          "answer": "Změřte i výšku a okolní prostor pro rám, lišty a pohyb dvířek."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_farma_dvirka_automaticka": {
+      "intro": "Automatická dvířka pro slepice porovnejte podle rozměrů a způsobu ovládání. Ověřte napájení, dostupné režimy a postup ruční obsluhy.",
+      "criteria": [
+        {
+          "label": "Rozměry sestavy",
+          "why": "Ovládací jednotka a lišty potřebují místo vedle otvoru.",
+          "check": "Průchod, výřez a celkové montážní rozměry."
+        },
+        {
+          "label": "Režimy ovládání",
+          "why": "Časové řízení a další funkce nemusí být součástí každého modelu.",
+          "check": "Podporované režimy a jejich nastavení podle návodu."
+        },
+        {
+          "label": "Napájení a údržba",
+          "why": "Baterie, adaptér nebo další příslušenství se mohou prodávat zvlášť.",
+          "check": "Obsah balení, napájecí údaje a provozní pokyny."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Jsou dvířka součástí ovládací jednotky?",
+          "answer": "Některé nabídky obsahují pouze ovladač; ověřte kompletní seznam dílů."
+        },
+        {
+          "question": "Lze dvířka otevřít ručně?",
+          "answer": "Dostupný postup ověřte v návodu konkrétního výrobku."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_farma_klece_snaskova_hnizda": {
+      "intro": "Snášková hnízda porovnejte podle počtu oddílů, vnitřních rozměrů a způsobu sběru vajec. Ověřte montáž a přesný obsah dodané sestavy.",
+      "criteria": [
+        {
+          "label": "Počet a velikost oddílů",
+          "why": "Počet míst nepopisuje rozměry každé části.",
+          "check": "Vnitřní šířku, délku, výšku a vstup."
+        },
+        {
+          "label": "Sběr vajec",
+          "why": "Různá provedení mají odlišný přístup k obsahu.",
+          "check": "Konstrukci sběru a stranu obsluhy."
+        },
+        {
+          "label": "Upevnění a úklid",
+          "why": "Závěsné a volně stojící modely mají jiné uspořádání.",
+          "check": "Montážní díly, vyjímatelné části a pokyny pro čištění."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je podložka do hnízda v ceně?",
+          "answer": "Zkontrolujte obsah balení a dostupnost odpovídající náhrady."
+        },
+        {
+          "question": "Je cena za jeden oddíl nebo celý blok?",
+          "answer": "Ověřte počet oddílů a celkové rozměry nabízené sestavy."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_farma_misky_naslapna_krmitka": {
+      "intro": "Nášlapná krmítka porovnejte podle kapacity a provedení ovládací plochy. Ověřte rozměry, podmínky používání a způsob plnění zásobníku.",
+      "criteria": [
+        {
+          "label": "Kapacita",
+          "why": "Objem zásobníku a uváděná hmotnost náplně jsou různé údaje.",
+          "check": "Kapacitu a druh krmiva, ke kterému se vztahuje."
+        },
+        {
+          "label": "Nášlap a nastavení",
+          "why": "Mechanismus má vlastní provozní podmínky.",
+          "check": "Rozměry plochy a možnosti nastavení podle návodu."
+        },
+        {
+          "label": "Plnění a čištění",
+          "why": "Víko a přístup do zásobníku ovlivňují obsluhu.",
+          "check": "Rozebrání, způsob plnění a určené prostředí."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je kapacita v kilogramech stejná pro každé krmivo?",
+          "answer": "Ověřte, pro jakou náplň výrobce hmotnost uvádí."
+        },
+        {
+          "question": "Mohu měnit nastavení nášlapu?",
+          "answer": "Dostupné nastavení a postup zjistěte v návodu konkrétního modelu."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_farma_klece_hrady": {
+      "intro": "Hřady a bidla pro slepice porovnejte podle délky, průřezu a způsobu upevnění. Rozlišujte jednotlivou tyč a kompletní sestavu s držáky.",
+      "criteria": [
+        {
+          "label": "Rozměry bidla",
+          "why": "Délka a průřez jsou samostatné rozměry.",
+          "check": "Užitnou délku, šířku a tvar průřezu."
+        },
+        {
+          "label": "Upevnění",
+          "why": "Montážní držáky mohou mít konkrétní rozteč.",
+          "check": "Typ držáků, požadovaný podklad a obsah sady."
+        },
+        {
+          "label": "Materiál a údržba",
+          "why": "Povrch a konstrukce určují postup čištění.",
+          "check": "Materiál a možnost vyjmutí z uchycení."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Obsahuje nabídka držáky ke stěně?",
+          "answer": "Zkontrolujte přesný obsah a montážní rozměry."
+        },
+        {
+          "question": "Je uvedená délka délkou celé konstrukce?",
+          "answer": "Ověřte, zda rozměr zahrnuje i podpěry a koncové díly."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_kone_jezdectvi_masky_proti_hmyzu": {
+      "intro": "Masky pro koně označené proti hmyzu porovnejte podle střihu a velikosti. Ověřte provedení kolem uší a nosu i způsob zapínání.",
+      "criteria": [
+        {
+          "label": "Střih",
+          "why": "Masky mohou zakrývat různé části hlavy.",
+          "check": "Zda zahrnují uši, nosní díl a jaký mají tvar."
+        },
+        {
+          "label": "Velikost",
+          "why": "Pony, cob a full nejsou jednotné rozměry napříč značkami.",
+          "check": "Tabulku výrobce a potřebné míry."
+        },
+        {
+          "label": "Materiál a upevnění",
+          "why": "Síťovina, lemy a zapínání mají konkrétní provedení.",
+          "check": "Materiál, rozsah nastavení a pokyny pro údržbu."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je nosní díl součástí masky?",
+          "answer": "Ověřte přesnou variantu a seznam přiložených částí."
+        },
+        {
+          "question": "Mohu zaměnit velikost full mezi značkami?",
+          "answer": "Porovnejte jejich tabulky; stejné označení nemusí mít stejné rozměry."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_kone_misky_site_na_seno": {
+      "intro": "Sítě na seno porovnejte podle velikosti ok, rozměrů a způsobu plnění. Ověřte uchycení a deklarovanou kapacitu konkrétního provedení.",
+      "criteria": [
+        {
+          "label": "Velikost ok",
+          "why": "Rozměr sítě neudává velikost jednotlivých otvorů.",
+          "check": "Rozměry ok a materiál vláken."
+        },
+        {
+          "label": "Kapacita a tvar",
+          "why": "Vak a plochá síť mají odlišné uspořádání.",
+          "check": "Rozměry naplněného výrobku a deklarovanou kapacitu."
+        },
+        {
+          "label": "Plnění a upevnění",
+          "why": "Zavírání a závěsy mohou být součástí různých sad.",
+          "check": "Způsob plnění, montážní body a obsah balení."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je uváděná velikost rozměrem oka?",
+          "answer": "Zkontrolujte odděleně velikost ok a celého výrobku."
+        },
+        {
+          "question": "Jsou karabiny nebo držáky v balení?",
+          "answer": "Ověřte přiložené příslušenství a montážní podmínky."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_kone_misky_zlaby": {
+      "intro": "Žlaby pro koně porovnejte podle objemu, délky a způsobu upevnění. Ověřte přístup pro plnění a vyprazdňování konkrétního modelu.",
+      "criteria": [
+        {
+          "label": "Objem a tvar",
+          "why": "Délka žlabu sama neudává jeho kapacitu.",
+          "check": "Objem, hloubku a využitelné rozměry."
+        },
+        {
+          "label": "Montáž",
+          "why": "Nástěnné a jiné provedení vyžaduje konkrétní upevnění.",
+          "check": "Rozteče otvorů, držáky a požadavky na podklad."
+        },
+        {
+          "label": "Vyprazdňování",
+          "why": "Výpust nebo vyjmutí mohou usnadnit obsluhu podle konstrukce.",
+          "check": "Způsob vyprázdnění a dostupné servisní díly."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Jsou montážní držáky součástí ceny?",
+          "answer": "Zkontrolujte seznam přiložených částí."
+        },
+        {
+          "question": "Je napájecí žlab stejný jako krmný?",
+          "answer": "Ověřte výslovné určení výrobku a případné připojení vody."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_kone_pece_boxy_na_cisteni": {
+      "intro": "Boxy na čisticí potřeby porovnejte podle vnitřního prostoru a přenosu. Ověřte, zda kupujete prázdný box nebo sadu s přiloženými pomůckami.",
+      "criteria": [
+        {
+          "label": "Vnitřní členění",
+          "why": "Vnější rozměr neudává velikost přihrádek.",
+          "check": "Vnitřní prostor, vyjímatelnou vložku a výšku pro pomůcky."
+        },
+        {
+          "label": "Přenos a zavírání",
+          "why": "Držadlo a uzávěr jsou součástí konkrétní konstrukce.",
+          "check": "Provedení madla, zavírání a hmotnost prázdného boxu."
+        },
+        {
+          "label": "Obsah sady",
+          "why": "Podobné boxy mohou mít různé vybavení.",
+          "check": "Seznam přiložených pomůcek a možnost jejich samostatného dokoupení."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Obsahuje box kartáče a hřbílko?",
+          "answer": "Ověřte přesný obsah konkrétní nabídky."
+        },
+        {
+          "question": "Mohu vybírat jen podle vnějších rozměrů?",
+          "answer": "Zkontrolujte i vnitřní přihrádky a prostor po vložení přiložené vložky."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "demand_equipment_kone_jezdectvi_zvony": {
+      "intro": "Zvony pro koně porovnejte podle velikosti, materiálu a konstrukce zapínání. U nabídky ověřte počet kusů a určení konkrétního modelu.",
+      "criteria": [
+        {
+          "label": "Rozměr a velikost",
+          "why": "Stejná velikostní zkratka může mít jiné rozměry.",
+          "check": "Tabulku výrobce a způsob změření."
+        },
+        {
+          "label": "Nasazování",
+          "why": "Zapínací a navlékací konstrukce se používají odlišně.",
+          "check": "Typ zapínání a montážní pokyny."
+        },
+        {
+          "label": "Balení a údržba",
+          "why": "Cena může být za kus nebo pár.",
+          "check": "Počet kusů, materiál a pokyny pro čištění."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je uvedená cena za pár?",
+          "answer": "Ověřte počet kusů v názvu a obsahu nabídky."
+        },
+        {
+          "question": "Jsou všechny zvony rozepínací?",
+          "answer": "Konstrukci ověřte podle modelu; způsob nasazení se může lišit."
+        }
+      ],
+      "sources": [],
+      "links": []
+    }
+  },
+  "categories": {},
+  "children": {
+    "pes/pelisky/schudky": "demand_equipment_pes_pelisky_schudky",
+    "pes/hracky/bazeny": "demand_equipment_pes_hracky_bazeny",
+    "pes/pelisky/chladici-podlozky": "demand_equipment_pes_pelisky_chladici_podlozky",
+    "pes/pelisky/ortopedicke": "demand_equipment_pes_pelisky_ortopedicke",
+    "pes/pelisky/xxl": "demand_equipment_pes_pelisky_xxl",
+    "pes/pelisky/pratelne": "demand_equipment_pes_pelisky_pratelne",
+    "pes/klece/klece": "demand_equipment_pes_klece_klece",
+    "pes/klece/ohradky": "demand_equipment_pes_klece_ohradky",
+    "pes/dvirka/zabrany": "demand_equipment_pes_dvirka_zabrany",
+    "pes/dvirka/dvirka": "demand_equipment_pes_dvirka_dvirka",
+    "pes/venceni/znamky": "demand_equipment_pes_venceni_znamky",
+    "pes/pece/zubni-pasty": "demand_equipment_pes_pece_zubni_pasty",
+    "pes/pece/zubni-kartacky": "demand_equipment_pes_pece_zubni_kartacky",
+    "pes/pece/strihaci-strojky": "demand_equipment_pes_pece_strihaci_strojky",
+    "pes/pece/nuzky-na-srst": "demand_equipment_pes_pece_nuzky_na_srst",
+    "pes/pece/kartace-pro-dlouhou-srst": "demand_equipment_pes_pece_kartace_pro_dlouhou_srst",
+    "pes/misky/keramicke": "demand_equipment_pes_misky_keramicke",
+    "pes/misky/skladaci": "demand_equipment_pes_misky_skladaci",
+    "pes/misky/vyvysene": "demand_equipment_pes_misky_vyvysene",
+    "pes/boudy-kotce/boudy": "demand_equipment_pes_boudy_kotce_boudy",
+    "pes/boudy-kotce/kotce": "demand_equipment_pes_boudy_kotce_kotce",
+    "pes/cestovani/klece-do-auta": "demand_equipment_pes_cestovani_klece_do_auta",
+    "kocka/pelisky/chladici-podlozky": "demand_equipment_pes_pelisky_chladici_podlozky",
+    "kocka/pelisky/skrabadla-xxl": "demand_equipment_kocka_pelisky_skrabadla_xxl",
+    "kocka/pelisky/skrabadla-na-zed": "demand_equipment_kocka_pelisky_skrabadla_na_zed",
+    "kocka/pelisky/zavesne": "demand_equipment_kocka_pelisky_zavesne",
+    "kocka/klece/klece": "demand_equipment_kocka_klece_klece",
+    "kocka/klece/voliery": "demand_equipment_kocka_klece_voliery",
+    "kocka/venceni/obojky": "demand_equipment_kocka_venceni_obojky",
+    "kocka/venceni/postroje": "demand_equipment_kocka_venceni_postroje",
+    "kocka/venceni/voditka": "demand_equipment_kocka_venceni_voditka",
+    "kocka/dvirka/dvirka": "demand_equipment_pes_dvirka_dvirka",
+    "kocka/dvirka/na-cip": "demand_equipment_kocka_dvirka_na_cip",
+    "kocka/pece/zubni-pasty": "demand_equipment_pes_pece_zubni_pasty",
+    "kocka/pece/zubni-kartacky": "demand_equipment_pes_pece_zubni_kartacky",
+    "kocka/misky/vyhrivane": "demand_equipment_kocka_misky_vyhrivane",
+    "hlodavci/klece/pro-kraliky": "demand_equipment_hlodavci_klece_pro_kraliky",
+    "hlodavci/klece/pro-morcata": "demand_equipment_hlodavci_klece_pro_morcata",
+    "hlodavci/klece/pro-krecky": "demand_equipment_hlodavci_klece_pro_krecky",
+    "hlodavci/klece/pro-potkany": "demand_equipment_hlodavci_klece_pro_potkany",
+    "hlodavci/klece/pro-cincily": "demand_equipment_hlodavci_klece_pro_cincily",
+    "hlodavci/klece/pro-fretky": "demand_equipment_hlodavci_klece_pro_fretky",
+    "hlodavci/klece/vybehy-a-ohradky": "demand_equipment_hlodavci_klece_vybehy_a_ohradky",
+    "hlodavci/hracky/kolotoce": "demand_equipment_hlodavci_hracky_kolotoce",
+    "hlodavci/hracky/tunely": "demand_equipment_hlodavci_hracky_tunely",
+    "hlodavci/pelisky/hamaky": "demand_equipment_hlodavci_pelisky_hamaky",
+    "hlodavci/pelisky/pro-kraliky": "demand_equipment_hlodavci_pelisky_pro_kraliky",
+    "hlodavci/pelisky/pro-morcata": "demand_equipment_hlodavci_pelisky_pro_morcata",
+    "ptaci/klece/pro-andulky": "demand_equipment_ptaci_klece_pro_andulky",
+    "ptaci/klece/pro-papousky": "demand_equipment_ptaci_klece_pro_papousky",
+    "ptaci/klece/pro-korely": "demand_equipment_ptaci_klece_pro_korely",
+    "ptaci/klece/pro-zebricky": "demand_equipment_ptaci_klece_pro_zebricky",
+    "ptaci/klece/voliery": "demand_equipment_ptaci_klece_voliery",
+    "ptaci/hracky/pro-papousky": "demand_equipment_ptaci_hracky_pro_papousky",
+    "ryby/akvaria/vnejsi-filtry": "demand_equipment_ryby_akvaria_vnejsi_filtry",
+    "ryby/akvaria/vnitrni-filtry": "demand_equipment_ryby_akvaria_vnitrni_filtry",
+    "ryby/pelisky/dekorace": "demand_equipment_ryby_pelisky_dekorace",
+    "ryby/pelisky/koreny": "demand_equipment_ryby_pelisky_koreny",
+    "ryby/pelisky/kameny": "demand_equipment_ryby_pelisky_kameny",
+    "ryby/akvaria/cerpadla": "demand_equipment_ryby_akvaria_cerpadla",
+    "ryby/pece/testy-vody": "demand_equipment_ryby_pece_testy_vody",
+    "ryby/pece/odkalovace": "demand_equipment_ryby_pece_odkalovace",
+    "ryby/pece/sterky-a-magnety": "demand_equipment_ryby_pece_sterky_a_magnety",
+    "teraristika/pelisky/dekorace": "demand_equipment_teraristika_pelisky_dekorace",
+    "teraristika/klece/vybehy-pro-zelvy": "demand_equipment_teraristika_klece_vybehy_pro_zelvy",
+    "farma/klece/vybehy": "demand_equipment_farma_klece_vybehy",
+    "farma/dvirka/dvirka": "demand_equipment_farma_dvirka_dvirka",
+    "farma/dvirka/automaticka": "demand_equipment_farma_dvirka_automaticka",
+    "farma/klece/snaskova-hnizda": "demand_equipment_farma_klece_snaskova_hnizda",
+    "farma/misky/naslapna-krmitka": "demand_equipment_farma_misky_naslapna_krmitka",
+    "farma/klece/hrady": "demand_equipment_farma_klece_hrady",
+    "kone/jezdectvi/masky-proti-hmyzu": "demand_equipment_kone_jezdectvi_masky_proti_hmyzu",
+    "kone/misky/site-na-seno": "demand_equipment_kone_misky_site_na_seno",
+    "kone/misky/zlaby": "demand_equipment_kone_misky_zlaby",
+    "kone/pece/boxy-na-cisteni": "demand_equipment_kone_pece_boxy_na_cisteni",
+    "kone/jezdectvi/zvony": "demand_equipment_kone_jezdectvi_zvony"
+  },
+  "hubs": {}
+}

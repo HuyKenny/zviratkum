@@ -217,6 +217,14 @@ html.js .card .acts{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0}
 .category-subs a{color:var(--muted);text-decoration:none}
 .category-subs a:hover{color:var(--pine);text-decoration:underline}
 .category-arrow{display:none}
+.category-more{margin-top:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);min-width:0}
+.category-more summary{cursor:pointer;min-height:44px;padding:12px 14px;font-size:.86rem;font-weight:600;line-height:1.45;color:var(--pine);overflow-wrap:anywhere}
+.category-more[open] summary{border-bottom:1px solid var(--line)}
+.category-link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 18px;list-style:none;padding:6px 14px;margin:0}
+.category-link-grid>li{min-width:0;margin:0;border-bottom:1px solid #eff2eb}
+.category-link-grid a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:48px;padding:8px 0;color:var(--pine);font-size:.84rem;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
+.category-link-grid a:hover>span:first-child{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){.category-link-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.category-link-grid a{font-size:.8rem}.category-more summary{font-size:.82rem}}
 .category-groups{display:grid;gap:18px;margin-top:16px}
 .category-groups>section{min-width:0}
 .category-groups h3{margin:0 0 12px;font-size:1.05rem;color:var(--pine)}
@@ -272,6 +280,9 @@ html.js .card .acts{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0}
 .category-directory-group summary{cursor:pointer;padding:13px 14px;min-height:64px;font-size:.9rem;font-weight:600;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
 .category-directory-group summary span,.category-directory-single>span{display:block;color:var(--muted);font-size:.72rem;font-weight:400;margin:3px 0 0}
 .category-directory-group[open] summary{border-bottom:1px solid var(--line)}
+.category-directory-brands{margin:0 12px 12px;border:1px solid var(--line);border-radius:7px;background:#f8faf5}
+.category-directory-brands>summary{min-height:44px;padding:11px 12px;font-size:.82rem}
+.category-directory-brands>ul{padding:4px 12px 10px}
 .category-directory-group ul{list-style:none;margin:0;padding:5px 14px 12px}
 .category-directory-group li{margin:0;padding:7px 0;border-bottom:1px solid #eff2eb}
 .category-directory-group li:last-child{border-bottom:0}

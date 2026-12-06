@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 from .html import esc
 
 DATA = Path(__file__).resolve().parents[2] / "data/category-content.json"
+FRAGMENTS = DATA.parent / "category-content"
 
 
 def _https(url):
@@ -25,11 +26,38 @@ def _path(value):
 
 
 def load_content(path=None):
-    """Reject unsupported profile shapes, missing source references and unsafe links."""
-    data = json.loads(Path(path or DATA).read_text(encoding="utf-8"))
-    if data.get("version") != 1:
-        raise ValueError("unsupported category content version")
-    date.fromisoformat(data["reviewed"])
+    """Merge reviewed intent files, then validate the complete content registry.
+
+    Explicit paths load a single document, which also makes audits reproducible.
+    Fragments may reference existing profiles and sources but cannot replace them.
+    """
+    paths = [Path(path or DATA)]
+    if path is None:
+        paths.extend(sorted(FRAGMENTS.glob("*.json")))
+    groups = ("sources", "profiles", "categories", "children", "hubs")
+    data = {"version": 1, **{group: {} for group in groups}}
+    reviewed = []
+    profile_dates = {}
+    for source_path in paths:
+        document = json.loads(source_path.read_text(encoding="utf-8"))
+        if document.get("version") != 1:
+            raise ValueError(f"unsupported category content version: {source_path.name}")
+        checked = date.fromisoformat(document["reviewed"]).isoformat()
+        reviewed.append(checked)
+        for group in groups:
+            values = document.get(group, {})
+            if not isinstance(values, dict):
+                raise ValueError(f"invalid category content group: {group}")
+            overlap = data[group].keys() & values.keys()
+            if overlap:
+                raise ValueError(f"duplicate category content {group}: {sorted(overlap)}")
+            data[group].update(values)
+        profile_dates.update({key: document.get("profile_dates", {}).get(key, checked)
+                              for key in document.get("profiles", {})})
+    data["reviewed"] = max(reviewed)
+    data["profile_dates"] = profile_dates
+    for checked in profile_dates.values():
+        date.fromisoformat(checked)
     for source in data["sources"].values():
         if not source.get("name") or not _https(source.get("url")):
             raise ValueError("invalid category guide source")
@@ -73,7 +101,7 @@ def guide_for(sp, category, child_slug=None):
     if not profile_id:
         return {}
     profile = copy.deepcopy(data["profiles"][profile_id])
-    profile.update(profile_id=profile_id, reviewed=data["reviewed"])
+    profile.update(profile_id=profile_id, reviewed=data["profile_dates"][profile_id])
     profile["source_records"] = [copy.deepcopy(data["sources"][key]) for key in profile.get("sources", [])]
     return profile
 

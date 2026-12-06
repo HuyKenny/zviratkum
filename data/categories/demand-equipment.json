@@ -1,0 +1,1517 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-06",
+  "sources": [],
+  "selections": [
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "pelisky",
+      "slug": "schudky",
+      "label": "Schůdky pro psy",
+      "icon": "bed",
+      "intro": "Schůdky pro psy porovnejte podle celkové výšky a rozměrů jednotlivých stupňů. Před nákupem změřte místo u postele nebo pohovky i prostor pro rozložení.",
+      "pattern": "\\b(?:schůdk\\w*|schody|schodky)\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:potah\\w*|návlek\\w*|podložk\\w*)\\s+(?:na|pro)\\s+sch",
+      "demand": {
+        "keyword": "schůdky pro psa",
+        "volume": 1600,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "hracky",
+      "slug": "bazeny",
+      "label": "Bazény pro psy",
+      "icon": "toy",
+      "intro": "Bazény pro psy vybírejte podle průměru, výšky stěny a potřebné plochy. Porovnejte způsob složení, vypouštění a opravy materiálu podle údajů výrobce.",
+      "pattern": "\\bbazén\\w*\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:míč\\w*|hračk\\w*|placht\\w*|schůdk\\w*|filtr\\w*|čerpadl\\w*)\\b",
+      "demand": {
+        "keyword": "bazén pro psy",
+        "volume": 900,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "pelisky",
+      "slug": "chladici-podlozky",
+      "label": "Chladicí podložky pro psy",
+      "icon": "bed",
+      "intro": "Chladicí podložky porovnejte podle rozměrů, konstrukce a způsobu přípravy. Ověřte pokyny výrobce pro používání, čištění a skladování konkrétního modelu.",
+      "pattern": "\\bpodložk\\w*\\b",
+      "all_patterns": [
+        "\\bchlad[ií]c\\w*\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:notebook\\w*|kočár\\w*)\\b",
+      "demand": {
+        "keyword": "chladící podložka pro psy",
+        "volume": 2600,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "pelisky",
+      "slug": "ortopedicke",
+      "label": "Ortopedické pelíšky pro psy",
+      "icon": "bed",
+      "intro": "V tomto výběru jsou pelíšky v názvu nabídky výslovně označené jako ortopedické. Porovnejte skutečnou výplň, její tloušťku a využitelné rozměry.",
+      "pattern": "\\b(?:pelíš\\w*|pelech\\w*|matrac\\w*)\\b",
+      "all_patterns": [
+        "\\b(?:ortoped\\w*|orthop(?:ae|e)d\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\bpotah\\w*\\s+(?:na|pro)\\b|\\bpotah\\w*\\s+(?:(?:na|pro)\\s+)?(?:(?:ortoped\\w*|prateln\\w*|XXL|závěsn\\w*)\\s+)?(?:pelíš\\w*|pelech\\w*|matrac\\w*)\\b",
+      "demand": {
+        "keyword": "ortopedický pelíšek pro psa",
+        "volume": 450,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "pelisky",
+      "slug": "xxl",
+      "label": "Pelíšky pro psy XXL",
+      "icon": "bed",
+      "intro": "Pelíšky s označením XXL porovnejte podle skutečných rozměrů v centimetrech. Velikostní označení se mezi výrobci liší a samo neurčuje využitelnou plochu.",
+      "pattern": "\\b(?:pelíš\\w*|pelech\\w*|matrac\\w*)\\b",
+      "all_patterns": [
+        "\\bXXL\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\bpotah\\w*\\s+(?:na|pro)\\b|\\bpotah\\w*\\s+(?:(?:na|pro)\\s+)?(?:(?:ortoped\\w*|prateln\\w*|XXL|závěsn\\w*)\\s+)?(?:pelíš\\w*|pelech\\w*|matrac\\w*)\\b",
+      "demand": {
+        "keyword": "pelech pro psa xxl",
+        "volume": 700,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "pelisky",
+      "slug": "pratelne",
+      "label": "Pratelné pelíšky pro psy",
+      "icon": "bed",
+      "intro": "Pratelné pelíšky vybírejte podle toho, která část se skutečně smí prát. Porovnejte praní celého výrobku s modelem, u něhož je pratelný pouze potah.",
+      "pattern": "\\b(?:pelíš\\w*|pelech\\w*|matrac\\w*)\\b",
+      "all_patterns": [
+        "\\bprateln\\w*\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:neprateln\\w*|potah\\w*\\s+(?:na|pro))\\b|\\bpotah\\w*\\s+(?:(?:na|pro)\\s+)?(?:(?:ortoped\\w*|prateln\\w*|XXL|závěsn\\w*)\\s+)?(?:pelíš\\w*|pelech\\w*|matrac\\w*)\\b",
+      "demand": {
+        "keyword": "pratelný pelech pro psa",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "klece",
+      "slug": "klece",
+      "label": "Klece pro psy",
+      "icon": "habitat",
+      "intro": "Klece pro psy porovnejte podle vnitřních rozměrů, otevírání a konstrukce podlahy. Rozlište kompletní klec od samostatné vany, potahu nebo náhradních dílů.",
+      "pattern": "\\bklec\\w*\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:potah\\w*|podložk\\w*|rošt\\w*|podstavec|stojan|dvířka|misk\\w*|napáječ\\w*|bid[ýé]lk\\w*|bidl\\w*)\\s+(?:do|ke?|pro|pod|na)\\s+klec\\w*\\b|\\b(?:přepravní|transportní|cestovní|do\\s+auta|do\\s+automobilu|do\\s+kufru)\\b|\\b(?:potah\\w*|vana|rošt\\w*|podstavec|stojan)\\s+klec\\w*\\b",
+      "demand": {
+        "keyword": "klec pro psa",
+        "volume": 3800,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "klece",
+      "slug": "ohradky",
+      "label": "Ohrádky pro psy",
+      "icon": "habitat",
+      "intro": "Ohrádky pro psy vybírejte podle rozměrů po sestavení, počtu dílů a určeného prostředí. Ověřte konstrukci vstupu a způsob spojování panelů.",
+      "pattern": "\\bohrádk\\w*\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:rozšíření|přídavn\\w*\\s+panel\\w*|potah\\w*)\\b",
+      "demand": {
+        "keyword": "ohrádka pro psa",
+        "volume": 1400,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "dvirka",
+      "slug": "zabrany",
+      "label": "Zábrany pro psy",
+      "icon": "habitat",
+      "intro": "Zábrany pro psy porovnejte podle šířky průchodu a způsobu montáže. Před nákupem změřte otvor v místě, kde bude zábrana upevněná.",
+      "pattern": "\\b(?:zábran\\w*|bezpečnostní\\s+brank\\w*)\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:rozšiřovac\\w*|přídavn\\w*|prodlužovac\\w*|náhradn\\w*)\\b",
+      "demand": {
+        "keyword": "zábrana pro psa",
+        "volume": 70,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "dvirka",
+      "slug": "dvirka",
+      "label": "Dvířka pro psy",
+      "icon": "habitat",
+      "intro": "Průchodová dvířka vybírejte podle velikosti otvoru a materiálu, do kterého se montují. Rozměry výřezu, rámu a samotného průchodu porovnávejte odděleně.",
+      "pattern": "\\bdvířk\\w*\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:přepravk\\w*|klec\\w*|toalet\\w*|montážní\\s+adaptér\\w*)\\b|\\btunel\\w*\\s+(?:do|pro|ke?)\\s+(?:čipov\\w*\\s+)?dvířk\\w*\\b",
+      "demand": {
+        "keyword": "dvířka pro psa",
+        "volume": 300,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "venceni",
+      "slug": "znamky",
+      "label": "Psí známky a adresáře",
+      "icon": "collar",
+      "intro": "Psí známky a adresáře porovnejte podle rozměrů, materiálu a způsobu připevnění. U gravírovaných modelů zkontrolujte, zda cena zahrnuje také zvolený text.",
+      "pattern": "\\b(?:známk\\w*|jmenovk\\w*|adresář\\w*)\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:poštovní|sběratelsk\\w*|gps)\\b",
+      "demand": {
+        "keyword": "psí známka",
+        "volume": 700,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "pece",
+      "slug": "zubni-pasty",
+      "label": "Zubní pasty pro psy",
+      "icon": "grooming",
+      "intro": "Zubní pasty vybírejte s výslovným určením pro dané zvíře. Porovnejte obsah tuby, složení uvedené výrobcem a způsob aplikace podle návodu.",
+      "pattern": "\\bpast(?:a|y|u|ou)\\b",
+      "all_patterns": [
+        "\\bzubní\\b"
+      ],
+      "exclude": "\\b(?:pamls\\w*|pochout\\w*|žvýkac\\w*|hračk\\w*|dental\\s+stick\\w*)\\b|\\b(?:dětsk\\w*|pro děti|pro dospělé|elmex|weleda)\\b",
+      "demand": {
+        "keyword": "zubní pasta pro psy",
+        "volume": 500,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "pece",
+      "slug": "zubni-kartacky",
+      "label": "Zubní kartáčky pro psy",
+      "icon": "grooming",
+      "intro": "Zubní kartáčky porovnejte podle velikosti hlavice a způsobu držení. U sad ověřte počet kusů a případné přiložené náhradní části.",
+      "pattern": "\\bkartáč(?:ek|k\\w*)\\b",
+      "all_patterns": [
+        "\\bzubní\\b"
+      ],
+      "exclude": "\\b(?:pamls\\w*|pochout\\w*|žvýkac\\w*|hračk\\w*|dental\\s+stick\\w*)\\b|\\b(?:náhradní\\s+hlavic\\w*|dětsk\\w*|pro děti)\\b",
+      "demand": {
+        "keyword": "zubní kartáček pro psy",
+        "volume": 100,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "pece",
+      "slug": "strihaci-strojky",
+      "label": "Stříhací strojky pro psy",
+      "icon": "grooming",
+      "intro": "Stříhací strojky pro psy porovnejte podle určení pro srst a přiložených hlavic. Ověřte napájení, délku střihu a dostupnost náhradních dílů.",
+      "pattern": "\\bstroj(?:ek|k\\w*)\\b",
+      "all_patterns": [
+        "\\bstř[ií]hac\\w*\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:hlavic\\w*|nástavc\\w*|nástavec|olej|oleje|maziv\\w*|baterie|akumulátor|nabíječ\\w*|kabel)\\s+(?:do|pro|ke?)\\b",
+      "demand": {
+        "keyword": "stříhací strojek pro psy",
+        "volume": 60,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "pece",
+      "slug": "nuzky-na-srst",
+      "label": "Nůžky na srst pro psy",
+      "icon": "grooming",
+      "intro": "Nůžky na srst vybírejte podle délky a provedení ostří. Rozlište rovné, zahnuté a efilační modely podle deklarovaného použití.",
+      "pattern": "\\bnůžk\\w*\\b",
+      "all_patterns": [
+        "\\b(?:srst\\w*|stř[ií]hac\\w*|trimovac\\w*|efilačn\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\bdrápk\\w*\\b",
+      "demand": {
+        "keyword": "nůžky pro psy",
+        "volume": 70,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "pece",
+      "slug": "kartace-pro-dlouhou-srst",
+      "label": "Kartáče pro dlouhosrsté psy",
+      "icon": "grooming",
+      "intro": "Kartáče a hřebeny v tomto výběru mají v názvu uvedenou dlouhou srst. Porovnejte provedení zubů, pracovní šířku a konkrétní určení výrobce.",
+      "pattern": "\\b(?:kartáč\\w*|hřeben\\w*|hrabl\\w*)\\b",
+      "all_patterns": [
+        "\\b(?:dlouhosrst\\w*|dlouh\\w*\\s+srst\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b",
+      "demand": {
+        "keyword": "kartáč pro dlouhosrsté psy",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "misky",
+      "slug": "keramicke",
+      "label": "Keramické misky pro psy",
+      "icon": "bowl",
+      "intro": "Keramické misky porovnejte podle využitelného objemu a průměru. U dekorovaných modelů ověřte pokyny pro mytí a přesné provedení povrchu.",
+      "pattern": "\\bmisk\\w*\\b",
+      "all_patterns": [
+        "\\b(?:keramick\\w*|ceramic)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\bfontán\\w*\\b|\\b(?:podložk\\w*|stojan\\w*|držák\\w*|víko|víčka)\\s+(?:pod|na|pro|ke?)\\s+(?:keramick\\w*\\s+)?misk\\w*\\b",
+      "demand": {
+        "keyword": "keramická miska pro psa",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "misky",
+      "slug": "skladaci",
+      "label": "Skládací misky pro psy",
+      "icon": "bowl",
+      "intro": "Skládací misky porovnejte podle rozloženého objemu a rozměrů při sbalení. Zkontrolujte provedení okraje, zavěšení a pokyny pro čištění.",
+      "pattern": "\\bmisk\\w*\\b",
+      "all_patterns": [
+        "\\bskládac\\w*\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:podložk\\w*|stojan\\w*|držák\\w*|víko|víčka)\\s+(?:pod|na|pro|ke?)\\s+(?:keramick\\w*\\s+)?misk\\w*\\b",
+      "demand": {
+        "keyword": "skládací miska pro psa",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "misky",
+      "slug": "vyvysene",
+      "label": "Vyvýšené misky pro psy",
+      "icon": "bowl",
+      "intro": "Vyvýšené misky a misky ve stojanu porovnejte podle skutečné výšky a objemu. U nastavitelných sestav ověřte rozsah poloh i obsah balení.",
+      "pattern": "\\bmisk\\w*\\b",
+      "all_patterns": [
+        "\\b(?:vyvýšen\\w*|ve\\s+stojanu|se\\s+stojanem)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:podložk\\w*|stojan\\w*|držák\\w*|víko|víčka)\\s+(?:pod|na|pro|ke?)\\s+(?:keramick\\w*\\s+)?misk\\w*\\b",
+      "demand": {
+        "keyword": "vyvýšená miska pro psa",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "boudy-kotce",
+      "slug": "boudy",
+      "label": "Boudy pro psy",
+      "icon": "habitat",
+      "intro": "Psí boudy porovnejte podle vnitřního prostoru, otvoru a provedení střechy. U rozměrných výrobků ověřte dodání, montáž a případné doplňky.",
+      "pattern": "\\bboud\\w*\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:clon\\w*|závěs\\w*|podložk\\w*|izolac\\w*|zateplení)\\s+(?:do|pro|na)\\s+boud",
+      "demand": {
+        "keyword": "bouda pro psa",
+        "volume": 1800,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "boudy-kotce",
+      "slug": "kotce",
+      "label": "Kotce pro psy",
+      "icon": "habitat",
+      "intro": "Kotce pro psy porovnejte podle využitelné plochy a sestavy panelů. Ověřte podklad, kotvení a to, které části dodávka skutečně obsahuje.",
+      "pattern": "\\b(?:kotec|kotc\\w*)\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:samostatn\\w*|náhradn\\w*)\\s+panel\\w*\\b",
+      "demand": {
+        "keyword": "kotec pro psa",
+        "volume": 2500,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "cestovani",
+      "slug": "klece-do-auta",
+      "label": "Klece do auta pro psy",
+      "icon": "travel",
+      "intro": "Klece do auta porovnejte podle skutečných rozměrů zavazadlového prostoru a způsobu upevnění. Ověřte také prostor potřebný k otevření dvířek po vložení klece.",
+      "pattern": "\\bklec\\w*\\b",
+      "all_patterns": [
+        "\\b(?:do\\s+auta|do\\s+automobilu|do\\s+kufru|automobilov\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:potah\\w*|podložk\\w*|rošt\\w*|podstavec|stojan|dvířka|misk\\w*|napáječ\\w*|bid[ýé]lk\\w*|bidl\\w*)\\s+(?:do|ke?|pro|pod|na)\\s+klec\\w*\\b",
+      "demand": {
+        "keyword": "klec pro psa do auta",
+        "volume": 1700,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "pelisky",
+      "slug": "chladici-podlozky",
+      "label": "Chladicí podložky pro kočky",
+      "icon": "bed",
+      "intro": "Chladicí podložky porovnejte podle rozměrů, konstrukce a způsobu přípravy. Ověřte pokyny výrobce pro používání, čištění a skladování konkrétního modelu.",
+      "pattern": "\\bpodložk\\w*\\b",
+      "all_patterns": [
+        "\\bchlad[ií]c\\w*\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:notebook\\w*|kočár\\w*)\\b",
+      "demand": {
+        "keyword": "chladící podložka pro kočky",
+        "volume": 700,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "pelisky",
+      "slug": "skrabadla-xxl",
+      "label": "Škrabadla pro kočky XXL",
+      "icon": "bed",
+      "intro": "Škrabadla označená XXL porovnejte podle rozměrů konstrukce a jednotlivých odpočívadel. Velikostní označení nenahrazuje údaje o základně, sloupcích a nosnosti.",
+      "pattern": "\\bškrabad\\w*\\b",
+      "all_patterns": [
+        "\\bXXL\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:sloupek|sloupk\\w*|sisal\\w*\\s+lano|potah\\w*)\\s+(?:do|pro|ke?)\\b",
+      "demand": {
+        "keyword": "xxl škrabadlo pro kočky",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "pelisky",
+      "slug": "skrabadla-na-zed",
+      "label": "Škrabadla na zeď pro kočky",
+      "icon": "bed",
+      "intro": "Nástěnná škrabadla vybírejte podle rozměrů a způsobu montáže na konkrétní podklad. Před nákupem ověřte, které upevňovací díly jsou součástí sady.",
+      "pattern": "\\b(?:škrabad\\w*|škrábac\\w*\\s+(?:desk\\w*|panel\\w*))\\b",
+      "all_patterns": [
+        "\\b(?:nástěnn\\w*|na\\s+zeď|na\\s+stěnu)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b",
+      "demand": {
+        "keyword": "škrabadlo na zeď",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "pelisky",
+      "slug": "zavesne",
+      "label": "Závěsné pelíšky pro kočky",
+      "icon": "bed",
+      "intro": "Závěsné pelíšky pro kočky porovnejte podle způsobu uchycení a využitelné plochy. Ověřte kompatibilitu s místem instalace i deklarovanou nosnost.",
+      "pattern": "\\b(?:pelíš\\w*|pelech\\w*|lehátk\\w*|hamak\\w*)\\b",
+      "all_patterns": [
+        "\\b(?:závěsn\\w*|na\\s+radiátor|na\\s+okno)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\bpotah\\w*\\s+(?:(?:na|pro)\\s+)?(?:(?:ortoped\\w*|prateln\\w*|XXL|závěsn\\w*)\\s+)?(?:pelíš\\w*|pelech\\w*|matrac\\w*)\\b",
+      "demand": {
+        "keyword": "závěsný pelíšek pro kočky",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "klece",
+      "slug": "klece",
+      "label": "Klece pro kočky",
+      "icon": "habitat",
+      "intro": "Klece pro kočky porovnejte podle vnitřního uspořádání, rozměrů vstupu a deklarovaného použití. Ověřte, zda cena zahrnuje patra, vanu a další vyobrazené díly.",
+      "pattern": "\\bklec\\w*\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:potah\\w*|podložk\\w*|rošt\\w*|podstavec|stojan|dvířka|misk\\w*|napáječ\\w*|bid[ýé]lk\\w*|bidl\\w*)\\s+(?:do|ke?|pro|pod|na)\\s+klec\\w*\\b|\\b(?:přepravní|transportní|cestovní|do\\s+auta|do\\s+automobilu|do\\s+kufru)\\b|\\b(?:potah\\w*|vana|rošt\\w*|podstavec|stojan)\\s+klec\\w*\\b",
+      "demand": {
+        "keyword": "klec pro kočky",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "klece",
+      "slug": "voliery",
+      "label": "Voliéry a výběhy pro kočky",
+      "icon": "habitat",
+      "intro": "Kočičí voliéry a výběhy porovnejte podle kompletního půdorysu a způsobu napojení na okolí. Zkontrolujte montáž, vstupy a dodávané zakrytí.",
+      "pattern": "\\b(?:voliér\\w*|výběh\\w*)\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:samostatn\\w*\\s+panel\\w*|síť\\s+(?:na|pro))\\b",
+      "demand": {
+        "keyword": "voliéra pro kočky",
+        "volume": 450,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "venceni",
+      "slug": "obojky",
+      "label": "Obojky pro kočky",
+      "icon": "collar",
+      "intro": "Běžné obojky pro kočky porovnejte podle nastavitelného obvodu a provedení zapínání. U každého modelu ověřte jeho určení a přiložené doplňky.",
+      "pattern": "\\b(?:obojek|obojk\\w*)\\b",
+      "exclude": "\\b(?:antiparazit\\w*|insekticid\\w*|repelent\\w*|elektronick\\w*|výcvikov\\w*|proti\\s*štěk\\w*|proti\\s+(?:blech\\w*|klíšť\\w*)|foresto|seresto|kiltix|scalibor)\\b|\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b",
+      "demand": {
+        "keyword": "obojek pro kočky",
+        "volume": 600,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "venceni",
+      "slug": "postroje",
+      "label": "Postroje pro kočky",
+      "icon": "collar",
+      "intro": "Postroje pro kočky porovnejte podle nastavitelného obvodu a konstrukce popruhů. Velikost vybírejte podle tabulky přesného výrobce a modelu.",
+      "pattern": "\\b(?:postroj\\w*|kšír\\w*)\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b",
+      "demand": {
+        "keyword": "postroj pro kočky",
+        "volume": 600,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "venceni",
+      "slug": "voditka",
+      "label": "Vodítka pro kočky",
+      "icon": "collar",
+      "intro": "Vodítka pro kočky porovnejte podle délky, materiálu a připojovacího prvku. U kombinovaných sad zkontrolujte i rozměry přiloženého postroje.",
+      "pattern": "\\bvodítk\\w*\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b",
+      "demand": {
+        "keyword": "vodítko pro kočky",
+        "volume": 250,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "dvirka",
+      "slug": "dvirka",
+      "label": "Dvířka pro kočky",
+      "icon": "habitat",
+      "intro": "Průchodová dvířka vybírejte podle velikosti otvoru a materiálu, do kterého se montují. Rozměry výřezu, rámu a samotného průchodu porovnávejte odděleně.",
+      "pattern": "\\bdvířk\\w*\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:přepravk\\w*|klec\\w*|toalet\\w*|montážní\\s+adaptér\\w*)\\b|\\btunel\\w*\\s+(?:do|pro|ke?)\\s+(?:čipov\\w*\\s+)?dvířk\\w*\\b",
+      "demand": {
+        "keyword": "dvířka pro kočky",
+        "volume": 600,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "dvirka",
+      "slug": "na-cip",
+      "label": "Dvířka pro kočky na čip",
+      "icon": "habitat",
+      "intro": "Dvířka na čip porovnejte podle podporované identifikace a velikosti průchodu. Ověřte napájení, počet uložených identifikátorů a požadované montážní díly.",
+      "pattern": "\\bdvířk\\w*\\b",
+      "all_patterns": [
+        "\\b(?:čip\\w*|mikročip\\w*|microchip\\w*|RFID)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:přepravk\\w*|klec\\w*|toalet\\w*|montážní\\s+adaptér\\w*)\\b|\\btunel\\w*\\s+(?:do|pro|ke?)\\s+(?:čipov\\w*\\s+)?dvířk\\w*\\b",
+      "demand": {
+        "keyword": "dvířka pro kočky na čip",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "pece",
+      "slug": "zubni-pasty",
+      "label": "Zubní pasty pro kočky",
+      "icon": "grooming",
+      "intro": "Zubní pasty vybírejte s výslovným určením pro dané zvíře. Porovnejte obsah tuby, složení uvedené výrobcem a způsob aplikace podle návodu.",
+      "pattern": "\\bpast(?:a|y|u|ou)\\b",
+      "all_patterns": [
+        "\\bzubní\\b"
+      ],
+      "exclude": "\\b(?:pamls\\w*|pochout\\w*|žvýkac\\w*|hračk\\w*|dental\\s+stick\\w*)\\b|\\b(?:dětsk\\w*|pro děti|pro dospělé|elmex|weleda)\\b",
+      "demand": {
+        "keyword": "zubní pasta pro kočky",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "pece",
+      "slug": "zubni-kartacky",
+      "label": "Zubní kartáčky pro kočky",
+      "icon": "grooming",
+      "intro": "Zubní kartáčky porovnejte podle velikosti hlavice a způsobu držení. U sad ověřte počet kusů a případné přiložené náhradní části.",
+      "pattern": "\\bkartáč(?:ek|k\\w*)\\b",
+      "all_patterns": [
+        "\\bzubní\\b"
+      ],
+      "exclude": "\\b(?:pamls\\w*|pochout\\w*|žvýkac\\w*|hračk\\w*|dental\\s+stick\\w*)\\b|\\b(?:náhradní\\s+hlavic\\w*|dětsk\\w*|pro děti)\\b",
+      "demand": {
+        "keyword": "zubní kartáček pro kočky",
+        "volume": 60,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "misky",
+      "slug": "vyhrivane",
+      "label": "Vyhřívané misky pro kočky",
+      "icon": "bowl",
+      "intro": "Vyhřívané misky porovnejte podle objemu, způsobu napájení a deklarovaného prostředí použití. Ověřte, které části lze vyjmout a jak se výrobek čistí.",
+      "pattern": "\\bmisk\\w*\\b",
+      "all_patterns": [
+        "\\bvyhřívan\\w*\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:podložk\\w*|stojan\\w*|držák\\w*|víko|víčka)\\s+(?:pod|na|pro|ke?)\\s+(?:keramick\\w*\\s+)?misk\\w*\\b",
+      "demand": {
+        "keyword": "vyhřívaná miska pro kočky",
+        "volume": 300,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "klece",
+      "slug": "pro-kraliky",
+      "label": "Klece pro králíky",
+      "icon": "habitat",
+      "intro": "Klece označené pro králíky porovnejte podle vnitřní plochy, vstupů a přiloženého vybavení. U kompletních sad ověřte, kolik prostoru zabírá domek, miska a další části.",
+      "pattern": "\\bklec\\w*\\b",
+      "all_patterns": [
+        "\\b(?:králík\\w*|králič\\w*|rabbit\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:potah\\w*|podložk\\w*|rošt\\w*|podstavec|stojan|dvířka|misk\\w*|napáječ\\w*|bid[ýé]lk\\w*|bidl\\w*)\\s+(?:do|ke?|pro|pod|na)\\s+klec\\w*\\b|\\b(?:přepravní|transportní|cestovní|do\\s+auta|do\\s+automobilu|do\\s+kufru)\\b|\\b(?:potah\\w*|vana|rošt\\w*|podstavec|stojan)\\s+klec\\w*\\b",
+      "demand": {
+        "keyword": "klec pro králíka",
+        "volume": 3200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "klece",
+      "slug": "pro-morcata",
+      "label": "Klece pro morčata",
+      "icon": "habitat",
+      "intro": "Klece pro morčata porovnejte podle půdorysu a přístupu k vnitřnímu vybavení. Zvlášť sledujte rozměry podlahy, výšku vany a způsob jejího vyjmutí.",
+      "pattern": "\\bklec\\w*\\b",
+      "all_patterns": [
+        "\\b(?:morč\\w*|guinea\\s+pig\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:potah\\w*|podložk\\w*|rošt\\w*|podstavec|stojan|dvířka|misk\\w*|napáječ\\w*|bid[ýé]lk\\w*|bidl\\w*)\\s+(?:do|ke?|pro|pod|na)\\s+klec\\w*\\b|\\b(?:přepravní|transportní|cestovní|do\\s+auta|do\\s+automobilu|do\\s+kufru)\\b|\\b(?:potah\\w*|vana|rošt\\w*|podstavec|stojan)\\s+klec\\w*\\b",
+      "demand": {
+        "keyword": "klec pro morče",
+        "volume": 1500,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "klece",
+      "slug": "pro-krecky",
+      "label": "Klece pro křečky",
+      "icon": "habitat",
+      "intro": "Klece pro křečky porovnejte podle vnitřního půdorysu a rozteče mříží. Před nákupem ověřte také prostor pro podestýlku a rozměry dodaného vybavení.",
+      "pattern": "\\bklec\\w*\\b",
+      "all_patterns": [
+        "\\b(?:křečk\\w*|křeček|hamster\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:potah\\w*|podložk\\w*|rošt\\w*|podstavec|stojan|dvířka|misk\\w*|napáječ\\w*|bid[ýé]lk\\w*|bidl\\w*)\\s+(?:do|ke?|pro|pod|na)\\s+klec\\w*\\b|\\b(?:přepravní|transportní|cestovní|do\\s+auta|do\\s+automobilu|do\\s+kufru)\\b|\\b(?:potah\\w*|vana|rošt\\w*|podstavec|stojan)\\s+klec\\w*\\b",
+      "demand": {
+        "keyword": "klec pro křečka",
+        "volume": 2700,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "klece",
+      "slug": "pro-potkany",
+      "label": "Klece pro potkany",
+      "icon": "habitat",
+      "intro": "Klece pro potkany porovnejte podle rozměrů, přístupu do pater a provedení mříží. Zkontrolujte dodaná patra a možnosti vyjmutí vybavení při úklidu.",
+      "pattern": "\\bklec\\w*\\b",
+      "all_patterns": [
+        "\\b(?:potkan\\w*|rats?)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:potah\\w*|podložk\\w*|rošt\\w*|podstavec|stojan|dvířka|misk\\w*|napáječ\\w*|bid[ýé]lk\\w*|bidl\\w*)\\s+(?:do|ke?|pro|pod|na)\\s+klec\\w*\\b|\\b(?:přepravní|transportní|cestovní|do\\s+auta|do\\s+automobilu|do\\s+kufru)\\b|\\b(?:potah\\w*|vana|rošt\\w*|podstavec|stojan)\\s+klec\\w*\\b",
+      "demand": {
+        "keyword": "klec pro potkana",
+        "volume": 700,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "klece",
+      "slug": "pro-cincily",
+      "label": "Klece pro činčily",
+      "icon": "habitat",
+      "intro": "Klece pro činčily porovnejte podle vnitřního prostoru a rozmístění plošin. Ověřte materiály jednotlivých částí i přístup pro úklid.",
+      "pattern": "\\bklec\\w*\\b",
+      "all_patterns": [
+        "\\b(?:činčil\\w*|chinchilla\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:potah\\w*|podložk\\w*|rošt\\w*|podstavec|stojan|dvířka|misk\\w*|napáječ\\w*|bid[ýé]lk\\w*|bidl\\w*)\\s+(?:do|ke?|pro|pod|na)\\s+klec\\w*\\b|\\b(?:přepravní|transportní|cestovní|do\\s+auta|do\\s+automobilu|do\\s+kufru)\\b|\\b(?:potah\\w*|vana|rošt\\w*|podstavec|stojan)\\s+klec\\w*\\b",
+      "demand": {
+        "keyword": "klec pro činčilu",
+        "volume": 400,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "klece",
+      "slug": "pro-fretky",
+      "label": "Klece pro fretky",
+      "icon": "habitat",
+      "intro": "Klece pro fretky porovnejte podle prostoru v patrech a možnosti přístupu při obsluze. Sledujte rozměry vstupů, konstrukci dna a uchycení vybavení.",
+      "pattern": "\\bklec\\w*\\b",
+      "all_patterns": [
+        "\\b(?:fretk\\w*|ferret\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:potah\\w*|podložk\\w*|rošt\\w*|podstavec|stojan|dvířka|misk\\w*|napáječ\\w*|bid[ýé]lk\\w*|bidl\\w*)\\s+(?:do|ke?|pro|pod|na)\\s+klec\\w*\\b|\\b(?:přepravní|transportní|cestovní|do\\s+auta|do\\s+automobilu|do\\s+kufru)\\b|\\b(?:potah\\w*|vana|rošt\\w*|podstavec|stojan)\\s+klec\\w*\\b",
+      "demand": {
+        "keyword": "klec pro fretku",
+        "volume": 250,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "klece",
+      "slug": "vybehy-a-ohradky",
+      "label": "Výběhy a ohrádky pro hlodavce a králíky",
+      "icon": "habitat",
+      "intro": "Výběhy a ohrádky porovnejte podle sestavené plochy, výšky a určeného prostředí. Ověřte materiál, způsob spojování a případnou dodávku dna nebo zakrytí.",
+      "pattern": "\\b(?:výběh\\w*|ohrádk\\w*)\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:náhradn\\w*\\s+síť|samostatn\\w*\\s+panel\\w*)\\b",
+      "demand": {
+        "keyword": "výběh pro králíka",
+        "volume": 500,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "hracky",
+      "slug": "kolotoce",
+      "label": "Kolečka a kolotoče pro hlodavce",
+      "icon": "toy",
+      "intro": "Kolečka a kolotoče porovnejte podle vnitřního průměru a šířky běhací plochy. Ověřte deklarované určení a způsob instalace do dostupného prostoru.",
+      "pattern": "\\b(?:kolotoč\\w*|běhac\\w*\\s+(?:kol\\w*|talíř\\w*)|kolečk\\w*)\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:transportní|pojezdov\\w*|ke\\s+kleci|pod\\s+klec)\\b",
+      "demand": {
+        "keyword": "kolečko pro křečka",
+        "volume": 350,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "hracky",
+      "slug": "tunely",
+      "label": "Tunely pro hlodavce a králíky",
+      "icon": "toy",
+      "intro": "Tunely pro drobné savce porovnejte podle vnitřního průměru a délky. Zkontrolujte materiál, tvar spojení a deklarované určení výrobce.",
+      "pattern": "\\btunel\\w*\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:spojka|adaptér|koleno)\\s+(?:do|pro|k)\\b",
+      "demand": {
+        "keyword": "tunel pro hlodavce",
+        "volume": 50,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "pelisky",
+      "slug": "hamaky",
+      "label": "Hamaky pro hlodavce a fretky",
+      "icon": "bed",
+      "intro": "Hamaky porovnejte podle velikosti plochy a rozteče závěsných bodů. Ověřte obsah balení, nosnost a pokyny pro praní.",
+      "pattern": "\\b(?:hamak\\w*|houpac\\w*\\s+síť|závěsn\\w*\\s+pelíš\\w*)\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b",
+      "demand": {
+        "keyword": "hamaka pro potkany",
+        "volume": 30,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "pelisky",
+      "slug": "pro-kraliky",
+      "label": "Pelíšky pro králíky",
+      "icon": "bed",
+      "intro": "Pelíšky pro králíky porovnejte podle vnitřní plochy a provedení okrajů. Ověřte určení, materiál a možnosti vyjmutí nebo praní jednotlivých částí.",
+      "pattern": "\\b(?:pelíš\\w*|pelech\\w*|lehátk\\w*)\\b",
+      "all_patterns": [
+        "\\b(?:pro\\s+(?:zakrsl\\w*\\s+)?králík\\w*|králič\\w*|rabbit\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\bpotah\\w*\\s+(?:(?:na|pro)\\s+)?(?:(?:ortoped\\w*|prateln\\w*|XXL|závěsn\\w*)\\s+)?(?:pelíš\\w*|pelech\\w*|matrac\\w*)\\b",
+      "demand": {
+        "keyword": "pelíšek pro králíka",
+        "volume": 300,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "pelisky",
+      "slug": "pro-morcata",
+      "label": "Pelíšky pro morčata",
+      "icon": "bed",
+      "intro": "Pelíšky pro morčata porovnejte podle využitelné plochy a výšky vstupu. Sledujte způsob čištění a přesné určení konkrétní varianty.",
+      "pattern": "\\b(?:pelíš\\w*|pelech\\w*|lehátk\\w*)\\b",
+      "all_patterns": [
+        "\\b(?:pro\\s+morč\\w*|morčec\\w*|guinea\\s+pig\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\bpotah\\w*\\s+(?:(?:na|pro)\\s+)?(?:(?:ortoped\\w*|prateln\\w*|XXL|závěsn\\w*)\\s+)?(?:pelíš\\w*|pelech\\w*|matrac\\w*)\\b",
+      "demand": {
+        "keyword": "pelíšek pro morče",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "ptaci"
+      ],
+      "parent": "klece",
+      "slug": "pro-andulky",
+      "label": "Klece pro andulky",
+      "icon": "habitat",
+      "intro": "Klece pro andulky porovnejte podle vnitřních rozměrů a provedení mříží. Zkontrolujte přístup ke krmítkům a způsob vyjmutí spodní části.",
+      "pattern": "\\bklec\\w*\\b",
+      "all_patterns": [
+        "\\b(?:andulk\\w*|budgie\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:potah\\w*|podložk\\w*|rošt\\w*|podstavec|stojan|dvířka|misk\\w*|napáječ\\w*|bid[ýé]lk\\w*|bidl\\w*)\\s+(?:do|ke?|pro|pod|na)\\s+klec\\w*\\b|\\b(?:přepravní|transportní|cestovní|do\\s+auta|do\\s+automobilu|do\\s+kufru)\\b|\\b(?:potah\\w*|vana|rošt\\w*|podstavec|stojan)\\s+klec\\w*\\b",
+      "demand": {
+        "keyword": "klec pro andulku",
+        "volume": 1100,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "ptaci"
+      ],
+      "parent": "klece",
+      "slug": "pro-papousky",
+      "label": "Klece pro papoušky",
+      "icon": "habitat",
+      "intro": "Klece označené pro papoušky vybírejte podle určení pro konkrétní druh a skutečných rozměrů. Porovnejte také konstrukci dveří, krmítek a případného podstavce.",
+      "pattern": "\\bklec\\w*\\b",
+      "all_patterns": [
+        "\\b(?:papouš\\w*|parrot\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:potah\\w*|podložk\\w*|rošt\\w*|podstavec|stojan|dvířka|misk\\w*|napáječ\\w*|bid[ýé]lk\\w*|bidl\\w*)\\s+(?:do|ke?|pro|pod|na)\\s+klec\\w*\\b|\\b(?:přepravní|transportní|cestovní|do\\s+auta|do\\s+automobilu|do\\s+kufru)\\b|\\b(?:potah\\w*|vana|rošt\\w*|podstavec|stojan)\\s+klec\\w*\\b",
+      "demand": {
+        "keyword": "klec pro papouška",
+        "volume": 1100,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "ptaci"
+      ],
+      "parent": "klece",
+      "slug": "pro-korely",
+      "label": "Klece pro korely",
+      "icon": "habitat",
+      "intro": "Klece pro korely porovnejte podle vnitřního prostoru a uspořádání vybavení. Ověřte rozteč mříží, vstupy a dodaná bidýlka.",
+      "pattern": "\\bklec\\w*\\b",
+      "all_patterns": [
+        "\\b(?:korel\\w*|cockatiel\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:potah\\w*|podložk\\w*|rošt\\w*|podstavec|stojan|dvířka|misk\\w*|napáječ\\w*|bid[ýé]lk\\w*|bidl\\w*)\\s+(?:do|ke?|pro|pod|na)\\s+klec\\w*\\b|\\b(?:přepravní|transportní|cestovní|do\\s+auta|do\\s+automobilu|do\\s+kufru)\\b|\\b(?:potah\\w*|vana|rošt\\w*|podstavec|stojan)\\s+klec\\w*\\b",
+      "demand": {
+        "keyword": "klec pro korelu",
+        "volume": 350,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "ptaci"
+      ],
+      "parent": "klece",
+      "slug": "pro-zebricky",
+      "label": "Klece pro zebřičky",
+      "icon": "habitat",
+      "intro": "Klece pro zebřičky porovnejte podle vnitřního půdorysu a údajů o mřížích. V nabídce ověřte přesné určení, přístup ke krmítkům a dodané vybavení.",
+      "pattern": "\\bklec\\w*\\b",
+      "all_patterns": [
+        "\\b(?:zebřič\\w*|zebra\\s+finch\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:potah\\w*|podložk\\w*|rošt\\w*|podstavec|stojan|dvířka|misk\\w*|napáječ\\w*|bid[ýé]lk\\w*|bidl\\w*)\\s+(?:do|ke?|pro|pod|na)\\s+klec\\w*\\b|\\b(?:přepravní|transportní|cestovní|do\\s+auta|do\\s+automobilu|do\\s+kufru)\\b|\\b(?:potah\\w*|vana|rošt\\w*|podstavec|stojan)\\s+klec\\w*\\b",
+      "demand": {
+        "keyword": "klec pro zebřičky",
+        "volume": 100,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "ptaci"
+      ],
+      "parent": "klece",
+      "slug": "voliery",
+      "label": "Voliéry pro ptáky",
+      "icon": "habitat",
+      "intro": "Ptačí voliéry porovnejte podle vnitřního prostoru a podmínek montáže. Ověřte určení pro konkrétní ptáky a prostředí, ve kterém má sestava stát.",
+      "pattern": "\\bvoliér\\w*\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:samostatn\\w*\\s+panel\\w*|síť\\s+(?:na|pro))\\b",
+      "demand": {
+        "keyword": "voliéra pro papoušky",
+        "volume": 250,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "ptaci"
+      ],
+      "parent": "hracky",
+      "slug": "pro-papousky",
+      "label": "Hračky pro papoušky",
+      "icon": "toy",
+      "intro": "Hračky označené pro papoušky porovnejte podle rozměrů a způsobu uchycení. Ověřte materiál jednotlivých částí i doporučené použití výrobce.",
+      "pattern": "\\b(?:hračk\\w*|houpačk\\w*|žebřík\\w*|zvoneč\\w*|zvonek)\\b",
+      "all_patterns": [
+        "\\b(?:papouš\\w*|parrot\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b",
+      "demand": {
+        "keyword": "hračky pro papoušky",
+        "volume": 250,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "akvaria",
+      "slug": "vnejsi-filtry",
+      "label": "Vnější filtry do akvária",
+      "icon": "habitat",
+      "intro": "Vnější filtry porovnejte podle deklarovaného použití, rozměrů nádoby a zapojení hadic. Do ceny sestavy započítejte potřebná média a díly, které nejsou součástí balení.",
+      "pattern": "\\b(?:filtr(?:y|u|em|ů|ům|ech|a)?|filtrace)\\b",
+      "all_patterns": [
+        "\\bvnější\\w*\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:náplň|nápln\\w*|molitan\\w*|biomolitan\\w*|pěn\\w*|vat\\w*|vložk\\w*|média|rotor\\w*|těsnění|hadic\\w*)\\s+(?:do|pro|ke?)\\s+(?:(?:vnější\\w*|vnitřní\\w*)\\s+)?filtr\\w*\\b|^\\s*(?:filtračn\\w*\\s+)?(?:náplň|nápln\\w*|molitan\\w*|biomolitan\\w*|pěn\\w*|vata|vložk\\w*|média|rotor\\w*|těsnění)\\b",
+      "demand": {
+        "keyword": "vnější filtr do akvária",
+        "volume": 100,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "akvaria",
+      "slug": "vnitrni-filtry",
+      "label": "Vnitřní filtry do akvária",
+      "icon": "habitat",
+      "intro": "Vnitřní filtry porovnejte podle rozměrů v nádrži a způsobu uchycení. Ověřte deklarované použití, přístup k filtrační části a dodané příslušenství.",
+      "pattern": "\\b(?:filtr(?:y|u|em|ů|ům|ech|a)?|filtrace)\\b",
+      "all_patterns": [
+        "\\bvnitřní\\w*\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:náplň|nápln\\w*|molitan\\w*|biomolitan\\w*|pěn\\w*|vat\\w*|vložk\\w*|média|rotor\\w*|těsnění|hadic\\w*)\\s+(?:do|pro|ke?)\\s+(?:(?:vnější\\w*|vnitřní\\w*)\\s+)?filtr\\w*\\b|^\\s*(?:filtračn\\w*\\s+)?(?:náplň|nápln\\w*|molitan\\w*|biomolitan\\w*|pěn\\w*|vata|vložk\\w*|média|rotor\\w*|těsnění)\\b",
+      "demand": {
+        "keyword": "vnitřní filtr do akvária",
+        "volume": 80,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "pelisky",
+      "slug": "dekorace",
+      "label": "Dekorace do akvária",
+      "icon": "bed",
+      "intro": "Akvarijní dekorace porovnejte podle rozměrů, materiálu a určeného použití. Před nákupem změřte místo v nádrži i rozměry průchodů a otvorů.",
+      "pattern": "\\b(?:dekorac\\w*|jeskyn\\w*|úkryt\\w*|ozdob\\w*)\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:čistič\\w*|čistic\\w*|čistíc\\w*|odkalovač\\w*)\\b",
+      "demand": {
+        "keyword": "dekorace do akvária",
+        "volume": 700,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "pelisky",
+      "slug": "koreny",
+      "label": "Kořeny do akvária",
+      "icon": "bed",
+      "intro": "Kořeny do akvária porovnejte podle typu materiálu, rozměrů a způsobu prodeje. U kusových výrobků ověřte, zda vybíráte zobrazený kus nebo velikostní skupinu.",
+      "pattern": "\\bkořen\\w*\\b",
+      "all_patterns": [
+        "\\b(?:akvári\\w*|akvarijn\\w*|dekorac\\w*|mangrov\\w*|mopani|moorkien|red\\s+moor|spider\\s+wood)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:sušen\\w*|pampeliš\\w*|krmn\\w*|pamls\\w*|léčiv\\w*)\\b",
+      "demand": {
+        "keyword": "kořeny do akvária",
+        "volume": 350,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "pelisky",
+      "slug": "kameny",
+      "label": "Kameny do akvária",
+      "icon": "bed",
+      "intro": "Dekorační kameny do akvária porovnejte podle materiálu, rozměrů a prodejní jednotky. Ověřte určení výrobku a pokyny k přípravě před vložením.",
+      "pattern": "\\b(?:kámen|kamen\\w*)\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:vzduchovac\\w*|topn\\w*|mineráln\\w*|vápenn\\w*|sépiov\\w*|krmn\\w*|dopln\\w*)\\b",
+      "demand": {
+        "keyword": "kameny do akvária",
+        "volume": 300,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "akvaria",
+      "slug": "cerpadla",
+      "label": "Čerpadla do akvária",
+      "icon": "habitat",
+      "intro": "Akvarijní čerpadla porovnejte podle určení, průtoku a způsobu instalace. Zkontrolujte připojení hadic, rozměry a dostupnost náhradních dílů.",
+      "pattern": "\\bčerpadl\\w*\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:rotor\\w*|těsnění|fontán\\w*)\\b|\\b(?:kryt\\w*|hadic\\w*|držák\\w*|vrtul\\w*)\\s+(?:(?:do|pro|ke?)\\s+)?čerpadl\\w*\\b",
+      "demand": {
+        "keyword": "čerpadlo do akvária",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "pece",
+      "slug": "testy-vody",
+      "label": "Testy vody do akvária",
+      "icon": "grooming",
+      "intro": "Testy vody vybírejte podle měřeného parametru a formy testu. Porovnejte rozsah měření, počet použití a obsah sady.",
+      "pattern": "\\btest\\w*\\b",
+      "all_patterns": [
+        "\\b(?:vod\\w*|akvári\\w*|akvarijn\\w*|pH|NO2|NO3|GH|KH|PO4|NH3|NH4)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:náplň|náplně|kalibračn\\w*)\\b",
+      "demand": {
+        "keyword": "testy vody v akváriu",
+        "volume": 20,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "pece",
+      "slug": "odkalovace",
+      "label": "Odkalovače do akvária",
+      "icon": "grooming",
+      "intro": "Odkalovače porovnejte podle délky pracovní části, hadice a způsobu spuštění. Ověřte příslušenství a přístup do míst, která potřebujete obsluhovat.",
+      "pattern": "\\bodkalov\\w*\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:hadic\\w*|těsnění|ventil\\w*)\\s+(?:do|pro|k)\\b",
+      "demand": {
+        "keyword": "odkalovač do akvária",
+        "volume": 100,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "pece",
+      "slug": "sterky-a-magnety",
+      "label": "Stěrky a čisticí magnety do akvária",
+      "icon": "grooming",
+      "intro": "Stěrky a čisticí magnety porovnejte podle určeného povrchu a pracovního dosahu. U magnetických modelů ověřte deklarovanou tloušťku stěny nádrže.",
+      "pattern": "\\b(?:stěrk\\w*|škrabk\\w*|čistic\\w*\\s+magnet\\w*|čistíc\\w*\\s+magnet\\w*)\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:náhradn\\w*\\s+břit\\w*|náhradn\\w*\\s+návlek\\w*)\\b",
+      "demand": {
+        "keyword": "stěrka do akvária",
+        "volume": 0,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "teraristika"
+      ],
+      "parent": "pelisky",
+      "slug": "dekorace",
+      "label": "Dekorace a úkryty do terária",
+      "icon": "bed",
+      "intro": "Terarijní dekorace a úkryty porovnejte podle vnitřních rozměrů a otvorů. Ověřte materiál, určené prostředí a pokyny k umístění.",
+      "pattern": "\\b(?:dekorac\\w*|úkryt\\w*|jeskyn\\w*|ozdob\\w*)\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:topn\\w*|výhřevn\\w*|čistič\\w*|krmn\\w*)\\b",
+      "demand": {
+        "keyword": "dekorace do terária",
+        "volume": 100,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "teraristika"
+      ],
+      "parent": "klece",
+      "slug": "vybehy-pro-zelvy",
+      "label": "Výběhy pro želvy",
+      "icon": "habitat",
+      "intro": "Výběhy pro želvy porovnejte podle sestavených rozměrů a deklarovaného použití. Ověřte montáž, způsob uzavření a díly dodané v základní sadě.",
+      "pattern": "\\b(?:výběh\\w*|ohrádk\\w*)\\b",
+      "all_patterns": [
+        "\\bželv\\w*\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b",
+      "demand": {
+        "keyword": "venkovní výběh pro želvy",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "farma"
+      ],
+      "parent": "klece",
+      "slug": "vybehy",
+      "label": "Výběhy pro slepice a drůbež",
+      "icon": "habitat",
+      "intro": "Výběhy pro drůbež porovnejte podle kompletní plochy a způsobu spojení s kurníkem. Ověřte konstrukci, kotvení a dodané zastřešení nebo síť.",
+      "pattern": "\\b(?:výběh\\w*|voliér\\w*|ohrad\\w*)\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:elektrick\\w*|ohradník\\w*)\\b|\\bkurník\\w*\\s+s\\s+výběh",
+      "demand": {
+        "keyword": "výběh pro slepice",
+        "volume": 2100,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "farma"
+      ],
+      "parent": "dvirka",
+      "slug": "dvirka",
+      "label": "Dvířka pro slepice a kurníky",
+      "icon": "habitat",
+      "intro": "Dvířka pro kurníky porovnejte podle průchozího otvoru a montážních rozměrů. Ověřte způsob ovládání a to, zda nabídka obsahuje samotná dvířka nebo celou sestavu.",
+      "pattern": "\\bdvířk\\w*\\b",
+      "all_patterns": [
+        "\\b(?:slepic\\w*|drůbež\\w*|kurník\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\bkurník\\w*\\s+s\\s+(?:automatick\\w*\\s+)?dvíř",
+      "demand": {
+        "keyword": "dvířka pro slepice",
+        "volume": 400,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "farma"
+      ],
+      "parent": "dvirka",
+      "slug": "automaticka",
+      "label": "Automatická dvířka pro slepice",
+      "icon": "habitat",
+      "intro": "Automatická dvířka pro slepice porovnejte podle rozměrů a způsobu ovládání. Ověřte napájení, dostupné režimy a postup ruční obsluhy.",
+      "pattern": "\\bdvířk\\w*\\b",
+      "all_patterns": [
+        "\\bautomatick\\w*\\b",
+        "\\b(?:slepic\\w*|drůbež\\w*|kurník\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:ovladač|ovládací\\s+jednotk\\w*)\\s+(?:do|pro|k)\\b|\\bkurník\\w*\\s+s\\s+(?:automatick\\w*\\s+)?dvíř",
+      "demand": {
+        "keyword": "automatická dvířka pro slepice",
+        "volume": 250,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "farma"
+      ],
+      "parent": "klece",
+      "slug": "snaskova-hnizda",
+      "label": "Snášková hnízda pro slepice",
+      "icon": "habitat",
+      "intro": "Snášková hnízda porovnejte podle počtu oddílů, vnitřních rozměrů a způsobu sběru vajec. Ověřte montáž a přesný obsah dodané sestavy.",
+      "pattern": "\\b(?:hnízd\\w*|kukaň|kukan\\w*|snášedl\\w*)\\b",
+      "all_patterns": [
+        "\\b(?:snáškov\\w*|slepic\\w*|nosnic\\w*|kukaň|kukan\\w*|snášedl\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:podkladek|podkladk\\w*|podložk\\w*\\s+(?:do|pro)|kurník\\w*\\s+s)\\b|\\bkurník\\w*\\b[^.!?]{0,80}\\b(?:s|se)\\s+(?:\\w+\\s+){0,3}(?:hnízd\\w*|bidl\\w*|hřad\\w*)\\b",
+      "demand": {
+        "keyword": "snáškové hnízdo pro slepice",
+        "volume": 350,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "farma"
+      ],
+      "parent": "misky",
+      "slug": "naslapna-krmitka",
+      "label": "Nášlapná krmítka pro slepice",
+      "icon": "bowl",
+      "intro": "Nášlapná krmítka porovnejte podle kapacity a provedení ovládací plochy. Ověřte rozměry, podmínky používání a způsob plnění zásobníku.",
+      "pattern": "\\bkrmítk\\w*\\b",
+      "all_patterns": [
+        "\\bnášlapn\\w*\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b",
+      "demand": {
+        "keyword": "nášlapné krmítko pro slepice",
+        "volume": 350,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "farma"
+      ],
+      "parent": "klece",
+      "slug": "hrady",
+      "label": "Hřady a bidla pro slepice",
+      "icon": "habitat",
+      "intro": "Hřady a bidla pro slepice porovnejte podle délky, průřezu a způsobu upevnění. Rozlišujte jednotlivou tyč a kompletní sestavu s držáky.",
+      "pattern": "\\b(?:hřad\\w*|bidl\\w*|bid[ýé]lk\\w*)\\b",
+      "all_patterns": [
+        "\\b(?:slepic\\w*|drůbež\\w*|kurník\\w*|nosnic\\w*)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\bkurník\\w*\\s+s\\s+(?:hřad\\w*|bidl\\w*)\\b|\\bkurník\\w*\\b[^.!?]{0,80}\\b(?:s|se)\\s+(?:\\w+\\s+){0,3}(?:hnízd\\w*|bidl\\w*|hřad\\w*)\\b",
+      "demand": {
+        "keyword": "hřady pro slepice",
+        "volume": 250,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kone"
+      ],
+      "parent": "jezdectvi",
+      "slug": "masky-proti-hmyzu",
+      "label": "Masky proti hmyzu pro koně",
+      "icon": "horse",
+      "intro": "Masky pro koně označené proti hmyzu porovnejte podle střihu a velikosti. Ověřte provedení kolem uší a nosu i způsob zapínání.",
+      "pattern": "\\bmask\\w*\\b",
+      "all_patterns": [
+        "\\b(?:hmyz\\w*|mouch\\w*|mušk\\w*|fly)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:repelent\\w*|sprej\\w*)\\b",
+      "demand": {
+        "keyword": "maska proti mouchám pro koně",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kone"
+      ],
+      "parent": "misky",
+      "slug": "site-na-seno",
+      "label": "Sítě na seno pro koně",
+      "icon": "bowl",
+      "intro": "Sítě na seno porovnejte podle velikosti ok, rozměrů a způsobu plnění. Ověřte uchycení a deklarovanou kapacitu konkrétního provedení.",
+      "pattern": "\\b(?:síť|sítě|síťk\\w*)\\b",
+      "all_patterns": [
+        "\\bsen[oa]\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b",
+      "demand": {
+        "keyword": "síť na seno pro koně",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kone"
+      ],
+      "parent": "misky",
+      "slug": "zlaby",
+      "label": "Žlaby pro koně",
+      "icon": "bowl",
+      "intro": "Žlaby pro koně porovnejte podle objemu, délky a způsobu upevnění. Ověřte přístup pro plnění a vyprazdňování konkrétního modelu.",
+      "pattern": "\\bžlab\\w*\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b",
+      "demand": {
+        "keyword": "žlab pro koně",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kone"
+      ],
+      "parent": "pece",
+      "slug": "boxy-na-cisteni",
+      "label": "Boxy na čištění koní",
+      "icon": "grooming",
+      "intro": "Boxy na čisticí potřeby porovnejte podle vnitřního prostoru a přenosu. Ověřte, zda kupujete prázdný box nebo sadu s přiloženými pomůckami.",
+      "pattern": "\\b(?:box\\w*|kufřík\\w*|kufr\\w*)\\b",
+      "all_patterns": [
+        "\\b(?:čištění|čistic\\w*\\s+potřeb\\w*|grooming)\\b"
+      ],
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b",
+      "demand": {
+        "keyword": "box na čištění pro koně",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kone"
+      ],
+      "parent": "jezdectvi",
+      "slug": "zvony",
+      "label": "Zvony pro koně",
+      "icon": "horse",
+      "intro": "Zvony pro koně porovnejte podle velikosti, materiálu a konstrukce zapínání. U nabídky ověřte počet kusů a určení konkrétního modelu.",
+      "pattern": "\\bzvon(?:y|ů)?\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:zvonečk\\w*|hračk\\w*|přívěs\\w*)\\b|\\b(?:zvonek|zvonky|zvoneč\\w*)\\b|\\bzvon\\w*\\s+(?:na|pro)\\s+(?:krk|ohlávk)\\w*\\b",
+      "demand": {
+        "keyword": "zvony pro koně",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    }
+  ]
+}
