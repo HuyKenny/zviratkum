@@ -42,6 +42,16 @@ in the workspace) and appear in the offers table, cards, shopping list, home pag
 The Dr. Max logo was replaced on 6 December 2026 with the owner's supplied 1280 x 437 WebP, preserving its original bytes
 and transparency. Its content-versioned filename prevents reuse of the earlier image from browser caches.
 
+## Header navigation
+
+The header keeps dogs, cats, rodents/rabbits, birds and aquatics directly visible when those catalogues are published.
+Other published animal catalogues are grouped under `Další zvířata`; guides, the blog, equipment, breeds and tools sit
+under `Rady a nástroje`. The navigation wraps instead of scrolling horizontally. Both groups use native disclosures,
+retain ordinary crawlable links and work without JavaScript. The existing mobile menu still applies at 900 px and below.
+With JavaScript, only one group stays open; Escape, outside clicks and keyboard focus leaving the navigation close it.
+Switching groups keeps the pressed summary in place until its click completes, including mobile layouts with panels in flow.
+The browser regression includes all eight animal categories, even when the synthetic product fixture contains fewer.
+
 References reviewed 6 December 2026:
 
 - https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure

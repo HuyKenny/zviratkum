@@ -2,9 +2,11 @@
 // Uses only the local dist server; no merchant, analytics or other external requests are sent.
 // Checks real discovered categories, static content, JS/CSP/assets, responsive layout and local user flows.
 //   CHROME_PATH=/usr/bin/google-chrome node scripts/check_pages.mjs http://localhost:8765 /tmp/shots
+// Add --navigation-only for the focused full-catalogue header regression during development.
 import puppeteer from "puppeteer-core";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 
 const baseURL = new URL(process.argv[2] || "http://localhost:8765");
 if (!["localhost", "127.0.0.1", "[::1]"].includes(baseURL.hostname) || !["http:", "https:"].includes(baseURL.protocol)) {
@@ -14,6 +16,12 @@ const base = baseURL.origin, outDir = process.argv[3] || "/tmp/shots";
 mkdirSync(outDir, { recursive: true });
 const searchRows = JSON.parse(readFileSync("dist/data/search.json", "utf8"));
 const catalogueMeta = JSON.parse(readFileSync("dist/data/meta.json", "utf8"));
+// Render the real header with every supported species, even when the normal
+// synthetic catalogue publishes only two. Intercept it locally, never add it to dist.
+const navigationFixturePath = "/__checks/header-navigation/";
+const assetVersion = readFileSync("dist/index.html", "utf8").match(/src="\/assets\/([0-9a-f]{12})\/app\.js"/)?.[1];
+if (!assetVersion) throw new Error("Built homepage has no versioned app module");
+const navigationFixture = execFileSync("python3", ["tests/test_header_navigation.py", "--fixture", assetVersion, catalogueMeta.built], { encoding: "utf8" });
 const prods = searchRows.slice(0, 3).map((row) => `/produkt/${row[0]}/`);
 const editorial = JSON.parse(readFileSync("data/editorial.json", "utf8"));
 const editorialPaths = [
@@ -30,8 +38,10 @@ const mandatoryPages = [
   ...editorialPaths, ...prods,
 ];
 const widths = [360, 390, 820, 1366], problems = [], scenarios = [];
+const navigationWidths = [360, 390, 820, 900, 901, 1024, 1120, 1280, 1366, 1536];
+const navigationOnly = process.argv.includes("--navigation-only");
 const uniqueProblems = new Set();
-let cur = { w: 0, p: "" }, pages = [...new Set(mandatoryPages)], browser;
+let cur = { w: 0, p: "" }, pages = navigationOnly ? [navigationFixturePath] : [...new Set(mandatoryPages)], browser;
 let purchaseJourneyProduct;
 
 function problem(issue, where = cur) {
@@ -58,6 +68,10 @@ try {
     try {
       const url = new URL(request.url());
       local = url.origin === base;
+      if (local && url.pathname === navigationFixturePath && request.resourceType() === "document") {
+        request.respond({ status: 200, contentType: "text/html; charset=utf-8", body: navigationFixture });
+        return;
+      }
       if (local && url.pathname.startsWith("/data/") && url.pathname.endsWith(".json") &&
           url.searchParams.get("v") !== catalogueMeta.built) {
         problem(`Catalogue request can reuse an older build's browser cache: ${url.pathname}`);
@@ -105,7 +119,7 @@ try {
   async function layoutIssues() {
     return page.evaluate(() => {
       const width = document.documentElement.clientWidth, bad = [];
-      const allowedScroller = '[data-scroll], .tbl-wrap, .cats ul';
+      const allowedScroller = '[data-scroll], .tbl-wrap';
       if (document.documentElement.scrollWidth > width + 1) bad.push(`page scrollWidth ${document.documentElement.scrollWidth} > ${width}`);
       for (const element of document.querySelectorAll("body *")) {
         if (!element.getClientRects().length || element.closest('.sr, .skip, details:not([open]) > :not(summary)')) continue;
@@ -174,47 +188,129 @@ try {
       }).filter((path) => path && /^\/(?:[a-z0-9-]+\/)+$/.test(path) && !path.includes("/strana/")))]);
   }
 
-  cur.w = 1366;
-  await page.setViewport({ width: 1366, height: 900 });
-  await visit("/");
-  const hubs = await page.$$eval("#druhy a[href]", (anchors) =>
-    [...new Set(anchors.map((a) => a.getAttribute("href")).filter((href) => /^\/[a-z0-9-]+\/$/.test(href)))].slice(0, 2));
-  const categories = [], categoryJourneys = [];
-  for (const hub of hubs) {
-    await visit(hub);
-    const actual = (await categoryLinks()).filter((path) => path.startsWith(hub) && path !== hub);
-    if (actual[0]) categories.push(actual[0]);
-    // One representative parent/child journey per hub is enough to check the shared templates.
-    for (const parent of actual) {
-      await visit(parent);
-      const child = (await categoryLinks()).find((path) => path.startsWith(parent) && path !== parent);
-      if (child) {
-        categories.push(parent, child);
-        categoryJourneys.push({ hub, parent, child });
-        break;
+  let hubs = [], categories = [], categoryJourneys = [];
+  if (!navigationOnly) {
+    cur.w = 1366;
+    await page.setViewport({ width: 1366, height: 900 });
+    await visit("/");
+    hubs = await page.$$eval("#druhy a[href]", (anchors) =>
+      [...new Set(anchors.map((a) => a.getAttribute("href")).filter((href) => /^\/[a-z0-9-]+\/$/.test(href)))].slice(0, 2));
+    for (const hub of hubs) {
+      await visit(hub);
+      const actual = (await categoryLinks()).filter((path) => path.startsWith(hub) && path !== hub);
+      if (actual[0]) categories.push(actual[0]);
+      // One representative parent/child journey per hub is enough to check the shared templates.
+      for (const parent of actual) {
+        await visit(parent);
+        const child = (await categoryLinks()).find((path) => path.startsWith(parent) && path !== parent);
+        if (child) {
+          categories.push(parent, child);
+          categoryJourneys.push({ hub, parent, child });
+          break;
+        }
       }
     }
-  }
-  pages = [...new Set([...mandatoryPages, ...hubs, ...categories])];
-  for (const width of widths) {
-    await page.setViewport({ width, height: 900, isMobile: width < 800, hasTouch: width < 800 });
-    cur.w = width;
-    for (const path of pages) {
-      try {
-        await visit(path);
-        await inspectLayout();
-        if (width === 390 || width === 1366) {
-          const label = path.replace(/[^a-z0-9]+/gi, "_").slice(0, 100) || "_home";
-          const suffix = createHash("sha256").update(path).digest("hex").slice(0, 8);
-          await page.screenshot({ path: `${outDir}/${width}${label}_${suffix}.png` });
+    pages = [...new Set([...mandatoryPages, ...hubs, ...categories])];
+    for (const width of widths) {
+      await page.setViewport({ width, height: 900, isMobile: width < 800, hasTouch: width < 800 });
+      cur.w = width;
+      for (const path of pages) {
+        try {
+          await visit(path);
+          await inspectLayout();
+          if (width === 390 || width === 1366) {
+            const label = path.replace(/[^a-z0-9]+/gi, "_").slice(0, 100) || "_home";
+            const suffix = createHash("sha256").update(path).digest("hex").slice(0, 8);
+            await page.screenshot({ path: `${outDir}/${width}${label}_${suffix}.png` });
+          }
+        } catch (error) {
+          problem(`Page check: ${String(error.message || error).slice(0, 220)}`);
         }
-      } catch (error) {
-        problem(`Page check: ${String(error.message || error).slice(0, 220)}`);
       }
     }
   }
 
+  await scenario("full catalogue navigation without horizontal scrolling", async () => {
+    const atStep = async (label, action) => {
+      try { return await action(); }
+      catch (error) { throw new Error(`Header ${label}: ${String(error.message || error)}`); }
+    };
+    const checkHeader = async () => {
+      const overflow = await page.$$eval("#primary-nav, #primary-nav > ul, #primary-nav .nav-links", (elements) =>
+        elements.filter((element) => element.getClientRects().length &&
+          !element.closest('details:not([open]) > :not(summary)') && element.scrollWidth > element.clientWidth + 1)
+          .map((element) => `${element.tagName}.${element.className}`));
+      check(overflow.length === 0, `Header requires horizontal scrolling: ${overflow.join(", ")}`);
+      await inspectLayout();
+    };
+    for (const width of navigationWidths) {
+      cur.w = width;
+      await page.setViewport({ width, height: 900, isMobile: width < 800, hasTouch: width < 800 });
+      await atStep("load and reveal navigation", async () => {
+        await visit(navigationFixturePath);
+        if (width <= 900) await page.click(".menu-toggle");
+        await page.waitForSelector("#nav-more-animals > summary", { visible: true });
+      });
+      await checkHeader();
+      if (width === 901) await page.screenshot({ path: `${outDir}/901_full_header.png` });
+      await atStep("open animal disclosure", async () => {
+        await page.click("#nav-more-animals > summary");
+        await page.waitForFunction(() => document.querySelector("#nav-more-animals")?.open);
+      });
+      await checkHeader();
+      if (width === 360) await page.screenshot({ path: `${outDir}/360_full_header_animals.png` });
+      await atStep("switch from animals to help", async () => {
+        await page.click("#nav-help > summary");
+        if (width <= 900) {
+          check(await page.$eval(".menu-toggle", (button) => button.getAttribute("aria-expanded") === "true"),
+            "Switching disclosures closed the mobile menu");
+        }
+        await page.waitForFunction(() => document.querySelector("#nav-help")?.open && !document.querySelector("#nav-more-animals")?.open);
+      });
+      await checkHeader();
+      if (width === 1366) await page.screenshot({ path: `${outDir}/1366_full_header_help.png` });
+    }
+
+    // Native summaries must work with a keyboard and return focus on Escape.
+    await page.focus("#nav-more-animals > summary");
+    await page.keyboard.press("Enter");
+    await atStep("keyboard Enter opens animals", () => page.waitForFunction(() => document.querySelector("#nav-more-animals")?.open));
+    await page.keyboard.press("Tab");
+    check(await page.evaluate(() => document.activeElement?.getAttribute("href") === "/teraristika/"), "Tab did not enter the animal disclosure");
+    await page.keyboard.press("Escape");
+    await atStep("keyboard Escape returns focus", () => page.waitForFunction(() => !document.querySelector("#nav-more-animals")?.open && document.activeElement?.matches("#nav-more-animals > summary")));
+    await page.focus("#nav-help > summary");
+    await page.keyboard.press("Space");
+    await atStep("keyboard Space opens help", () => page.waitForFunction(() => document.querySelector("#nav-help")?.open));
+    await page.click("#navigation-outside");
+    await atStep("outside click closes help", () => page.waitForFunction(() => !document.querySelector("#nav-help")?.open));
+
+    cur.w = 360;
+    await page.setViewport({ width: 360, height: 900, isMobile: true, hasTouch: true });
+    await visit(navigationFixturePath);
+    await page.click(".menu-toggle");
+    await page.click("#nav-more-animals > summary");
+    await atStep("mobile animal disclosure opens", () => page.waitForFunction(() => document.querySelector("#nav-more-animals")?.open));
+    await page.keyboard.press("Escape");
+    await atStep("first mobile Escape closes only the disclosure", () => page.waitForFunction(() => !document.querySelector("#nav-more-animals")?.open &&
+      document.activeElement?.matches("#nav-more-animals > summary") && document.querySelector(".menu-toggle")?.getAttribute("aria-expanded") === "true"));
+    await page.keyboard.press("Escape");
+    await atStep("second mobile Escape closes the menu", () => page.waitForFunction(() => document.querySelector(".menu-toggle")?.getAttribute("aria-expanded") === "false" && document.activeElement?.matches(".menu-toggle")));
+    try {
+      await page.setJavaScriptEnabled(false);
+      await visit(navigationFixturePath);
+      await page.click("#nav-more-animals > summary");
+      await atStep("no-script animal links are visible", () => page.waitForSelector('#nav-more-animals a[href="/kone/"]', { visible: true }));
+      await page.click("#nav-help > summary");
+      await atStep("no-script help links are visible", () => page.waitForSelector('#nav-help a[href="/pruvodce/"]', { visible: true }));
+      await checkHeader();
+    } finally {
+      await page.setJavaScriptEnabled(true);
+    }
+  });
+
   // Functional scenarios run at the narrowest viewport and use only synthetic local values.
+  if (!navigationOnly) {
   await page.setViewport({ width: 360, height: 900, isMobile: true, hasTouch: true });
   cur.w = 360;
   await visit("/");
@@ -579,13 +675,14 @@ try {
     check(!await page.$eval(`${box} [data-checklist-persist]`, (input) => input.checked), "Checklist clear did not remove saved state");
     await inspectLayout();
   });
+  }
 } catch (error) {
   problem(`Browser gate failed: ${String(error.message || error).slice(0, 250)}`);
 } finally {
   if (browser) await browser.close();
-  writeFileSync(`${outDir}/report.json`, JSON.stringify({ pages: pages.length, widths, scenarios, problems }, null, 1));
+  writeFileSync(`${outDir}/report.json`, JSON.stringify({ pages: pages.length, widths: navigationOnly ? navigationWidths : widths, navigationWidths, scenarios, problems }, null, 1));
 }
 
-console.log(`checked ${pages.length} pages x ${widths.length} widths; scenarios: ${scenarios.length}; problems: ${problems.length}`);
+console.log(`checked ${pages.length} pages x ${(navigationOnly ? navigationWidths : widths).length} widths; scenarios: ${scenarios.length}; problems: ${problems.length}`);
 for (const issue of problems.slice(0, 30)) console.log(`  ${issue.w}px ${issue.p}: ${issue.issue}`);
 process.exitCode = problems.length ? 1 : 0;
