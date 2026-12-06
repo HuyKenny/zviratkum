@@ -37,7 +37,7 @@ class Site:
         self.v = asset_v
         self.built_iso = built_iso
 
-    def layout(self, path, title, desc, body, crumbs=None, index=True, extra_head="", page_class=""):
+    def layout(self, path, title, desc, body, crumbs=None, index=True, extra_head="", page_class="", og_type="website", image=None):
         robots = "index,follow" if index and self.env == "production" else "noindex,follow"
         canon = SITE + path
         bc = ""
@@ -55,6 +55,13 @@ class Site:
                       f'{cur if path.startswith(h) and h != "/" else ""}>'
                       f'{icon(nav_icons[h]) if h in nav_icons else ""}{esc(t)}</a></li>' for t, h in self.nav)
         ga = f'<meta name="zv-ga" content="{esc(self.ga4)}">' if self.ga4 else ""
+        image_meta = ""
+        if image and image.get("src"):
+            image_url = SITE + image["src"] if image["src"].startswith("/") else image["src"]
+            image_meta = (f'<meta property="og:image" content="{esc(image_url)}">\n'
+                          f'<meta property="og:image:alt" content="{esc(image.get("alt", title))}">\n'
+                          '<meta name="twitter:card" content="summary_large_image">\n'
+                          f'<meta name="twitter:image" content="{esc(image_url)}">')
         return f'''<!DOCTYPE html>
 <html lang="cs">
 <head>
@@ -67,8 +74,9 @@ class Site:
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(canon)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{esc(og_type)}">
 <meta property="og:locale" content="cs_CZ">
+{image_meta}
 <meta name="theme-color" content="#24533f">
 <meta name="zv-built" content="{esc(self.built_iso)}">
 <link rel="icon" href="/favicon.svg?v={self.v}" type="image/svg+xml">
@@ -110,7 +118,7 @@ class Site:
  <div class="wrap foot-in">
   <div class="foot-brand"><a class="foot-logo" href="/"><img src="/img/brand/mark.svg" width="38" height="38" alt="">Zvířátkům.cz</a><p class="foot-tagline">Malé radosti. Velká přátelství.</p><p>Pomáháme vybrat potřeby pro vaše zvíře, porovnat ceny českých obchodů a mít každodenní péči pod kontrolou. Nákup dokončíte přímo u vybraného obchodu.</p></div>
   <div><h2>Nástroje</h2><ul><li><a href="/nastroje/">Všechny nástroje</a></li><li><a href="/kalkulacka-krmeni/">Kalkulačka krmení</a></li><li><a href="/seznam/">Můj nákupní seznam</a></li><li><a href="/hlidani/">Hlídání ceny a dostupnosti</a></li><li><a href="/vydaje/">Výdaje za mazlíčky</a></li><li><a href="/denik/">Deník a připomínky</a></li><li><a href="/skenovat/">Hledání podle čárového kódu</a></li></ul></div>
-  <div><h2>Zvířátkům</h2><ul><li><a href="/poradna/">Praktická poradna</a></li><li><a href="/vybava/">Výbava pro nového mazlíčka</a></li><li><a href="/plemena/">Průvodce plemeny</a></li><li><a href="/jak-to-funguje/">Jak to funguje a z čeho žijeme</a></li><li><a href="/obchody/">Obchody</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a></li>{'<li><button type="button" class="linkbtn" id="consent-open">Nastavení cookies</button></li>' if self.ga4 else ""}</ul></div>
+  <div><h2>Zvířátkům</h2><ul><li><a href="/poradna/">Blog a rady</a></li><li><a href="/vybava/">Výbava pro nového mazlíčka</a></li><li><a href="/plemena/">Průvodce plemeny</a></li><li><a href="/jak-to-funguje/">Jak to funguje a z čeho žijeme</a></li><li><a href="/obchody/">Obchody</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a></li>{'<li><button type="button" class="linkbtn" id="consent-open">Nastavení cookies</button></li>' if self.ga4 else ""}</ul></div>
  </div>
  <p class="wrap foot-note">Odkazy do obchodů jsou partnerské: při nákupu můžeme dostat provizi, cena pro vás se nemění a pořadí nabídek neovlivňuje. Provozovatel: {esc(OPERATOR["name"])}, IČO {esc(OPERATOR["ico"])}.</p>
 </footer>

@@ -1,6 +1,7 @@
 """Meaningful editorial data, recommendation and publishing checks; no network."""
 import copy
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -75,7 +76,24 @@ class Editorial(unittest.TestCase):
         item = self.data["guides"][0]
         variants = [product("ok"), product("old", fresh=False), product("unavailable", eligible=False),
                     product("cat", species="kocka"), product("food", category="granule"), product("vet", vet=True)]
+        for variant in variants:
+            variant["title"] = "Odolná hračka pro psa"
         self.assertEqual([v["slug"] for v in E.select_products(item, variants)], ["ok"])
+
+    def test_durable_toy_article_requires_declared_durability_and_caps_offers(self):
+        item = self.data["guides"][0]
+        variants = [product("latex-ball", title="Latexová hračka míček"),
+                    product("ordinary-ball", title="Míček pro psa"),
+                    product("chew", title="Kousací hračka pro psa")]
+        html = E.product_examples(item, variants, {}, E.fallback_card, {"/psi/hracky/"}, article=True)
+        self.assertNotIn('data-list="', html)
+        self.assertIn('href="/psi/hracky/"', html)
+        variants += [product(f"durable-{i}", title=f"Odolná hračka Extreme {i}") for i in range(7)]
+        html = E.product_examples(item, variants, {}, E.fallback_card, {"/psi/hracky/"}, article=True)
+        self.assertEqual(html.count('data-list="'), 3)
+        self.assertNotIn('data-list="latex-ball"', html)
+        self.assertNotIn('data-list="ordinary-ball"', html)
+        self.assertIn("Nejde o naše testování", html)
 
     def test_scratching_guide_does_not_show_beds_or_dog_products(self):
         item = next(i for i in self.data["guides"] if i["slug"] == "jak-vybrat-skrabadlo")
@@ -106,18 +124,31 @@ class Editorial(unittest.TestCase):
     def test_full_library_is_ssr_indexable_and_sourced(self):
         out = MemoryOut()
         site = Site("production", "", [], "test")
-        report = E.build_editorial_pages(out, site, [product("real-toy")], {}, listing_paths=set())
+        report = E.build_editorial_pages(out, site, [product("real-toy", title="Odolná hračka Extreme")], {}, listing_paths=set())
         self.assertEqual(len(out.pages), 13)
         self.assertEqual(set(report["pages"]), set(out.sitemap))
         guide = out.pages["/poradna/odolne-hracky-pro-psa/"]
         self.assertIn('content="index,follow"', guide)
         self.assertIn('href="https://zviratkum.cz/poradna/odolne-hracky-pro-psa/"', guide)
-        self.assertIn("Nejdřív si všimněte", guide)
+        self.assertIn('id="section-1"', guide)
         self.assertIn('data-list="real-toy"', guide)
         self.assertIn('href="https://www.dogstrust.org.uk/', guide)
         self.assertIn('"@type": "Article"', guide)
         self.assertNotIn('"reviewRating"', guide)
-        self.assertNotIn('"author"', guide)
+        schemas = [json.loads(value) for value in re.findall(r'<script type="application/ld\+json">(.*?)</script>', guide)]
+        article = next(value for value in schemas if value["@type"] == "Article")
+        self.assertEqual(article["author"]["@type"], "Organization")
+        self.assertEqual(article["author"]["name"], "Redakce Zvířátkům")
+        self.assertEqual(article["image"]["url"], "https://zviratkum.cz/img/editorial/odolne-hracky-pro-psa.webp")
+        self.assertNotIn("datePublished", article)  # Do not invent a publication history.
+        self.assertIn("https://www.kongcompany.com/faq/", article["citation"])
+        self.assertIn('property="og:type" content="article"', guide)
+        self.assertIn('href="#section-1"', guide)
+        self.assertIn('class="blog-article-cover"', guide)
+        self.assertIn('class="tbl-wrap article-table"', guide)
+        self.assertEqual(sum(tag == "h1" for tag, _ in Elements(guide).elements), 1)
+        index = out.pages["/poradna/"]
+        self.assertEqual(sum(tag == "img" and attrs.get("class") == "blog-image" for tag, attrs in Elements(index).elements), 4)
         self.assertIn("Plemeno není předpis krmiva", out.pages["/plemena/jorksirsky-terier/"])
 
     def test_empty_catalogue_keeps_useful_content_without_fake_products(self):
