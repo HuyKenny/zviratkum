@@ -31,10 +31,11 @@ deployment above the existing static-hosting budgets.
 The public `/data/categories.json` report contains only category names/paths and counts. Browser CI checks the actual
 root-to-parent-to-child journey, including mobile layout, canonical URLs, real product subsets and working filters.
 
-Since 6 December 2026 (afternoon): species hubs show only main categories as compact tiles (48 px product thumbnail,
-name, count) with up to three text links to their largest subcategories, like a large Czech retailer's category page.
-The thumbnail is the product with the most current offers. Main categories get a species-specific lead, a "how to choose"
-block on page 1 and a sentence with live facts (products, shops, price range, most frequent brands). Titles carry the
+Since 7 December 2026: species hubs show main categories as compact tiles (48 px product thumbnail, name, count),
+with one link per tile. More specific categories are available after opening their parent or in `/kategorie/`.
+Listings proceed directly from category navigation to products, without a separate statistics strip.
+The thumbnail is the product with the most current offers. Main categories get a species-specific lead and a "how to choose"
+block on page 1. Descriptions retain current product and merchant counts. Titles carry the
 lowest current price (categories) or the number of shops (hubs). Pagination is compact (first, current +-1, last, prev/next,
 48 products per page); page 1 is always linked by its root URL, pages 2+ keep self-canonicals but are not in the sitemap.
 Shop logos are local WebP files in `static/img/shops/` (from the kuponmat library via `scripts/portfolio/shop-logos.py`

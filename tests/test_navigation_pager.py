@@ -10,7 +10,7 @@ from pathlib import Path
 APP = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(APP / "scripts"))
 from zv import listings as L  # noqa: E402
-from test_listings import product  # noqa: E402
+from test_listings import Elements, product  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("zv_build", APP / "scripts/build.py")
 B = importlib.util.module_from_spec(spec)
@@ -48,13 +48,15 @@ class HubTiles(unittest.TestCase):
         self.lists = L.primary_lists(rows)
         self.children = L.child_lists("pes", self.lists)
 
-    def test_hub_shows_only_main_categories_with_short_sub_links(self):
+    def test_hub_shows_main_categories_and_children_are_reached_from_the_parent(self):
         entries = L.category_entries("pes", self.lists, self.children)
         self.assertEqual({e["path"] for e in entries}, {"/psi/venceni/", "/psi/granule/"})
         granule = next(e for e in entries if e["path"] == "/psi/granule/")
-        self.assertIn(("Pro štěňata", "/psi/granule/pro-stenata/"), granule["subs"])
-        self.assertTrue(all(len(e["subs"]) <= 3 for e in entries))
         html = L.category_navigation(entries, "Kategorie")
+        self.assertEqual({attrs["href"] for tag, attrs in Elements(html).tags if tag == "a"},
+                         {entry["path"] for entry in entries})
+        parent_html = L.category_navigation(L.category_entries("pes", self.lists, self.children, "granule"), "Podkategorie")
+        self.assertIn('href="/psi/granule/pro-stenata/"', parent_html)
         with_img = L.category_navigation([dict(granule, items=[product("p", img="https://shop.cz/a.jpg")])], "Kategorie")
         self.assertIn('width="48" height="48"', with_img)
         self.assertNotIn("<a class=\"category-tile\" href=\"/psi/venceni/\"><a", html)   # never nested links

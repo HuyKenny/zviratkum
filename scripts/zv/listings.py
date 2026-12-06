@@ -365,35 +365,18 @@ def _short_child(sp, label):
 
 
 def category_entries(sp, lists, children, parent=None):
-    """Hub: main categories only, each with up to three crawlable sub-links (largest first). Category page: its children."""
+    """Hub: one compact link per main category. Category page: its children."""
     base = f"/{SPECIES_SLUG[sp]}/"
     if parent == "krmivo":
         ids = [category for category in ("granule", "mokre-krmivo") if (sp, category) in lists]
-        return ([dict(title=short_name(sp, c), path=f"{base}{c}/", items=lists[(sp, c)], icon=CATEGORY_ICONS[c], subs=[]) for c in ids]
-                + [dict(title=_short_child(sp, x["label"]), path=x["path"], items=x["items"], icon=x["icon"], subs=[], brand=bool(x.get("brands")))
+        return ([dict(title=short_name(sp, c), path=f"{base}{c}/", items=lists[(sp, c)], icon=CATEGORY_ICONS[c]) for c in ids]
+                + [dict(title=_short_child(sp, x["label"]), path=x["path"], items=x["items"], icon=x["icon"], brand=bool(x.get("brands")))
                    for x in children if x["parent"] == parent])
     if parent:
-        return [dict(title=_short_child(sp, x["label"]), path=x["path"], items=x["items"], icon=x["icon"], subs=[], brand=bool(x.get("brands")))
+        return [dict(title=_short_child(sp, x["label"]), path=x["path"], items=x["items"], icon=x["icon"], brand=bool(x.get("brands")))
                 for x in children if x["parent"] == parent]
-    entries = []
-    for c in (category for category in CATEGORY_ORDER if (sp, category) in lists):
-        if c == "krmivo":
-            subs = [(short_name(sp, k), f"{base}{k}/") for k in ("granule", "mokre-krmivo") if (sp, k) in lists]
-            subs += [(_sub_label(sp, c, x["label"]), x["path"]) for x in children if x["parent"] == c]
-        else:
-            subs = [(_sub_label(sp, c, x["label"]), x["path"]) for x in sorted(children, key=lambda x: -len(x["items"])) if x["parent"] == c]
-        entries.append(dict(title=short_name(sp, c), path=f"{base}{c}/", items=lists[(sp, c)], icon=CATEGORY_ICONS[c], subs=subs[:3]))
-    return entries
-
-
-def _sub_label(sp, parent, label):
-    """Inside the parent tile the parent noun is implied: "Granule pro štěňata" -> "Pro štěňata"."""
-    label = _short_child(sp, label)
-    head = short_name(sp, parent).split(",")[0].split(" a ")[0]
-    if label.lower().startswith(head.lower() + " ") and len(label) > len(head) + 1:
-        rest = label[len(head) + 1:]
-        return rest[0].upper() + rest[1:]
-    return label
+    return [dict(title=short_name(sp, c), path=f"{base}{c}/", items=lists[(sp, c)], icon=CATEGORY_ICONS[c])
+            for c in CATEGORY_ORDER if (sp, c) in lists]
 
 
 def _thumbnail(items):
@@ -415,11 +398,9 @@ def category_navigation(entries, heading, heading_id="categories-h", *, max_visi
         thumbnail = _thumbnail(entry["items"])
         art = (f'<img src="{esc(thumbnail)}" alt="" width="48" height="48" loading="lazy" decoding="async" referrerpolicy="no-referrer">' if thumbnail else
                f'<svg viewBox="0 0 32 32" aria-hidden="true"><use href="/img/ui/category-icons.svg#{esc(entry["icon"])}"/></svg>')
-        subs = entry.get("subs") or []
-        sub_html = ('<span class="category-subs">' + "".join(f'<a href="{esc(url)}">{esc(label)}</a>' for label, url in subs) + '</span>') if subs else ""
         cards.append(f'<li class="category-item"><a class="category-tile" href="{esc(entry["path"])}"><span class="category-art">{art}</span>'
                      f'<span class="category-copy"><span class="category-name">{esc(entry["title"])}</span>'
-                     f'<span class="category-count">{len(entry["items"])} produktů</span></span></a>{sub_html}</li>')
+                     f'<span class="category-count">{len(entry["items"])} produktů</span></span></a></li>')
     def disclosure(rows, label, kind):
         if not rows:
             return ""
@@ -519,18 +500,6 @@ def hub_intro(sp):
 def hub_help(sp, lists, published_paths=None):
     from .category_content import render_guide
     return render_guide(HUB_H1[sp], sp, None, published_paths=published_paths)
-
-
-def facts_panel(items):
-    """Useful, measured differences from a merchant's one-price product listing."""
-    f = facts(items)
-    if not f["fresh"]:
-        return ""
-    stats = [(f["fresh"], "produktů s aktuální nabídkou"), (f["shops"], "obchodů v této kategorii"),
-             (f["compared"], "produktů ve více obchodech")]
-    return ('<dl class="category-stats" aria-label="Aktuální nabídka v kategorii">'
-            + ''.join(f'<div><dt>{esc(label)}</dt><dd>{value}</dd></div>' for value, label in stats)
-            + '</dl>')
 
 
 def price_examples(items, limit=3):

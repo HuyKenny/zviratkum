@@ -569,10 +569,8 @@ try {
         });
         check(guide.criteria === 3 && guide.questions === 2 && guide.usefulCriteria && guide.usefulQuestions && guide.childSpecific,
           "Child buying guide lacks three specific criteria and two answered questions");
-        check(await page.$eval(".category-stats", (stats) => {
-          const products = document.querySelector("#produkty");
-          return !!products && !!(stats.compareDocumentPosition(products) & Node.DOCUMENT_POSITION_FOLLOWING);
-        }), "Compact category overview must appear before the products");
+        check((await page.$$(".category-stats")).length === 0,
+          "Category statistics must not separate the category heading from its products");
         await inspectLayout();
         await clickVisible(".category-question > summary");
         await page.waitForSelector("details.category-question[open] p", { visible: true });
@@ -616,6 +614,8 @@ try {
       check(target.hostname === "zviratkum.cz" && target.pathname === path && !target.search && !target.hash,
         "Category canonical does not point to its own clean URL");
       await page.waitForSelector("#produkty");
+      check((await page.$$(".category-stats, .category-subs")).length === 0,
+        "Category browsing must keep statistics and nested tile previews out of the product journey");
       await page.waitForSelector("#grid .card[data-price-at]", { visible: true });
       check(await page.$eval("#grid .card[data-price-at]", (node) => Number.isFinite(Date.parse(node.dataset.priceAt))),
         "Category has no product with a real price timestamp");

@@ -411,7 +411,6 @@ def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key, *,
         body = (f'<header class="catalog-header"><p class="eyebrow">Srovnání cen českých obchodů</p><h1>{esc(page_heading)}</h1><p class="lead">{esc(intro)}</p>'
                 f'<div class="catalog-shortcuts"><a class="catalog-skip" href="#produkty">Přejít na produkty ({len(items)}) {icon("arrow-right")}</a>{guide_link}</div></header>'
                 f'{navigation if n == 1 else ""}'
-                f'{L.facts_panel(items) if n == 1 else ""}'
                 f'<section aria-labelledby="produkty"><div class="section-heading catalog-products-heading"><h2 id="produkty">{esc(products_heading or "Porovnání cen a nabídek")}</h2><span class="section-hint">{len(items)} produktů</span></div>'
                 f'<div class="filters js-only" data-list-key="{esc(list_key)}" data-total="{len(items)}"></div>'
                 f'<p class="muted small">Řadíme podle počtu obchodů s aktuální nabídkou a pak podle ceny za jednotku. Provize pořadí neovlivňuje.</p>'
