@@ -597,7 +597,8 @@ try {
         if (!row) return null;
         row.setAttribute("data-ci-shipping-row", "");
         const details = row.querySelector("details.shipping-details"), source = details?.querySelector("a[href]");
-        return { shop: row.querySelector("a.go").dataset.shop, price: row.querySelector(".shipping-price").textContent.trim(),
+        return { shop: row.querySelector("a.go").dataset.shop, href: row.querySelector("a.go").href, at: row.dataset.offerAt,
+          price: row.querySelector(".shipping-price").textContent.trim(),
           goodsPrice: row.querySelector('[data-l="Cena"] b')?.textContent.trim(),
           summary: details?.querySelector("summary")?.textContent.trim(), text: details?.textContent,
           sourceUrl: source?.href, target: source?.target, rel: source?.rel.split(/\s+/) || [] };
@@ -648,6 +649,22 @@ try {
       for (const width of [360, 1366]) {
         cur.w = width;
         await page.setViewport({ width, height: 900, isMobile: width < 800, hasTouch: width < 800 });
+        // Changing isMobile/hasTouch reloads the document in Puppeteer. Restore
+        // the same real offer and its expanded conditions after each viewport.
+        await page.waitForSelector(".offers tbody tr", { visible: true });
+        check(await page.$$eval(".offers tbody tr", (rows, expected) => {
+          const row = rows.find((element) => element.dataset.offerAt === expected.at &&
+            [...element.querySelectorAll("a.go[data-shop]")].some((link) => link.dataset.shop === expected.shop && link.href === expected.href));
+          if (!row || row.classList.contains("stale") ||
+              row.querySelector('[data-l="Dostupnost"]')?.textContent.trim() !== "Při načtení skladem" ||
+              row.querySelector(".shipping-price")?.textContent.trim() !== expected.price || !row.querySelector("details.shipping-details")) return false;
+          row.setAttribute("data-ci-shipping-row", "");
+          return true;
+        }, shipping), `The same eligible shipping offer was not restored at ${width}px`);
+        if (!await page.$eval("[data-ci-shipping-row] details.shipping-details", (details) => details.open)) {
+          await clickVisible("[data-ci-shipping-row] .shipping-details summary");
+        }
+        await page.waitForSelector("[data-ci-shipping-row] details[open] a[href]", { visible: true });
         await page.$eval("[data-ci-shipping-row]", (row) => row.scrollIntoView({ block: "center", behavior: "instant" }));
         check(await page.$eval("[data-ci-shipping-row] .shipping-quote", (quote) => {
           const bounds = quote.getBoundingClientRect(), cell = quote.closest("td").getBoundingClientRect();
