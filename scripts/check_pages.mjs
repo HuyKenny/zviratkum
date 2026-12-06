@@ -23,6 +23,8 @@ const homepage = readFileSync("dist/index.html", "utf8");
 const assetVersion = homepage.match(/src="\/assets\/([0-9a-f]{12})\/app\.js"/)?.[1];
 if (!assetVersion) throw new Error("Built homepage has no versioned app module");
 const navigationFixture = execFileSync("python3", ["tests/test_header_navigation.py", "--fixture", assetVersion, catalogueMeta.built], { encoding: "utf8" });
+const categoryNavigationFixturePath = "/__checks/category-navigation/";
+const categoryNavigationFixture = execFileSync("python3", ["tests/test_category_navigation.py", "--fixture", assetVersion, catalogueMeta.built], { encoding: "utf8" });
 const prods = searchRows.slice(0, 3).map((row) => `/produkt/${row[0]}/`);
 const editorial = JSON.parse(readFileSync("data/editorial.json", "utf8"));
 const editorialPaths = [
@@ -89,6 +91,10 @@ try {
       local = url.origin === base;
       if (local && url.pathname === navigationFixturePath && request.resourceType() === "document") {
         request.respond({ status: 200, contentType: "text/html; charset=utf-8", body: navigationFixture });
+        return;
+      }
+      if (local && url.pathname === categoryNavigationFixturePath && request.resourceType() === "document") {
+        request.respond({ status: 200, contentType: "text/html; charset=utf-8", body: categoryNavigationFixture });
         return;
       }
       if (local && url.pathname === shopStripFixturePath && shopStripFixture && request.resourceType() === "document") {
@@ -204,7 +210,7 @@ try {
 
   // Discover real category links, including nested children. Never fabricate a path from a label.
   async function categoryLinks() {
-    return page.$$eval(".category-browser a.category-tile[href]", (anchors) =>
+    return page.$$eval(".category-browser a[href]", (anchors) =>
       [...new Set(anchors.map((anchor) => {
         const url = new URL(anchor.getAttribute("href"), location.href);
         return url.origin === location.origin && !url.search && !url.hash ? url.pathname : null;
@@ -472,6 +478,43 @@ try {
     check(await page.$eval("#q", (input) => document.activeElement === input), "Search recovery did not focus the editable query");
     check(await page.$eval("main", (main) => !!main.querySelector('a[href="/#druhy"]') && !!main.querySelector('a[href="/pruvodce/"]')), "Empty search has no route back to browsing or guided selection");
     await inspectLayout();
+  });
+
+  await scenario("large category and brand menus stay compact and work without JavaScript", async () => {
+    try {
+      await page.setJavaScriptEnabled(false);
+      for (const width of [360, 390, 1366]) {
+        cur.w = width;
+        await page.setViewport({ width, height: 900, isMobile: width < 600, hasTouch: width < 600 });
+        await visit(categoryNavigationFixturePath);
+        const closed = await page.$eval(".category-browser", (node) => ({
+          tiles: node.querySelectorAll("a.category-tile").length,
+          links: node.querySelectorAll("a[href]").length,
+          groups: node.querySelectorAll("details:not([open])").length,
+          height: node.getBoundingClientRect().height,
+        }));
+        check(closed.tiles === 8 && closed.links === 38 && closed.groups === 2,
+          "Long menu must expose eight compact tiles and retain all 38 destinations in native disclosures");
+        check(closed.height < 550, "Closed category menu pushes products too far down the page");
+        await inspectLayout();
+        await page.screenshot({ path: `${outDir}/category-navigation-closed-${width}.png`, fullPage: true });
+        for (const kind of ["types", "brands"]) {
+          await clickVisible(`.category-more-${kind} > summary`);
+          await page.waitForSelector(`.category-more-${kind}[open] a`, { visible: true });
+          await inspectLayout();
+        }
+        check(await page.$$eval(".category-link-grid a", links => links.every(link => link.getBoundingClientRect().height >= 44)),
+          "Compact category links have touch targets below 44 pixels");
+        await page.screenshot({ path: `${outDir}/category-navigation-open-${width}.png`, fullPage: true });
+        for (const kind of ["types", "brands"]) await clickVisible(`.category-more-${kind} > summary`);
+        await clickVisible('.catalog-skip[href="#produkty"]');
+        check(new URL(page.url()).hash === "#produkty", "Product shortcut stopped working after browsing category groups");
+      }
+    } finally {
+      await page.setJavaScriptEnabled(true);
+      cur.w = 360;
+      await page.setViewport({ width: 360, height: 900, isMobile: true, hasTouch: true });
+    }
   });
 
   await scenario("complete category directory reaches useful child content without JavaScript", async () => {

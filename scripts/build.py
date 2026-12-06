@@ -6,8 +6,10 @@
 
 Stops (exit 1, nothing deployed) when the output breaks max_build_files / max_build_bytes or holds no product.
 """
+import csv
 import gzip
 import hashlib
+import io
 import json
 import os
 import re
@@ -477,7 +479,13 @@ def main():
     # listings: species hubs + species x category, only with real content
     lists = L.primary_lists(variants, MIN_LIST)
     species_live = [sp for sp, _, _ in T.SPECIES if (sp, None) in lists]
-    children_by_species = {sp: L.child_lists(sp, lists, MIN_LIST) for sp in species_live}
+    children_by_species, selection_diagnostics = {}, {}
+    for sp in SPECIES_SLUG:
+        rows = []
+        children = L.child_lists(sp, lists, MIN_LIST, diagnostics=rows)
+        selection_diagnostics[sp] = rows
+        if sp in species_live:
+            children_by_species[sp] = children
     published_paths = {f'/{SPECIES_SLUG[sp]}/' + (f'{category}/' if category else '') for sp, category in lists}
     published_paths.update(child['path'] for children in children_by_species.values() for child in children)
     published_paths.update({'/kategorie/', '/pruvodce/', '/kalkulacka-krmeni/', '/seznam/', '/porovnat/', '/obchody/'})
@@ -538,7 +546,7 @@ def main():
             h1 = L.category_title(sp, c)
             intro = L.intro(sp, c)
             f = L.facts(items)
-            subnav = L.category_navigation(L.category_entries(sp, lists, children, c), f'{h1}: podkategorie', f'sub-{c}-h')
+            subnav = L.category_navigation(L.category_entries(sp, lists, children, c), f'{h1}: podkategorie', f'sub-{c}-h', max_visible=8)
             listing_pages(site, out, path, h1, intro, items, shops,
                           [("Úvod", "/"), (L.HUB_H1[sp], base), (h1, path)], f'{SPECIES_SLUG[sp]}-{c}',
                           description=L.description(sp, c, f=f), title=L.page_title(h1, f), navigation=subnav,
@@ -558,6 +566,42 @@ def main():
              page_class='pg-category-directory'), index=True)
     out.write('/data/categories.json', json.dumps(category_report, ensure_ascii=False, separators=(',', ':')))
     print('category coverage: ' + json.dumps(category_report, ensure_ascii=False, separators=(',', ':')))
+    # Operational coverage is kept separate from shopper navigation. Counts refer
+    # to this published catalogue, not to all products that a merchant may sell.
+    coverage_reasons = {}
+    for rows in selection_diagnostics.values():
+        for row in rows:
+            coverage_reasons[row['reason']] = coverage_reasons.get(row['reason'], 0) + 1
+    coverage = {'version': 1, 'built': built_iso, 'scope': 'published_catalogue',
+                'minimum_fresh_products': MIN_LIST,
+                'defined': sum(map(len, selection_diagnostics.values())),
+                'published': sum(map(len, children_by_species.values())),
+                'reasons': coverage_reasons, 'species': selection_diagnostics}
+    out.write('/data/category-coverage.json', json.dumps(coverage, ensure_ascii=False, separators=(',', ':')))
+    # UTF-8 BOM and semicolons make the operational export usable in Czech Excel.
+    export = io.StringIO(newline='')
+    writer = csv.writer(export, delimiter=';')
+    writer.writerow(['Zvíře', 'Kategorie', 'Cílová URL', 'Stav', 'Produkty', 'Aktuální produkty',
+                     'Minimum aktuálních produktů', 'Dotaz Ahrefs CZ', 'Odhad měsíční hledanosti',
+                     'Datum ověření hledanosti', 'Duplicitní cílová URL'])
+    reason_labels = {'published': 'Zveřejněno', 'parent_not_published': 'Nezveřejněný rodič',
+                     'no_matches': 'Bez shody v publikovaném katalogu', 'below_minimum': 'Málo aktuálních produktů',
+                     'same_as_parent': 'Stejné produkty jako rodič', 'duplicate': 'Stejné produkty jako jiná podkategorie'}
+    for sp, rows in selection_diagnostics.items():
+        for row in rows:
+            demand = row.get('demand') or {}
+            writer.writerow([T.SPECIES_LABEL[sp], row['label'], SITE + row['path'], reason_labels[row['reason']],
+                             row['matched_count'], row['fresh_count'], row['minimum'], demand.get('keyword', ''),
+                             demand.get('volume', ''), demand.get('checked', ''),
+                             SITE + row['duplicate_of'] if row.get('duplicate_of') else ''])
+    out.write('/data/category-demand.csv', '\ufeff' + export.getvalue())
+    print('category publication summary: ' + json.dumps({k: v for k, v in coverage.items() if k != 'species'}, separators=(',', ':')))
+    if not synthetic:
+        print('unpublished category selections: ' + json.dumps(
+            [{key: value for key, value in row.items()
+              if key in {'path', 'reason', 'matched_count', 'fresh_count', 'parent_count', 'duplicate_of'}}
+             for rows in selection_diagnostics.values() for row in rows if row['reason'] != 'published'],
+            ensure_ascii=False, separators=(',', ':')))
 
     editorial_report = build_editorial_pages(out, site, variants, shops, card_fn=card,
                                              listing_paths=set(out.sitemap))
@@ -772,7 +816,9 @@ def main():
                + ("" if env == "production" else "  X-Robots-Tag: noindex, nofollow\n")
                + "/skenovat/*\n  ! Permissions-Policy\n  Permissions-Policy: camera=(self), microphone=(), geolocation=(), interest-cohort=()\n"
                + "/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n"
-               "/data/*\n  Cache-Control: public, max-age=1800\n")
+               "/data/*\n  Cache-Control: public, max-age=1800\n"
+               '/data/category-demand.csv\n  Content-Type: text/csv; charset=utf-8\n'
+               '  Content-Disposition: attachment; filename="zviratkum-kategorie.csv"\n')
     out.write("/_headers", headers)
 
     # budgets: refuse to publish an output that breaks the file / size limits

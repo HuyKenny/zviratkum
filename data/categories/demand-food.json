@@ -1,0 +1,1602 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-06",
+  "sources": [],
+  "selections": [
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "brit",
+      "label": "Granule Brit pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Brit pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Brit",
+        "Brit Care",
+        "Brit Premium"
+      ],
+      "demand": {
+        "keyword": "brit granule pro psy",
+        "volume": 600,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "brit-care",
+      "label": "Granule Brit Care pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Brit Care pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Brit",
+        "Brit Care"
+      ],
+      "pattern": "\\bcare\\b",
+      "demand": {
+        "keyword": "brit care granule",
+        "volume": 900,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "calibra",
+      "label": "Granule Calibra pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Calibra pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Calibra"
+      ],
+      "demand": {
+        "keyword": "calibra granule pro psy",
+        "volume": 300,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "carnilove",
+      "label": "Granule Carnilove pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Carnilove pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Carnilove"
+      ],
+      "demand": {
+        "keyword": "carnilove granule pro psy",
+        "volume": 300,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "ontario",
+      "label": "Granule Ontario pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Ontario pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Ontario"
+      ],
+      "demand": {
+        "keyword": "ontario granule pro psy",
+        "volume": 900,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "royal-canin",
+      "label": "Granule Royal Canin pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Royal Canin pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Royal Canin"
+      ],
+      "demand": {
+        "keyword": "royal canin granule pro psy",
+        "volume": 250,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "yoggies",
+      "label": "Granule Yoggies pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Yoggies pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Yoggies"
+      ],
+      "demand": {
+        "keyword": "yoggies granule pro psy",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "ruf-ruf",
+      "label": "Granule Ruf Ruf pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Ruf Ruf pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Ruf Ruf"
+      ],
+      "demand": {
+        "keyword": "ruf ruf granule",
+        "volume": 2100,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "fitmin",
+      "label": "Granule Fitmin pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Fitmin pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Fitmin"
+      ],
+      "demand": {
+        "keyword": "fitmin granule pro psy",
+        "volume": 600,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "acana",
+      "label": "Granule Acana pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Acana pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Acana"
+      ],
+      "demand": {
+        "keyword": "acana granule pro psy",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "hills",
+      "label": "Granule Hill’s pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Hill’s pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Hill's"
+      ],
+      "demand": {
+        "keyword": "hills granule",
+        "volume": 900,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "marp",
+      "label": "Granule Marp pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Marp pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Marp"
+      ],
+      "demand": {
+        "keyword": "marp granule",
+        "volume": 900,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "n-d",
+      "label": "Granule N&D pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule N&D pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "N&D",
+        "Farmina"
+      ],
+      "pattern": "\\bn\\s*(?:&|and)?\\s*d\\b",
+      "demand": {
+        "keyword": "n&d granule pro psy",
+        "volume": 250,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "josera",
+      "label": "Granule Josera pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Josera pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Josera"
+      ],
+      "demand": {
+        "keyword": "josera granule pro psy",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "primordial",
+      "label": "Granule Primordial pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Primordial pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Primordial"
+      ],
+      "demand": {
+        "keyword": "primordial granule",
+        "volume": 800,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "platinum",
+      "label": "Granule Platinum pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Platinum pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Platinum"
+      ],
+      "demand": {
+        "keyword": "platinum granule",
+        "volume": 500,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "eukanuba",
+      "label": "Granule Eukanuba pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Eukanuba pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Eukanuba"
+      ],
+      "demand": {
+        "keyword": "eukanuba granule",
+        "volume": 400,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "eminent",
+      "label": "Granule Eminent pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Eminent pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Eminent"
+      ],
+      "demand": {
+        "keyword": "eminent granule",
+        "volume": 400,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "orijen",
+      "label": "Granule Orijen pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Orijen pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Orijen"
+      ],
+      "demand": {
+        "keyword": "orijen granule pro psy",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "wolfsblut",
+      "label": "Granule Wolfsblut pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Wolfsblut pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Wolfsblut"
+      ],
+      "demand": {
+        "keyword": "wolfsblut granule",
+        "volume": 250,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "happy-dog",
+      "label": "Granule Happy Dog pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Happy Dog pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Happy Dog"
+      ],
+      "demand": {
+        "keyword": "happy dog granule",
+        "volume": 250,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "purina-pro-plan",
+      "label": "Granule Purina Pro Plan pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Purina Pro Plan pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Purina",
+        "Purina Pro Plan",
+        "Pro Plan"
+      ],
+      "pattern": "\\bpro\\s*plan\\b",
+      "demand": {
+        "keyword": "proplan granule",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "sam-s-field",
+      "label": "Granule Sam’s Field pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Sam’s Field pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Sam's Field"
+      ],
+      "demand": {
+        "keyword": "sam's field granule",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "belcando",
+      "label": "Granule Belcando pro psy",
+      "icon": "food",
+      "intro": "Porovnejte granule Belcando pro psy podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Belcando"
+      ],
+      "demand": {
+        "keyword": "belcando granule",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "brit",
+      "label": "Granule Brit pro kočky",
+      "icon": "food",
+      "intro": "Porovnejte granule Brit pro kočky podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Brit",
+        "Brit Care",
+        "Brit Premium"
+      ],
+      "demand": {
+        "keyword": "brit granule pro kočky",
+        "volume": 600,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "brit-care",
+      "label": "Granule Brit Care pro kočky",
+      "icon": "food",
+      "intro": "Porovnejte granule Brit Care pro kočky podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Brit",
+        "Brit Care"
+      ],
+      "pattern": "\\bcare\\b",
+      "demand": {
+        "keyword": "brit care granule pro kočky",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "calibra",
+      "label": "Granule Calibra pro kočky",
+      "icon": "food",
+      "intro": "Porovnejte granule Calibra pro kočky podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Calibra"
+      ],
+      "demand": {
+        "keyword": "calibra granule pro kočky",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "carnilove",
+      "label": "Granule Carnilove pro kočky",
+      "icon": "food",
+      "intro": "Porovnejte granule Carnilove pro kočky podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Carnilove"
+      ],
+      "demand": {
+        "keyword": "carnilove granule pro kočky",
+        "volume": 600,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "ontario",
+      "label": "Granule Ontario pro kočky",
+      "icon": "food",
+      "intro": "Porovnejte granule Ontario pro kočky podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Ontario"
+      ],
+      "demand": {
+        "keyword": "ontario granule pro kočky",
+        "volume": 700,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "royal-canin",
+      "label": "Granule Royal Canin pro kočky",
+      "icon": "food",
+      "intro": "Porovnejte granule Royal Canin pro kočky podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Royal Canin"
+      ],
+      "demand": {
+        "keyword": "royal canin granule pro kočky",
+        "volume": 250,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "whiskas",
+      "label": "Granule Whiskas pro kočky",
+      "icon": "food",
+      "intro": "Porovnejte granule Whiskas pro kočky podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Whiskas"
+      ],
+      "demand": {
+        "keyword": "whiskas granule",
+        "volume": 1800,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "purina-one",
+      "label": "Granule Purina One pro kočky",
+      "icon": "food",
+      "intro": "Porovnejte granule Purina One pro kočky podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Purina",
+        "Purina One"
+      ],
+      "pattern": "\\bone\\b",
+      "demand": {
+        "keyword": "purina one granule pro kočky",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "applaws",
+      "label": "Granule Applaws pro kočky",
+      "icon": "food",
+      "intro": "Porovnejte granule Applaws pro kočky podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Applaws"
+      ],
+      "demand": {
+        "keyword": "applaws granule pro kočky",
+        "volume": 400,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "fitmin",
+      "label": "Granule Fitmin pro kočky",
+      "icon": "food",
+      "intro": "Porovnejte granule Fitmin pro kočky podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Fitmin"
+      ],
+      "demand": {
+        "keyword": "fitmin granule pro kočky",
+        "volume": 300,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "n-d",
+      "label": "Granule N&D pro kočky",
+      "icon": "food",
+      "intro": "Porovnejte granule N&D pro kočky podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "N&D",
+        "Farmina"
+      ],
+      "pattern": "\\bn\\s*(?:&|and)?\\s*d\\b",
+      "demand": {
+        "keyword": "n&d granule pro kočky",
+        "volume": 300,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "josera",
+      "label": "Granule Josera pro kočky",
+      "icon": "food",
+      "intro": "Porovnejte granule Josera pro kočky podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Josera"
+      ],
+      "demand": {
+        "keyword": "josera granule pro kočky",
+        "volume": 250,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "hills",
+      "label": "Granule Hill’s pro kočky",
+      "icon": "food",
+      "intro": "Porovnejte granule Hill’s pro kočky podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Hill's"
+      ],
+      "demand": {
+        "keyword": "hills granule pro kočky",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "orijen",
+      "label": "Granule Orijen pro kočky",
+      "icon": "food",
+      "intro": "Porovnejte granule Orijen pro kočky podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Orijen"
+      ],
+      "demand": {
+        "keyword": "orijen granule pro kočky",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "friskies",
+      "label": "Granule Friskies pro kočky",
+      "icon": "food",
+      "intro": "Porovnejte granule Friskies pro kočky podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Purina",
+        "Purina Friskies",
+        "Friskies"
+      ],
+      "pattern": "\\bfriskies\\b",
+      "demand": {
+        "keyword": "friskies granule pro kočky",
+        "volume": 300,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "shelma",
+      "label": "Granule Shelma pro kočky",
+      "icon": "food",
+      "intro": "Porovnejte granule Shelma pro kočky podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Shelma"
+      ],
+      "demand": {
+        "keyword": "shelma granule",
+        "volume": 250,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "happy-cat",
+      "label": "Granule Happy Cat pro kočky",
+      "icon": "food",
+      "intro": "Porovnejte granule Happy Cat pro kočky podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Happy Cat"
+      ],
+      "demand": {
+        "keyword": "happy cat granule",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "purina",
+      "label": "Granule Purina pro kočky",
+      "icon": "food",
+      "intro": "Porovnejte granule Purina pro kočky podle konkrétní receptury a gramáže. Stejný pytel srovnávejte mezi obchody, různé velikosti balení podle ceny za kilogram.",
+      "brands": [
+        "Purina",
+        "Purina One",
+        "Purina Pro Plan",
+        "Pro Plan",
+        "Purina Friskies",
+        "Friskies"
+      ],
+      "demand": {
+        "keyword": "purina granule pro kočky",
+        "volume": 300,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "brit-care-puppy",
+      "label": "Granule Brit Care pro štěňata",
+      "icon": "food",
+      "intro": "Granule řady Brit Care s výslovným označením pro štěňata. Před srovnáním cen ověřte recepturu, velikostní určení a hmotnost pytle.",
+      "brands": [
+        "Brit",
+        "Brit Care"
+      ],
+      "all_patterns": [
+        "\\bcare\\b",
+        "\\b(?:puppy|junior|štěň\\w*)\\b"
+      ],
+      "demand": {
+        "keyword": "brit care puppy",
+        "volume": 700,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "royal-canin-puppy",
+      "label": "Granule Royal Canin pro štěňata",
+      "icon": "food",
+      "intro": "Granule Royal Canin s výslovným určením pro štěňata. Porovnejte přesnou velikostní či jinak označenou variantu, ne pouze název Puppy.",
+      "brands": [
+        "Royal Canin"
+      ],
+      "pattern": "\\b(?:puppy|junior|štěň\\w*)\\b",
+      "demand": {
+        "keyword": "royal canin puppy",
+        "volume": 1100,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "mokre-krmivo",
+      "slug": "felix-kapsicky",
+      "label": "Kapsičky Felix pro kočky",
+      "icon": "wet-food",
+      "intro": "Kapsičky Felix pro kočky jednotlivě i v balení více kusů. Zkontrolujte recepturu, hmotnost porce a celý obsah multipacku.",
+      "brands": [
+        "Felix",
+        "Purina Felix",
+        "Purina"
+      ],
+      "all_patterns": [
+        "\\bfelix\\b",
+        "\\b(?:kapsič\\w*|kapsic\\w*|pouch(?:es)?)\\b"
+      ],
+      "demand": {
+        "keyword": "felix kapsičky",
+        "volume": 1000,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "mokre-krmivo",
+      "slug": "whiskas-kapsicky",
+      "label": "Kapsičky Whiskas pro kočky",
+      "icon": "wet-food",
+      "intro": "Kapsičky Whiskas pro kočky jednotlivě i v balení více kusů. Zkontrolujte recepturu, hmotnost porce a celý obsah multipacku.",
+      "brands": [
+        "Whiskas"
+      ],
+      "pattern": "\\b(?:kapsič\\w*|kapsic\\w*|pouch(?:es)?)\\b",
+      "demand": {
+        "keyword": "whiskas kapsičky",
+        "volume": 600,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "mokre-krmivo",
+      "slug": "sheba-kapsicky",
+      "label": "Kapsičky Sheba pro kočky",
+      "icon": "wet-food",
+      "intro": "Kapsičky Sheba pro kočky jednotlivě i v balení více kusů. Zkontrolujte recepturu, hmotnost porce a celý obsah multipacku.",
+      "brands": [
+        "Sheba"
+      ],
+      "pattern": "\\b(?:kapsič\\w*|kapsic\\w*|pouch(?:es)?)\\b",
+      "demand": {
+        "keyword": "sheba kapsičky",
+        "volume": 600,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "mokre-krmivo",
+      "slug": "shelma-kapsicky",
+      "label": "Kapsičky Shelma pro kočky",
+      "icon": "wet-food",
+      "intro": "Kapsičky Shelma pro kočky jednotlivě i v balení více kusů. Zkontrolujte recepturu, hmotnost porce a celý obsah multipacku.",
+      "brands": [
+        "Shelma"
+      ],
+      "pattern": "\\b(?:kapsič\\w*|kapsic\\w*|pouch(?:es)?)\\b",
+      "demand": {
+        "keyword": "shelma kapsičky",
+        "volume": 500,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "mokre-krmivo",
+      "slug": "purina-one-kapsicky",
+      "label": "Kapsičky Purina One pro kočky",
+      "icon": "wet-food",
+      "intro": "Kapsičky Purina One pro kočky jednotlivě i v balení více kusů. Zkontrolujte recepturu, hmotnost porce a celý obsah multipacku.",
+      "brands": [
+        "Purina",
+        "Purina One"
+      ],
+      "all_patterns": [
+        "\\bone\\b",
+        "\\b(?:kapsič\\w*|kapsic\\w*|pouch(?:es)?)\\b"
+      ],
+      "demand": {
+        "keyword": "purina one kapsičky",
+        "volume": 250,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "mokre-krmivo",
+      "slug": "applaws-kapsicky",
+      "label": "Kapsičky Applaws pro kočky",
+      "icon": "wet-food",
+      "intro": "Kapsičky Applaws pro kočky jednotlivě i v balení více kusů. Zkontrolujte recepturu, hmotnost porce a celý obsah multipacku.",
+      "brands": [
+        "Applaws"
+      ],
+      "pattern": "\\b(?:kapsič\\w*|kapsic\\w*|pouch(?:es)?)\\b",
+      "demand": {
+        "keyword": "applaws kapsičky",
+        "volume": 250,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "mokre-krmivo",
+      "slug": "gourmet-kapsicky",
+      "label": "Kapsičky Gourmet pro kočky",
+      "icon": "wet-food",
+      "intro": "Kapsičky Gourmet pro kočky jednotlivě i v balení více kusů. Zkontrolujte recepturu, hmotnost porce a celý obsah multipacku.",
+      "brands": [
+        "Gourmet",
+        "Purina Gourmet",
+        "Purina"
+      ],
+      "all_patterns": [
+        "\\bgourmet\\b",
+        "\\b(?:kapsič\\w*|kapsic\\w*|pouch(?:es)?)\\b"
+      ],
+      "demand": {
+        "keyword": "gourmet kapsičky",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "mokre-krmivo",
+      "slug": "ontario-kapsicky",
+      "label": "Kapsičky Ontario pro kočky",
+      "icon": "wet-food",
+      "intro": "Kapsičky Ontario pro kočky jednotlivě i v balení více kusů. Zkontrolujte recepturu, hmotnost porce a celý obsah multipacku.",
+      "brands": [
+        "Ontario"
+      ],
+      "pattern": "\\b(?:kapsič\\w*|kapsic\\w*|pouch(?:es)?)\\b",
+      "demand": {
+        "keyword": "ontario kapsičky pro kočky",
+        "volume": 250,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "mokre-krmivo",
+      "slug": "carnilove-kapsicky",
+      "label": "Kapsičky Carnilove pro kočky",
+      "icon": "wet-food",
+      "intro": "Kapsičky Carnilove pro kočky jednotlivě i v balení více kusů. Zkontrolujte recepturu, hmotnost porce a celý obsah multipacku.",
+      "brands": [
+        "Carnilove"
+      ],
+      "pattern": "\\b(?:kapsič\\w*|kapsic\\w*|pouch(?:es)?)\\b",
+      "demand": {
+        "keyword": "carnilove kapsičky pro kočky",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "mokre-krmivo",
+      "slug": "brit-kapsicky",
+      "label": "Kapsičky Brit pro kočky",
+      "icon": "wet-food",
+      "intro": "Kapsičky Brit pro kočky jednotlivě i v balení více kusů. Zkontrolujte recepturu, hmotnost porce a celý obsah multipacku.",
+      "brands": [
+        "Brit",
+        "Brit Care",
+        "Brit Premium"
+      ],
+      "pattern": "\\b(?:kapsič\\w*|kapsic\\w*|pouch(?:es)?)\\b",
+      "demand": {
+        "keyword": "brit kapsičky pro kočky",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "mokre-krmivo",
+      "slug": "brit-konzervy",
+      "label": "Konzervy Brit pro psy",
+      "icon": "wet-food",
+      "intro": "Konzervy Brit pro psy jednotlivě i v balení více kusů. Zkontrolujte recepturu, hmotnost porce a celý obsah multipacku.",
+      "brands": [
+        "Brit",
+        "Brit Care",
+        "Brit Premium"
+      ],
+      "pattern": "\\b(?:konzerv\\w*|cans?)\\b",
+      "demand": {
+        "keyword": "brit konzervy pro psy",
+        "volume": 300,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "mokre-krmivo",
+      "slug": "carnilove-konzervy",
+      "label": "Konzervy Carnilove pro psy",
+      "icon": "wet-food",
+      "intro": "Konzervy Carnilove pro psy jednotlivě i v balení více kusů. Zkontrolujte recepturu, hmotnost porce a celý obsah multipacku.",
+      "brands": [
+        "Carnilove"
+      ],
+      "pattern": "\\b(?:konzerv\\w*|cans?)\\b",
+      "demand": {
+        "keyword": "carnilove konzervy pro psy",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "bez-obilovin",
+      "label": "Granule bez obilovin pro psy",
+      "icon": "food",
+      "intro": "Granule výslovně označené bez obilovin nebo grain free. Porovnejte konkrétní recepturu, gramáž a ceny; údaj bez lepku pro toto zařazení nestačí.",
+      "pattern": "\\b(?:bez\\s+obil(?:ovin|nin)\\w*|bezobiln\\w*|grain[\\s-]*free)\\b",
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b|\\b(?:není|nejsou|not)\\s+(?:bez\\s+obil\\w*|bezobiln\\w*|grain[\\s-]*free)\\b",
+      "demand": {
+        "keyword": "kvalitní granule pro psy bez obilovin",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "hypoalergenni",
+      "label": "Hypoalergenní granule pro psy",
+      "icon": "food",
+      "intro": "Granule s výslovným hypoalergenním označením v názvu nabídky. Srovnávejte přesnou recepturu a gramáž; aktuální určení a složení ověřte na obalu.",
+      "pattern": "\\b(?:hypoalergenn\\w*|hypo[\\s-]*allergenic)\\b",
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b|\\b(?:není|nejsou|not|non)[\\s-]+(?:hypoalergenn\\w*|hypo[\\s-]*allergenic)\\b",
+      "demand": {
+        "keyword": "hypoalergenní granule pro psy",
+        "volume": 1400,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "kocka"
+      ],
+      "parent": "granule",
+      "slug": "hypoalergenni",
+      "label": "Hypoalergenní granule pro kočky",
+      "icon": "food",
+      "intro": "Granule s výslovným hypoalergenním označením v názvu nabídky. Srovnávejte přesnou recepturu a gramáž; aktuální určení a složení ověřte na obalu.",
+      "pattern": "\\b(?:hypoalergenn\\w*|hypo[\\s-]*allergenic)\\b",
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b|\\b(?:není|nejsou|not|non)[\\s-]+(?:hypoalergenn\\w*|hypo[\\s-]*allergenic)\\b",
+      "demand": {
+        "keyword": "hypoalergenní granule pro kočky",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "mekke",
+      "label": "Měkké a poloměkké granule pro psy",
+      "icon": "food",
+      "intro": "Granule výslovně označené jako měkké, poloměkké, soft nebo semi-moist. Ověřte určení a uchování konkrétního balení po otevření.",
+      "pattern": "\\b(?:měkk\\w*|poloměkk\\w*|soft|semi[\\s-]*moist)\\b",
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b|\\b(?:měkk\\w*|soft)\\s+(?:srst\\w*|kožíš\\w*|coat|fur)\\b|\\b(?:není|nejsou|not)[\\s-]+(?:měkk\\w*|poloměkk\\w*|soft|semi[\\s-]*moist)\\b",
+      "demand": {
+        "keyword": "měkké granule pro psy",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "lisovane-za-studena",
+      "label": "Granule lisované za studena pro psy",
+      "icon": "food",
+      "intro": "Granule s výslovným označením lisované za studena nebo cold pressed. Srovnejte stejnou recepturu a gramáž, ne pouze shodnou technologii.",
+      "pattern": "\\b(?:lisovan\\w*\\s+za\\s+studena|za\\s+studena\\s+lisovan\\w*|cold[\\s-]*pressed)\\b",
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b|\\b(?:olej\\w*|oil)\\s+(?:lisovan\\w*\\s+za\\s+studena|za\\s+studena\\s+lisovan\\w*|cold[\\s-]*pressed)\\b|\\b(?:za\\s+studena\\s+lisovan\\w*|cold[\\s-]*pressed)\\s+(?:\\w+\\s+){0,2}(?:olej\\w*|oil)\\b",
+      "demand": {
+        "keyword": "granule lisované za studena",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "jehneci",
+      "label": "Jehněčí granule pro psy",
+      "icon": "food",
+      "intro": "Granule s výslovným jehněčím nebo lamb označením v názvu. Zkontrolujte celé složení a porovnejte stejnou řadu i hmotnost balení.",
+      "pattern": "\\b(?:jehněč\\w*|lamb)\\b",
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b|\\b(?:bez|without)\\s+(?:jehněč\\w*|lamb)\\b",
+      "demand": {
+        "keyword": "jehněčí granule pro psy",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "pes"
+      ],
+      "parent": "granule",
+      "slug": "pro-kastrovane-psy",
+      "label": "Granule pro kastrované psy",
+      "icon": "food",
+      "intro": "Granule výslovně určené pro kastrované psy nebo označené sterilised či neutered. Ověřte životní fázi a návod konkrétní receptury.",
+      "pattern": "\\b(?:kastrovan\\w*|sterilizovan\\w*|sterili[sz]ed|neutered)\\b",
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b|\\b(?:nekastrovan\\w*|nesterilizovan\\w*|(?:non|not)[\\s-]+(?:neutered|sterili[sz]ed))\\b",
+      "demand": {
+        "keyword": "granule pro kastrované psy",
+        "volume": 250,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "ptaci"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-papousky",
+      "label": "Krmivo pro papoušky",
+      "icon": "food",
+      "intro": "Krmivo pro papoušky vybírejte podle konkrétního druhu nebo skupiny uvedené výrobcem. Obecné označení papoušek samo neříká velikost částic ani přesné určení směsi.",
+      "pattern": "\\b(?:papouš\\w*|parrots?)\\b",
+      "demand": {
+        "keyword": "krmivo pro papoušky",
+        "volume": 200,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-potkany",
+      "label": "Krmivo pro potkany",
+      "icon": "food",
+      "intro": "Krmivo pro potkany porovnávejte podle výslovného určení a typu výrobku. Granule, směs a pochoutka nemají automaticky stejné použití.",
+      "pattern": "\\b(?:potkan\\w*|rats?)\\b",
+      "demand": {
+        "keyword": "krmivo pro potkany",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-zakrsle-kraliky",
+      "label": "Krmivo pro zakrslé králíky",
+      "icon": "food",
+      "intro": "U krmiva pro zakrslé králíky rozlišujte velikostní označení a věkové určení. Zakrslý neznamená automaticky mladý; konkrétní variantu ověřte na obalu.",
+      "pattern": "\\b(?:zakrsl\\w*\\s+králí\\w*|králí\\w*\\s+zakrsl\\w*|dwarf\\s+rabbits?)\\b",
+      "demand": {
+        "keyword": "krmivo pro zakrslé králíky",
+        "volume": 80,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "farma"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-slepice",
+      "label": "Krmivo pro slepice a nosnice",
+      "icon": "food",
+      "intro": "Krmivo pro slepice vybírejte podle určení a fáze chovu uvedené výrobcem. U velkých pytlů započítejte dopravu celé objednávky.",
+      "pattern": "\\b(?:slepic\\w*|nosnic\\w*|hens?|chickens?)\\b",
+      "demand": {
+        "keyword": "krmivo pro slepice",
+        "volume": 900,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "kone"
+      ],
+      "parent": "krmivo",
+      "slug": "seno",
+      "label": "Seno pro koně",
+      "icon": "food",
+      "intro": "Seno pro koně porovnávejte podle uvedeného typu, čisté hmotnosti a formy dodávky. Velikost balíku sama není údaj o jeho hmotnosti.",
+      "pattern": "\\b(?:seno|sena|hay)\\b",
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b|\\b(?:síť\\w*|sítě|seník\\w*|jeslič\\w*|obal\\w*|box\\w*|granulovan\\w*|pelet\\w*)\\b",
+      "demand": {
+        "keyword": "luční seno pro koně",
+        "volume": 350,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      }
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-jezirkove-ryby",
+      "label": "Krmivo pro jezírkové ryby",
+      "icon": "food",
+      "intro": "Krmivo pro jezírkové ryby porovnávejte podle určení, formy a jednotky balení. Litry kbelíku a kilogramy jeho obsahu nelze považovat za stejný údaj.",
+      "pattern": "\\b(?:jezírkov\\w*|jezírk\\w*|pond\\s+(?:fish|food)|koi)\\b",
+      "demand": {
+        "keyword": "krmivo pro jezírkové ryby",
+        "volume": 150,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-fretky",
+      "label": "Krmivo pro fretky",
+      "icon": "food",
+      "intro": "Krmivo pro fretky vybírejte podle výslovného určení. Podobný tvar granulí nebo obal jiného krmiva neprokazuje, že jde o stejný výrobek.",
+      "pattern": "\\b(?:fretk\\w*|ferrets?)\\b",
+      "demand": {
+        "keyword": "krmivo pro fretky",
+        "volume": 70,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "farma"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-krepelky",
+      "label": "Krmivo pro křepelky",
+      "icon": "food",
+      "intro": "Krmivo pro křepelky porovnávejte podle konkrétního určení a fáze chovu. Označení pro drůbež samo nepopisuje, pro které ptáky je směs určena.",
+      "pattern": "\\b(?:křepel\\w*|quails?)\\b",
+      "demand": {
+        "keyword": "krmivo pro křepelky",
+        "volume": 70,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-cincily",
+      "label": "Krmivo pro činčily",
+      "icon": "food",
+      "intro": "U krmiva pro činčily oddělte základní krmivo od doplňkové směsi či pochoutky. Nákupní cenu srovnávejte u stejného typu výrobku.",
+      "pattern": "\\b(?:činčil\\w*|chinchillas?)\\b",
+      "demand": {
+        "keyword": "krmivo pro činčily",
+        "volume": 60,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "ryby"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-krevetky",
+      "label": "Krmivo pro krevetky",
+      "icon": "food",
+      "intro": "Krmivo pro krevetky vybírejte podle výslovného určení. Krevety mohou být také surovinou krmiva pro jiné zvíře, proto se neřiďte pouze obrázkem na obalu.",
+      "pattern": "\\b(?:pro\\s+(?:(?:akvarijní|sladkovodní|mořské)\\s+)?krevet(?:ky|y)|(?:food|feed)\\s+for\\s+(?:(?:aquarium|freshwater|dwarf|ornamental)\\s+)?shrimps?)\\b",
+      "demand": {
+        "keyword": "krmivo pro krevetky",
+        "volume": 60,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "ptaci"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-korely",
+      "label": "Krmivo pro korely",
+      "icon": "food",
+      "intro": "Krmivo pro korely porovnávejte podle určení a přesného složení směsi. Výrobek určený více druhům může korely zahrnovat, musí je však výslovně uvádět.",
+      "pattern": "\\b(?:korel\\w*|cockatiels?)\\b",
+      "demand": {
+        "keyword": "krmivo pro korely",
+        "volume": 50,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-osmaky",
+      "label": "Krmivo pro osmáky",
+      "icon": "food",
+      "intro": "U krmiva pro osmáky ověřte přesné určení, které může být uvedené i názvem degu. Společná fotografie drobných zvířat nenahrazuje etiketu.",
+      "pattern": "\\b(?:osmák\\w*|degu(?:s)?)\\b",
+      "demand": {
+        "keyword": "krmivo pro osmáky",
+        "volume": 40,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "teraristika"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-vodni-zelvy",
+      "label": "Krmivo pro vodní želvy",
+      "icon": "food",
+      "intro": "Krmivo pro vodní želvy vybírejte podle výslovného určení a typu výrobku. Sušená potrava, granule a doplněk nejsou automaticky stejné nákupní varianty.",
+      "pattern": "\\b(?:vodní\\w*\\s+želv\\w*|želv\\w*\\s+vodní\\w*|aquatic\\s+turtles?)\\b",
+      "demand": {
+        "keyword": "krmivo pro vodní želvy",
+        "volume": 40,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "teraristika"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-suchozemske-zelvy",
+      "label": "Krmivo pro suchozemské želvy",
+      "icon": "food",
+      "intro": "Krmivo pro suchozemské želvy porovnávejte podle konkrétního druhu a výslovného určení výrobce. Samotné slovo želva na obalu není úplný popis použití.",
+      "pattern": "\\b(?:suchozemsk\\w*\\s+želv\\w*|želv\\w*\\s+suchozemsk\\w*|tortoises?)\\b",
+      "demand": {
+        "keyword": "krmivo pro suchozemské želvy",
+        "volume": 20,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "ptaci"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-kanarky",
+      "label": "Krmivo pro kanárky",
+      "icon": "food",
+      "intro": "Krmivo pro kanárky porovnávejte podle určení směsi a jejího účelu. Základní krmivo a doplňková směs mohou mít podobně velké obaly.",
+      "pattern": "\\b(?:kanár\\w*|canar(?:y|ies))\\b",
+      "demand": {
+        "keyword": "krmivo pro kanárky",
+        "volume": 20,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    },
+    {
+      "species": [
+        "hlodavci"
+      ],
+      "parent": "krmivo",
+      "slug": "pro-piskomily",
+      "label": "Krmivo pro pískomily",
+      "icon": "food",
+      "intro": "Krmivo pro pískomily vybírejte podle textového určení, v nabídkách také pod označením gerbil. Směs pro více druhů musí pískomily výslovně zahrnovat.",
+      "pattern": "\\b(?:pískomil\\w*|gerbils?)\\b",
+      "demand": {
+        "keyword": "krmivo pro pískomily",
+        "volume": 10,
+        "source": "ahrefs",
+        "checked": "2026-12-06"
+      },
+      "exclude": "\\b(?:antiparazit\\w*|odčerv\\w*|spot[\\s-]*on|veterinární\\s+léčiv\\w*|rodenticid\\w*|nástrah\\w*)\\b"
+    }
+  ]
+}

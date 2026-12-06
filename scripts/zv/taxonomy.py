@@ -69,16 +69,16 @@ def _matches(rules, text):
 
 # Intended-use phrases are stronger than a shop's broad or erroneous category.
 # In particular, a fish ingredient or the brand Dog Fantasy is not intended use.
-_TARGET_MODIFIERS = r"(?:(?:malé|velké|střední|dospělé|mladé|starší|malá|velká|dospělá|všechna|akvarijní|jezírkové)\s+){0,3}"
+_TARGET_MODIFIERS = r"(?:(?:malé|velké|střední|dospělé|mladé|starší|malá|velká|dospělá|všechna|akvarijní|jezírkové|okrasné|vodní|suchozemské|zakrslé|zakrslého)\s+){0,3}"
 _TITLE_TARGETS = [
     ("pes", "", rf"\b(?:pro\s+{_TARGET_MODIFIERS}(?:psy|psa|štěňata|štěně)|for\s+(?:dogs?|puppies)|psí(?:ho|m|ch|mi)?)\b"),
     ("kocka", "", rf"\b(?:pro\s+{_TARGET_MODIFIERS}(?:kočky|kočku|koťata|kotě)|for\s+(?:cats?|kittens?)|kočičí(?:ho|m|ch|mi)?)\b"),
-    ("hlodavci", "", rf"\bpro\s+{_TARGET_MODIFIERS}(?:hlodavce|králíky|králíka|morčata|morče|křečky|křečka|potkany|činčily|osmáky|myši|fretky)\b"),
-    ("ptaci", "", rf"\bpro\s+{_TARGET_MODIFIERS}(?:ptáky|ptactvo|papoušky|papouška|andulky|kanáry|kanárky|korely)\b"),
-    ("ryby", "", rf"\bpro\s+{_TARGET_MODIFIERS}(?:ryby|rybky)\b"),
-    ("teraristika", "", rf"\bpro\s+{_TARGET_MODIFIERS}(?:plazy|želvy|gekon[yak]\w*|agamy|terarijní\s+zvířata)\b"),
+    ("hlodavci", "", rf"\bpro\s+{_TARGET_MODIFIERS}(?:hlodavce|králíky|králíka|morčata|morče|křečky|křečka|potkany|potkana|činčily|činčilu|osmáky|osmáka|pískomily|pískomila|myši|myš|fretky|fretku)\b"),
+    ("ptaci", "", rf"\bpro\s+{_TARGET_MODIFIERS}(?:ptáky|ptactvo|papoušky|papouška|andulky|andulku|kanáry|kanára|kanárky|kanárka|korely|korelu|zebřičky|zebřičku)\b"),
+    ("ryby", "", rf"\bpro\s+{_TARGET_MODIFIERS}(?:ryby|rybky|rybičky|krevetky|krevety)\b"),
+    ("teraristika", "", rf"\bpro\s+{_TARGET_MODIFIERS}(?:plazy|želvy|želvu|gekon[yak]\w*|agamy|agamu|terarijní\s+zvířata)\b"),
     ("kone", "", rf"\b(?:pro\s+{_TARGET_MODIFIERS}(?:koně|koníky|hříbata|pony)|for\s+horses?|koňsk\w*)\b"),
-    ("farma", "", rf"\bpro\s+{_TARGET_MODIFIERS}(?:drůbež|slepice|nosnice|kuřata|kachny|husy|krůty|holuby|ovce|kozy|skot|prasata|hospodářská\s+zvířata)\b"),
+    ("farma", "", rf"\bpro\s+{_TARGET_MODIFIERS}(?:drůbež|slepice|nosnice|kuřata|kachny|husy|krůty|křepelky|holuby|ovce|kozy|skot|prasata|hospodářská\s+zvířata)\b"),
 ]
 _TITLE_SPECIES = [
     ("pes", "", r"\b(psi|psy|psa|psů|pes|psí|psího|psům|štěn\w*|puppy|dogs?)\b"),
@@ -187,6 +187,26 @@ def _specific_equipment_category(species, title):
         ("hracky", r"\bčmuchac\w*\s+(?:kobereč\w*|koberc\w*|podložk\w*)\b"),
         ("venceni", r"\b(?:náhubek|náhubk\w*)\b"),
     ]
+    shared_pet_use = intended_species(title) == ("pes", "kocka") if species is None else False
+    if species in ("pes", "kocka") or shared_pet_use:
+        rules += [
+            ("cestovani", r"\bklec\w*[^.!?]{0,60}\b(?:do\s+auta|do\s+automobil\w*)\b"),
+            ("pelisky", r"\b(?:schody|schůdk\w*|chladic[íi]\s+podložk\w*|chladíc[íi]\s+podložk\w*)\b"),
+            ("venceni", r"\b(?:psí\s+známk\w*|identifikační\s+známk\w*|jmenovk\w*|adresář\w*)\b"),
+            ("misky", r"\b(?:keramick\w*|skládac\w*|vyvýšen\w*|vyhřívan\w*)\s+misk\w*\b"),
+            ("pece", r"\b(?:stříhac[íi]\s+(?:stroj\w*|nůžk\w*)|nůžk\w*\s+(?:na|pro)\s+srst)\b"),
+        ]
+        if not re.search(r"\b(?:hračk\w*|pamls\w*|snack\w*|pochout\w*|žvýkac\w*)\b", title, re.I):
+            rules.append(("pece", r"\bzubní\s+(?:past\w*|kartáč\w*|gel\w*)\b"))
+    if species == "pes":
+        rules.append(("hracky", r"\bbazén\w*\b"))
+    if species == "hlodavci":
+        rules += [
+            ("pelisky", r"\b(?:hamak\w*|závěsn\w*\s+pelíš\w*)\b"),
+            ("hracky", r"\b(?:kolotoč\w*|běhac[íi]\s+(?:kolo|kolečk\w*)|tunel\w*)\b"),
+        ]
+        if not re.search(r"\b(?:pojezdov\w*|přeprav\w*|transportn\w*)\b", title, re.I):
+            rules.append(("hracky", r"\bkolečk\w*[^.!?]{0,20}\bpro\s+(?:křeč\w*|hlodav\w*|myši|pískomil\w*)\b"))
     if species in ("pes", "kocka", "hlodavci"):
         rules.append(("pece", r"\b(?:lopatk\w*|předložk\w*)[^.!?]{0,45}\b(?:steliv\w*|toalet\w*|kočkolit\w*|exkrement\w*)\b|\bpodložk\w*\s+(?:před|pod)\s+(?:kočičí\s+)?toalet\w*\b"))
     if species == "ptaci":
@@ -195,11 +215,33 @@ def _specific_equipment_category(species, title):
             ("hracky", r"\b(?:houpačk\w*|žebřík\w*)\b"),
         ]
     if species in ("ryby", "teraristika"):
+        rules.append(("pece", r"\b(?:čist[íi]c[íi]\s+(?:kartáč\w*|magnet\w*)|kartáč\w*\s+(?:na\s+)?(?:čištění|filtr\w*)|odkalovač\w*|škrabk\w*|stěrk\w*)\b"))
         rules.append(("akvaria", r"\b(?:topn\w*\s+(?:podložk\w*|kabel\w*|kámen|kamen\w*|žárovk\w*)|mlhovač\w*|dešťovač\w*|rosič\w*|termostat\w*|teploměr\w*|vlhkoměr\w*|hygrometr\w*)\b"))
+        if not re.search(r"\b(?:přípravek|přípravk\w*|čistič\w*|bakteri\w*)\b", title, re.I):
+            rules.append(("akvaria", r"\b(?:filtr(?:u|y|ů|em|ům|ech)?|čerpadl\w*|vzduchovac\w*)\b"))
+        # A decorative rock is not a heater, an air stone, a substrate or food.
+        if not re.search(r"\b(?:krmiv\w*|krmn\w*|pamls\w*|sušen\w*|vápn\w*|minerál\w*|substrát\w*|štěrk\w*)\b", title, re.I):
+            rules.append(("pelisky", r"\b(?:dekorac(?:e|í|i|emi)|dekorační\s+(?:kámen|kamen\w*|kořen\w*)|kořen\w*\s+(?:do\s+(?:akvári\w*|terári\w*)|mangrov\w*|mopani|red\s+moor))\b"))
     if species == "ryby":
         rules.append(("pece", r"\b(?:odkalovač\w*|škrabk\w*|stěrk\w*|čisticí\s+magnet\w*|čistící\s+magnet\w*)\b"))
+        rules.append(("pece", r"\b(?:test\w*\s+(?:vody|na\s+(?:ph|no2|no3|gh|kh)|ph|no2|no3|gh|kh)|kapkov\w*\s+test\w*)\b"))
+    if species == "kone":
+        rules += [
+            ("misky", r"\b(?:síť\w*\s+na\s+seno|krmn\w*\s+síť\w*|žlab\w*)\b"),
+            ("pece", r"\b(?:box\w*|kufřík\w*)\s+na\s+čištění\b"),
+            ("jezdectvi", r"\b(?:mask\w*\s+proti\s+(?:hmyz\w*|mouch\w*)|zvony)\b"),
+        ]
     if species == "farma":
         rules.append(("lihne", r"\b(?:odchovn\w*|topn\w*\s+(?:desk\w*|panel\w*))\b"))
+        house = re.search(r"\bkurník(?:y)?\b", title, re.I)
+        attachment = re.search(r"\b(?:dvířk\w*|krmítk\w*)\b", title, re.I)
+        if house and attachment and house.start() < attachment.start():
+            rules.append(("klece", r"\bkurník(?:y)?\b"))
+        rules += [
+            ("dvirka", r"\bdvířk\w*\b"),
+            ("misky", r"\bnášlapn\w*\s+krmítk\w*\b"),
+            ("klece", r"\b(?:snáškov\w*\s+hnízd\w*|snášedl\w*|kukaň\w*|hřad\w*)\b"),
+        ]
     for category, pattern in rules:
         if re.search(pattern, title, re.I):
             return category
