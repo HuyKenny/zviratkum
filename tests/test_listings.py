@@ -40,6 +40,17 @@ class CategoryPublishing(unittest.TestCase):
         self.assertEqual(L.primary_lists([product(str(n)) for n in range(5)]), {})
         self.assertEqual(L.primary_lists([product(str(n), fresh=False) for n in range(6)]), {})
 
+    def test_former_category_temporarily_redirects_only_while_unpublished(self):
+        rows = [product(f"terrarium-{n}", "akvaria", "teraristika", title=f"Terárium {n}") for n in range(6)]
+        travel = [product(f"transport-{n}", "cestovani", "teraristika", title=f"Transportní box pro plazy {n}") for n in range(6)]
+        thin = L.primary_lists(rows + travel[:5])
+        self.assertNotIn(("teraristika", "cestovani"), thin)
+        self.assertEqual(L.legacy_category_redirects(thin),
+                         "/teraristika/cestovani /teraristika/ 302\n"
+                         "/teraristika/cestovani/ /teraristika/ 302\n")
+        self.assertEqual(L.legacy_category_redirects(L.primary_lists(rows + travel)), "")
+        self.assertEqual(L.legacy_category_redirects({}), "")
+
     def test_explicit_shared_products_are_in_both_species_without_guessing(self):
         rows = [product(str(n), "misky", None, title=f"Fontána pro psy a kočky {n}") for n in range(6)]
         rows += [product("unknown", "misky", None, title="Basic neznámý model")]

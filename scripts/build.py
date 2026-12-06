@@ -820,6 +820,9 @@ def main():
                '/data/category-demand.csv\n  Content-Type: text/csv; charset=utf-8\n'
                '  Content-Disposition: attachment; filename="zviratkum-kategorie.csv"\n')
     out.write("/_headers", headers)
+    redirects = L.legacy_category_redirects(lists)
+    if redirects:
+        out.write("/_redirects", redirects)
 
     # budgets: refuse to publish an output that breaks the file / size limits
     files = sum(1 for p in DIST.rglob("*") if p.is_file())
