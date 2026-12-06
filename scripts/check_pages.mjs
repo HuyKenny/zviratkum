@@ -132,6 +132,14 @@ try {
     }, value);
   }
 
+  async function clickVisible(selector) {
+    await page.waitForSelector(selector, { visible: true });
+    // Product actions can initially sit behind the sticky mobile navigation.
+    // Scroll them into the actual visible page before sending a pointer click.
+    await page.$eval(selector, (element) => element.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" }));
+    await page.click(selector);
+  }
+
   async function scenario(name, run) {
     try {
       await run();
@@ -193,8 +201,10 @@ try {
     check(prods.length > 0, "Built catalogue has no product");
     for (const path of prods.slice(0, 2)) {
       await visit(path);
-      await page.click(".p-main [data-compare]");
-      await page.click(".p-main [data-list]");
+      await clickVisible(".p-main [data-compare]");
+      await page.waitForFunction(() => document.querySelector('.p-main [data-compare]')?.getAttribute('aria-pressed') === 'true');
+      await clickVisible(".p-main [data-list]");
+      await page.waitForFunction(() => document.querySelector('.p-main [data-list]')?.getAttribute('aria-pressed') === 'true');
     }
     await visit("/porovnat/");
     await page.waitForSelector("table.cmp");
@@ -202,6 +212,7 @@ try {
     // Horizontal table scrolling is expected here; page overflow is still a failure.
     await inspectLayout();
     await visit("/seznam/");
+    check(await page.$eval("main", (node) => !node.textContent.includes("Seznam je prázdný")), "Shopping list is empty after confirmed product additions");
     await page.waitForSelector("[data-qty]");
     await fill("[data-qty]", "2");
     await page.reload({ waitUntil: "networkidle0" });
