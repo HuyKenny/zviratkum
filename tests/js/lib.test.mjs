@@ -79,6 +79,128 @@ test("shipping: free-shipping threshold, weight limit, unknown", () => {
   assert.equal(t.cheapestFinal, "b");                                  // 99 Kč + 0 < 129 Kč + 89 Kč (no weight -> A unknown)
 });
 
+const tariff = (methods, extra = {}) => ({ verified: "2026-12-06", sourceUrl: "https://www.example.cz/doprava/", methods, ...extra });
+
+test("indicative shipping: use a carrier that can carry the product and leave room for packaging", () => {
+  const s = tariff([
+    { label: "Zásilkovna", priceH: 5900, maxWeightG: 5000 },
+    { label: "PPL", priceH: 8900, maxWeightG: 30000 },
+  ], { note: "Rozměrné zboží má vlastní tarif." });
+  const light = L.shippingFor(s, 40000, 4900);
+  assert.equal(light.fromH, 5900);
+  assert.equal(light.known, false);
+  assert.equal(light.h, null);
+  assert.equal(L.shippingFor(s, 40000, 5000).fromH, 8900, "5 kg net weight needs a larger parcel allowance");
+  const heavy = L.shippingFor(s, 40000, 15000);
+  assert.equal(heavy.fromH, 8900, "15 kg food cannot use the 5 kg rate");
+  assert.equal(heavy.label, "PPL");
+  assert.equal(L.shippingFor(s, 40000, 30000).fromH, null);
+  const unknownWeight = L.shippingFor(s, 40000, null);
+  assert.equal(unknownWeight.fromH, 5900);
+  assert.match(unknownWeight.note, /Zásilkovna.*5 kg.*obalu.*neznáme.*Rozměrné/);
+  assert.equal(unknownWeight.sourceUrl, s.sourceUrl);
+  assert.equal(unknownWeight.verified, "2026-12-06");
+});
+
+test("indicative shipping: price tiers, strict free threshold and parcel surcharges", () => {
+  const tiers = tariff([
+    { label: "Základní sazba", priceH: 7900, maxGoodsH: 99899 },
+    { label: "Vyšší objednávka", priceH: 0, minGoodsH: 99900 },
+  ]);
+  assert.equal(L.shippingFor(tiers, 99899, 1000).fromH, 7900);
+  assert.equal(L.shippingFor(tiers, 99900, 1000).fromH, 0);
+  assert.equal(L.shippingFor(tiers, null, null).fromH, 7900, "unknown basket must not select a discounted order tier");
+  assert.equal(L.shippingFor({ ...tiers, minOrderH: 99900 }, null, null).fromH, 0, "a published minimum order supplies the baseline tier");
+
+  const strict = tariff([{ label: "PPL", priceH: 7900, freeFromH: 99900, freeAbove: true, maxWeightG: 31000,
+    surcharges: [{ aboveG: 20000, priceH: 3000 }, { aboveG: 30000, priceH: 6000 }] }]);
+  assert.equal(L.shippingFor(strict, 99900, 1000).fromH, 7900, "nad 999 Kč is strictly above the threshold");
+  assert.equal(L.shippingFor(strict, 99901, 1000).fromH, 0);
+  assert.equal(L.shippingFor(strict, 99901, 20000).fromH, 3000, "a weight surcharge still applies when the base rate is free");
+  assert.equal(L.shippingFor(strict, 99901, 30000).fromH, 6000, "use the largest surcharge, not the sum of all bands");
+  const inclusive = tariff([{ label: "PPL", priceH: 7900, freeFromH: 99900 }]);
+  assert.equal(L.shippingFor(inclusive, 99900, 1000).fromH, 0);
+
+  const weightTiers = tariff([
+    { label: "Malý balík", priceH: 6900, maxWeightG: 10000 },
+    { label: "Střední balík", priceH: 7900, minWeightG: 10000, maxWeightG: 15000 },
+  ]);
+  assert.equal(L.shippingFor(weightTiers, 40000, 9999).label, "Malý balík");
+  assert.equal(L.shippingFor(weightTiers, 40000, 10000).label, "Střední balík");
+  assert.equal(L.shippingFor(weightTiers, 40000, 15000).fromH, null);
+});
+
+test("indicative shipping: a free-only published tariff stays unknown below its threshold", () => {
+  const s = tariff([{ label: "PPL", priceH: null, freeFromH: 129900, freeAbove: true, maxWeightG: 30000 }]);
+  for (const goods of [null, 10000, 129900]) {
+    const r = L.shippingFor(s, goods, 1000);
+    assert.equal(r.fromH, null);
+    assert.equal(r.freeFromH, 129900);
+    assert.equal(r.freeAbove, true);
+  }
+  assert.equal(L.shippingFor(s, 129901, 1000).fromH, 0);
+  assert.equal(L.shippingFor(s, 129901, 30000).fromH, null);
+});
+
+test("indicative shipping: minimum orders, special goods and unpublished prices preserve honest unknowns", () => {
+  const s = tariff([{ label: "PPL", priceH: 7900 }], {
+    minOrderH: 30000, excludedTitlePattern: "mražen|živé krmivo", note: "Přesnou cenu potvrdí obchod.",
+  });
+  const tooSmall = L.shippingFor(s, 29999, 1000);
+  assert.equal(tooSmall.fromH, null);
+  assert.match(tooSmall.note, /minimální objednávka.*300/);
+  assert.equal(L.shippingFor(s, 30000, 1000).fromH, 7900);
+  assert.equal(L.shippingFor(s, 30000, 1000, "MRAŽENÉ maso 1 kg").fromH, null);
+  assert.equal(L.shippingFor(s, 30000, 1000, "Živé krmivo").fromH, null);
+  assert.equal(L.shippingFor({ ...s, excludedTitlePattern: "[" }, 30000, 1000).fromH, null);
+  for (const methods of [[], [{}], [{ priceH: -100 }], undefined]) {
+    const r = L.shippingFor({ ...s, methods }, 30000, 1000);
+    assert.equal(r.fromH, null);
+    assert.match(r.note, /Přesnou cenu potvrdí obchod/);
+    assert.equal(r.sourceUrl, s.sourceUrl);
+    assert.equal(r.verified, s.verified);
+  }
+  assert.equal(L.shippingFor({ ...s, verified: undefined }, 30000, 1000).fromH, null);
+  assert.equal(L.shippingFor(tariff([{ label: "První", priceH: 7900 }, { label: "Druhý", priceH: 7900 }]), 30000, 1000).label, "První");
+});
+
+test("list: indicative totals never become exact or the cheapest final purchase", () => {
+  const s = tariff([{ label: "Zásilkovna", priceH: 5900, maxWeightG: 5000 }, { label: "PPL", priceH: 8900, maxWeightG: 30000 }]);
+  const shops = { a: { name: "A", shipping: s }, b: { name: "B", shipping: s } };
+  const t = L.listTotals([{ slug: "brit", qty: 5 }], P, shops, NOW);
+  assert.equal(t.cheapestFinal, null);
+  for (const r of t.shops) {
+    assert.equal(r.shipping.fromH, 8900);
+    assert.equal(r.totalFromH, r.goodsH + 8900);
+    assert.equal(r.totalH, null);
+    assert.equal(r.shipping.known, false);
+  }
+  const unknownWeight = L.listTotals([{ slug: "bowl", qty: 1 }], P, shops, NOW).shops[0];
+  assert.equal(unknownWeight.shipping.fromH, 5900);
+  assert.equal(unknownWeight.totalFromH, unknownWeight.goodsH + 5900);
+  const free = L.listTotals([{ slug: "brit", qty: 1 }], P,
+    { a: { name: "A", shipping: tariff([{ label: "PPL", priceH: 7900, freeFromH: 40000 }]) } }, NOW);
+  assert.equal(free.shops[0].totalFromH, 50000, "zero is a valid indicative shipping price");
+  assert.equal(free.cheapestFinal, null);
+  const incomplete = L.listTotals([{ slug: "kaps", qty: 1 }], P, shops, NOW).shops.find((r) => r.shop === "b");
+  assert.equal(incomplete.totalFromH, null);
+
+  const titled = { ...P, brit: { ...P.brit, t: "Mražené maso 3 kg" } };
+  const excluded = L.listTotals([{ slug: "kaps", qty: 1 }, { slug: "brit", qty: 1 }], titled,
+    { a: { name: "A", shipping: { ...s, excludedTitlePattern: "mražen" } } }, NOW);
+  assert.equal(excluded.shops[0].shipping.fromH, null, "all product titles must reach the special-goods exclusion");
+  assert.equal(excluded.shops[0].totalFromH, null);
+});
+
+test("shipping sources accept only HTTPS links without credentials", () => {
+  assert.equal(L.shippingSourceUrl("https://www.example.cz/doprava/"), "https://www.example.cz/doprava/");
+  for (const url of [null, "", "/doprava/", "javascript:alert(1)", "data:text/html,test", "http://example.cz/", "https://user:password@example.cz/"]) {
+    assert.equal(L.shippingSourceUrl(url), null);
+    const r = L.shippingFor(tariff([{ priceH: 7900 }], { sourceUrl: url }), 40000, 1000);
+    assert.equal(r.sourceUrl, undefined);
+  }
+});
+
 test("supply estimate + ics", () => {
   const e = L.supplyEstimate({ opened: "2026-12-01", packG: 3000, dailyG: 60, reserveDays: 3 });
   assert.deepEqual(e, { days: 50, runOut: "2027-01-20", orderBy: "2027-01-17" });

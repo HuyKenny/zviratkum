@@ -602,14 +602,26 @@ async function appList(root) {
   }).join("");
   const T = L.listTotals(d.list, P, S, now, hours);
   const shopRows = T.shops.map((r) => {
+    const shippingPrice = r.shipping.known ? L.czk(r.shipping.h)
+      : Number.isFinite(r.shipping.fromH) ? "od " + L.czk(r.shipping.fromH) : "Ověřte v obchodě";
+    const estimated = Number.isFinite(r.totalFromH);
+    const totalPrice = r.totalH !== null ? L.czk(r.totalH)
+      : estimated ? "od " + L.czk(r.totalFromH) : "Nelze doložit";
+    const sourceUrl = L.shippingSourceUrl(r.shipping.sourceUrl);
+    const checked = L.validDate(r.shipping.verified)
+      ? new Date(r.shipping.verified + "T00:00:00Z").toLocaleDateString("cs-CZ", { timeZone: "Europe/Prague" }) : "";
+    const provenance = [sourceUrl ? `<a href="${h(sourceUrl)}" target="_blank" rel="noopener noreferrer">Podmínky dopravy<span class="sr"> (nové okno)</span></a>` : "",
+      checked ? `ověřeno ${h(checked)}` : ""].filter(Boolean).join(" · ");
+    const shippingDetails = r.shipping.note || provenance
+      ? `<p class="shipping-details">${h(r.shipping.note)}${r.shipping.note && provenance ? "<br>" : ""}${provenance}</p>` : "";
     const links = d.list.map((it) => {
       const p = P[it.slug], o = L.offerFor(p, r.shop, now, hours);
       if (!o) return "";
       return `<li><span>${it.qty} × ${h(p.t)}<small>${L.czk(o.p * it.qty)} za položku</small></span>${merchantLink(o, "Do obchodu", "shopping_list")}</li>`;
     }).join("");
     return `<section class="panel merchant-list"><h3 class="offer-shop">${shopLogo(S[r.shop])}<span>${h(r.name)}</span>${T.cheapestFinal === r.shop ? ' <span class="tool-badge">Nejnižší doložený součet</span>' : ""}</h3>
-      ${r.complete ? `<dl class="merchant-totals"><div><dt>Zboží</dt><dd>${L.czk(r.goodsH)}</dd></div><div><dt>Doprava</dt><dd>${r.shipping.known ? L.czk(r.shipping.h) : "Ověřte v obchodě"}</dd></div><div><dt>Celkem včetně dopravy</dt><dd>${r.totalH !== null ? L.czk(r.totalH) : "Nelze doložit"}</dd></div></dl>
-        ${r.shipping.note ? `<p class="hint">${h(r.shipping.note)}</p>` : ""}<p class="hint">Nejstarší použitá cena: ${r.oldest ? new Date(r.oldest).toLocaleString("cs-CZ", { timeZone: "Europe/Prague" }) : "neuvedeno"}.</p>`
+      ${r.complete ? `<dl class="merchant-totals"><div><dt>Zboží</dt><dd>${L.czk(r.goodsH)}</dd></div><div><dt>Doprava</dt><dd>${shippingPrice}</dd></div><div><dt>${estimated ? "Orientační součet" : "Celkem včetně dopravy"}</dt><dd>${totalPrice}</dd></div></dl>
+        ${shippingDetails}<p class="hint">Nejstarší použitá cena: ${r.oldest ? new Date(r.oldest).toLocaleString("cs-CZ", { timeZone: "Europe/Prague" }) : "neuvedeno"}.</p>`
       : `<p class="warn">Celý seznam zde aktuálně nekoupíte. Chybí ${r.missing.length} z ${d.list.length} položek nebo nemají čerstvou nabídku skladem.</p><details><summary>Chybějící položky</summary><ul>${r.missing.map((s) => `<li>${h(P[s]?.t || s)}</li>`).join("")}</ul></details>`}
       ${links ? `<ul class="merchant-links">${links}</ul>` : ""}</section>`;
   }).join("");

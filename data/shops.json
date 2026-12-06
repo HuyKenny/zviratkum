@@ -1,5 +1,5 @@
 {
- "_doc": "Allowlist of shops. Only shops listed AND enabled are imported. CJ: advertiser = CJ advertiser CID (not our PID), checked by partners.py. eHub: a_bid = public campaign id resolved from our eHub publisher account (6. 12. 2026, never guessed), feed_key = key of the feed URL in the FEEDS_JSON secret (URLs carry tokens, never in this repo). include/exclude = regex over the shop's own category path; img_hosts = image CDNs besides the shop domain. shipping: only facts we verified; unknown = null (the site then says 'dopravu ověřte v obchodě').",
+ "_doc": "Allowlist of shops. Only shops listed AND enabled are imported. CJ: advertiser = CJ advertiser CID (not our PID), checked by partners.py. eHub: a_bid = public campaign id resolved from our eHub publisher account (6. 12. 2026, never guessed), feed_key = key of the feed URL in the FEEDS_JSON secret (URLs carry tokens, never in this repo). include/exclude = regex over the shop's own category path; img_hosts = image CDNs besides the shop domain. shipping: only facts we verified; unknown = null (the site then says 'dopravu ověřte v obchodě'). Shipping methods are indicative public Czech postage in halere, checked against official sources. They exclude own-store pickup, membership and COD; null limits mean unknown, not unlimited. minGoodsH/maxGoodsH are inclusive tariff bands; freeAbove means a strict free-shipping threshold. See docs/shipping-sources.md.",
  "shops": [
   {
    "id": "superzoo",
@@ -10,7 +10,49 @@
    "enabled": true,
    "include": null,
    "exclude": "(?i)veterin|léčiv|lék |antiparazit",
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.superzoo.cz/doprava-a-platba/",
+    "note": "U běžných zásilek; akvária a terária mají vlastní ceník. Hmotnostní a rozměrové limity upřesní obchod.",
+    "methods": [
+     {
+      "label": "Zásilkovna výdejní místo / Z-Box",
+      "priceH": 6900,
+      "freeFromH": 150000,
+      "freeAbove": true
+     },
+     {
+      "label": "DPD na adresu",
+      "priceH": 9900,
+      "freeFromH": 150000,
+      "freeAbove": true
+     },
+     {
+      "label": "Balíkovna na adresu",
+      "priceH": 9900,
+      "freeFromH": 150000,
+      "freeAbove": true
+     },
+     {
+      "label": "Zásilkovna domů",
+      "priceH": 9900,
+      "freeFromH": 150000,
+      "freeAbove": true
+     },
+     {
+      "label": "Expresní doručení",
+      "priceH": 11900,
+      "freeFromH": 150000,
+      "freeAbove": true
+     }
+    ],
+    "sourceUrls": [
+     "https://www.superzoo.cz/doprava-a-platba/",
+     "https://www.superzoo.cz/kdy-je-doprava-zdarma/"
+    ],
+    "excludedTitlePattern": "akvárium|akvarium|terárium|terarium|mražen|mrazen",
+    "excludedNote": "Křehké, nadrozměrné nebo mražené zboží má zvláštní dopravu. Cenu ověřte u konkrétního výrobku v obchodě."
+   },
    "color": "#e30613",
    "logo": "/img/shops/superzoo.webp",
    "lw": 120,
@@ -26,7 +68,79 @@
    "enabled": true,
    "include": null,
    "exclude": "(?i)veterin|léčiv|antiparazit",
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.reedog.cz/Stranky/Doprava-a-platba",
+    "note": "Sazby pro běžný balík. Příplatek za dobírku není započítán. Podmínky obecného banneru dopravy zdarma nejsou doložené pro jednotlivé služby.",
+    "methods": [
+     {
+      "label": "GLS výdejní místa a boxy",
+      "priceH": 4900,
+      "maxWeightG": 20000
+     },
+     {
+      "label": "GLS na adresu do 10 kg",
+      "priceH": 8900,
+      "maxWeightG": 10000
+     },
+     {
+      "label": "GLS na adresu nad 10 kg",
+      "priceH": 11900,
+      "minWeightG": 10000,
+      "maxWeightG": 31500
+     },
+     {
+      "label": "PPL výdejní místa a boxy do 10 kg",
+      "priceH": 6900,
+      "maxWeightG": 10000
+     },
+     {
+      "label": "PPL výdejní místa a boxy nad 10 kg",
+      "priceH": 12900,
+      "minWeightG": 10000,
+      "maxWeightG": 31500
+     },
+     {
+      "label": "PPL na adresu do 10 kg",
+      "priceH": 14900,
+      "maxWeightG": 10000
+     },
+     {
+      "label": "PPL na adresu nad 10 kg",
+      "priceH": 19900,
+      "minWeightG": 10000,
+      "maxWeightG": 31500
+     },
+     {
+      "label": "PPL na adresu nad 31,5 kg",
+      "priceH": 45800,
+      "minWeightG": 31501,
+      "maxWeightG": 50000
+     },
+     {
+      "label": "Zásilkovna výdejní místa a boxy do 5 kg",
+      "priceH": 7900,
+      "maxWeightG": 5000
+     },
+     {
+      "label": "Zásilkovna výdejní místa a boxy nad 5 kg",
+      "priceH": 13900,
+      "minWeightG": 5000,
+      "maxWeightG": 15000
+     },
+     {
+      "label": "Zásilkovna na adresu do 2 kg",
+      "priceH": 9900,
+      "maxWeightG": 2000
+     },
+     {
+      "label": "Zásilkovna na adresu nad 2 kg",
+      "priceH": 11900,
+      "minWeightG": 2000,
+      "maxWeightG": 15000
+     }
+    ]
+   },
    "color": "#1a7f5a",
    "logo": "/img/shops/reedog.webp",
    "lw": 359,
@@ -42,7 +156,17 @@
    "enabled": true,
    "include": "^Domácí mazlíčci",
    "exclude": "(?i)veterin|léčiv",
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.rossmann.cz/obsah/soukromi-a-podminky/vseobecne-obchodni-podminky-e-shop",
+    "note": "Obchod veřejně neuvádí jednoznačný ceník; cenu dopravy zobrazí v objednávkovém formuláři.",
+    "methods": [],
+    "sourceUrls": [
+     "https://www.rossmann.cz/obsah/soukromi-a-podminky/vseobecne-obchodni-podminky-e-shop",
+     "https://www.rossmann.cz/obsah/caste-dotazy"
+    ],
+    "status": "unpublished"
+   },
    "color": "#c3002f",
    "logo": "/img/shops/rossmann.webp",
    "lw": 353,
@@ -58,7 +182,31 @@
    "enabled": true,
    "include": "Chovatelské potřeby",
    "exclude": "(?i)veterin",
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.lidl.cz/c/doprava/s10004552",
+    "note": "Nadrozměrné a těžké zboží může mít příplatek. Dostupnost boxu závisí na výrobku. Údaj vychází z indexovaného oficiálního ceníku.",
+    "methods": [
+     {
+      "label": "PPL Parcelbox",
+      "priceH": 4900,
+      "freeFromH": 130000,
+      "freeAbove": true
+     },
+     {
+      "label": "PPL Parcelshop",
+      "priceH": 6900,
+      "freeFromH": 130000,
+      "freeAbove": true
+     },
+     {
+      "label": "Na adresu PPL nebo Česká pošta",
+      "priceH": 9900,
+      "freeFromH": 130000,
+      "freeAbove": true
+     }
+    ]
+   },
    "color": "#0050aa",
    "title_first": true,
    "logo": "/img/shops/lidl.webp",
@@ -75,7 +223,25 @@
    "enabled": true,
    "include": "^Pro zvířata > (Psi|Kočky) > (Krmiva|Pamlsky)",
    "exclude": "(?i)antiparazit|léčiv|léky|přípravk|doplňky stravy|vitamín",
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.drmax.cz/zasilkovna",
+    "note": "Standardní sazba Zásilkovny bez členské slevy. Nižší obecná rozpětí a členské výhody nezapočítáváme. Zboží z partnerských skladů může mít jiné podmínky.",
+    "methods": [
+     {
+      "label": "Zásilkovna standardní sazba",
+      "priceH": 5900,
+      "freeFromH": 150000,
+      "maxWeightG": 15000,
+      "note": "Výdejna: nejdelší strana 120 cm, součet stran 150 cm. Z-Box: 60 a 120 cm."
+     }
+    ],
+    "sourceUrls": [
+     "https://www.drmax.cz/obecne/doprava-a-platba",
+     "https://www.drmax.cz/zasilkovna",
+     "https://www.drmax.cz/dr-max-box"
+    ]
+   },
    "color": "#00a651",
    "img_hosts": [
     "www.drmax.cz",
@@ -99,7 +265,87 @@
    "img_hosts": [
     "cdn.myshoptet.com"
    ],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.zvireci-potreby.cz/doprava-a-platba/",
+    "note": "Ceny pro běžnou zásilku; doprava zdarma jen u vybraných služeb a v jejich hmotnostních limitech. Těžší nákup se může dělit do více balíků.",
+    "methods": [
+     {
+      "label": "GLS výdejní místa a boxy",
+      "priceH": 5900,
+      "freeFromH": 189900,
+      "maxWeightG": 20000
+     },
+     {
+      "label": "Balíkovna výdejní místo",
+      "priceH": 6900,
+      "freeFromH": 189900,
+      "maxWeightG": 15000
+     },
+     {
+      "label": "Zásilkovna výdejní místa a boxy",
+      "priceH": 7900,
+      "maxWeightG": 15000
+     },
+     {
+      "label": "PPL ParcelShop",
+      "priceH": 8900,
+      "maxWeightG": 30000
+     },
+     {
+      "label": "DPD Pickup",
+      "priceH": 8900,
+      "maxWeightG": 20000
+     },
+     {
+      "label": "Balíkovna na adresu",
+      "priceH": 9900,
+      "freeFromH": 189900,
+      "maxWeightG": 30000
+     },
+     {
+      "label": "Balíkovna na adresu těžší nákup",
+      "priceH": 14900,
+      "minWeightG": 31000,
+      "maxWeightG": 49000,
+      "maxGoodsH": 189900
+     },
+     {
+      "label": "GLS na adresu",
+      "priceH": 10900,
+      "maxWeightG": 31000
+     },
+     {
+      "label": "GLS na adresu těžší nákup",
+      "priceH": 14900,
+      "minWeightG": 31000,
+      "maxWeightG": 60000
+     },
+     {
+      "label": "PPL na adresu",
+      "priceH": 12900,
+      "maxWeightG": 30000
+     },
+     {
+      "label": "DPD na adresu",
+      "priceH": 12900,
+      "maxWeightG": 30000
+     },
+     {
+      "label": "PPL / DPD na adresu těžší nákup",
+      "priceH": 16900,
+      "minWeightG": 31000,
+      "maxWeightG": 60000
+     },
+     {
+      "label": "Balíkovna na adresu těžší nákup",
+      "priceH": 9900,
+      "minWeightG": 31000,
+      "maxWeightG": 49000,
+      "minGoodsH": 189901
+     }
+    ]
+   },
    "color": "#2f6f4e",
    "logo": "/img/shops/zvireci-potreby.webp",
    "lw": 360,
@@ -120,7 +366,44 @@
     "exitshop.cz",
     "www.exitshop.cz"
    ],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.dobrotydomisky.cz/cms/4457-doprava-a-platba",
+    "note": "Cena platí za jeden balík. Další balíky a dobírka se účtují zvlášť.",
+    "methods": [
+     {
+      "label": "GLS výdejní místo",
+      "priceH": 6500,
+      "freeFromH": 144900,
+      "maxWeightG": 10000
+     },
+     {
+      "label": "Balíkovna výdejní místo",
+      "priceH": 7000,
+      "freeFromH": 144900,
+      "maxWeightG": 15000
+     },
+     {
+      "label": "Balíkovna na adresu do 20 kg",
+      "priceH": 11500,
+      "freeFromH": 209900,
+      "maxWeightG": 20000
+     },
+     {
+      "label": "Balíkovna na adresu do 31,5 kg",
+      "priceH": 12900,
+      "freeFromH": 229900,
+      "maxWeightG": 31000,
+      "note": "Nad 31 kg obchod požaduje dělení zásilek; celkovou cenu potvrdí v košíku."
+     },
+     {
+      "label": "GLS na adresu do 3 kg",
+      "priceH": 10900,
+      "freeFromH": 169900,
+      "maxWeightG": 3000
+     }
+    ]
+   },
    "color": "#b5462a",
    "logo": "/img/shops/dobrotydomisky.webp",
    "lw": 199,
@@ -138,7 +421,18 @@
    "include": null,
    "exclude": "(?i)veterin|léčiv|\\blék\\b|lékárn|antiparazit|pro lidi|předplatné|dárkov\\w* poukaz|merch",
    "img_hosts": [],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.vase-krmivo.cz/cena-dopravy",
+    "note": "Oficiální ceníky si odporují: hlavní uvádí Balíkovnu 65 Kč, jiná stránka 59 Kč. Platnou nejnižší cenu ověřte v košíku.",
+    "methods": [],
+    "sourceUrls": [
+     "https://www.vase-krmivo.cz/cena-dopravy",
+     "https://www.vase-krmivo.cz/doruceni-postou",
+     "https://www.vase-krmivo.cz/zasilkovna-vydejni-mista"
+    ],
+    "status": "conflicting"
+   },
    "color": "#3a7d2c",
    "logo": "/img/shops/vase-krmivo.webp",
    "lw": 360,
@@ -156,7 +450,88 @@
    "include": null,
    "exclude": "(?i)veterin|léčiv|\\blék\\b|lékárn|antiparazit|pro lidi|předplatné|dárkov\\w* poukaz|merch",
    "img_hosts": [],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.dobra-miska.cz/dodaci-podminky",
+    "note": "Hmotnostní limit zahrnuje i obal. Pro rozměrné nebo zvláštní zboží cenu potvrdí obchod.",
+    "methods": [
+     {
+      "label": "Balíkovna",
+      "priceH": 7500,
+      "freeFromH": 149000,
+      "freeAbove": true,
+      "maxWeightG": 13000
+     },
+     {
+      "label": "Zásilkovna do 5 kg",
+      "priceH": 7500,
+      "freeFromH": 149000,
+      "freeAbove": true,
+      "maxWeightG": 5000
+     },
+     {
+      "label": "Zásilkovna nad 5 kg",
+      "priceH": 7900,
+      "freeFromH": 149000,
+      "freeAbove": true,
+      "minWeightG": 5000,
+      "maxWeightG": 13000
+     },
+     {
+      "label": "DPD výdejní místo do 10 kg",
+      "priceH": 7900,
+      "freeFromH": 149000,
+      "freeAbove": true,
+      "maxWeightG": 10000
+     },
+     {
+      "label": "DPD výdejní místo nad 10 kg",
+      "priceH": 8500,
+      "freeFromH": 149000,
+      "freeAbove": true,
+      "minWeightG": 10000,
+      "maxWeightG": 17000
+     },
+     {
+      "label": "PPL Parcel Shop do 10 kg",
+      "priceH": 7900,
+      "freeFromH": 149000,
+      "freeAbove": true,
+      "maxWeightG": 10000
+     },
+     {
+      "label": "PPL Parcel Shop nad 10 kg",
+      "priceH": 9900,
+      "freeFromH": 149000,
+      "freeAbove": true,
+      "minWeightG": 10000,
+      "maxWeightG": 28000
+     },
+     {
+      "label": "Doručení na adresu do 30 kg",
+      "priceH": 12500,
+      "freeFromH": 249000,
+      "freeAbove": true,
+      "maxWeightG": 30000
+     },
+     {
+      "label": "Doručení na adresu 30 až 50 kg",
+      "priceH": 19900,
+      "freeFromH": 249000,
+      "freeAbove": true,
+      "minWeightG": 30000,
+      "maxWeightG": 50000
+     },
+     {
+      "label": "Doručení na adresu nad 50 kg",
+      "priceH": 39900,
+      "freeFromH": 249000,
+      "freeAbove": true,
+      "minWeightG": 50000,
+      "maxWeightG": 100000
+     }
+    ]
+   },
    "color": "#c0392b",
    "logo": "/img/shops/dobra-miska.webp",
    "lw": 168,
@@ -174,7 +549,56 @@
    "include": null,
    "exclude": "(?i)veterin|léčiv|\\blék\\b|lékárn|antiparazit|pro lidi|předplatné|dárkov\\w* poukaz|merch",
    "img_hosts": [],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.jofikrmiva.cz/doprava-a-platba",
+    "note": "U dopravy zdarma se oficiální údaje liší. Zde používáme konkrétní tarify dopravců s hranicí 1 200 nebo 1 500 Kč. Hmotnostní limity WE:DO a DPD nejsou zveřejněné.",
+    "methods": [
+     {
+      "label": "WE:DO výdejní místo",
+      "priceH": 5900,
+      "freeFromH": 120000,
+      "freeAbove": true
+     },
+     {
+      "label": "Zásilkovna do 5 kg",
+      "priceH": 5900,
+      "freeFromH": 120000,
+      "freeAbove": true,
+      "maxWeightG": 5000
+     },
+     {
+      "label": "Zásilkovna 5 až 10 kg",
+      "priceH": 7500,
+      "freeFromH": 120000,
+      "freeAbove": true,
+      "minWeightG": 5000,
+      "maxWeightG": 10000
+     },
+     {
+      "label": "WE:DO domů",
+      "priceH": 7900,
+      "freeFromH": 120000,
+      "freeAbove": true
+     },
+     {
+      "label": "DPD výdejní místo",
+      "priceH": 8900,
+      "freeFromH": 120000,
+      "freeAbove": true
+     },
+     {
+      "label": "DPD Private kurýr",
+      "priceH": 8900,
+      "freeFromH": 150000,
+      "freeAbove": true
+     }
+    ],
+    "sourceUrls": [
+     "https://www.jofikrmiva.cz/doprava-a-platba",
+     "https://www.jofikrmiva.cz/"
+    ]
+   },
    "color": "#1f5f99",
    "logo": "/img/shops/jofikrmiva.webp",
    "lw": 360,
@@ -192,7 +616,33 @@
    "include": null,
    "exclude": "(?i)veterin|léčiv|\\blék\\b|lékárn|antiparazit|pro lidi|předplatné|dárkov\\w* poukaz|merch",
    "img_hosts": [],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.svetchovatelu.cz/doprava-a-platba",
+    "note": "Základní poštovné není ve veřejném ceníku uvedeno. PPL je zdarma nad 1 299 Kč do 30 kg, s výjimkou křehkého a nadrozměrného zboží.",
+    "methods": [
+     {
+      "label": "PPL balíková doprava",
+      "priceH": null,
+      "freeFromH": 129900,
+      "freeAbove": true,
+      "maxWeightG": 30000
+     },
+     {
+      "label": "PPL dva balíky",
+      "priceH": null,
+      "minWeightG": 30100,
+      "maxWeightG": 56000
+     },
+     {
+      "label": "Zásilkovna",
+      "priceH": null,
+      "maxWeightG": 5000
+     }
+    ],
+    "excludedTitlePattern": "akvárium|akvarium|terárium|terarium|mražen|mrazen",
+    "excludedNote": "Křehké, nadrozměrné nebo mražené zboží má zvláštní dopravu. Cenu ověřte u konkrétního výrobku v obchodě."
+   },
    "color": "#0f7a6b",
    "logo": "/img/shops/svetchovatelu.webp",
    "lw": 126,
@@ -210,7 +660,23 @@
    "include": null,
    "exclude": "(?i)veterin|léčiv|\\blék\\b|lékárn|antiparazit|pro lidi|předplatné|dárkov\\w* poukaz|merch",
    "img_hosts": [],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://krmeni.cz/doprava-a-platby",
+    "note": "Dobírka stojí dalších 29 Kč. Hmotnostní a rozměrové limity upřesní obchod.",
+    "methods": [
+     {
+      "label": "DPD",
+      "priceH": 7900,
+      "freeFromH": 99900
+     },
+     {
+      "label": "PPL",
+      "priceH": 7900,
+      "freeFromH": 99900
+     }
+    ]
+   },
    "color": "#d9822b",
    "logo": "/img/shops/krmeni.webp",
    "lw": 359,
@@ -230,7 +696,85 @@
    "img_hosts": [
     "cdn.myshoptet.com"
    ],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.baron.cz/doprava-a-platba/",
+    "note": "Mražené zboží má zvláštní dopravu. Na adresu nad 20 kg platí hmotnostní příplatek. Limity výdejních míst určuje konkrétní zásilka.",
+    "methods": [
+     {
+      "label": "PPL výdejní místo / box",
+      "priceH": 6900,
+      "freeFromH": 150000
+     },
+     {
+      "label": "DPD výdejní místo / box",
+      "priceH": 7900,
+      "freeFromH": 150000
+     },
+     {
+      "label": "PPL na adresu",
+      "priceH": 12900,
+      "surcharges": [
+       {
+        "aboveG": 20000,
+        "priceH": 3000
+       },
+       {
+        "aboveG": 30000,
+        "priceH": 6000
+       }
+      ],
+      "maxGoodsH": 149999
+     },
+     {
+      "label": "DPD na adresu",
+      "priceH": 13900,
+      "surcharges": [
+       {
+        "aboveG": 20000,
+        "priceH": 3000
+       },
+       {
+        "aboveG": 30000,
+        "priceH": 6000
+       }
+      ],
+      "maxGoodsH": 149999
+     },
+     {
+      "label": "PPL na adresu",
+      "priceH": 5900,
+      "surcharges": [
+       {
+        "aboveG": 20000,
+        "priceH": 3000
+       },
+       {
+        "aboveG": 30000,
+        "priceH": 6000
+       }
+      ],
+      "minGoodsH": 150000
+     },
+     {
+      "label": "DPD na adresu",
+      "priceH": 6900,
+      "surcharges": [
+       {
+        "aboveG": 20000,
+        "priceH": 3000
+       },
+       {
+        "aboveG": 30000,
+        "priceH": 6000
+       }
+      ],
+      "minGoodsH": 150000
+     }
+    ],
+    "excludedTitlePattern": "mražen|mrazen|chlazen|\\bb\\.?a\\.?r\\.?f\\.?\\b",
+    "excludedNote": "Mražené nebo BARF zboží může mít příplatek za chlazenou přepravu či obal. Konečné poštovné ověřte v košíku."
+   },
    "color": "#6b4f2a",
    "logo": "/img/shops/baron.webp",
    "lw": 193,
@@ -250,7 +794,81 @@
    "img_hosts": [
     "cdn.myshoptet.com"
    ],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.akinu.cz/o-nakupu/moznosti-platby-a-dopravy/",
+    "note": "Doprava zdarma platí nad 999 Kč jen do 30 kg celkové hmotnosti. Dobírka stojí dalších 45 Kč.",
+    "methods": [
+     {
+      "label": "PPL výdejní místo / Alzabox do 10 kg",
+      "priceH": 6900,
+      "freeFromH": 99900,
+      "freeAbove": true,
+      "maxWeightG": 10000
+     },
+     {
+      "label": "PPL výdejní místo / Alzabox 10 až 15 kg",
+      "priceH": 7900,
+      "freeFromH": 99900,
+      "freeAbove": true,
+      "minWeightG": 10000,
+      "maxWeightG": 15000
+     },
+     {
+      "label": "PPL výdejní místo / Alzabox 15 až 20 kg",
+      "priceH": 8900,
+      "freeFromH": 99900,
+      "freeAbove": true,
+      "minWeightG": 15000,
+      "maxWeightG": 20000
+     },
+     {
+      "label": "PPL výdejní místo / Alzabox 20 až 30 kg",
+      "priceH": 9900,
+      "freeFromH": 99900,
+      "freeAbove": true,
+      "minWeightG": 20000,
+      "maxWeightG": 30000
+     },
+     {
+      "label": "PPL na adresu do 5 kg",
+      "priceH": 9900,
+      "freeFromH": 99900,
+      "freeAbove": true,
+      "maxWeightG": 5000
+     },
+     {
+      "label": "PPL na adresu 5 až 10 kg",
+      "priceH": 10900,
+      "freeFromH": 99900,
+      "freeAbove": true,
+      "minWeightG": 5000,
+      "maxWeightG": 10000
+     },
+     {
+      "label": "PPL na adresu 10 až 20 kg",
+      "priceH": 11900,
+      "freeFromH": 99900,
+      "freeAbove": true,
+      "minWeightG": 10000,
+      "maxWeightG": 20000
+     },
+     {
+      "label": "PPL na adresu 20 až 30 kg",
+      "priceH": 13900,
+      "freeFromH": 99900,
+      "freeAbove": true,
+      "minWeightG": 20000,
+      "maxWeightG": 30000
+     },
+     {
+      "label": "PPL na adresu 30 až 50 kg",
+      "priceH": 19900,
+      "minWeightG": 30000,
+      "maxWeightG": 50000
+     }
+    ]
+   },
    "color": "#7a3e9d",
    "logo": "/img/shops/akinu.webp",
    "lw": 360,
@@ -270,7 +888,44 @@
    "img_hosts": [
     "cdn.myshoptet.com"
    ],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.lihne.cz/jak-nakupovat/",
+    "note": "Pytle krmiva o 20 nebo 25 kg se posílají jednotlivě; další zboží může vyžadovat další balík. Speciální dopravu zdarma u líhní neaplikujeme na jiné produkty.",
+    "methods": [
+     {
+      "label": "Zásilkovna do 5 kg",
+      "priceH": 6900,
+      "maxWeightG": 5000
+     },
+     {
+      "label": "PPL výdejní místo",
+      "priceH": 7000,
+      "maxWeightG": 30000
+     },
+     {
+      "label": "DPD výdejní místo",
+      "priceH": 7500,
+      "maxWeightG": 30000
+     },
+     {
+      "label": "PPL na adresu",
+      "priceH": 9900,
+      "maxWeightG": 30000
+     },
+     {
+      "label": "DPD na adresu",
+      "priceH": 12000,
+      "maxWeightG": 30000
+     },
+     {
+      "label": "Zásilkovna 5 až 10 kg",
+      "priceH": 15000,
+      "minWeightG": 5000,
+      "maxWeightG": 10000
+     }
+    ]
+   },
    "color": "#8a6d1f",
    "logo": "/img/shops/lihne.webp",
    "lw": 98,
@@ -290,7 +945,48 @@
    "img_hosts": [
     "bezednamiska-cdn.oxyshop.cloud"
    ],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.bezednamiska.cz/dopravy-a-platby/",
+    "note": "Při dělení nákupu je zdarma pouze první balík; další se mohou účtovat. Přesnou hranici 990 Kč potvrzuje obchod.",
+    "methods": [
+     {
+      "label": "GLS výdejní místo",
+      "priceH": 4900,
+      "freeFromH": 99000,
+      "freeAbove": true,
+      "maxWeightG": 20000
+     },
+     {
+      "label": "Zásilkovna výdejní místo",
+      "priceH": 4900,
+      "freeFromH": 99000,
+      "freeAbove": true,
+      "maxWeightG": 15000
+     },
+     {
+      "label": "PPL výdejní místo",
+      "priceH": 5900,
+      "freeFromH": 99000,
+      "freeAbove": true,
+      "maxWeightG": 30000
+     },
+     {
+      "label": "GLS na adresu",
+      "priceH": 8900,
+      "freeFromH": 99000,
+      "freeAbove": true,
+      "maxWeightG": 30000
+     },
+     {
+      "label": "PPL na adresu",
+      "priceH": 9900,
+      "freeFromH": 99000,
+      "freeAbove": true,
+      "maxWeightG": 30000
+     }
+    ]
+   },
    "color": "#24527a",
    "logo": "/img/shops/bezednamiska.webp",
    "lw": 360,
@@ -310,7 +1006,52 @@
    "img_hosts": [
     "images.ctfassets.net"
    ],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://brit.pet/cz/pages/moznosti-doruceni",
+    "note": "Při dělení objednávky je zdarma pouze první balík. Dobírka stojí dalších 29 Kč. U přesné hranice 999 Kč se texty ceníku liší.",
+    "methods": [
+     {
+      "label": "GLS na adresu",
+      "priceH": 3900,
+      "freeFromH": 99900,
+      "freeAbove": true,
+      "maxWeightG": 31000
+     },
+     {
+      "label": "GLS výdejní místo",
+      "priceH": 3900,
+      "freeFromH": 99900,
+      "freeAbove": true,
+      "maxWeightG": 20000
+     },
+     {
+      "label": "PPL výdejní místo",
+      "priceH": 3900,
+      "freeFromH": 99900,
+      "freeAbove": true,
+      "maxWeightG": 31000
+     },
+     {
+      "label": "Zásilkovna výdejní místo",
+      "priceH": 3900,
+      "freeFromH": 99900,
+      "freeAbove": true,
+      "maxWeightG": 15000
+     },
+     {
+      "label": "PPL na adresu",
+      "priceH": 4900,
+      "freeFromH": 99900,
+      "freeAbove": true,
+      "maxWeightG": 31000
+     }
+    ],
+    "sourceUrls": [
+     "https://brit.pet/cz/pages/moznosti-doruceni",
+     "https://brit.pet/cz/pages/moznosti-platby"
+    ]
+   },
    "color": "#e2001a",
    "logo": "/img/shops/brit.webp",
    "lw": 273,
@@ -330,7 +1071,52 @@
    "img_hosts": [
     "cdn.shopify.com"
    ],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://yoggies.cz/policies/shipping-policy",
+    "note": "Pro běžné nemražené zboží. Mražené výrobky vyžadují zvláštní balení a další poplatky.",
+    "methods": [
+     {
+      "label": "PPL výdejní místo",
+      "priceH": 7500,
+      "freeFromH": 150000,
+      "freeAbove": true,
+      "maxWeightG": 30000
+     },
+     {
+      "label": "PPL na adresu",
+      "priceH": 8900,
+      "freeFromH": 150000,
+      "freeAbove": true
+     },
+     {
+      "label": "DPD na adresu",
+      "priceH": 8900,
+      "freeFromH": 150000,
+      "freeAbove": true
+     },
+     {
+      "label": "Zásilkovna výdejní místo",
+      "priceH": 8900,
+      "freeFromH": 150000,
+      "freeAbove": true,
+      "maxWeightG": 15000
+     },
+     {
+      "label": "Balíkovna na adresu / Česká pošta",
+      "priceH": 9900,
+      "freeFromH": 150000,
+      "freeAbove": true
+     }
+    ],
+    "sourceUrls": [
+     "https://yoggies.cz/policies/shipping-policy",
+     "https://yoggies.cz/products/2kg-kureci-a-hovezi-maso-granule-lisovane-za-studena-s-probiotiky-yoggies",
+     "https://yoggies.cz/products/1kg-b-a-r-f-kureci-zaludky-syrove-maso-pro-psy-a-kocky?variant=51435740954964"
+    ],
+    "excludedTitlePattern": "mražen|mrazen|chlazen|\\bb\\.?a\\.?r\\.?f\\.?\\b",
+    "excludedNote": "Mražené nebo BARF zboží může mít příplatek za chlazenou přepravu či obal. Konečné poštovné ověřte v košíku."
+   },
    "color": "#4a7c3a",
    "logo": "/img/shops/yoggies.webp",
    "lw": 357,
@@ -350,7 +1136,18 @@
    "img_hosts": [
     "cdn.myshoptet.com"
    ],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.magnumdogfood.cz/obchodni-podminky/",
+    "note": "Maloobchodní poštovné se nepodařilo veřejně doložit. Velkoobchodní ceník není cenou pro běžného zákazníka.",
+    "methods": [],
+    "sourceUrls": [
+     "https://www.magnumdogfood.cz/obchodni-podminky/",
+     "https://www.magnumdogfood.cz/magnum-duck-bone-wrap/",
+     "https://www.magnumdogfood.cz/magnum-duck-bone-wrap:moznosti-dopravy/"
+    ],
+    "status": "unpublished"
+   },
    "color": "#222222",
    "logo": "/img/shops/magnumdogfood.webp",
    "lw": 309,
@@ -370,7 +1167,39 @@
    "img_hosts": [
     "granulebardog.s51.cdn-upgates.com"
    ],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.granulebardog.cz/doprava-a-platba",
+    "note": "Platba předem bez příplatku; dobírka se připočítává. U doručení na adresu není veřejně určený hmotnostní limit.",
+    "methods": [
+     {
+      "label": "GLS výdejní místo nebo box",
+      "priceH": 4800,
+      "freeFromH": 300000,
+      "freeAbove": true,
+      "maxWeightG": 9000
+     },
+     {
+      "label": "PPL Smart výdejní místo nebo box",
+      "priceH": 6900,
+      "freeFromH": 300000,
+      "freeAbove": true,
+      "maxWeightG": 14000
+     },
+     {
+      "label": "GLS na adresu",
+      "priceH": 9800,
+      "freeFromH": 300000,
+      "freeAbove": true
+     },
+     {
+      "label": "PPL na adresu",
+      "priceH": 11000,
+      "freeFromH": 300000,
+      "freeAbove": true
+     }
+    ]
+   },
    "color": "#a33b20",
    "logo": "/img/shops/granulebardog.webp",
    "lw": 360,
@@ -390,7 +1219,55 @@
    "img_hosts": [
     "files.rufruf.cz"
    ],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.rufruf.cz/s/doprava-a-platba",
+    "note": "Platba kartou nebo převodem bez příplatku. Dobírka stojí dalších 39 Kč.",
+    "methods": [
+     {
+      "label": "DPD Pickup do 5 kg",
+      "priceH": 5900,
+      "freeFromH": 200000,
+      "freeAbove": true,
+      "maxWeightG": 5000
+     },
+     {
+      "label": "DPD Pickup nad 5 kg",
+      "priceH": 8900,
+      "freeFromH": 200000,
+      "freeAbove": true,
+      "minWeightG": 5000,
+      "maxWeightG": 18000
+     },
+     {
+      "label": "Zásilkovna do 6 kg",
+      "priceH": 6900,
+      "freeFromH": 200000,
+      "freeAbove": true,
+      "maxWeightG": 6000
+     },
+     {
+      "label": "Zásilkovna nad 6 kg",
+      "priceH": 8900,
+      "freeFromH": 200000,
+      "freeAbove": true,
+      "minWeightG": 6000,
+      "maxWeightG": 15000
+     },
+     {
+      "label": "DPD na adresu",
+      "priceH": 11900,
+      "freeFromH": 200000,
+      "freeAbove": true
+     },
+     {
+      "label": "Zásilkovna na adresu",
+      "priceH": 11900,
+      "freeFromH": 200000,
+      "freeAbove": true
+     }
+    ]
+   },
    "color": "#e07a2d",
    "logo": "/img/shops/rufruf.webp",
    "lw": 134,
@@ -408,7 +1285,27 @@
    "include": null,
    "exclude": "(?i)veterin|léčiv|\\blék\\b|lékárn|antiparazit|pro lidi|předplatné|dárkov\\w* poukaz|merch",
    "img_hosts": [],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://rawbark.cz/",
+    "note": "Výdejní místa stojí 49 až 155 Kč podle dopravce a váhy. Přesná hmotnostní pásma obchod nezveřejňuje, jde o dolní mez.",
+    "methods": [
+     {
+      "label": "PPL/DPD výdejní místo nebo box",
+      "priceH": 4900,
+      "freeFromH": 250000
+     },
+     {
+      "label": "PPL/DPD na adresu",
+      "priceH": 11100,
+      "freeFromH": 250000
+     }
+    ],
+    "sourceUrls": [
+     "https://rawbark.cz/",
+     "https://rawbark.cz/jak-to-funguje/"
+    ]
+   },
    "color": "#5a3e2b",
    "logo": "/img/shops/rawbark.webp",
    "lw": 145,
@@ -426,7 +1323,67 @@
    "include": "(?i)^kůň|pro koně",
    "exclude": "(?i)veterin|léčiv|\\blék\\b|lékárn|antiparazit|pro lidi|předplatné|dárkov\\w* poukaz|merch|^jezdec|western pro jezdce",
    "img_hosts": [],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.cleverhorse.cz/Dopravne-od-0-Kc-a8_0.htm",
+    "note": "Doprava zdarma pouze při platbě předem, přes Zásilkovnu do 13 kg nebo kurýrem PPL do 27 kg. Dobírka ji vylučuje.",
+    "methods": [
+     {
+      "label": "Zásilkovna výdejní místo / Z-BOX",
+      "priceH": 7900,
+      "freeFromH": 249000,
+      "freeAbove": true,
+      "maxWeightG": 13000,
+      "note": "Součet stran nejvýše 120 cm."
+     },
+     {
+      "label": "PPL výdejní místo",
+      "priceH": 8900,
+      "maxWeightG": 20000
+     },
+     {
+      "label": "PPL na adresu do 15 kg",
+      "priceH": 10900,
+      "freeFromH": 249000,
+      "freeAbove": true,
+      "maxWeightG": 15000
+     },
+     {
+      "label": "PPL na adresu 16 až 27 kg",
+      "priceH": 12500,
+      "freeFromH": 249000,
+      "freeAbove": true,
+      "minWeightG": 16000,
+      "maxWeightG": 27000
+     },
+     {
+      "label": "PPL na adresu 28 až 55 kg",
+      "priceH": 23400,
+      "minWeightG": 28000,
+      "maxWeightG": 55000
+     },
+     {
+      "label": "PPL na adresu 56 až 79 kg",
+      "priceH": 33600,
+      "minWeightG": 56000,
+      "maxWeightG": 79000
+     },
+     {
+      "label": "PPL na adresu 80 až 110 kg",
+      "priceH": 44600,
+      "minWeightG": 80000,
+      "maxWeightG": 110000
+     },
+     {
+      "label": "PPL na adresu při dopravě zdarma",
+      "priceH": null,
+      "freeFromH": 249000,
+      "freeAbove": true,
+      "maxWeightG": 27000,
+      "note": "Při platbě předem; samostatná podmínka dopravy zdarma do 27 kg."
+     }
+    ]
+   },
    "color": "#1d4e89",
    "logo": "/img/shops/cleverhorse.webp",
    "lw": 318,
@@ -446,7 +1403,22 @@
    "img_hosts": [
     "cdn.shopify.com"
    ],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.fionshop.cz/policies/shipping-policy",
+    "note": "Doprava zdarma na veškeré zboží při platbě předem. Dopravce vybírá obchod; dobírka není dostupná.",
+    "methods": [
+     {
+      "label": "Doručení na adresu dopravcem zvoleným obchodem",
+      "priceH": 0,
+      "freeFromH": 0
+     }
+    ],
+    "sourceUrls": [
+     "https://www.fionshop.cz/policies/shipping-policy",
+     "https://www.fionshop.cz/policies/terms-of-service"
+    ]
+   },
    "color": "#333f48",
    "logo": "/img/shops/fionshop.webp",
    "lw": 327,
@@ -472,7 +1444,139 @@
     "awin1.com"
    ],
    "_note": "AffiliatePort offer 869 (approved, deep linking on). Its feed links are Awin clicks of AffiliatePort's own account; conversions are recorded by that third party. No EAN in the feed. EANs come from the zooplus CZ Awin product feeds (ean_feed_keys), matched by aw_product_id; prices and links stay from the AffiliatePort feed.",
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.zoohit.cz/info/about/shippingcosts",
+    "note": "Minimální objednávka 299 Kč. Nejnižší placená sazba klesá od 599 Kč na 39 Kč. Dělení těžké objednávky může přidat poplatky za další balíky.",
+    "methods": [
+     {
+      "label": "Balíkovna výdejní místa a boxy",
+      "priceH": 4900,
+      "freeFromH": 79900,
+      "maxWeightG": 15000,
+      "minGoodsH": 29900,
+      "maxGoodsH": 59899
+     },
+     {
+      "label": "Balíkovna výdejní místa a boxy",
+      "priceH": 3900,
+      "freeFromH": 79900,
+      "maxWeightG": 15000,
+      "minGoodsH": 59900,
+      "maxGoodsH": 79899
+     },
+     {
+      "label": "Balíkovna výdejní místa a boxy",
+      "priceH": 0,
+      "freeFromH": 79900,
+      "maxWeightG": 15000,
+      "minGoodsH": 79900
+     },
+     {
+      "label": "AlzaBox nad 15 kg",
+      "priceH": 6900,
+      "freeFromH": 79900,
+      "minWeightG": 15000,
+      "minGoodsH": 29900,
+      "maxGoodsH": 59899,
+      "maxWeightG": 31000,
+      "note": "31 kg je obecný strop balíku; konkrétní výdejna nebo box může mít nižší limit."
+     },
+     {
+      "label": "AlzaBox nad 15 kg",
+      "priceH": 5900,
+      "freeFromH": 79900,
+      "minWeightG": 15000,
+      "minGoodsH": 59900,
+      "maxGoodsH": 79899,
+      "maxWeightG": 31000,
+      "note": "31 kg je obecný strop balíku; konkrétní výdejna nebo box může mít nižší limit."
+     },
+     {
+      "label": "AlzaBox nad 15 kg",
+      "priceH": 0,
+      "freeFromH": 79900,
+      "minWeightG": 15000,
+      "minGoodsH": 79900,
+      "maxWeightG": 31000,
+      "note": "31 kg je obecný strop balíku; konkrétní výdejna nebo box může mít nižší limit."
+     },
+     {
+      "label": "PPL výdejní místa a boxy",
+      "priceH": 6900,
+      "freeFromH": 79900,
+      "minGoodsH": 29900,
+      "maxGoodsH": 59899,
+      "maxWeightG": 31000,
+      "note": "31 kg je obecný strop balíku; konkrétní výdejna nebo box může mít nižší limit."
+     },
+     {
+      "label": "PPL výdejní místa a boxy",
+      "priceH": 5900,
+      "freeFromH": 79900,
+      "minGoodsH": 59900,
+      "maxGoodsH": 79899,
+      "maxWeightG": 31000,
+      "note": "31 kg je obecný strop balíku; konkrétní výdejna nebo box může mít nižší limit."
+     },
+     {
+      "label": "PPL výdejní místa a boxy",
+      "priceH": 0,
+      "freeFromH": 79900,
+      "minGoodsH": 79900,
+      "maxWeightG": 31000,
+      "note": "31 kg je obecný strop balíku; konkrétní výdejna nebo box může mít nižší limit."
+     },
+     {
+      "label": "Na adresu s automatickou volbou dopravce",
+      "priceH": 7900,
+      "freeFromH": 79900,
+      "maxWeightG": 31000,
+      "minGoodsH": 29900,
+      "maxGoodsH": 59899
+     },
+     {
+      "label": "Na adresu s automatickou volbou dopravce",
+      "priceH": 5900,
+      "freeFromH": 79900,
+      "maxWeightG": 31000,
+      "minGoodsH": 59900,
+      "maxGoodsH": 79899
+     },
+     {
+      "label": "Na adresu s automatickou volbou dopravce",
+      "priceH": 0,
+      "freeFromH": 79900,
+      "maxWeightG": 31000,
+      "minGoodsH": 79900
+     },
+     {
+      "label": "Na adresu s výslovnou volbou PPL",
+      "priceH": 9900,
+      "maxWeightG": 31000,
+      "minGoodsH": 29900,
+      "maxGoodsH": 59899
+     },
+     {
+      "label": "Na adresu s výslovnou volbou PPL",
+      "priceH": 7900,
+      "maxWeightG": 31000,
+      "minGoodsH": 59900,
+      "maxGoodsH": 79899
+     },
+     {
+      "label": "Na adresu s výslovnou volbou PPL",
+      "priceH": 5900,
+      "maxWeightG": 31000,
+      "minGoodsH": 79900
+     }
+    ],
+    "sourceUrls": [
+     "https://www.zoohit.cz/info/about/shippingcosts",
+     "https://www.zoohit.cz/legal/terms"
+    ],
+    "minOrderH": 29900
+   },
    "color": "#f28c00",
    "logo": "/img/shops/zoohit.webp",
    "lw": 360,
@@ -495,7 +1599,46 @@
    "exclude": "(?i)léčiv|\\bléky\\b|antiparazit|doplňky stravy|péče o oči|péče o uši|péče o zuby|zdravotnick|homeopat",
    "title_exclude": "(?i)veterinární|antiparazit|odčerv|\\btbl\\b|\\bplv\\b|\\bcps\\b|roztok|kapk|oční|ušní|\\bmast\\b|na rány|stoma|trauma|probiotik|sirup|pasta pro|injek|pyoderm|dermat",
    "img_hosts": [],
-   "shipping": null,
+   "shipping": {
+    "verified": "2026-12-06",
+    "sourceUrl": "https://www.benu.cz/doprava-a-platba",
+    "note": "Hranice dopravy zdarma se posuzuje po slevách. U přesně 999 Kč se údaje ceníku liší; zde počítáme až částku nad tento limit.",
+    "methods": [
+     {
+      "label": "Zásilkovna výdejní místo",
+      "priceH": 4900,
+      "freeFromH": 99900,
+      "freeAbove": true
+     },
+     {
+      "label": "Balíkovna na adresu",
+      "priceH": 6900,
+      "freeFromH": 99900,
+      "freeAbove": true,
+      "maxWeightG": 5000
+     },
+     {
+      "label": "PPL na adresu",
+      "priceH": 8900
+     },
+     {
+      "label": "PPL Parcelshop",
+      "priceH": 8900
+     },
+     {
+      "label": "Zásilkovna na adresu",
+      "priceH": 8900
+     },
+     {
+      "label": "GLS na adresu",
+      "priceH": 9900
+     }
+    ],
+    "sourceUrls": [
+     "https://www.benu.cz/doprava-a-platba",
+     "https://www.benu.cz/doprava-zdarma"
+    ]
+   },
    "color": "#00843d",
    "_note": "AffiliatePort offer 799 (pharmacy, approved). Only its pet-supplies branch; no medicines, supplements or vet preparations.",
    "logo": "/img/shops/benu.webp",

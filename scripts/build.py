@@ -21,6 +21,7 @@ APP = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(APP / "scripts"))
 from zv import catalog as C, settings as S, taxonomy as T, units as U  # noqa: E402
 from zv import listings as L, feeds as FD, offers as OF  # noqa: E402
+from zv import shipping as SH  # noqa: E402
 from zv.html import Site, esc, czk, jsonld, icon, SITE, OPERATOR  # noqa: E402
 from zv.recommendations import comparable_products, small_food_packs  # noqa: E402
 from zv.editorial import build_editorial_pages, load_editorial  # noqa: E402
@@ -165,6 +166,23 @@ def shop_strip(live_shops):
             + f'</ul>{toggle}<a class="text-link" href="/obchody/">Jak obchody vybíráme</a></section>')
 
 
+def shipping_html(shop, goods_h=None, weight_g=None, title=""):
+    quote = SH.quote(shop.get("shipping"), goods_h, weight_g, title)
+    price = f'od {czk(quote["fromH"])}' if quote["fromH"] is not None else "Ověřte v obchodě"
+    if quote.get("minOrderH") and goods_h is not None and goods_h < quote["minOrderH"]:
+        price = f'Objednávka od {czk(quote["minOrderH"])}'
+    threshold = (f'<span class="shipping-note">Zdarma {"nad" if quote.get("freeAbove") else "od"} {czk(quote["freeFromH"])}</span>'
+                 if quote.get("freeFromH") and quote["fromH"] != 0 else "")
+    if quote.get("sourceUrl"):
+        detail = (f'<details class="shipping-details"><summary>Podmínky</summary><p>{esc(quote["note"])} '
+                  'Cena od je orientační pro běžnou zásilku a platbu předem. Rozměry, balení a příplatky upřesní obchod.</p>'
+                  f'<p><a href="{esc(quote["sourceUrl"])}" target="_blank" rel="nofollow noopener">Ceník obchodu</a>'
+                  f' · kontrola {cz_date(quote["verified"])}</p></details>')
+    else:
+        detail = ""
+    return f'<div class="shipping-quote"><span class="shipping-price">{esc(price)}</span>{threshold}{detail}</div>'
+
+
 def card(v, shops):
     best = next((o for o in v["offers"] if o["eligible"]), None)
     price = (f'<span class="price">od {czk(v["min_h"])}</span>' if best else '<span class="price muted">bez aktuální nabídky</span>')
@@ -202,14 +220,15 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
         status = {"in_stock": "Při načtení skladem", "out_of_stock": "Při načtení vyprodáno", "preorder": "Při načtení na objednávku"}.get(o["av"], "Dostupnost neuvedena")
         if o["stale"]:
             status = "Zastaralá data"
-        ship = f'v feedu {czk(o["ship"])}, ověřte v obchodě' if o.get("ship") else "ověřte v obchodě"
+        weight_g = v["size"]["total"] if v.get("size") and v["size"]["unit"] == "g" else None
+        ship = shipping_html(sh, o["p"], weight_g, v["title"])
         u = f'{czk(o["u"])}/{v["ulabel"]}' if o.get("u") and v.get("ulabel") else "–"
         was = f' <s>{czk(o["was"])}</s>' if o.get("was") else ""
         rows.append(f'<tr class="{"stale" if o["stale"] else ""}" data-offer-at="{esc(o["at"])}"><th scope="row"><span class="offer-shop">{shop_logo(sh)}<span>{esc(sh.get("name", o["shop"]))}</span></span></th>'
-                    f'<td class="num" data-l="Cena"><b>{czk(o["p"])}</b>{was}</td><td class="num" data-l="Za jednotku">{u}</td><td data-l="Dostupnost">{esc(status)}</td><td data-l="Doprava">{esc(ship)}</td>'
+                    f'<td class="num" data-l="Cena"><b>{czk(o["p"])}</b>{was}</td><td class="num" data-l="Za jednotku">{u}</td><td data-l="Dostupnost">{esc(status)}</td><td data-l="Doprava">{ship}</td>'
                     f'<td data-l="Aktualizováno"><time datetime="{esc(o["at"])}">{local_time(o["at"])}</time></td>'
                     f'<td class="go-c"><a class="btn go" href="{esc(o["go"])}" rel="sponsored nofollow noopener" target="_blank" data-shop="{esc(o["shop"])}" data-placement="product_offer" aria-label="Do obchodu {esc(sh.get("name", o["shop"]))}, otevře se v novém okně">Do obchodu {icon("arrow-right")}</a></td></tr>')
-    offers_tbl = (f'<div class="tbl-wrap"><table class="offers"><caption>Nabídky seřazené od nejlevnější (zastaralé a nedostupné až na konci)</caption>'
+    offers_tbl = (f'<div class="tbl-wrap"><table class="offers"><caption>Seřazeno podle ceny zboží bez dopravy; nedostupné a zastaralé nabídky jsou na konci.</caption>'
                   f'<thead><tr><th scope="col">Obchod</th><th scope="col">Cena</th><th scope="col">Za {esc(v.get("ulabel") or "jednotku")}</th>'
                   f'<th scope="col">Dostupnost</th><th scope="col">Doprava</th><th scope="col">Aktualizováno</th><th scope="col"><span class="sr">Odkaz</span></th></tr></thead>'
                   f'<tbody>{"".join(rows)}</tbody></table></div>')
@@ -264,7 +283,7 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
             f' <span class="muted">{unit_txt(x)}</span></li>' for x in sib) + '</ul></section>'
     desc = ""
     if v["desc"]:
-        desc = (f'<section class="prose"><h2>Popis od obchodu {esc(shops.get(v["desc_shop"], {}).get("name", ""))}</h2><p>{esc(v["desc"])}</p>'
+        desc = (f'<section class="prose"><h2>Popis</h2><p>{esc(v["desc"])}</p>'
                 '<p class="muted">Složení a dávkování si ověřte na obalu nebo u výrobce; text přebíráme od obchodu.</p></section>')
     alternatives = ""
     if features.get("similar_products"):
@@ -332,7 +351,7 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
             f'<button type="button" class="btn-s" data-note="{esc(v["slug"])}">Moje zkušenost</button></div></details>'
             f'<p class="product-reassurance">{icon("shield")} Řazení podle ceny. Nákup přímo u obchodu.</p>'
             f'<a class="text-link" href="#parametry">Prohlédnout parametry produktu {icon("arrow-right")}</a>{"".join(notes)}</div></div>'
-            f'<section id="nabidky" class="product-offers"><div class="section-heading"><div><p class="eyebrow">Vyberte si obchod</p><h2>Kde koupit</h2></div></div>{offers_tbl}<p class="muted small">Dopravu ani podmínky dopravy zdarma zatím neověřujeme; před objednáním je zkontrolujte v obchodě. '
+            f'<section id="nabidky" class="product-offers"><div class="section-heading"><div><p class="eyebrow">Vyberte si obchod</p><h2>Kde koupit</h2></div></div>{offers_tbl}<p class="muted small">Doprava je orientační podle veřejného ceníku a známé hmotnosti zboží. Přesnou cenu včetně případných příplatků potvrdí obchod. '
             f'Nabídky starší než {limits["stale_after_hours"]} hodin označujeme jako zastaralé a nepočítáme je do nejnižší ceny.</p></section>'
             f'<section id="parametry" class="product-spec"><h2>Parametry produktu</h2><table class="spec">{facts_html}</table></section>'
             f'{calc}{sib_html}{hist}{alternatives}{desc}</article>{purchase_dock}')
@@ -666,7 +685,7 @@ def main():
     # info pages
     shop_rows = "".join(
         f'<tr><th scope="row"><span class="offer-shop">{shop_logo(s)}<span>{esc(s["name"])}</span></span></th><td>{esc(s["domain"])}</td><td class="num">{sum(1 for v in variants for o in v["offers"] if o["shop"] == sid and o["eligible"])}</td>'
-        f'<td>{"ověřeno" if s.get("shipping") else "neověřeno – zkontrolujte v obchodě"}</td><td>{local_time(raw[sid]["fetched_at"]) if sid in raw else "–"}</td></tr>'
+        f'<td>{shipping_html(s)}</td><td>{local_time(raw[sid]["fetched_at"]) if sid in raw else "–"}</td></tr>'
         for sid, s in shops.items() if s.get("enabled"))
     out.page("/obchody/", text_page(site, "/obchody/", "Obchody, které srovnáváme", "Seznam e‑shopů s chovatelskými potřebami, jejichž ceny srovnáváme.",
                                     f'<h1>Obchody, které srovnáváme</h1><p>Srovnáváme jen obchody, se kterými máme schválenou partnerskou spolupráci v sítích CJ nebo eHub a které posílají ceny v korunách. '
@@ -680,7 +699,8 @@ def main():
 <h2>Jak poznáme stejný produkt</h2><p>Nabídky různých obchodů spojíme jen podle platného čárového kódu (EAN), nebo podle značky, kódu výrobce a stejné velikosti balení. Jinou příchuť, recepturu, gramáž nebo multipack nikdy nespojujeme jen kvůli podobnému názvu. Když si nejsme jistí, necháme produkty zvlášť.</p>
 <h2>Cena za kilogram a za den</h2><p>Velikost balení čteme z názvu produktu, případně z údajů obchodu. U multipacku počítáme počet kusů i obsah jednoho kusu. Litry steliva na kilogramy nepřevádíme. Cenu za den počítá kalkulačka z denní dávky, kterou zadáte vy; plemeno ani hmotnost za vás nehádáme. Stejný počet gramů dvou různých krmiv neznamená stejnou výživu.</p>
 <h2>Krmiva a zdraví</h2><p>Neposuzujeme, které krmivo je zdravější, a nedáváme žádné skóre podle procenta masa ani bez obilovin. Filtr podle složení nezaručuje bezpečnost při alergii. U veterinárních diet se řiďte veterinářem.</p>
-<h2>Doprava</h2><p>Podmínky dopravy, hlavně limity pro dopravu zdarma, zatím ověřené nemáme. Proto u nákupního seznamu ukazujeme cenu zboží a dopravu necháváme na ověření v obchodě.</p>
+<h2>Doprava</h2><p>Poštovné zjišťujeme z veřejných ceníků obchodů pro doručení v ČR. Uvádíme nejlevnější doložený použitelný tarif jako cenu „od“, včetně podmínek dopravy zdarma. Pokud známe hmotnost zboží, zohledňujeme zveřejněné hmotnostní limity. Hmotnost obalu, rozměry a případné zvláštní příplatky potvrdí až obchod.</p>
+<p>V podmínkách u nabídky najdete zdroj a datum kontroly. Bezplatný osobní odběr, klubové slevy a krátkodobé kupóny do běžného poštovného nezapočítáváme. Pokud si ceníky odporují nebo cenu nezveřejňují, cenu nevymýšlíme. Pořadí produktových nabídek se řídí cenou zboží bez dopravy.</p>
 <h2>Jak web vydělává</h2><p>Odkazy do obchodů jsou partnerské (sítě CJ a eHub). Když přes ně nakoupíte, obchod nám může zaplatit provizi. Cenu pro vás to nemění. Pořadí nabídek provize neovlivňuje: řadíme podle ceny a počtu obchodů s aktuální nabídkou. Placené pozice nemáme; kdyby vznikly, budou zřetelně označené.</p>
 <h2>Vaše data</h2><p>Nákupní seznam, porovnání a profily mazlíčků se ukládají jen ve vašem prohlížeči. Nemáme registraci ani účty. Více v <a href="/ochrana-osobnich-udaju/">ochraně osobních údajů</a>.</p>''', "Jak to funguje"), index=True)
     o = OPERATOR
