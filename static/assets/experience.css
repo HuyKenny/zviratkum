@@ -330,6 +330,7 @@ html.js .purchase-dock{display:none}
 .comparison-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:160px}
 .comparison-actions .btn{font-size:.85rem;padding:10px 12px}
 .comparison-actions p{margin:0;font-size:.8rem;color:var(--muted)}
+.tbl-wrap{position:relative}
 .cmp{width:100%;font-size:.87rem}
 .cmp th,.cmp td{padding:12px;line-height:1.55}
 .cmp thead th{padding-top:16px;padding-bottom:16px}

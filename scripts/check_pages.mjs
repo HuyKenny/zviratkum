@@ -419,6 +419,7 @@ try {
         check(await page.$eval(".calc-out", (output) => output.querySelectorAll("dd").length === 4 && /Kč/.test(output.textContent)),
           "Daily dose did not produce the feeding cost and package-duration results");
         await inspectLayout();
+        await page.screenshot({ path: `${outDir}/${width}_purchase_calculator.png` });
       }
 
       cur.w = 390;
@@ -432,6 +433,7 @@ try {
       check(await page.$eval('[data-purchase-dock] .go', (link, expected) =>
         link.href === expected.href && link.dataset.shop === expected.shop && link.dataset.placement === "product_sticky", offer),
         "Mobile dock points to a different partner offer");
+      await page.screenshot({ path: `${outDir}/390_purchase_dock.png` });
       await page.focus("#calc-g");
       await page.waitForFunction(() => document.querySelector("[data-purchase-dock]")?.hidden === true);
 
@@ -490,6 +492,7 @@ try {
       "Comparison partner actions lost their source placement, timestamp or sponsored relationship");
     // Horizontal table scrolling is expected here; page overflow is still a failure.
     await inspectLayout();
+    await page.screenshot({ path: `${outDir}/360_comparison_populated.png` });
     await visit("/seznam/");
     check(await page.$eval("main", (node) => !node.textContent.includes("Seznam je prázdný")), "Shopping list is empty after confirmed product additions");
     await page.waitForSelector("[data-qty]");
