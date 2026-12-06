@@ -72,6 +72,21 @@ class CategoryContent(unittest.TestCase):
         self.assertEqual(G.render_guide("Cokoliv", "pes", "granule", "vymyslena-stranka"), "")
         self.assertEqual(G.guide_for("neznamy-druh", None), {})
 
+    def test_tank_shelters_and_feeders_do_not_inherit_pet_bed_or_bowl_copy(self):
+        for sp, category, expected in (("ryby", "pelisky", "akvári"),
+                                       ("ryby", "misky", "akvári"),
+                                       ("teraristika", "pelisky", "terári")):
+            guide = G.guide_for(sp, category)
+            self.assertNotEqual(guide["profile_id"], G.guide_for("pes", category)["profile_id"])
+            text = json.dumps({k: guide[k] for k in ("intro", "criteria", "questions")}, ensure_ascii=False).lower()
+            self.assertIn(expected, text)
+            for misplaced in ("pelíšek", "potah", "praní", "fontán", "čerpadlo"):
+                self.assertNotIn(misplaced, text, (sp, category, misplaced))
+        feeder = G.guide_for("ryby", "misky")
+        self.assertIn("uchycen", feeder["criteria"][0]["label"].lower())
+        self.assertIn("krmiva", feeder["criteria"][1]["label"].lower())
+        self.assertIn("zkušební", feeder["criteria"][2]["check"].lower())
+
     def test_internal_links_only_target_the_published_registry(self):
         path = "/poradna/jak-zmerit-psa-na-postroj/"
         value = G.render_guide("Postroje", "pes", "venceni", "postroje", published_paths={path})

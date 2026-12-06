@@ -5712,6 +5712,102 @@
       ],
       "links": []
     },
+    "aquarium_shelters": {
+      "intro": "Úkryty a dekorace do akvária vybírejte podle určení pro použití ve vodě, skutečných rozměrů a přístupu při čištění. Vnější velikost jeskyně neříká, kolik prostoru je uvnitř.",
+      "criteria": [
+        {
+          "label": "Materiál a určení",
+          "why": "Podobně vypadající dekorace může být určena pro jiné prostředí.",
+          "check": "Výslovné určení do akvária a případná omezení výrobce."
+        },
+        {
+          "label": "Rozměry a otvory",
+          "why": "Vnější půdorys, vnitřní dutina a vstup jsou odlišné rozměry.",
+          "check": "Prostor v nádrži, rozměry úkrytu a velikost jednotlivých otvorů."
+        },
+        {
+          "label": "Umístění a čištění",
+          "why": "Členitý povrch a úzké dutiny mohou ztížit přístup při údržbě.",
+          "check": "Stabilní umístění, možnost vyjmutí a povolený způsob čištění."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je každá terarijní dekorace také do akvária?",
+          "answer": "Použití ve vodě neodvozujte ze vzhledu. Ověřte výslovné určení a návod konkrétního výrobku."
+        },
+        {
+          "question": "Jak porovnat dva podobně velké úkryty?",
+          "answer": "Vedle vnějších rozměrů porovnejte vnitřní prostor, velikost vstupů a přístup při čištění. Samotná délka celé dekorace nestačí."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "aquarium_feeders": {
+      "intro": "Akvarijní krmítko nebo dávkovač vybírejte podle uchycení na nádrž, povoleného typu krmiva a možností nastavení. Objem zásobníku není údaj o velikosti jedné dávky.",
+      "criteria": [
+        {
+          "label": "Uchycení na nádrž",
+          "why": "Držák nebo podstavec nemusí pasovat na každý rám či kryt akvária.",
+          "check": "Montážní rozsah, potřebný otvor a obsah přiloženého příslušenství."
+        },
+        {
+          "label": "Typ a velikost krmiva",
+          "why": "Dávkovač může mít omezení pro formu a rozměr částic.",
+          "check": "Povolené vločky, granule či jiné krmivo v návodu daného modelu."
+        },
+        {
+          "label": "Časování a ověření dávky",
+          "why": "Časový program a nastavení množství jsou dvě různé funkce.",
+          "check": "Rozsah programu, napájení a zkušební výdej podle návodu s krmivem, které budete používat."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Udává jeden krok dávkovače vždy stejný počet gramů?",
+          "answer": "Neodvozujte hmotnost z čísla nastavení. Ověřte způsob dávkování výrobce a zkušební výdej s konkrétním krmivem."
+        },
+        {
+          "question": "Lze každý dávkovač položit přímo na kryt akvária?",
+          "answer": "Zkontrolujte předepsanou montáž, potřebný otvor a rozměry držáku. Podobný tvar neznamená stejné upevnění."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
+    "terrarium_shelters": {
+      "intro": "Úkryty a dekorace do terária vybírejte podle určení pro konkrétní druh, vnitřních rozměrů a umístění v sestavě. Dekorativní vnější tvar může zabírat více místa než použitelná dutina.",
+      "criteria": [
+        {
+          "label": "Vnitřní prostor a vchod",
+          "why": "Celková délka dekorace nepopisuje prostor uvnitř ani vstupní otvor.",
+          "check": "Vnitřní rozměry, velikost otvorů a určení výrobce pro konkrétní druh."
+        },
+        {
+          "label": "Materiál a údržba",
+          "why": "Duté, členité a porézní konstrukce nabízejí rozdílný přístup při čištění.",
+          "check": "Povolený způsob mytí a možnost dosáhnout do vnitřních částí."
+        },
+        {
+          "label": "Umístění v teráriu",
+          "why": "Úkryt zabírá část půdorysu a může ovlivnit přístup k dalšímu vybavení.",
+          "check": "Stabilitu, způsob upevnění a volný přístup k větrání i technice podle návrhu sestavy."
+        }
+      ],
+      "questions": [
+        {
+          "question": "Mohu použít libovolnou dekoraci z akvaristiky?",
+          "answer": "Použití neodvozujte ze vzhledu. Ověřte určení konkrétního výrobku, materiál a jeho vhodnost pro zamýšlené umístění podle návodu."
+        },
+        {
+          "question": "Stačí vybrat úkryt podle označení S nebo M?",
+          "answer": "Porovnejte skutečné vnitřní rozměry a velikost vstupů. Písmeno velikosti nenahrazuje údaje konkrétního modelu."
+        }
+      ],
+      "sources": [],
+      "links": []
+    },
     "cage_ptaci": {
       "intro": "U klecí, voliér a výběhů porovnávejte skutečný využitelný prostor a vhodnost pro konkrétní druh. Označení pro malé zvíře samo nedokládá dostatek prostoru.",
       "criteria": [
@@ -5796,6 +5892,9 @@
     "hlodavci/hracky": "habitat_play",
     "ptaci/hracky": "habitat_play",
     "ryby/pece": "tank_care",
+    "ryby/pelisky": "aquarium_shelters",
+    "teraristika/pelisky": "terrarium_shelters",
+    "ryby/misky": "aquarium_feeders",
     "ptaci/pece": "habitat_care",
     "teraristika/pece": "habitat_care",
     "farma/pece": "habitat_care",
