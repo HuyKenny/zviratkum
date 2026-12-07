@@ -71,6 +71,11 @@ class PublicBuild(unittest.TestCase):
             self.assertTrue((folder.parent / name).is_file(), name)
         self.assertFalse((self.dist / "assets/lib.js").exists())
 
+    def test_homepage_publishes_the_latest_article_section(self):
+        home = (self.dist / "index.html").read_text()
+        self.assertIn(build.home_latest_articles(build.load_editorial()), home)
+        self.assertEqual(home.count('id="nejnovejsi-clanky"'), 1)
+
     def test_private_tools_are_not_indexed_and_have_real_app_roots(self):
         sitemap = "".join(p.read_text() for p in self.dist.glob("sitemap*.xml"))
         for path, app in (("vydaje", "expenses"), ("denik", "diary"), ("hlidani", "watch"),

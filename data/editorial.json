@@ -254,7 +254,10 @@
       "image": {
         "src": "/img/editorial/odolne-hracky-pro-psa.webp",
         "alt": "Zlatý retrívr s velkou gumovou hračkou vedle předních tlapek.",
-        "credit": "Ilustrační obrázek vytvořený s pomocí AI."
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800,
+        "thumbnail": "/img/editorial/odolne-hracky-pro-psa-600.webp"
       }
     },
     {
@@ -350,7 +353,10 @@
       "image": {
         "src": "/img/editorial/jak-vybrat-skrabadlo.webp",
         "alt": "Mourovatá kočka protažená při škrábání na vysokém sisalovém sloupku.",
-        "credit": "Ilustrační obrázek vytvořený s pomocí AI."
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800,
+        "thumbnail": "/img/editorial/jak-vybrat-skrabadlo-600.webp"
       }
     },
     {
@@ -447,7 +453,10 @@
       "image": {
         "src": "/img/editorial/jak-vybrat-stelivo.webp",
         "alt": "Šedobílá kočka vedle prostorné otevřené toalety se stelivem.",
-        "credit": "Ilustrační obrázek vytvořený s pomocí AI."
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800,
+        "thumbnail": "/img/editorial/jak-vybrat-stelivo-600.webp"
       }
     },
     {
@@ -554,7 +563,10 @@
       "image": {
         "src": "/img/editorial/jak-zmerit-psa-na-postroj.webp",
         "alt": "Majitelka kontroluje zelený postroj na stojícím světle hnědém psovi.",
-        "credit": "Ilustrační obrázek vytvořený s pomocí AI."
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800,
+        "thumbnail": "/img/editorial/jak-zmerit-psa-na-postroj-600.webp"
       }
     }
   ],

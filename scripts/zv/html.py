@@ -82,6 +82,9 @@ class Site:
                           f'<meta property="og:image:alt" content="{esc(image.get("alt", title))}">\n'
                           '<meta name="twitter:card" content="summary_large_image">\n'
                           f'<meta name="twitter:image" content="{esc(image_url)}">')
+            if image.get("width") and image.get("height"):
+                image_meta += (f'\n<meta property="og:image:width" content="{esc(image["width"])}">'
+                               f'\n<meta property="og:image:height" content="{esc(image["height"])}">')
         return f'''<!DOCTYPE html>
 <html lang="cs">
 <head>

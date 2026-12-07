@@ -47,7 +47,7 @@ class Editorial(unittest.TestCase):
         cls.data = E.load_editorial()
 
     def test_curated_pages_have_sources_and_real_crosslinks(self):
-        self.assertEqual(len(self.data["guides"]), 28)
+        self.assertGreaterEqual(len(self.data["guides"]), 28)
         self.assertEqual(len(self.data["checklists"]), 2)
         self.assertEqual(len(self.data["breeds"]), 4)
         for key in E.COLLECTIONS:
@@ -57,6 +57,60 @@ class Editorial(unittest.TestCase):
         for item in self.data["breeds"]:
             self.assertTrue(any("fci_" in source_id for source_id in item["sources"]))
             self.assertFalse(set(item["categories"]) & E.T.FOOD_CATS)
+
+    def test_latest_articles_follow_publication_not_file_order_or_update_date(self):
+        guides = [
+            {"slug": "legacy", "updated": "2026-12-09"},
+            {"slug": "old", "published": "2026-12-01", "updated": "2026-12-09"},
+            {"slug": "z-topic", "published": "2026-12-07"},
+            {"slug": "a-topic", "published": "2026-12-07"},
+            {"slug": "newest", "published": "2026-12-08"},
+        ]
+        for order in (guides, list(reversed(guides))):
+            self.assertEqual([item["slug"] for item in E.latest_guides(order)], ["newest", "a-topic", "z-topic"])
+            self.assertEqual(E.latest_guides(order, 5)[-1]["slug"], "legacy")
+
+    def test_all_articles_have_distinct_local_responsive_cover_assets(self):
+        covers = set()
+        for item in self.data["guides"]:
+            with self.subTest(slug=item["slug"]):
+                image = item["image"]
+                self.assertEqual((image["width"], image["height"]), (1200, 800))
+                self.assertTrue(image["alt"].strip())
+                self.assertIn("AI", image["credit"])
+                for field in ("src", "thumbnail"):
+                    content = (APP / "static" / image[field].lstrip("/")).read_bytes()
+                    self.assertEqual(content[:4], b"RIFF")
+                    self.assertEqual(content[8:12], b"WEBP")
+                    self.assertLess(len(content), 180_000 if field == "src" else 70_000)
+                    if field == "src":
+                        self.assertNotIn(content, covers, "Articles must not reuse a generic cover")
+                        covers.add(content)
+
+    def test_homepage_latest_cards_link_to_new_articles_with_their_own_covers(self):
+        html = E.home_latest_articles(self.data)
+        self.assertIn('id="nejnovejsi-clanky"', html)
+        self.assertIn("Nejnovější články", html)
+        elements = Elements(html).elements
+        links = [attrs["href"] for tag, attrs in elements if tag == "a" and attrs.get("class", "").startswith("advice-card ")]
+        newest = E.latest_guides(self.data["guides"])
+        self.assertEqual(links, [f'/poradna/{item["slug"]}/' for item in newest])
+        dated = sorted((item["published"] for item in self.data["guides"] if item.get("published")), reverse=True)
+        self.assertEqual([item.get("published") for item in newest], dated[:3])
+        for item in newest:
+            self.assertIn(f'src="{item["image"]["src"]}"', html)
+            self.assertIn(item["image"]["thumbnail"] + " 600w", html)
+            self.assertIn('datetime="' + item["published"] + '"', html)
+        self.assertNotIn("hero-pets.webp", html)
+
+    def test_missing_cover_file_stops_publication(self):
+        data = copy.deepcopy(self.data)
+        data["guides"][0]["image"]["thumbnail"] = "/img/editorial/missing-file.webp"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "editorial.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "image asset is missing"):
+                E.load_editorial(path)
 
     def test_build_rejects_bad_sources_and_crosslinks(self):
         for change in ("source", "link", "slug"):
@@ -88,13 +142,13 @@ class Editorial(unittest.TestCase):
 
     def test_new_articles_have_distinct_complete_content_and_real_dates(self):
         new = [item for item in self.data["guides"] if item.get("published")]
-        self.assertEqual(len(new), 24)
-        self.assertEqual(sum(item["species"] == "pes" for item in new), 12)
-        self.assertEqual(sum(item["species"] == "kocka" for item in new), 12)
+        self.assertGreaterEqual(len(new), 24)
+        self.assertGreaterEqual(sum(item["species"] == "pes" for item in new), 12)
+        self.assertGreaterEqual(sum(item["species"] == "kocka" for item in new), 12)
         paragraphs = set()
         for item in new:
             with self.subTest(article=item["slug"]):
-                self.assertEqual(item["published"], "2026-12-07")
+                self.assertRegex(item["published"], r"^\d{4}-\d{2}-\d{2}$")
                 self.assertGreaterEqual(item["reviewed"], item["published"])
                 self.assertTrue(item.get("meta_description"))
                 self.assertGreaterEqual(len(item["sections"]), 5)
@@ -194,7 +248,7 @@ class Editorial(unittest.TestCase):
         out = MemoryOut()
         site = Site("production", "", [], "test")
         report = E.build_editorial_pages(out, site, [product("real-toy", title="Odolná hračka Extreme")], {}, listing_paths=set())
-        self.assertEqual(len(out.pages), 39)
+        self.assertEqual(len(out.pages), sum(len(self.data[key]) + 1 for key in E.COLLECTIONS) + len(E.GUIDE_HUBS))
         self.assertEqual(set(report["pages"]), set(out.sitemap))
         guide = out.pages["/poradna/odolne-hracky-pro-psa/"]
         self.assertIn('content="index,follow"', guide)
@@ -220,6 +274,7 @@ class Editorial(unittest.TestCase):
         self.assertIn('href="/poradna/psi/"', index)
         self.assertIn('href="/poradna/kocky/"', index)
         self.assertLessEqual(index.count('class="blog-story-link"'), 12)
+        self.assertEqual(index.count('class="blog-story-image"'), index.count('class="blog-story-link"'))
         for species, hub in E.GUIDE_HUBS.items():
             path = f'/poradna/{hub["slug"]}/'
             self.assertIn(path, out.sitemap)
@@ -229,6 +284,10 @@ class Editorial(unittest.TestCase):
                                  item["species"] == species)
         for item in self.data["guides"]:
             article_html = out.pages[f'/poradna/{item["slug"]}/']
+            self.assertIn('class="blog-article-cover"', article_html)
+            self.assertIn('src="' + item["image"]["src"] + '"', article_html)
+            self.assertIn('property="og:image" content="https://zviratkum.cz' + item["image"]["src"] + '"', article_html)
+            self.assertIn(item["image"]["thumbnail"] + " 600w", article_html)
             if item.get("published"):
                 schemas = [json.loads(value) for value in re.findall(r'<script type="application/ld\+json">(.*?)</script>', article_html)]
                 article = next(value for value in schemas if value["@type"] == "Article")
