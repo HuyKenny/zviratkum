@@ -72,6 +72,9 @@ class Site:
         nav += nav_group([(t, h) for t, h in self.nav if h not in nav_icons],
                          "nav-help", "Rady a nástroje", "nav-help")
         ga = f'<meta name="zv-ga" content="{esc(self.ga4)}">' if self.ga4 else ""
+        # Search Console ownership (public token; the same value is a TXT record on the zone)
+        gsv = ('<meta name="google-site-verification" content="szieip6Yfj0_O6C3Ea7UkWTvTyfot3ouMFWrqzicvCU">\n'
+               if path == "/" else "")
         image_meta = ""
         if image and image.get("src"):
             image_url = SITE + image["src"] if image["src"].startswith("/") else image["src"]
@@ -94,7 +97,7 @@ class Site:
 <meta property="og:type" content="{esc(og_type)}">
 <meta property="og:locale" content="cs_CZ">
 {image_meta}
-<meta name="theme-color" content="#24533f">
+{gsv}<meta name="theme-color" content="#24533f">
 <meta name="zv-built" content="{esc(self.built_iso)}">
 <link rel="icon" href="/favicon.svg?v={self.v}" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
