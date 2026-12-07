@@ -213,9 +213,10 @@ def select(variants, cap, reserve=0.15):
     return [variants[i] for i in picked]
 
 
-def build(raw_by_shop, prev_state, limits, shops, now=None):
+def build(raw_by_shop, prev_state, limits, shops, now=None, extras=None):
     """raw_by_shop: {shop_id: {"fetched_at": iso, "offers": [...]}}; prev_state: dict from the last run (or {}).
-    Returns (variants, state, report)."""
+    Returns (variants, state, report). extras (a list) receives the capped-out variants that still have a current
+    offer, best first: they get no page of their own, only a card in listing data (see docs/catalog-extras.md)."""
     now = now or datetime.now(timezone.utc)
     today = now.strftime("%Y-%m-%d")
     stale_h, drop_d = limits["stale_after_hours"], limits["drop_after_days"]
@@ -326,7 +327,11 @@ def build(raw_by_shop, prev_state, limits, shops, now=None):
     # cap: products with more shops, a known size and fresh offers first (never by commission - we do not know it)
     if len(variants) > limits["max_products"]:
         report["variants_capped"] = len(variants) - limits["max_products"]
-        variants = select(variants, limits["max_products"])
+        chosen = select(variants, limits["max_products"])
+        if extras is not None:
+            picked = {v["key"] for v in chosen}
+            extras.extend(sorted((v for v in variants if v["key"] not in picked and v["fresh"]), key=_rank))
+        variants = chosen
     else:
         variants.sort(key=_rank)
     keep = {v["key"] for v in variants}

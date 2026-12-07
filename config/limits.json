@@ -1,7 +1,9 @@
 {
-  "_doc": "Hard caps for one import + build run. Every key is required: a missing key stops the run (no limit never means unlimited). Values chosen 6. 12. 2026: Workers static assets Free = 20 000 files per version (max_build_files keeps a margin; one page per product, so max_products is the real lever), CJ answers 403 to bursts, eHub shop feeds up to ~1 GB (vidaXL reseller). See docs/operations.md. max_build_bytes is our own cap (Cloudflare limits the file count and 25 MiB per file, not the total).",
+  "_doc": "Hard caps for one import + build run. Every key is required: a missing key stops the run (no limit never means unlimited). Values chosen 6. 12. 2026: Workers static assets Free = 20 000 files per version (max_build_files keeps a margin; one page per product, so max_products is the real lever; max_extra_products: capped-out products shown only as listing cards in /data/l/*-xN.json, no page, docs/catalog-extras.md; max_extra_bytes caps those files so the build keeps a margin under max_build_bytes), CJ answers 403 to bursts, eHub shop feeds up to ~1 GB (vidaXL reseller). See docs/operations.md. max_build_bytes is our own cap (Cloudflare limits the file count and 25 MiB per file, not the total).",
   "max_partners": 6,
   "max_products": 17000,
+  "max_extra_products": 60000,
+  "max_extra_bytes": 45000000,
   "max_offers": 200000,
   "max_offers_per_partner": 800,
   "max_api_calls": 400,

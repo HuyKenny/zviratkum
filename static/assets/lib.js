@@ -89,7 +89,7 @@ export function partnerOffer(product, shop = null, now = Date.now(), hours = STA
   return offerFor({ o: (product?.o || []).filter((offer) => offer.e === true && partnerUrl(offer.g)) }, shop, now, hours);
 }
 
-const SHOP_PLACEMENTS = new Set(["product_primary", "product_offer", "product_sticky", "compare", "calculator", "shopping_list", "watch"]);
+const SHOP_PLACEMENTS = new Set(["product_primary", "product_offer", "product_sticky", "compare", "calculator", "shopping_list", "watch", "listing_extra"]);
 export function shopClickParams(shop, placement) {
   const params = {};
   if (typeof shop === "string" && /^[a-z0-9][a-z0-9_-]{0,80}$/.test(shop)) params.shop = shop;

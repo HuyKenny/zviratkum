@@ -972,6 +972,22 @@ try {
       check(await page.$eval("#grid", (node) => !!node.querySelector(".card")), "Clearing filters did not restore catalogue products");
       await inspectLayout();
     });
+    const extraPage = [...categories].find((path) => /data-extra="[1-9]/.test(readFileSync(`dist${path}index.html`, "utf8")));
+    if (extraPage) await scenario("single-shop products load on request and link straight to the shop", async () => {
+      await visit(extraPage);
+      await page.waitForSelector("#f-x");
+      await page.click("#f-x");
+      await page.waitForFunction(() => location.hash.includes("x=1") && /odpovídajících/.test(document.querySelector(".fl-n")?.textContent || ""));
+      await page.select("#f-s", "p");
+      await page.waitForFunction(() => document.querySelector("#grid .card-extra"), { timeout: 15000 }).catch(() => {});
+      const extra = await page.$$eval("#grid .card-extra", (cards) => cards.slice(0, 3).map((card) => ({
+        page: !!card.querySelector('a[href^="/produkt/"]'), go: card.querySelector("a.go")?.getAttribute("href") || "",
+        rel: card.querySelector("a.go")?.getAttribute("rel") || "" })));
+      check(extra.length > 0, "Single-shop products did not appear after the opt-in");
+      check(extra.every((card) => !card.page), "A product without its own page links to /produkt/");
+      check(extra.every((card) => /^https:\/\//.test(card.go) && card.rel.includes("sponsored")), "Single-shop card has no sponsored partner link");
+      await inspectLayout();
+    });
   } else {
     scenarios.push({ name: "listing filters keep real results", skipped: true, reason: "Build has no catalogue listing above the publication threshold" });
   }

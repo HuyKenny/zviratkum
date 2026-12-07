@@ -9,7 +9,8 @@ EXPECTED_PID = "101951839"      # CJ promotional property "Zviratkum.cz" (verifi
 REQUIRED_LIMITS = ("max_partners", "max_products", "max_offers", "max_offers_per_partner", "max_api_calls", "max_gtin_queries", "max_import_seconds",
                    "max_partner_seconds", "max_response_bytes", "max_retries", "max_build_files", "max_build_bytes",
                    "stale_after_hours", "drop_after_days", "shrink_guard", "history_days", "history_min_points", "max_db_operations",
-                   "max_feed_shops", "max_offers_per_feed_shop", "max_feed_bytes", "max_feed_seconds")
+                   "max_feed_shops", "max_offers_per_feed_shop", "max_feed_bytes", "max_feed_seconds",
+                   "max_extra_products", "max_extra_bytes")
 
 
 def _load(rel):

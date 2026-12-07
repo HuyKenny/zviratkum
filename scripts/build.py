@@ -464,7 +464,11 @@ def pager_html(path, n, total):
     return f'<nav class="pager" aria-label="Stránkování"><ul>{"".join(li)}</ul></nav>'
 
 
-def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key, *, description="", navigation="", help_html="", title=None, products_heading=None, canonical_path=None):
+EXTRA_CHUNK = 2000
+
+
+def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key, *, description="", navigation="", help_html="", title=None, products_heading=None, canonical_path=None, extra=()):
+    """extra: capped-out products of this list (no page of their own): only in /data/l/<key>-x<N>.json for the filters."""
     items = sorted(items, key=lambda v: (not v["fresh"], -len([o for o in v["offers"] if o["eligible"]]), v["u_min"] or 10**12, v["title"]))
     # Crawlable pages link only to products that are indexable (a current offer); the client filters keep all of them.
     shown = [v for v in items if v["fresh"]] or items
@@ -478,7 +482,8 @@ def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key, *,
                 f'<div class="catalog-shortcuts"><a class="catalog-skip" href="#produkty">Přejít na produkty ({len(shown)}) {icon("arrow-right")}</a>{guide_link}</div></header>'
                 f'{navigation if n == 1 else ""}'
                 f'<section aria-labelledby="produkty"><div class="section-heading catalog-products-heading"><h2 id="produkty">{esc(products_heading or "Porovnání cen a nabídek")}</h2><span class="section-hint">{len(shown)} produktů</span></div>'
-                f'<div class="filters js-only" data-list-key="{esc(list_key)}" data-total="{len(items)}"></div>'
+                f'<div class="filters js-only" data-list-key="{esc(list_key)}" data-total="{len(items)}"'
+                + (f' data-extra="{len(extra)}" data-extra-parts="{-(-len(extra) // EXTRA_CHUNK)}"' if extra else "") + '></div>'
                 f'<p class="muted small">Řadíme podle počtu obchodů s aktuální nabídkou a pak podle ceny za jednotku. Provize pořadí neovlivňuje.</p>'
                 f'<ul class="grid" id="grid">{"".join(card(v, shops, i) for i, v in enumerate(chunk))}</ul>{pager}</section>'
                 f'{L.price_examples(items) if n == 1 else ""}{help_html if n == 1 else ""}')
@@ -495,6 +500,41 @@ def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key, *,
                                 canonical_path=page_url(canonical_path, n) if canonical_path else None), index=n == 1 and not canonical_path,
                  sig=SEO.signature(page_heading, intro, [(v["slug"], v["min_h"]) for v in chunk]))
     out.write(f'/data/l/{list_key}.json', json.dumps([client_row(v, links=False, current_only=True) for v in items], ensure_ascii=False, separators=(",", ":")))
+    for n in range(0, len(extra), EXTRA_CHUNK):
+        out.write(f'/data/l/{list_key}-x{n // EXTRA_CHUNK + 1}.json',
+                  json.dumps([extra_row(v) for v in extra[n:n + EXTRA_CHUNK]], ensure_ascii=False, separators=(",", ":")))
+
+
+def fit_extras(extra_for, budget):
+    """Trim every list by the same share (best-ranked rows stay) until the serialised rows fit the byte budget."""
+    size = {}
+    for rows in extra_for.values():
+        for v in rows:
+            if v["key"] not in size:
+                size[v["key"]] = len(json.dumps(extra_row(v), ensure_ascii=False, separators=(",", ":")).encode()) + 1
+    total = sum(size[v["key"]] for rows in extra_for.values() for v in rows)
+    if total <= budget:
+        return extra_for
+    share = budget / total
+    out = {}
+    for key, rows in extra_for.items():
+        keep, used, cap = [], 0, share * sum(size[v["key"]] for v in rows)
+        for v in rows:
+            if used + size[v["key"]] > cap:
+                break
+            keep.append(v)
+            used += size[v["key"]]
+        out[key] = keep
+    return out
+
+
+def extra_row(v):
+    """A product without its own page: the cheapest current offer only, with our tracking link (already checked by
+    click_ok / cj_click_ok before the catalogue was built). Same shape as client_row, so the filters treat it alike."""
+    best = min((o for o in v["offers"] if o["eligible"]), key=lambda o: o["p"])
+    return {"x": 1, "t": v["title"], "b": v["brand"], "i": v["img"], "sp": v["species"], "c": v["category"], "ls": v["life_stage"],
+            "z": v["size"], "ul": v["ulabel"], "m": v["min_h"], "u": v["u_min"], "n": 1, "f": True,
+            "o": [{"s": best["shop"], "p": best["p"], "a": best["av"], "g": best["go"], "e": True, "st": False, "at": best["at"]}]}
 
 
 def client_row(v, links=True, current_only=False, best_only=False):
@@ -583,7 +623,10 @@ def main():
     if not raw:
         sys.exit("no offers in data/raw - nothing to build (the last deployed version stays live)")
     prev = {} if synthetic else load_state()
-    variants, state, report = C.build(raw, prev, limits, shops)
+    extras = []
+    variants, state, report = C.build(raw, prev, limits, shops, extras=extras)
+    extras = extras[:limits["max_extra_products"]]
+    report["extra_products"] = len(extras)
     if not any(v["fresh"] for v in variants):
         sys.exit("no product with a fresh offer - refusing to publish a site that would only show stale prices")
     by_slug = {v["slug"]: v for v in variants}
@@ -660,6 +703,20 @@ def main():
         out.page(f'/produkt/{v["slug"]}/', product_page(site, v, shops, limits, features, by_slug, built_iso, species_live, lists, brand_paths.get(v["slug"])),
                  index=v["fresh"], sig=SEO.signature(v["title"], v["img"], sorted((o["shop"], o["p"]) for o in v["offers"] if o["eligible"])))
 
+    # Capped-out products join the category and subcategory filters (not the hubs: they would repeat every row).
+    extra_lists = L.primary_lists(extras, 0)
+    extra_for = {}
+    for sp in species_live:
+        for c in L.CATEGORY_ORDER:
+            if (sp, c) in lists and not L.canonical_parent(sp, c, lists):
+                extra_for[f'{SPECIES_SLUG[sp]}-{c}'] = extra_lists.get((sp, c), [])
+        for child in children_by_species[sp]:
+            extra_for[f'{SPECIES_SLUG[sp]}-{child["parent"]}-{child["slug"]}'] = \
+                [v for v in extra_lists.get((sp, child["parent"]), ()) if L.matches_selection(v, child)]
+    extra_for = fit_extras(extra_for, limits["max_extra_bytes"])
+    report["extra_bytes"] = sum(len(json.dumps(extra_row(v), ensure_ascii=False, separators=(",", ":")).encode()) + 1
+                                for rows in extra_for.values() for v in rows)
+
     # Species hubs, stable parent URLs and finite useful subcategories.
     category_report = {}
     for sp in species_live:
@@ -687,7 +744,8 @@ def main():
             listing_pages(site, out, path, h1, intro, items, shops,
                           [("Úvod", "/"), (L.HUB_H1[sp], base), (h1, path)], f'{SPECIES_SLUG[sp]}-{c}',
                           description=L.description(sp, c, f=f), title=L.page_title(L.seo_name(sp, c), f), navigation=subnav,
-                          help_html=L.category_help(sp, c, items, children, published_paths), canonical_path=L.canonical_parent(sp, c, lists))
+                          help_html=L.category_help(sp, c, items, children, published_paths), canonical_path=L.canonical_parent(sp, c, lists),
+                          extra=extra_for.get(f'{SPECIES_SLUG[sp]}-{c}', ()))
         for child in children:
             parent = child["parent"]
             back = f'<p class="category-back"><a href="{base}{parent}/">Všechny: {esc(L.category_title(sp, parent))}</a></p>'
@@ -696,7 +754,8 @@ def main():
                           [("Úvod", "/"), (L.HUB_H1[sp], base), (L.category_title(sp, parent), f'{base}{parent}/'), (child["label"], child["path"])],
                           f'{SPECIES_SLUG[sp]}-{parent}-{child["slug"]}', description=L.description(sp, parent, child["label"], f=L.facts(child["items"])),
                           title=L.page_title(child["label"], L.facts(child["items"])), navigation=back,
-                          help_html=render_guide(child['label'], sp, parent, child['slug'], published_paths))
+                          help_html=render_guide(child['label'], sp, parent, child['slug'], published_paths),
+                          extra=extra_for.get(f'{SPECIES_SLUG[sp]}-{parent}-{child["slug"]}', ()))
     directory_path = '/kategorie/'
     out.page(directory_path, site.layout(directory_path, 'Všechny kategorie chovatelských potřeb | Zvířátkům.cz',
              'Přehled kategorií pro psy, kočky, hlodavce, ptáky i další zvířata. Konkrétní typy potřeb, rady k výběru a srovnání cen obchodů.',
@@ -1005,7 +1064,7 @@ def main():
     size = sum(p.stat().st_size for p in DIST.rglob("*") if p.is_file())
     report.update({"files": files, "bytes": size, "listings": len(lists), "env": env, "built": built_iso, "synthetic": synthetic,
                    "indexable_products": sum(1 for v in variants if v["fresh"])})
-    print(json.dumps({k: report[k] for k in ("variants", "multi_shop", "indexable_products", "listings", "files", "bytes", "split_gtin_groups", "variants_capped")}))
+    print(json.dumps({k: report[k] for k in ("variants", "multi_shop", "indexable_products", "listings", "files", "bytes", "split_gtin_groups", "variants_capped", "extra_products", "extra_bytes")}))
     if files > limits["max_build_files"] or size > limits["max_build_bytes"]:
         sys.exit(f"build too big: {files} files / {size} bytes (limits {limits['max_build_files']} / {limits['max_build_bytes']}) - not deploying")
     if not synthetic:

@@ -439,6 +439,12 @@ async function initFilters() {
   const [rows, M] = await Promise.all([catalogFetch(`/data/l/${box.dataset.listKey}.json`).then((r) => r.json()).catch(() => null), meta(), shops()]);
   if (!rows) return;
   const brands = [...new Set(rows.map((r) => r.b).filter(Boolean))].sort((a, b) => a.localeCompare(b, "cs"));
+  // Capped-out products have no page of their own; their cards link straight to the shop. Loaded only on request.
+  const extraCount = +box.dataset.extra || 0, extraParts = Math.min(+box.dataset.extraParts || 0, 100);
+  let extraRows = null, extraLoading = null;
+  const loadExtra = () => extraLoading ||= Promise.all(Array.from({ length: extraParts }, (_, i) =>
+    catalogFetch(`/data/l/${box.dataset.listKey}-x${i + 1}.json`).then((r) => r.json()).catch(() => [])))
+    .then((parts) => { extraRows = parts.flat().filter((r) => r && r.x === 1); });
   const stages = [...new Set(rows.map((r) => r.ls).filter(Boolean))];
   const pets = load().pets.filter((p) => p.species && p.stage && stages.includes(p.stage));
   box.innerHTML = `<form class="fl" aria-label="Filtry">
@@ -446,6 +452,7 @@ async function initFilters() {
     ${stages.length ? `<div><label for="f-l">Fáze života</label><select id="f-l"><option value="">Všechny</option>${stages.map((s) => `<option value="${s}">${lab("ls", s)}</option>`).join("")}</select></div>` : ""}
     <div><label for="f-s">Řazení</label><select id="f-s"><option value="">Doporučené (obchody, cena za jednotku)</option><option value="u">Cena za kg / l / ks</option><option value="p">Cena</option></select></div>
     <div class="chk"><input id="f-f" type="checkbox"><label for="f-f">Jen s aktuální nabídkou</label></div>
+    ${extraCount ? `<div class="chk"><input id="f-x" type="checkbox"><label for="f-x">I produkty z jediného obchodu (${extraCount.toLocaleString("cs-CZ")})</label></div>` : ""}
     ${pets.length ? `<div><label for="f-pet">Fáze podle mazlíčka</label><select id="f-pet"><option value="">Nevybráno</option>${pets.map((p) => `<option value="${h(p.id)}">${h(p.nick || lab("sp", p.species))}</option>`).join("")}</select></div>` : ""}
     <button type="reset" class="btn-s" id="f-clear" hidden>Zrušit filtry</button>
     <p class="fl-n" aria-live="polite"></p></form>`;
@@ -455,9 +462,20 @@ async function initFilters() {
   grid.after(moreBox);
   const more = $("button", moreBox), pageSize = 50;
   let page = 1;
-  const el = { b: $("#f-b", box), l: $("#f-l", box), s: $("#f-s", box), f: $("#f-f", box), pet: $("#f-pet", box) };
-  const apply = () => {
-    const f = { b: el.b.value, l: el.l?.value || "", s: el.s.value, f: el.f.checked ? "1" : "" };
+  const el = { b: $("#f-b", box), l: $("#f-l", box), s: $("#f-s", box), f: $("#f-f", box), x: $("#f-x", box), pet: $("#f-pet", box) };
+  const apply = async () => {
+    const f = { b: el.b.value, l: el.l?.value || "", s: el.s.value, f: el.f.checked ? "1" : "", x: el.x?.checked ? "1" : "" };
+    if (f.x && !extraRows) {
+      $(".fl-n", box).textContent = "Načítám další produkty…";
+      await loadExtra();
+      const known = new Set([...el.b.options].map((o) => o.value));
+      const added = [...new Set(extraRows.map((r) => r.b).filter((b) => b && !known.has(b)))];
+      if (added.length) {
+        const current = el.b.value, all = [...known].filter(Boolean).concat(added).sort((a, b) => a.localeCompare(b, "cs"));
+        el.b.innerHTML = `<option value="">Všechny</option>${all.map((b) => `<option>${h(b)}</option>`).join("")}`;
+        el.b.value = current;
+      }
+    }
     const active = Object.values(f).some(Boolean);
     $("#f-clear", box).hidden = !active && !el.pet?.value;
     if (!active) {
@@ -467,7 +485,7 @@ async function initFilters() {
       counters(); return;
     }
     const now = Date.now(), hours = M.stale_after_hours || L.STALE_HOURS_DEFAULT;
-    const r = L.listingResults(rows, f, now, hours);
+    const r = L.listingResults(f.x && extraRows ? rows.concat(extraRows) : rows, f, now, hours);
     page = Math.max(1, Math.min(page, Math.ceil(r.length / pageSize) || 1));
     const shown = Math.min(page * pageSize, r.length), remaining = r.length - shown;
     const hash = new URLSearchParams(Object.entries(f).filter(([, value]) => value));
@@ -484,6 +502,7 @@ async function initFilters() {
     const state = new URLSearchParams(location.hash.slice(1));
     el.b.value = state.get("b") || ""; if (el.l) el.l.value = state.get("l") || "";
     el.s.value = state.get("s") || ""; el.f.checked = state.get("f") === "1";
+    if (el.x) el.x.checked = state.get("x") === "1";
     if (el.pet) el.pet.value = "";
     page = /^\d{1,5}$/.test(state.get("p") || "") ? Math.max(1, +state.get("p")) : 1;
     apply();
@@ -513,9 +532,9 @@ async function initFilters() {
     if (firstNew) { firstNew.focus({ preventScroll: true }); firstNew.scrollIntoView({ block: "start", behavior: "instant" }); }
   });
   window.addEventListener("hashchange", () => {
-    if (!location.hash || /(?:^#|&)(?:b|l|s|f|p)=/.test(location.hash)) restore();
+    if (!location.hash || /(?:^#|&)(?:b|l|s|f|x|p)=/.test(location.hash)) restore();
   });
-  if (/(?:^#|&)(?:b|l|s|f|p)=/.test(location.hash)) restore();
+  if (/(?:^#|&)(?:b|l|s|f|x|p)=/.test(location.hash)) restore();
 }
 function cardShops(r, n) {
   const count = n ? n + (n === 1 ? " obchod" : n < 5 ? " obchody" : " obchodů") : "Bez aktuální nabídky skladem";
@@ -524,7 +543,18 @@ function cardShops(r, n) {
   return logo ? `${logo}${n > 1 ? ` · ${count}` : ""}` : count;
 }
 
+function extraCardHTML(r) {
+  const best = L.partnerOffer(r, null, Date.now(), catalogStaleHours);
+  if (!best) return "";
+  const shopName = shopsCache[best.s]?.name || best.s;
+  const img = r.i ? `<img class="pimg" src="${h(r.i)}" alt="${h(r.t)}" width="240" height="240" loading="lazy" referrerpolicy="no-referrer">` : '<div class="pimg noimg"></div>';
+  return `<li class="card card-extra" data-price-at="${h(best.at)}"><span class="card-a">${img}<span class="ttl">${h(r.t)}</span></span>
+    <span class="meta"><span class="price">${L.czk(best.p)}</span>${r.u ? `<span class="unit">${L.czk(r.u)}/${h(r.ul)}</span>` : ""}<span class="shops">${shopLogo(shopsCache[best.s], "shop-logo sm") || h(shopName)} · jen 1 obchod</span></span>
+    <a class="card-offers go" href="${h(L.partnerUrl(best.g))}" target="_blank" rel="sponsored nofollow noopener" data-shop="${h(best.s)}" data-offer-at="${h(best.at)}" data-placement="listing_extra">Do obchodu ${h(shopName)} <span class="sr">(nové okno)</span></a></li>`;
+}
+
 function cardHTML(r) {
+  if (r.x === 1) return extraCardHTML(r);
   r = liveRow(r);
   const n = r.n;
   const at = L.offerFor(r, null, Date.now(), catalogStaleHours)?.at || "";
