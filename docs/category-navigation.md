@@ -37,7 +37,7 @@ Listings proceed directly from category navigation to products, without a separa
 The thumbnail is the product with the most current offers. Main categories get a species-specific lead and a "how to choose"
 block on page 1. Descriptions retain current product and merchant counts. Titles carry the
 lowest current price (categories) or the number of shops (hubs). Pagination is compact (first, current +-1, last, prev/next,
-48 products per page); page 1 is always linked by its root URL, pages 2+ keep self-canonicals but are not in the sitemap.
+50 products per page); page 1 is always linked by its root URL, pages 2+ keep self-canonicals but are not in the sitemap.
 Shop logos are local WebP files in `static/img/shops/` (from the kuponmat library via `scripts/portfolio/shop-logos.py`
 in the workspace) and appear in the offers table, cards, shopping list, home page and `/obchody/`.
 The Dr. Max logo was replaced on 6 December 2026 with the owner's supplied 1280 x 437 WebP, preserving its original bytes

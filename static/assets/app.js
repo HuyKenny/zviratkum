@@ -451,9 +451,9 @@ async function initFilters() {
     <p class="fl-n" aria-live="polite"></p></form>`;
   const grid = $("#grid"), pager = $(".pager"), html0 = grid.innerHTML;
   const moreBox = document.createElement("p"); moreBox.className = "filter-more"; moreBox.hidden = true;
-  moreBox.innerHTML = '<button type="button" class="btn alt">Zobrazit dalších 24 produktů</button>';
+  moreBox.innerHTML = '<button type="button" class="btn alt">Zobrazit dalších 50 produktů</button>';
   grid.after(moreBox);
-  const more = $("button", moreBox), pageSize = 24;
+  const more = $("button", moreBox), pageSize = 50;
   let page = 1;
   const el = { b: $("#f-b", box), l: $("#f-l", box), s: $("#f-s", box), f: $("#f-f", box), pet: $("#f-pet", box) };
   const apply = () => {
