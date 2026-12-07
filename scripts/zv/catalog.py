@@ -81,7 +81,8 @@ def variant_key(o, size):
 
 
 def _rank(v):
-    return (-len([o for o in v["offers"] if o["eligible"]]), v["size"] is None, not v["fresh"], not v["img"], v["title"])
+    # "live": already published last build. Keeping URLs stable matters for indexing more than a marginal swap.
+    return (-len([o for o in v["offers"] if o["eligible"]]), not v.get("live"), v["size"] is None, not v["fresh"], not v["img"], v["title"])
 
 
 def _shop_queue(variants, indexes):
@@ -252,6 +253,7 @@ def build(raw_by_shop, prev_state, limits, shops, now=None):
             final[key] = offs
 
     slugs = dict(prev_state.get("slugs") or {})
+    live = set(prev_state.get("published") or {})
     used = set(slugs.values())
     first_seen = dict(prev_state.get("first_seen") or {})
     history = {k: list(v) for k, v in (prev_state.get("history") or {}).items()}
@@ -319,7 +321,7 @@ def build(raw_by_shop, prev_state, limits, shops, now=None):
             "img": next((o["img"] for o in offs if o.get("img")), ""),
             "desc": desc_o.get("d") or "", "desc_shop": desc_o["shop"] if desc_o.get("d") else None,
             "offers": out_offers, "min_h": min_h, "n_shops": len(out_offers), "fresh": bool(elig),
-            "history": h, "first_seen": first_seen[key], "line": line_key(brand, title),
+            "history": h, "first_seen": first_seen[key], "line": line_key(brand, title), "live": slugs[key] in live,
         })
     # cap: products with more shops, a known size and fresh offers first (never by commission - we do not know it)
     if len(variants) > limits["max_products"]:

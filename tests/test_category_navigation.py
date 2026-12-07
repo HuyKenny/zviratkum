@@ -39,7 +39,9 @@ class CategoryNavigation(unittest.TestCase):
         self.assertEqual(len(disclosures), 2)
         self.assertTrue(all("open" not in a for a in disclosures))
         self.assertIn("Další podkategorie (5)", html)
-        self.assertIn("Vybrat podle značky a řady (25)", html)
+        # 12 most relevant brands stay visible as plain links, the other 13 are folded
+        self.assertEqual(html.split('class="brand-chips"', 1)[1].split("</ul>", 1)[0].count("<a "), 12)
+        self.assertIn("Všechny značky a řady (25)", html)
 
     def test_small_navigation_does_not_add_empty_controls(self):
         html = L.category_navigation(entries()[:3], "Podkategorie", max_visible=8)

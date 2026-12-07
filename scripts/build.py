@@ -24,7 +24,7 @@ APP = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(APP / "scripts"))
 from zv import catalog as C, settings as S, taxonomy as T, units as U  # noqa: E402
 from zv import listings as L, feeds as FD, offers as OF  # noqa: E402
-from zv import shipping as SH  # noqa: E402
+from zv import shipping as SH, seo as SEO  # noqa: E402
 from zv.category_content import render_guide, guide_for, guide_metrics  # noqa: E402
 from zv.html import Site, esc, czk, jsonld, icon, SITE, OPERATOR  # noqa: E402
 from zv.recommendations import comparable_products, small_food_packs  # noqa: E402
@@ -48,6 +48,7 @@ class Out:
         self.files = 0
         self.bytes = 0
         self.sitemap = []
+        self.sigs = {}             # path -> content fingerprint for <lastmod>
 
     def write(self, rel, text):
         p = DIST / rel.lstrip("/")
@@ -57,10 +58,11 @@ class Out:
         self.files += 1
         self.bytes += len(data)
 
-    def page(self, path, html, index=False):
+    def page(self, path, html, index=False, sig=None):
         self.write(path + "index.html" if path.endswith("/") else path, html)
         if index:
             self.sitemap.append(path)
+            self.sigs[path] = sig or SEO.page_signature(html)
 
 
 def load_raw(synthetic):
@@ -118,11 +120,13 @@ def cz_date(d):
     return f"{int(dd)}. {int(m)}. {y}"
 
 
-def img_tag(v, w=240, cls="pimg", eager=False):
+def img_tag(v, w=240, cls="pimg", eager=False, lazy=True):
+    """eager: the page's main image (fetchpriority high); lazy=False: above the fold, loaded normally."""
     if not v.get("img"):
         return f'<div class="{cls} noimg" aria-hidden="true"></div>'
+    load = LOAD_EAGER if eager else LOAD_LAZY if lazy else 'loading="eager"'
     return (f'<img class="{cls}" src="{esc(v["img"])}" alt="{esc(v["title"])}" width="{w}" height="{w}" '
-            f'{LOAD_EAGER if eager else LOAD_LAZY} decoding="async" referrerpolicy="no-referrer">')
+            f'{load} decoding="async" referrerpolicy="no-referrer">')
 
 
 def unit_txt(v, h_key="u_min"):
@@ -187,7 +191,8 @@ def shipping_html(shop, goods_h=None, weight_g=None, title=""):
     return f'<div class="shipping-quote"><span class="shipping-price">{esc(price)}</span>{threshold}{detail}</div>'
 
 
-def card(v, shops):
+def card(v, shops, pos=None):
+    """pos: index on a listing page; the first row loads without lazy-loading (LCP), the very first with high priority."""
     best = next((o for o in v["offers"] if o["eligible"]), None)
     price = (f'<span class="price">od {czk(v["min_h"])}</span>' if best else '<span class="price muted">bez aktuální nabídky</span>')
     unit = f'<span class="unit">{unit_txt(v)}</span>' if best and v.get("u_min") else ""
@@ -195,7 +200,7 @@ def card(v, shops):
     shops_txt = f'{n} obchod{"y" if 1 < n < 5 else "ů" if n >= 5 else ""}' if n else "nabídky zastaralé"
     if best and shops.get(best["shop"], {}).get("logo"):
         shops_txt = f'nejlevněji {shop_logo(shops[best["shop"]], "shop-logo sm")}' + (f' · {shops_txt}' if n > 1 else "")
-    return (f'<li class="card" data-price-at="{esc(best["at"] if best else "")}"><a href="/produkt/{esc(v["slug"])}/" class="card-a">{img_tag(v)}'
+    return (f'<li class="card" data-price-at="{esc(best["at"] if best else "")}"><a href="/produkt/{esc(v["slug"])}/" class="card-a">{img_tag(v, eager=pos == 0, lazy=pos is None or pos >= 6)}'
             f'<span class="ttl">{esc(v["title"])}</span></a>'
             f'<span class="meta">{price}{unit}<span class="shops">{shops_txt}</span></span>'
             f'<a class="card-offers" href="/produkt/{esc(v["slug"])}/#nabidky" aria-label="Zobrazit nabídky: {esc(v["title"])}">Zobrazit nabídky {icon("arrow-right")}</a>'
@@ -215,7 +220,7 @@ def history_svg(h):
             f'<figcaption>Nejnižší cena, kterou jsme zaznamenali: {czk(lo)} · nejvyšší {czk(hi)} · {len(pts)} denních záznamů od {cz_date(h[0][0])}.</figcaption></figure>')
 
 
-def product_page(site, v, shops, limits, features, by_slug, built_iso, species_live=None, category_paths=None):
+def product_page(site, v, shops, limits, features, by_slug, built_iso, species_live=None, category_paths=None, brand_path=None):
     elig = sorted((o for o in v["offers"] if o["eligible"]), key=lambda o: (o["p"], o["shop"]))
     best = elig[0] if elig else None
     rows = []
@@ -253,7 +258,8 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
         if v.get("alt_u_min"):
             u += f' · {czk(v["alt_u_min"])}/l'
         facts.append(("Nejnižší cena za jednotku", u))
-    facts.append(("Značka", esc(v["brand"]) or "neuvedeno"))
+    brand_html = (f'<a href="{esc(brand_path[0])}">{esc(v["brand"])}</a>' if v["brand"] and brand_path else esc(v["brand"])) or "neuvedeno"
+    facts.append(("Značka", brand_html))
     # Stored GTIN is normalised to 14 digits. Do not lstrip all zeroes: an EAN or
     # UPC can legitimately begin with zero, and its displayed checksum would break.
     facts.append(("Čárový kód (GTIN)", esc(v["gtin"]) if v.get("gtin") else "neuvedeno"))
@@ -303,15 +309,19 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
     head = ""
     if elig:
         prices = [o["p"] for o in elig]
-        ld = {"@context": "https://schema.org", "@type": "Product", "name": v["title"], "url": f'{SITE}/produkt/{v["slug"]}/',
+        url = f'{SITE}/produkt/{v["slug"]}/'
+        ld = {"@context": "https://schema.org", "@type": "Product", "name": v["title"], "url": url,
+              "description": SEO.clip_words(SEO.plain(v["desc"]) or v["title"], 300),
               "offers": {"@type": "AggregateOffer", "priceCurrency": "CZK", "lowPrice": f'{min(prices) / 100:.2f}',
-                         "highPrice": f'{max(prices) / 100:.2f}', "offerCount": len(prices)}}
+                         "highPrice": f'{max(prices) / 100:.2f}', "offerCount": len(prices),
+                         "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}
         if v["img"]:
             ld["image"] = v["img"]
         if v["brand"]:
             ld["brand"] = {"@type": "Brand", "name": v["brand"]}
-        if v.get("gtin"):
-            ld["gtin14"] = v["gtin"]
+        ld.update(SEO.gtin_fields(v.get("gtin")))
+        if v.get("size"):
+            ld["size"] = size_txt(v["size"])
         head = jsonld(ld)
     stale_banner = "" if elig else '<p class="warn">Žádná nabídka teď není aktuální (obchod produkt nemá skladem, nebo jsme ceny dlouho neobnovili). Neuvádíme proto nejnižší cenu.</p>'
     all_offers = f'<a class="purchase-all text-link" href="#nabidky">Všechny nabídky ({len(v["offers"])}) {icon("arrow-right")}</a>'
@@ -359,10 +369,63 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
             f'Nabídky starší než {limits["stale_after_hours"]} hodin označujeme jako zastaralé a nepočítáme je do nejnižší ceny.</p></section>'
             f'<section id="parametry" class="product-spec"><h2>Parametry produktu</h2><table class="spec">{facts_html}</table></section>'
             f'{calc}{sib_html}{hist}{alternatives}{desc}</article>{purchase_dock}')
-    title = f'{v["title"]} – srovnání cen' + (f' od {czk(v["min_h"])}' if elig else "")
-    descr = (f'{v["title"]}: {len(elig)} zaznamenaných nabídek od {czk(v["min_h"])}' + (f', {unit_txt(v)}' if v.get("u_min") else "") + '. Porovnání ceny, parametrů a dostupnosti v obchodech.') if elig \
-        else f'{v["title"]}: přehled nabídek. Aktuální cenu teď neznáme.'
-    return site.layout(f'/produkt/{v["slug"]}/', title.replace(" ", " ")[:70], descr.replace(" ", " ")[:160], body, crumbs=crumbs, index=bool(elig), extra_head=head, page_class="pg-product")
+    n_elig_shops = len({o["shop"] for o in elig})
+    title = SEO.product_title(v["title"], v["min_h"] if elig else None, n_elig_shops)
+    descr = SEO.product_description(v["title"], n_elig_shops, v["min_h"] if elig else None, max(o["p"] for o in elig) if elig else None,
+                                    unit_txt(v).replace("\u00a0", " ") if v.get("u_min") else "",
+                                    shops.get(best["shop"], {}).get("name", "") if best else "")
+    image = {"src": v["img"], "alt": v["title"]} if v.get("img") else None
+    return site.layout(f'/produkt/{v["slug"]}/', title, descr, body, crumbs=crumbs, index=bool(elig), extra_head=head, page_class="pg-product", image=image)
+
+
+SITEMAP_CHUNK = 5000
+MAX_RETIRED = 1900           # Workers static assets: 2000 static redirects in total
+
+
+def sitemap_files(lastmods, hubs):
+    """sitemap.xml = index of sitemap-listings / -content / -products-N, so Search Console reports each type separately."""
+    groups = {"listings": [], "content": [], "products": []}
+    for p in sorted(lastmods):
+        kind = "products" if p.startswith("/produkt/") else "listings" if any(p.startswith(h) for h in hubs) else "content"
+        groups[kind].append(p)
+    files = {}
+    for kind, paths in groups.items():
+        chunks = [paths[i:i + SITEMAP_CHUNK] for i in range(0, len(paths), SITEMAP_CHUNK)]
+        for i, chunk in enumerate(chunks, 1):
+            name = f"sitemap-{kind}-{i}.xml" if kind == "products" else f"sitemap-{kind}.xml"
+            urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{lastmods[p][1]}</lastmod></url>" for p in chunk)
+            files[name] = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n'
+            files.setdefault("_index", []).append((name, max(lastmods[p][1] for p in chunk)))
+    index = "".join(f"<sitemap><loc>{SITE}/{name}</loc><lastmod>{d}</lastmod></sitemap>" for name, d in files.pop("_index", []))
+    files["sitemap.xml"] = f'<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{index}</sitemapindex>\n'
+    return files
+
+
+def product_home(v, species_live, lists):
+    """Where a product's visitors go if the product leaves the catalogue: its category, else its species hub, else home."""
+    sp, category = v.get("species"), v.get("category")
+    if sp in SPECIES_SLUG and sp in species_live:
+        if category and (sp, category) in lists:
+            return f'/{SPECIES_SLUG[sp]}/{CAT_SLUG[category]}/'
+        return f'/{SPECIES_SLUG[sp]}/'
+    return "/"
+
+
+def live_target(path):
+    """A remembered target can disappear later (category below minimum): fall back to its parent, then home."""
+    while path != "/" and not (DIST / path.lstrip("/") / "index.html").exists():
+        path = path.rstrip("/").rsplit("/", 1)[0] + "/"
+    return path
+
+
+def retire_products(prev_published, prev_retired, published, today, limit=MAX_RETIRED):
+    """{slug: [target, date]}: newly dropped products join, returning ones leave, the newest `limit` are kept."""
+    retired = {slug: list(x) for slug, x in prev_retired.items() if slug not in published}
+    for slug, target in prev_published.items():
+        if slug not in published and slug not in retired:
+            retired[slug] = [target, today]
+    keep = sorted(retired.items(), key=lambda x: (x[1][1], x[0]), reverse=True)[:limit]
+    return dict(keep)
 
 
 def page_url(path, i):
@@ -403,25 +466,34 @@ def pager_html(path, n, total):
 
 def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key, *, description="", navigation="", help_html="", title=None, products_heading=None, canonical_path=None):
     items = sorted(items, key=lambda v: (not v["fresh"], -len([o for o in v["offers"] if o["eligible"]]), v["u_min"] or 10**12, v["title"]))
-    pages = [items[i:i + PER_PAGE] for i in range(0, len(items), PER_PAGE)] or [[]]
+    # Crawlable pages link only to products that are indexable (a current offer); the client filters keep all of them.
+    shown = [v for v in items if v["fresh"]] or items
+    pages = [shown[i:i + PER_PAGE] for i in range(0, len(shown), PER_PAGE)] or [[]]
     for n, chunk in enumerate(pages, 1):
         p = path if n == 1 else f'{path}strana/{n}/'
         pager = pager_html(path, n, len(pages))
         page_heading = h1 if n == 1 else f"{h1}: strana {n}"
         guide_link = '<a class="catalog-skip" href="#jak-vybrat">Jak vybírat</a>' if n == 1 and 'id="jak-vybrat"' in help_html else ''
         body = (f'<header class="catalog-header"><p class="eyebrow">Srovnání cen českých obchodů</p><h1>{esc(page_heading)}</h1><p class="lead">{esc(intro)}</p>'
-                f'<div class="catalog-shortcuts"><a class="catalog-skip" href="#produkty">Přejít na produkty ({len(items)}) {icon("arrow-right")}</a>{guide_link}</div></header>'
+                f'<div class="catalog-shortcuts"><a class="catalog-skip" href="#produkty">Přejít na produkty ({len(shown)}) {icon("arrow-right")}</a>{guide_link}</div></header>'
                 f'{navigation if n == 1 else ""}'
-                f'<section aria-labelledby="produkty"><div class="section-heading catalog-products-heading"><h2 id="produkty">{esc(products_heading or "Porovnání cen a nabídek")}</h2><span class="section-hint">{len(items)} produktů</span></div>'
+                f'<section aria-labelledby="produkty"><div class="section-heading catalog-products-heading"><h2 id="produkty">{esc(products_heading or "Porovnání cen a nabídek")}</h2><span class="section-hint">{len(shown)} produktů</span></div>'
                 f'<div class="filters js-only" data-list-key="{esc(list_key)}" data-total="{len(items)}"></div>'
                 f'<p class="muted small">Řadíme podle počtu obchodů s aktuální nabídkou a pak podle ceny za jednotku. Provize pořadí neovlivňuje.</p>'
-                f'<ul class="grid" id="grid">{"".join(card(v, shops) for v in chunk)}</ul>{pager}</section>'
+                f'<ul class="grid" id="grid">{"".join(card(v, shops, i) for i, v in enumerate(chunk))}</ul>{pager}</section>'
                 f'{L.price_examples(items) if n == 1 else ""}{help_html if n == 1 else ""}')
-        page_title = (title or f'{h1}: srovnání cen') + ("" if n == 1 else f", strana {n}") + ' | Zvířátkům.cz'
+        page_title = (title or f'{h1}: srovnání cen') + ("" if n == 1 else f", strana {n}")
+        if len(page_title) <= SEO.TITLE_MAX - len(' | Zvířátkům.cz'):      # brand only while the phrase and price fit
+            page_title += ' | Zvířátkům.cz'
         page_description = (description or f'{h1}: porovnejte ceny a nabídky českých obchodů.') + ("" if n == 1 else f" Strana {n}.")
+        item_list = jsonld({"@context": "https://schema.org", "@type": "ItemList", "name": page_heading,
+                            "numberOfItems": len(shown), "itemListElement": [
+                                {"@type": "ListItem", "position": (n - 1) * PER_PAGE + i + 1, "url": f'{SITE}/produkt/{v["slug"]}/'}
+                                for i, v in enumerate(chunk)]}) if chunk else ""
         out.page(p, site.layout(p, page_title, page_description, body,
-                                crumbs=crumbs if n == 1 else crumbs + [(f"Strana {n}", p)], index=True, page_class="pg-list",
-                                canonical_path=page_url(canonical_path, n) if canonical_path else None), index=n == 1 and not canonical_path)
+                                crumbs=crumbs if n == 1 else crumbs + [(f"Strana {n}", p)], index=True, page_class="pg-list", extra_head=item_list,
+                                canonical_path=page_url(canonical_path, n) if canonical_path else None), index=n == 1 and not canonical_path,
+                 sig=SEO.signature(page_heading, intro, [(v["slug"], v["min_h"]) for v in chunk]))
     out.write(f'/data/l/{list_key}.json', json.dumps([client_row(v, links=False, current_only=True) for v in items], ensure_ascii=False, separators=(",", ":")))
 
 
@@ -447,9 +519,53 @@ def text_page(site, path, title, desc, inner, crumbs_title, index=True, cls="pg-
     return site.layout(path, title, desc, f'<div class="prose">{inner}</div>', crumbs=[("Úvod", "/"), (crumbs_title, path)], index=index, page_class=cls)
 
 
-def app_page(site, path, title, desc, h1, lead, app, crumbs_title, noscript):
+def tool_links(links, published):
+    """Comma list of category links that exist in this build (a category below the minimum is not published)."""
+    ok = [f'<a href="{href}">{esc(label)}</a>' for href, label in links if href in published]
+    return (", ".join(ok[:-1]) + " a " + ok[-1]) if len(ok) > 1 else "".join(ok)
+
+
+CALC_ABOUT = (
+    '<h2>Jak spočítat, kolik stojí krmení psa nebo kočky</h2>'
+    '<p>Cena balení sama o sobě mnoho neřekne. Pytel granulí za 1 200 Kč může vyjít levněji než balení za 400 Kč, pokud vystačí třikrát déle. '
+    'Proto počítáme cenu za den: <strong>cena za den = cena balení ÷ hmotnost balení v gramech × denní dávka v gramech</strong>. '
+    'Z ní pak plyne cena za 30 dní a za rok i to, na kolik dní balení vystačí.</p>'
+    '<h2>Kde vzít denní dávku</h2>'
+    '<p>Doporučenou dávku uvádí výrobce na obalu v tabulce podle hmotnosti zvířete, u psů často i podle aktivity. Je to výchozí bod: '
+    'zvíře, které se hodně hýbe, potřebuje víc, kastrované nebo starší zvíře často méně. Nejpřesnější je zadat, kolik zvíře opravdu sní, '
+    'například zvážením misky po několik dní.</p>'
+    '<h2>Proč nesrovnávat jen gramy</h2>'
+    '<p>Dvě krmiva se stejnou cenou za kilogram nemusí vyjít stejně. Energeticky bohatší krmivo se dávkuje méně, takže denní náklady mohou být nižší, '
+    'i když je cena za kilogram vyšší. Porovnávejte proto cenu za den při dávce, kterou pro každé krmivo uvádí výrobce. '
+    'U kapsiček a konzerv počítá kalkulačka celou hmotnost multipacku.</p>'
+    '<h2>Kde najdete ceny</h2>'
+    '<p>Aktuální ceny balení a cenu za kilogram porovnáte v kategoriích {links}. '
+    'U každého krmiva s uvedenou hmotností najdete kalkulačku přímo na stránce produktu.</p>')
+CALC_LINKS = (("/psi/granule/", "granule pro psy"), ("/kocky/granule/", "granule pro kočky"),
+              ("/psi/mokre-krmivo/", "konzervy pro psy"), ("/kocky/mokre-krmivo/", "kapsičky pro kočky"), ("/kategorie/", "všechny kategorie"))
+
+GUIDE_ABOUT = (
+    '<h2>Jak průvodce vybírá</h2>'
+    '<p>Průvodce zúží nabídku podle druhu zvířete, typu krmiva nebo steliva, životní fáze, velikosti psa a nejvyšší ceny za jednotku. '
+    'Vychází jen z údajů, které uvádí výrobce nebo obchod v názvu a parametrech produktu. Když údaj chybí, produkt neoznačíme jako vhodný, '
+    'ale napíšeme, co o něm nevíme.</p>'
+    '<h2>Podle čeho řadíme</h2>'
+    '<p>U krmiv řadíme podle ceny za kilogram, u steliv podle ceny za kilogram nebo litr. Obě jednotky nepřevádíme, protože přepočet závisí na materiálu. '
+    'Pořadí neovlivňuje provize obchodu. Krmiva nehodnotíme podle složení a nedáváme jim skóre; u veterinárních diet se řiďte veterinářem.</p>'
+    '<h2>Krok za krokem</h2>'
+    '<ol><li>Vyberte zvíře a co hledáte: granule, mokré krmivo, nebo stelivo.</li>'
+    '<li>Upřesněte životní fázi (štěně, kotě, dospělý, senior) a u psa velikost plemene.</li>'
+    '<li>Pokud chcete, zadejte nejvyšší cenu za kilogram, litr nebo kus. Dražší produkty se nezobrazí.</li>'
+    '<li>Otevřete produkt a porovnejte nabídky obchodů včetně orientační dopravy.</li></ol>'
+    '<h2>Rovnou do kategorií</h2><p>{links}.</p>')
+GUIDE_LINKS = (("/psi/granule/pro-stenata/", "Granule pro štěňata"), ("/psi/granule/pro-velka-plemena/", "granule pro velká plemena"),
+               ("/kocky/granule/", "granule pro kočky"), ("/kocky/stelivo/", "stelivo pro kočky"), ("/kategorie/", "všechny kategorie"))
+
+
+def app_page(site, path, title, desc, h1, lead, app, crumbs_title, noscript, extra=""):
+    """extra: server-rendered explanation below the tool, so an indexed tool page is not empty without JavaScript."""
     body = (f'<h1>{esc(h1)}</h1><p class="lead">{lead}</p><div id="app" data-app="{esc(app)}"><p class="js-only" role="status">Načítáme nástroj…</p></div>'
-            f'<noscript><p class="warn">{noscript}</p></noscript>')
+            f'<noscript><p class="warn">{noscript}</p></noscript>' + (f'<section class="prose tool-about">{extra}</section>' if extra else ""))
     return site.layout(path, title, desc, body, crumbs=[("Úvod", "/"), ("Nástroje", "/nastroje/"), (crumbs_title, path)], index=app in ("calc", "guide"), page_class=f"pg-app pg-{app}")
 
 
@@ -530,9 +646,19 @@ def main():
     out = Out()
     out.files = sum(1 for p in DIST.rglob("*") if p.is_file())
 
+    # Most specific reviewed brand page that lists the product (fewest items) -> linked from the product's brand.
+    brand_paths = {}
+    for children in children_by_species.values():
+        for child in children:
+            if child.get("brands"):
+                for v in child["items"]:
+                    if v["slug"] not in brand_paths or len(child["items"]) < brand_paths[v["slug"]][1]:
+                        brand_paths[v["slug"]] = (child["path"], len(child["items"]))
+
     # product pages
     for v in variants:
-        out.page(f'/produkt/{v["slug"]}/', product_page(site, v, shops, limits, features, by_slug, built_iso, species_live, lists), index=v["fresh"])
+        out.page(f'/produkt/{v["slug"]}/', product_page(site, v, shops, limits, features, by_slug, built_iso, species_live, lists, brand_paths.get(v["slug"])),
+                 index=v["fresh"], sig=SEO.signature(v["title"], v["img"], sorted((o["shop"], o["p"]) for o in v["offers"] if o["eligible"])))
 
     # Species hubs, stable parent URLs and finite useful subcategories.
     category_report = {}
@@ -560,7 +686,7 @@ def main():
             subnav = L.category_navigation(L.category_entries(sp, lists, children, c), f'{h1}: podkategorie', f'sub-{c}-h', max_visible=8)
             listing_pages(site, out, path, h1, intro, items, shops,
                           [("Úvod", "/"), (L.HUB_H1[sp], base), (h1, path)], f'{SPECIES_SLUG[sp]}-{c}',
-                          description=L.description(sp, c, f=f), title=L.page_title(h1, f), navigation=subnav,
+                          description=L.description(sp, c, f=f), title=L.page_title(L.seo_name(sp, c), f), navigation=subnav,
                           help_html=L.category_help(sp, c, items, children, published_paths), canonical_path=L.canonical_parent(sp, c, lists))
         for child in children:
             parent = child["parent"]
@@ -687,9 +813,9 @@ def main():
                      f'<a class="text-link" href="#druhy">Prohlédnout kategorie {icon("arrow-right")}</a></div>'
                      f'<ul class="grid home-product-grid">{"".join(card(v, shops) for v in multi)}</ul></section>') if multi else ''
     home = (
-        '<section class="hero"><div class="hero-copy"><p class="eyebrow">Srovnání cen a péče o mazlíčky</p>'
-        '<h1>Pro ně to pravé.<br><span>Pro vás přehledně.</span></h1>'
-        '<p class="lead">Krmivo, výbava i každodenní péče. Porovnejte ceny českých obchodů a vyberte s rozmyslem pro svého parťáka.</p>'
+        '<section class="hero"><div class="hero-copy"><p class="eyebrow">Pro ně to pravé. Pro vás přehledně.</p>'
+        '<h1>Srovnání cen<br><span>chovatelských potřeb</span></h1>'
+        f'<p class="lead">Granule, krmivo, výbava i každodenní péče. Porovnejte ceny {L._shops_word(n_shops)} a vyberte s rozmyslem pro svého parťáka.</p>'
         f'<div class="hero-actions"><a class="btn" href="#druhy">Vybrat podle zvířete {icon("arrow-right")}</a>'
         '<a class="btn alt" href="/pruvodce/">Pomoci s výběrem</a></div>'
         f'<p class="hero-note">{icon("check")} Zdarma a bez registrace <span>·</span> Nákup přímo u obchodu</p></div>'
@@ -726,9 +852,14 @@ def main():
         f'<div><p>Ceny načítáme z partnerských feedů obchodů. U nabídek uvádíme datum aktualizace; po {limits["stale_after_hours"]} hodinách je označíme jako zastaralé. '
         'Nákup dokončíte ve vybraném e-shopu, kde si ověříte aktuální cenu i dopravu.</p>'
         f'<a class="text-link" href="/jak-to-funguje/">Jak web funguje a z čeho žije {icon("arrow-right")}</a></div></section>')
-    home_ld = jsonld({"@context": "https://schema.org", "@type": "WebSite", "name": "Zvířátkům", "url": SITE + "/",
-                      "potentialAction": {"@type": "SearchAction", "target": SITE + "/hledat/?q={q}", "query-input": "required name=q"}})
-    out.page("/", site.layout("/", "Zvířátkům – srovnání cen krmiv a chovatelských potřeb", f"Srovnání cen krmiv a chovatelských potřeb {L._shops_word(n_shops)}: psi, kočky, hlodavci, ptáci, akvaristika, teraristika i koně. Cena za kilogram a nákupní seznam.",
+    org = {"@type": "Organization", "@id": SITE + "/#org", "name": "Zvířátkům", "url": SITE + "/",
+           "logo": SITE + "/img/brand/mark.svg", "email": OPERATOR["email"],
+           "description": "Srovnávač cen krmiv a chovatelských potřeb z českých e-shopů."}
+    home_ld = jsonld({"@context": "https://schema.org", "@graph": [
+        org, {"@type": "WebSite", "@id": SITE + "/#web", "name": "Zvířátkům", "alternateName": ["Zvířátkům.cz", "zviratkum.cz"],
+              "url": SITE + "/", "inLanguage": "cs", "publisher": {"@id": SITE + "/#org"}}]})
+    out.page("/", site.layout("/", f"Chovatelské potřeby a krmivo: srovnání cen {L._shops_word(n_shops)} | Zvířátkům",
+                              f"Srovnání cen granulí, krmiv a chovatelských potřeb {L._shops_word(n_shops)}: psi, kočky, hlodavci, ptáci, akvaristika i koně. Cena za kilogram a nákupní seznam.",
                               home, index=True, extra_head=home_ld, page_class="pg-home"), index=True)
 
     # tools (client-side; personal data never leaves the browser)
@@ -769,10 +900,11 @@ def main():
                                'Tento nástroj potřebuje JavaScript. Katalog a poradnu můžete procházet i bez něj.'))
     out.page("/kalkulacka-krmeni/", app_page(site, "/kalkulacka-krmeni/", "Kalkulačka krmení – cena za den, měsíc a rok", "Spočítejte, kolik stojí krmení na den, měsíc a rok a na jak dlouho vystačí balení. Výpočet z vámi zadané denní dávky.",
                                              "Kalkulačka krmení", "Cena balení, jeho hmotnost a denní dávka stačí na výpočet ceny za den, 30 dní a rok. Produkt můžete vybrat z našeho srovnání, nebo údaje zadat ručně.",
-                                             "calc", "Kalkulačka krmení", "Kalkulačka potřebuje zapnutý JavaScript. Vzorec: cena za den = cena balení ÷ hmotnost balení v gramech × denní dávka v gramech."), index=True)
+                                             "calc", "Kalkulačka krmení", "Kalkulačka potřebuje zapnutý JavaScript. Vzorec: cena za den = cena balení ÷ hmotnost balení v gramech × denní dávka v gramech.",
+                                             extra=CALC_ABOUT.format(links=tool_links(CALC_LINKS, published_paths))), index=True)
     out.page("/pruvodce/", app_page(site, "/pruvodce/", "Průvodce výběrem krmiva a steliva", "Pár otázek a užší výběr krmiv a steliv podle druhu zvířete, fáze života a rozpočtu. Vysvětlíme, proč produkt odpovídá a co o něm nevíme.",
                                     "Průvodce výběrem", "Vyberte zvíře, krmivo nebo stelivo a svůj rozpočet. Ukážeme odpovídající produkty, ceny za kilogram či litr a nabídky obchodů.",
-                                    "guide", "Průvodce výběrem", "Průvodce potřebuje zapnutý JavaScript."), index=True)
+                                    "guide", "Průvodce výběrem", "Průvodce potřebuje zapnutý JavaScript.", extra=GUIDE_ABOUT.format(links=tool_links(GUIDE_LINKS, published_paths))), index=True)
     out.page("/porovnat/", app_page(site, "/porovnat/", "Porovnání produktů", "Porovnání až čtyř vybraných produktů.", "Porovnání produktů",
                                     "Vedle sebe až čtyři produkty: balení, cena za jednotku, typ krmiva a dlouhodobé náklady při vaší dávce. Výběr se ukládá jen ve vašem prohlížeči.",
                                     "compare", "Porovnání", "Porovnání potřebuje zapnutý JavaScript."))
@@ -829,10 +961,19 @@ def main():
     ik = os.environ.get("INDEXNOW_KEY", "")
     if env == "production" and re.fullmatch(r"[a-f0-9]{16,64}", ik):
         out.write(f"/{ik}.txt", ik)              # public by design: IndexNow verifies the host with this file
+    # <lastmod> = the day the page content last changed (fingerprint kept in state), never simply the build date
+    today = built.strftime("%Y-%m-%d")
+    prev_lm = prev.get("lastmod") or {}
+    in_sitemap = set(out.sitemap)
+    lastmods = {p: [sig, SEO.lastmod(prev_lm, p, sig, today)] for p, sig in out.sigs.items() if p in in_sitemap}
+    state["lastmod"] = lastmods
+    if env == "production" and not synthetic:      # changed URLs for IndexNow (state only, never published)
+        STATE.mkdir(parents=True, exist_ok=True)
+        (STATE / "indexnow.json").write_text(json.dumps(sorted(SITE + p for p, (_, d) in lastmods.items() if d == today)))
     if env == "production":
         out.write("/robots.txt", f"User-agent: *\nAllow: /\nDisallow: /hledat/\nDisallow: /data/\n\nSitemap: {SITE}/sitemap.xml\n")
-        urls = "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in sorted(set(out.sitemap)))
-        out.write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+        for name, xml in sitemap_files(lastmods, {f'/{x}/' for x in SPECIES_SLUG.values()}).items():
+            out.write(f"/{name}", xml)
     else:
         out.write("/robots.txt", "User-agent: *\nDisallow: /\n")
     img_hosts = sorted({v["img"].split("/")[2] for v in variants if v.get("img")})
@@ -846,11 +987,16 @@ def main():
                + ("" if env == "production" else "  X-Robots-Tag: noindex, nofollow\n")
                + "/skenovat/*\n  ! Permissions-Policy\n  Permissions-Policy: camera=(self), microphone=(), geolocation=(), interest-cohort=()\n"
                + "/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n"
-               "/data/*\n  Cache-Control: public, max-age=1800\n"
+               "/img/*\n  Cache-Control: public, max-age=604800\n/data/*\n  Cache-Control: public, max-age=1800\n"
                '/data/category-demand.csv\n  Content-Type: text/csv; charset=utf-8\n'
                '  Content-Disposition: attachment; filename="zviratkum-kategorie.csv"\n')
     out.write("/_headers", headers)
-    redirects = L.legacy_category_redirects(lists)
+    # Products that left the catalogue: 301 to their category instead of a 404 (bounded by the static-redirect limit).
+    published = {v["slug"]: product_home(v, species_live, lists) for v in variants}
+    retired = retire_products(prev.get("published") or {}, prev.get("retired") or {}, published, today)
+    state["published"], state["retired"] = published, retired
+    redirects = L.legacy_category_redirects(lists) + "".join(
+        f"/produkt/{slug}/ {live_target(target)} 301\n" for slug, (target, _) in sorted(retired.items()))
     if redirects:
         out.write("/_redirects", redirects)
 

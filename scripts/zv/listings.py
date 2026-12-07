@@ -370,10 +370,12 @@ def category_entries(sp, lists, children, parent=None):
     if parent == "krmivo":
         ids = [category for category in ("granule", "mokre-krmivo") if (sp, category) in lists]
         return ([dict(title=short_name(sp, c), path=f"{base}{c}/", items=lists[(sp, c)], icon=CATEGORY_ICONS[c]) for c in ids]
-                + [dict(title=_short_child(sp, x["label"]), path=x["path"], items=x["items"], icon=x["icon"], brand=bool(x.get("brands")))
+                + [dict(title=_short_child(sp, x["label"]), path=x["path"], items=x["items"], icon=x["icon"], brand=bool(x.get("brands")),
+                     demand=(x.get("demand") or {}).get("volume") or 0)
                    for x in children if x["parent"] == parent])
     if parent:
-        return [dict(title=_short_child(sp, x["label"]), path=x["path"], items=x["items"], icon=x["icon"], brand=bool(x.get("brands")))
+        return [dict(title=_short_child(sp, x["label"]), path=x["path"], items=x["items"], icon=x["icon"], brand=bool(x.get("brands")),
+                     demand=(x.get("demand") or {}).get("volume") or 0)
                 for x in children if x["parent"] == parent]
     return [dict(title=short_name(sp, c), path=f"{base}{c}/", items=lists[(sp, c)], icon=CATEGORY_ICONS[c])
             for c in CATEGORY_ORDER if (sp, c) in lists]
@@ -410,9 +412,14 @@ def category_navigation(entries, heading, heading_id="categories-h", *, max_visi
                 f'<ul class="category-link-grid">{links}</ul></details>')
 
     grid = f'<ul class="category-grid">{"".join(cards)}</ul>' if cards else ''
+    # The most searched brands stay visible as plain links (crawlable and one tap away); the rest stays folded.
+    top = sorted(brands, key=lambda e: (-e.get("demand", 0), -len(e["items"]), e["title"].casefold()))[:12]
+    chips = (f'<div class="brand-chips"><h3>Oblíbené značky</h3><ul>'
+             + "".join(f'<li><a href="{esc(e["path"])}">{esc(e["title"])}</a></li>' for e in top) + '</ul></div>') if top else ""
+    rest = brands          # the folded list keeps every brand: phones hide the chips to keep the products near the top
     return (f'<nav class="category-browser" aria-labelledby="{esc(heading_id)}"><div class="section-heading"><h2 id="{esc(heading_id)}">{esc(heading)}</h2></div>'
-            f'{grid}{disclosure(more, "Další podkategorie", "types")}'
-            f'{disclosure(brands, "Vybrat podle značky a řady", "brands")}</nav>')
+            f'{grid}{disclosure(more, "Další podkategorie", "types")}{chips}'
+            f'{disclosure(rest, "Všechny značky a řady", "brands")}</nav>')
 
 
 def intro(sp, category):
@@ -475,15 +482,36 @@ def page_title(name, f):
 
 
 def hub_title(sp, f):
-    return f"Potřeby pro {SP_DAT[sp]}: srovnání cen {_shops_word(f['shops'])}" if f.get("shops") else f"Potřeby pro {SP_DAT[sp]}: srovnání cen"
+    return f"{HUB_H1[sp]}: srovnání cen {_shops_word(f['shops'])}" if f.get("shops") else f"{HUB_H1[sp]}: srovnání cen"
+
+
+# Title-link wording where the searched phrase differs from the H1 (Marketing Miner CZ, 7. 12. 2026:
+# "pelíšek pro psa" 4 800 + "pelech pro psa" 4 200, "škrabadlo pro kočky" 14 000, "postroj pro psa" 5 000,
+# "fontána pro kočky" 2 500). Only the <title>; the visible H1 and URL stay.
+SEO_TITLES = {
+    ("pes", "pelisky"): "Pelíšky a pelechy pro psy",
+    ("kocka", "pelisky"): "Škrabadla a pelíšky pro kočky",
+    ("kocka", "misky"): "Misky a fontány pro kočky",
+    ("pes", "venceni"): "Obojky, postroje a vodítka pro psy",
+    ("pes", "mokre-krmivo"): "Konzervy a kapsičky pro psy",
+}
+
+
+def seo_name(sp, category):
+    return SEO_TITLES.get((sp, category)) or category_title(sp, category)
 
 
 def description(sp, category=None, title=None, f=None):
     title = title or (category_title(sp, category) if category else HUB_H1[sp])
     lead = f"{title}: {f['fresh']} produktů {_shops_word(f['shops'])}" + (f" od {_price_word(f['min_h'])}" if f.get("min_h") else "") + ". " if f and f.get("fresh") else f"{title}: "
-    if category in {"granule", "mokre-krmivo", "krmivo", "pamlsky"}:
-        return lead + "Porovnejte ceny českých obchodů, velikosti balení a cenu za kilogram."
-    return lead + "Porovnejte ceny a nabídky českých obchodů, ověřte dostupnost u prodejce."
+    tail = ("Porovnejte ceny českých obchodů, velikosti balení a cenu za kilogram." if category in {"granule", "mokre-krmivo", "krmivo", "pamlsky"}
+            else "Porovnejte ceny a nabídky českých obchodů, ověřte dostupnost u prodejce.")
+    brands = (f or {}).get("brands") or []
+    if len(brands) >= 2:
+        with_brands = lead + "Značky " + ", ".join(brands[:3]) + " a další. " + tail
+        if len(with_brands) <= 160:
+            return with_brands
+    return lead + tail
 
 
 def category_help(sp, category, items, children, published_paths=None):

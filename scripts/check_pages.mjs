@@ -489,7 +489,7 @@ try {
         await visit(categoryNavigationFixturePath);
         const closed = await page.$eval(".category-browser", (node) => ({
           tiles: node.querySelectorAll("a.category-tile").length,
-          links: node.querySelectorAll("a[href]").length,
+          links: new Set([...node.querySelectorAll("a[href]")].map((a) => a.getAttribute("href"))).size,
           groups: node.querySelectorAll("details:not([open])").length,
           height: node.getBoundingClientRect().height,
         }));

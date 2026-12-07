@@ -102,6 +102,7 @@ class Site:
 <link rel="icon" href="/favicon.svg?v={self.v}" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/body.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/{self.v}/site.css">
 <link rel="stylesheet" href="/assets/{self.v}/tools.css">
 <link rel="stylesheet" href="/assets/{self.v}/editorial.css">

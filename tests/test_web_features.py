@@ -72,7 +72,7 @@ class PublicBuild(unittest.TestCase):
         self.assertFalse((self.dist / "assets/lib.js").exists())
 
     def test_private_tools_are_not_indexed_and_have_real_app_roots(self):
-        sitemap = (self.dist / "sitemap.xml").read_text()
+        sitemap = "".join(p.read_text() for p in self.dist.glob("sitemap*.xml"))
         for path, app in (("vydaje", "expenses"), ("denik", "diary"), ("hlidani", "watch"),
                           ("skenovat", "scan"), ("zkusenosti", "notes")):
             html = (self.dist / path / "index.html").read_text()
