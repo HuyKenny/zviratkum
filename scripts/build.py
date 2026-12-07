@@ -1003,7 +1003,7 @@ def main():
 <h2>Provozovatel</h2><table class="spec"><tr><th>Jméno</th><td>{esc(o["name"])}</td></tr><tr><th>Sídlo</th><td>{esc(o["address"])}</td></tr><tr><th>IČO</th><td>{esc(o["ico"])}</td></tr>
 <tr><th>DPH</th><td>{esc(o["vat"].capitalize())}</td></tr><tr><th>Datová schránka</th><td>{esc(o["ds"])}</td></tr><tr><th>E‑mail</th><td><a href="mailto:{esc(o["email"])}">{esc(o["email"])}</a></td></tr></table>
 <h2>Co nám napsat</h2><p>Chybnou cenu, velikost balení, zařazení nebo nefunkční odkaz. Pošlete prosím odkaz na stránku.</p>''', "Kontakt"))
-    ga_txt = ('<h2>Měření návštěvnosti</h2><p>Google Analytics 4 (Google Ireland Ltd.) načteme teprve po vašem souhlasu. Po souhlasu měříme zobrazení stránek a použití základních funkcí. Údaje z profilů mazlíčků, obsah seznamu, deníku, výdajů ani poznámek do měření neposíláme. Souhlas můžete odmítnout nebo odvolat tlačítkem „Nastavení cookies“ v patičce.</p>'
+    ga_txt = ('<h2>Měření návštěvnosti</h2><p>Google Tag Manager a Google Analytics 4 (Google Ireland Ltd.) načteme teprve po vašem souhlasu. Po souhlasu měříme zobrazení stránek a použití základních funkcí. Údaje z profilů mazlíčků, obsah seznamu, deníku, výdajů ani poznámek do měření neposíláme. Souhlas můžete odmítnout nebo odvolat tlačítkem „Nastavení cookies“ v patičce.</p>'
               if site.ga4 else '<h2>Měření návštěvnosti</h2><p>Měření návštěvnosti teď nepoužíváme.</p>')
     out.page("/ochrana-osobnich-udaju/", text_page(site, "/ochrana-osobnich-udaju/", "Ochrana osobních údajů", "Jak Zvířátkům zachází s osobními údaji, lokálním úložištěm a cookies.", f'''
 <h1>Ochrana osobních údajů a cookies</h1>
