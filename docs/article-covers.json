@@ -1,0 +1,537 @@
+{
+  "generator": "Built-in Imagegen",
+  "created": "2026-12-07",
+  "format": "WebP",
+  "note": "AI illustrations, not photographs of tested products. Resizing and encoding only after generation. Existing four cover illustrations are preserved.",
+  "items": [
+    {
+      "slug": "jak-naucit-stene-curat-venku",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured article cover for a Czech pet advice website. Create one natural editorial photograph in a 3:2 landscape composition, 1536 by 1024 pixels. Topic: gently teaching a puppy to toilet outdoors with routine and rewards. Scene: a small healthy golden mixed-breed puppy standing relaxed on clean short grass in a quiet European garden, looking up at a crouching adult's hand offering a tiny training treat after a successful outing. Green lightweight Y-shaped harness, loose lead lying safely on grass; no visible toileting or mess. Warm morning sunlight, soft green garden background, authentic fur texture, shallow depth of field, understated sage and cream colors. Keep entire puppy and reward interaction in central 75 percent, crop-safe. Hands anatomically correct, no force or distress. No text, logo, watermark, collage or border.",
+      "alt": "Štěně v zeleném postroji dostává odměnu na trávníku při venčení.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/jak-naucit-stene-curat-venku.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 143516,
+          "sha256": "510f5b187b1541d0133172f1c14722c29c6a5e39a1c15a88ed83dd7b90585a2a"
+        },
+        {
+          "path": "static/img/editorial/jak-naucit-stene-curat-venku-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 57534,
+          "sha256": "05fb12a1b7d0a95cdab25ab8a09890aa065022b5c84e7d9ecbda823a9956618e"
+        }
+      ]
+    },
+    {
+      "slug": "jak-naucit-psa-byt-sam",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured article cover for a Czech pet advice website. Create one natural editorial photograph, 3:2 landscape 1536 by 1024 pixels. Topic: calmly helping a dog become comfortable with short periods alone. Scene: relaxed medium-sized cream and tan adult mixed-breed dog lying peacefully on a soft sage-green dog bed in a bright modest European living room, front paws resting naturally, one simple sturdy rubber enrichment toy next to the bed, unfussy home with pale oak floor, linen curtains and warm indirect window light. Slight open interior doorway in soft background, no people visible, no closed cage. The dog is awake and content, not looking sad, distressed or abandoned. Keep full dog and bed centrally framed with space around them. Realistic anatomy and fur, elegant editorial lifestyle photography. No text, logos, watermark, collage or border.",
+      "alt": "Klidný pes odpočívá na zeleném pelíšku v obývacím pokoji.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/jak-naucit-psa-byt-sam.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 117906,
+          "sha256": "a704984cabdf4e5066a9bb985a699f8887bcbbfc2eb32e7a4d28a6b7d87e8f29"
+        },
+        {
+          "path": "static/img/editorial/jak-naucit-psa-byt-sam-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 37036,
+          "sha256": "9c6a79baad85a903c73611e1c6ecc887a9633ded2818160d77e025f6acb1933d"
+        }
+      ]
+    },
+    {
+      "slug": "stene-kouse",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured article cover for a Czech pet advice website. Create one natural editorial photograph in a 3:2 landscape composition,1536 by1024 pixels. Topic: redirecting a puppy's playful mouthing to a suitable toy. A small healthy tricolor spaniel-like puppy on a warm woven rug in a tidy European living room gently holds the middle of a generously sized sage green braided tug toy in its mouth while a seated adult calmly holds the other end, the rope slack, hands clearly far from the puppy's teeth. Puppy has relaxed floppy ears, paws grounded, no aggression or forceful tugging. Soft daylight from a window, real fur and natural materials, muted green and cream interior. Entire puppy and simple toy are visible centrally with generous crop-safe margin. Correct anatomy, realistic calm interaction. No biting human hands, no loose strands, no text, brands, logos, watermark, collage or border.",
+      "alt": "Štěně kouše do přetahovací hračky při klidné hře s majitelkou.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/stene-kouse.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 144816,
+          "sha256": "bb317bbec7f696fe520d34a8b664afa4daae4f4fdd9787109b37ad9c35046548"
+        },
+        {
+          "path": "static/img/editorial/stene-kouse-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 51340,
+          "sha256": "fe27773da263ba5677e21a4e9aa01da4875d3cd5f75e510e73284ff8a1587a8c"
+        }
+      ]
+    },
+    {
+      "slug": "jak-naucit-psa-na-voditku",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured article cover for a Czech pet advice website. One natural editorial photograph,3:2 landscape1536 by1024 pixels. Topic: teaching a dog to walk on a loose lead. A healthy medium-sized black and white border collie mix walks calmly beside an adult in neutral outdoor trousers on a quiet Czech park path. Dog wears a properly fitted plain olive Y harness. The single lead forms a visibly slack gentle curve from the handler's hand to the harness. Dog looks up attentively; both move at a relaxed walk, no pulling. Frame at dog eye level, full dog including paws and enough handler for context, centered with crop-safe margin. Soft green foliage, natural warm late-afternoon light, realistic detailed fur, documentary lifestyle photography. Accurate leash attachment and anatomy. No choke collar, no retractable leash, no force, no text, logos, watermark, collage or border.",
+      "alt": "Černobílý pes jde vedle člověka na volném vodítku v parku.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/jak-naucit-psa-na-voditku.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 147002,
+          "sha256": "8657a1e782b85d7992ffbdf302622d4ea3455789bd343f138cf77c2897fb151a"
+        },
+        {
+          "path": "static/img/editorial/jak-naucit-psa-na-voditku-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 58620,
+          "sha256": "4abc19bc7dc8dd19a310c6fe8bf86c5ad9adc5ca20441973515799481d29e9bd"
+        }
+      ]
+    },
+    {
+      "slug": "jak-naucit-psa-privolani",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured article cover for a Czech pet advice website. Create one natural editorial photograph,3:2 landscape1536 by1024 pixels. Topic: reward-based dog recall training. Scene: a friendly healthy reddish-brown medium-size mixed breed dog joyfully trotting across short grass toward its crouching adult owner who offers one open hand with a tiny training treat. The dog is three-quarter profile and full body visible, a couple of steps away from the owner. A simple secure wooden garden fence surrounds the quiet private European garden in background. The dog wears a plain green Y-harness, no leash needed in the secure enclosed garden. Warm afternoon light, natural soft green background, documentary photography with real fur textures and gentle movement. Calm positive engagement, no force, no busy dog park. Keep both dog and receiving hand within central crop-safe region. Correct four legs and human hands. No text, logo, watermark, collage or border.",
+      "alt": "Pes přichází k majitelce s odměnou při nácviku přivolání na zahradě.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/jak-naucit-psa-privolani.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 142776,
+          "sha256": "bfb74fcf4f5cf2c7b2408d3447ef0293c55de2a82232920c0f4bf87f27c19aba"
+        },
+        {
+          "path": "static/img/editorial/jak-naucit-psa-privolani-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 55314,
+          "sha256": "55f82c997d5f0da714b147103e9206c5f739da95cfe32b2099e48d715d62a2c4"
+        }
+      ]
+    },
+    {
+      "slug": "socializace-stenete",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured article cover for a Czech pet advice website. One natural editorial photograph in3:2 landscape1536 by1024 pixels. Topic: gentle puppy socialization through calm observation at a comfortable distance. Scene: small healthy fawn puppy sits quietly on a clean blanket next to the legs of a seated adult on a simple park bench. Puppy wears a plain sage-green Y-harness and loose lead held by the adult. Puppy looks with relaxed curiosity across a quiet European park path; a distant blurred person walking a bicycle is many meters away in the background. No close encounter, no crowd, no other dogs. Soft daylight, muted natural greens and warm wood, authentic fur and textures. Low eye-level view with the whole puppy clearly visible centrally, paws and ears inside crop-safe area. Dog is relaxed, not frightened. Correct anatomy, no forced handling, no text, brands, logos, watermark, collage or border.",
+      "alt": "Štěně v postroji klidně pozoruje okolí vedle majitele na lavičce.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/socializace-stenete.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 144652,
+          "sha256": "e7943ee50917bc75d783fe086158d4a90ce9f297a1cae93321088464bc63ffe7"
+        },
+        {
+          "path": "static/img/editorial/socializace-stenete-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 55902,
+          "sha256": "18ea4bf05e7ad43488bb797c6e064453c3db47462de16255c7087d6f913e1438"
+        }
+      ]
+    },
+    {
+      "slug": "jak-zabavit-psa-doma",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured article cover for a Czech pet advice website. Create one natural editorial photograph in a3:2 landscape composition,1536 by1024 pixels. Topic: simple indoor scent games and enrichment for a dog. Scene: a friendly healthy small-to-medium shaggy brown terrier mix lowers its nose inquisitively into a broad sage-green and beige fleece snuffle mat on a clean oak floor in a bright modest European living room. A seated adult's knees and resting hand visible at the edge as quiet supervision. Dog standing relaxed with all four paws visible, no frustration, a few tiny food pieces partly concealed in the mat but no food scattered elsewhere. Soft window light, natural warm neutral interior, believable fur and textile texture, tasteful lifestyle editorial photography. Keep dog and whole mat within central crop-safe area. No other toys or clutter, no text, brands, logos, watermark, collage or border.",
+      "alt": "Pes hledá pamlsky v čichacím koberečku pod dohledem majitele.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/jak-zabavit-psa-doma.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 147086,
+          "sha256": "50b352099e649900e02fe517b426f674f1ba7333cbd29f951703c425c51a3309"
+        },
+        {
+          "path": "static/img/editorial/jak-zabavit-psa-doma-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 51546,
+          "sha256": "28a56a52c046e400a857d2f2bee4e06a683d7c05e7ac7fddc90ad763930748cc"
+        }
+      ]
+    },
+    {
+      "slug": "cestovani-se-psem-v-aute",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured article cover for a Czech pet advice website. Create one natural editorial photograph in3:2 landscape1536 by1024 pixels. Topic: preparing a dog for safe calm car travel. Scene: a healthy medium-sized tan dog sitting relaxed inside a spacious rigid travel crate fitted into the cargo area of a PARKED European estate car. Rear tailgate is raised for preparation and ventilation, crate front door is closed and securely latched. The crate has clean grey rigid walls and strong vertical front bars, a comfortable thin beige mat, ample space above dog's head and around body. Two proper straps visibly secure crate base to cargo anchors; no loose baggage. A small folding water bowl and water bottle sit safely on grass outside the car, not inside crate. Quiet shady garden driveway, soft natural daylight, dog attentive and comfortable, realistic geometry and fur. Eye-level view from outside the parked car, full crate and dog centered crop-safe. No motion, no dog on front seat or sticking head out of window, no sun heat scene. No brand labels, numbers, text, logos, watermark, collage or border.",
+      "alt": "Pes v uzavřené cestovní přepravce upevněné v zavazadlovém prostoru zaparkovaného auta.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/cestovani-se-psem-v-aute.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 147722,
+          "sha256": "f6877bf5b07f3d5250fe570726ac73efb053a2a1540d81c8d4dd16abd88eef13"
+        },
+        {
+          "path": "static/img/editorial/cestovani-se-psem-v-aute-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 55230,
+          "sha256": "5d2089289b7c3902e4a02e8f395bf102751fe3714f04d22d62eb45312cd8b878"
+        }
+      ]
+    },
+    {
+      "slug": "prvni-dny-kotete-doma",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured cover for Czech pet advice article about a kitten's first days at home. Create a natural editorial photograph in a warm, calm European apartment. A small healthy tabby kitten is voluntarily stepping just outside an open sturdy pet carrier set on the floor, curious relaxed expression, its whole body clearly visible. A soft folded blanket is inside the carrier; simple cat bed visible in background. No human hands touching or forcing it, no plants. Gentle window daylight, light oak, cream and muted sage palette, authentic fur texture, tasteful photography with shallow but sufficient depth of field. Landscape 3:2, 1536 by 1024, central composition, subject safely inset for thumbnail crops. Anatomically correct kitten and carrier. No text, captions, logos, watermarks or collage.",
+      "alt": "Malé mourovaté kotě vychází z otevřené přepravky v klidném pokoji.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/prvni-dny-kotete-doma.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 103632,
+          "sha256": "431a0b73250c592530d4dd381c25691fbd8ab8c78e86556ca3707fceb5671a59"
+        },
+        {
+          "path": "static/img/editorial/prvni-dny-kotete-doma-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 37764,
+          "sha256": "04928eafe965f0ba1c84e19fb5a14bf5da45b4e3052302c6e0948c71f9fbc080"
+        }
+      ]
+    },
+    {
+      "slug": "jak-naucit-kocku-na-zachod",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured cover for Czech advice article about teaching a cat to use a litter tray. Natural editorial photograph of a healthy brown tabby adult cat calmly inspecting the edge of a large low-entry open cream litter tray containing clean fine sand-like litter, all four paws naturally on the floor beside it. Quiet uncluttered corner of European home with easy access and no other cats or people. Not a human toilet, no waste, no cleaning chemicals, no food bowls beside the tray. Warm natural window light, oak floor and muted sage wall, authentic fur detail. Landscape 3:2, 1536 by1024, keep complete cat and tray centrally inset for thumbnail crops. Realistic anatomy and natural proportions. No text, captions, logos, watermark or collage.",
+      "alt": "Mourovatá kočka prozkoumává prostornou otevřenou toaletu v klidném koutě.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/jak-naucit-kocku-na-zachod.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 76200,
+          "sha256": "8532f7bdd613e80c2bba7481bcc44af488fdbaac3ba83e933db4ac67691e47c8"
+        },
+        {
+          "path": "static/img/editorial/jak-naucit-kocku-na-zachod-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 24084,
+          "sha256": "618b96ae9eb63c4989066d26d2561f3b70cddc2fa899a35f4c9d9f6a0b02a41d"
+        }
+      ],
+      "edit_prompt": "Use case: precise-object-edit. Edit this pet editorial photograph only by removing the hanging leafy houseplant from the upper-left background, replacing it seamlessly with the existing plain sage wall and unobstructed window background. Keep the cat, litter tray, floor, composition, proportions, warm natural lighting, camera angle, photo realism and 3:2 dimensions unchanged. No new objects, no text or logos."
+    },
+    {
+      "slug": "jak-zabavit-kocku",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured cover for Czech pet advice article about entertaining a cat at home. Natural lifestyle editorial photograph in a bright modest European living room. A relaxed but attentive healthy tabby cat on a woven cream rug reaches one front paw toward a soft fabric lure attached to a cat play wand held by a seated owner's single visible hand. The owner is supervising the wand toy, no loose string lying around, no yarn. The cat remains close to the floor, no extreme leap. Oak furniture, cream sofa and muted sage cushion, gentle window light and authentic fur. Landscape 3:2, 1536 by1024, central safely framed whole animal and toy, realistic anatomy. No houseplants, no text, captions, logos, watermarks or collage.",
+      "alt": "Mourovatá kočka si hraje s prutem na hračky vedeným rukou majitele.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/jak-zabavit-kocku.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 125178,
+          "sha256": "a3c8537e27c2e9715bce0a1c4fb5a3cb275ca4cae7ab2da3827e788bf5108968"
+        },
+        {
+          "path": "static/img/editorial/jak-zabavit-kocku-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 41394,
+          "sha256": "8c69189a60027c2b5c5f1c33704e0020bb52a11e8f85951cc0f6b625fef445bf"
+        }
+      ]
+    },
+    {
+      "slug": "jak-seznamit-kocky",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured cover for Czech pet advice article about gradually introducing two cats. Natural editorial photograph in a calm European home. Two healthy adult cats, one ginger and one silver tabby, calmly observe each other from opposite sides of a tall clear secure pet partition in a doorway; their bodies are each set back from the partition with obvious generous distance. Both relaxed postures, ears forward, no arching, no hissing, no forced contact. Show a sensible unobtrusive see-through divider with a clean frame, not flimsy low gate; no person carrying cats. Modest oak floor, cream walls, muted sage textiles, warm soft daylight. Landscape 3:2,1536 by1024; both full cats and dividing doorway centered and inset, perspective physically coherent. No plants, no food bowls, no text, captions, logos, watermark or collage.",
+      "alt": "Dvě klidné kočky se pozorují z odstupu přes průhlednou dělicí bariéru.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/jak-seznamit-kocky.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 80604,
+          "sha256": "9a1dc75ca233d2976c20b7d8865e496d3d3d1294d1b2da3ab93e0f08652e21b8"
+        },
+        {
+          "path": "static/img/editorial/jak-seznamit-kocky-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 24208,
+          "sha256": "df3e67dce8046f14fbebe8b47ae7a3c78865cc12064c335352490e409a62e006"
+        }
+      ]
+    },
+    {
+      "slug": "jak-seznamit-kocku-se-psem",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured cover for Czech advice about introducing a cat and dog safely. Natural editorial photograph in a calm European home. A medium cream-colored friendly adult dog sitting relaxed in the foreground on one side of a tall secure clear pet partition in a doorway, with a healthy tabby cat comfortably sitting on a low sturdy shelf in the separate room beyond the partition, several metres of apparent distance between them. The dog wears a plain comfortable harness, its leash hangs slack to a seated owner's single visible hand at frame edge. Both animals calm and unforced, ears natural, no snarling or chasing. Clearly separated by barrier, cat has open retreat space. Oak floor, cream walls, sage textiles, natural window daylight. Landscape3:2,1536 by1024. Keep both full animals well inside frame and physically coherent scale and anatomy. No houseplants, no text, captions, logos, watermarks or collage.",
+      "alt": "Klidný pes a kočka se pozorují z odstupu přes průhlednou bariéru.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/jak-seznamit-kocku-se-psem.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 112764,
+          "sha256": "bcf283d74b5a6aacf1ade81bde604548b95445f1607ff1007616f3ca36925310"
+        },
+        {
+          "path": "static/img/editorial/jak-seznamit-kocku-se-psem-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 34880,
+          "sha256": "4bfdc8e5bb2e6dbad842663feb9cbd0325983d2d478567c76049424a9a8149cf"
+        }
+      ]
+    },
+    {
+      "slug": "kocka-sama-doma",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured cover for Czech article about preparing a home when a cat is alone. A natural editorial lifestyle photograph of a healthy silver tabby adult cat calmly reclining on a broad secure padded window perch beside a CLOSED window. In the background of an uncluttered European apartment, a stable scratching post and a simple cardboard hideaway; a fresh water bowl on the floor some distance away. Peaceful home routine, comfortable alert cat, no portrayal of abandonment or distress, no people. Soft afternoon daylight, cream and oak with muted sage details. Landscape 3:2,1536 by1024, central comfortably inset whole cat and calm domestic context. Realistic anatomy and fur, no houseplants, no balcony, no tilted/open windows, no text/logos/watermark/collage.",
+      "alt": "Kočka odpočívá na pohodlném místě u zavřeného okna v připraveném bytě.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/kocka-sama-doma.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 91830,
+          "sha256": "534051701475df90dec39a13f65274a89fc807db4b8f86b3bfc6c9253957e242"
+        },
+        {
+          "path": "static/img/editorial/kocka-sama-doma-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 29730,
+          "sha256": "fbfcf405a2895e07c3c6061b6d65982728f7e612e7a3d960cbb2313505c1115b"
+        }
+      ]
+    },
+    {
+      "slug": "cestovani-s-kockou",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured cover for Czech advice about preparing a cat for travel. Natural editorial photograph of a healthy black-and-white adult cat comfortably resting voluntarily inside a sturdy generously sized ventilated travel carrier with an OPEN front wire door, practicing at home before a journey. Carrier sits stable on a European hallway floor, folded soft towel inside, neat small travel bag softly blurred behind. Cat has natural relaxed ears and alert calm eyes, full face and front paws visible, ample headroom. No car in this photograph, no sedatives, no confinement distress. Warm daylight, muted sage carrier, cream wall, oak floor, authentic fur and material detail. Landscape3:2,1536 by1024, carrier and cat central and fully inset for crop-safe composition. Realistic anatomy and physical construction. No plants, no text, labels, logos, watermarks or collage.",
+      "alt": "Černobílá kočka odpočívá v otevřené přepravce při domácím nácviku cestování.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/cestovani-s-kockou.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 105348,
+          "sha256": "ca2d6f532d0a658cbcedcce0517d64ea54c5b16bab4ccc83b997d03dbae07b01"
+        },
+        {
+          "path": "static/img/editorial/cestovani-s-kockou-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 36396,
+          "sha256": "722a2808bd6926c2b3ad95724fe1d1476290767c101a1463c73621e5d71e2f1b"
+        }
+      ]
+    },
+    {
+      "slug": "proc-kocka-mnouka-v-noci",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured cover for Czech advice article about why a cat meows at night. A natural editorial lifestyle photograph of a healthy ginger adult cat sitting calmly in a quiet home interior at night, mouth just slightly open mid-meow, attentive neutral expression, ears relaxed and forward, not hissing or distressed. The cat is on the oak floor beside a bedroom doorway; softly blurred warm bedside lamp lights a cream and muted sage room while a fully closed window shows dark blue evening outside. Clear legible animal in low-light photography, gentle realistic fur texture, not overly dark. Landscape3:2,1536 by1024. Whole cat centered and safely inset. No person visible, no medical implication, no plants, no clocks with readable text, no text/captions/logos/watermark/collage.",
+      "alt": "Zrzavá kočka sedí ve večerním pokoji a s pootevřenou tlamou se ozývá.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/proc-kocka-mnouka-v-noci.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 61376,
+          "sha256": "c32b8114a497e7a0c962e92dfae8893ae8134c044da8dc0ff9af714ebdd7c6dc"
+        },
+        {
+          "path": "static/img/editorial/proc-kocka-mnouka-v-noci-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 19890,
+          "sha256": "acc10c6e3784a489169b1eeff87d2600f9b3cfefccd4afc657031ca4f84a7026"
+        }
+      ]
+    },
+    {
+      "slug": "jak-casto-koupat-psa",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured cover photo for a Czech pet-care article about calm dog bathing. Create a 3:2 landscape editorial photograph, natural warm daylight, authentic European home bathroom with cream tile and muted sage towels. A relaxed medium-sized golden-brown dog stands firmly on a clearly visible nonslip mat in a wide low shower tray while an adult kneeling beside it gently rinses its back with a handheld shower at low flow, avoiding the face and ears. Dog has a natural relaxed expression, no foam on face, no distress, no restraints, hands anatomically correct. Main animal and action centrally framed, whole head and paws comfortably within frame, uncluttered background, realistic fur texture, tasteful professional pet magazine quality. No text, logos, packaging labels, watermarks or collage. This is a new image, not an edit of earlier pictures.",
+      "alt": "Majitelka jemně oplachuje záda psa stojícího na protiskluzové podložce ve sprše.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/jak-casto-koupat-psa.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 96030,
+          "sha256": "f7f64a4503a90da5dfe27ab793b83ccb5cee4ad394220f09ef6ff7fbe552c679"
+        },
+        {
+          "path": "static/img/editorial/jak-casto-koupat-psa-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 31588,
+          "sha256": "4eed816644507536a54d5dbdb9d3c2ffe99b88ce426317bb4039c3327c0e7087"
+        }
+      ]
+    },
+    {
+      "slug": "jak-cistit-psovi-zuby",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured cover for Czech pet article about teaching gentle tooth brushing. New 3:2 landscape editorial photograph in a bright European living room, warm natural daylight, cream and muted sage palette. A calm medium-sized short-haired tan dog sits on a nonslip rug next to its owner. Owner is introducing a small soft dog toothbrush to the front of the dog's muzzle, letting it gently sniff the brush, without opening its jaws or restraint. The brush has a small head, no packaging. This is a cooperative acclimation moment, not a medical procedure. Keep dog's full head, front paws and the two natural human hands in view, realistic anatomy and fur, relaxed ears and eyes. Uncluttered authentic home setting and restrained professional lifestyle photography. No text, logo, watermark, extra limbs, dental instruments, distress or forced handling.",
+      "alt": "Klidný pes očichává malý zubní kartáček při nácviku domácí péče o zuby.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/jak-cistit-psovi-zuby.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 148756,
+          "sha256": "f69672eae1be7d5f7e2e47474cca2ae82a54b397f9e9de8adf2b28ec74d6fca3"
+        },
+        {
+          "path": "static/img/editorial/jak-cistit-psovi-zuby-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 50460,
+          "sha256": "4cb87e23d3bfa5a8de1f6a384d141cf948867e13abc65438ca0ea473664a5698"
+        }
+      ]
+    },
+    {
+      "slug": "jak-casto-krmit-stene",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured cover for Czech article about feeding a puppy. New 3:2 landscape editorial photograph in a bright European home kitchen, natural warm daylight, oak floor and cream cabinet, gentle sage accent. A healthy weaned 12-week-old golden puppy sits calmly beside a shallow unbranded ceramic food bowl containing a modest portion of small puppy kibble. A nearby adult's hand is setting the bowl down, not feeding from a human plate. A small simple stainless steel measuring cup rests farther back; fresh water bowl separate in background. Puppy and food centered and fully visible, accurate anatomy, detailed soft fur, no clutter or dramatic studio effect. No text, numbers, labels, logos or watermark. No milk, bones, human food, large overflowing portions or nutrition claims.",
+      "alt": "Zlaté štěně čeká u misky s odměřenou porcí granulí.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/jak-casto-krmit-stene.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 107652,
+          "sha256": "dce9e43bd86956a83443de5060db65edf7b8bdf40e6df3e9fc25807b776a31e1"
+        },
+        {
+          "path": "static/img/editorial/jak-casto-krmit-stene-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 33762,
+          "sha256": "ec17eb5f1f906bd69b1cd9415a5f7213ceb959dc0f8e7a46f1e9c0d2114c5fe4"
+        }
+      ]
+    },
+    {
+      "slug": "jak-vybrat-pelisek-pro-psa",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured cover for Czech article choosing a dog bed. New 3:2 landscape editorial photograph, natural warm window light in an authentic European living room with oak floor, beige sofa, muted sage textiles. A comfortable healthy medium-size tan dog sleeps stretched on its side in a generously sized rectangular cushioned dog bed with a low soft edge and washable oatmeal-colored cover; the entire dog fits comfortably and the whole bed is visible with margin, dog's head relaxed on cushion, paws natural. Composition low at dog's eye level, centered subject, quiet uncluttered background, detailed fur and woven textile, tasteful realistic pet magazine photography. No text, logo, watermark, packaging or people. Not a product advertisement or medical claim.",
+      "alt": "Pes odpočívá natažený v prostorném měkkém pelíšku s nízkým okrajem.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/jak-vybrat-pelisek-pro-psa.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 146490,
+          "sha256": "e245449915877a39c27536d937afaea9372cb152ffdfd9c4786bf214966ab8df"
+        },
+        {
+          "path": "static/img/editorial/jak-vybrat-pelisek-pro-psa-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 39700,
+          "sha256": "66dc22a5eda8436dfbc79c12adfbabe7f317a12acdfd8987869e1768eca0ceec"
+        }
+      ]
+    },
+    {
+      "slug": "fontana-pro-kocky",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured cover for Czech article about choosing and maintaining cat water fountains. New 3:2 landscape editorial photograph in bright European home, cream wall, light oak floor and sage detail in soft background, warm natural daylight. A healthy brown tabby cat calmly drinks from a clean small unbranded ceramic pet water fountain with a low gentle stream and broad shallow basin. Cat in natural side profile, entire head and paws comfortably framed; fountain and flowing water clearly readable, water not splashing into cat's face. Simple realistic design, a separate plain water bowl farther behind, no loose exposed electrical wire or text. Professional natural pet lifestyle photograph, realistic fur and anatomy, central clear composition. No logos, watermarks, labels or health claims.",
+      "alt": "Mourovatá kočka pije z keramické fontány s jemným proudem vody.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/fontana-pro-kocky.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 144570,
+          "sha256": "c82042a21ea41abf7487100814f9c8a6ee80f11189b329bd97614634f52c5851"
+        },
+        {
+          "path": "static/img/editorial/fontana-pro-kocky-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 40104,
+          "sha256": "309cce29b71b01f1bde009019268c3a6e003ebb2981db43802aa17997119408c"
+        }
+      ]
+    },
+    {
+      "slug": "jak-krmit-kote",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured cover for Czech article how to feed a weaned kitten. New 3:2 landscape editorial photograph, natural warm daylight in a tidy European kitchen with oak floor, cream walls and pale sage accents. A healthy little 12-week-old ginger and white kitten calmly eating a modest portion of wet kitten food from a wide shallow unbranded ceramic saucer on a washable mat. A small separate clean water bowl farther behind. Kitten is clearly juvenile but fully weaned, correct anatomy and realistic fur, full head, ears, body and paws visible with comfortable framing. Low camera perspective, soft depth of field, quiet uncluttered composition, authentic pet magazine photography. No text, logo, watermark, packaging, milk bottles, cow's milk, bones, human food or overflow.",
+      "alt": "Zrzavobílé kotě jí mokré krmivo z mělké keramické misky.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/jak-krmit-kote.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 71926,
+          "sha256": "b1e8c87f5f46faac61e57cd1950643373d54fedb3221f30a3ac382f2aeb9a3c1"
+        },
+        {
+          "path": "static/img/editorial/jak-krmit-kote-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 23300,
+          "sha256": "05edc4991e07ce8760f940fff766260353a4a36968861ccdd6bb2b8219d4cd96"
+        }
+      ]
+    },
+    {
+      "slug": "jak-casto-krmit-kocku",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured cover for Czech article about adult cat feeding frequency and daily portions. New 3:2 landscape professional editorial photograph, warm natural daylight in European home kitchen with light oak floor and cream cabinet. A healthy adult charcoal-gray short-haired cat with green eyes waits calmly beside a wide shallow unbranded food bowl while an adult's hand places a modest portion of cat food into the bowl using a small plain spoon. Cat and bowl centered and clearly visible with enough margin, natural anatomy and expression, accurate human hand, a separate water bowl in soft background. Sage and cream palette, realistic textures, restrained uncluttered domestic setting. No text, numbers, logos, packaging labels, watermark, milk, raw bones, human dishes, exaggerated portion or nutrition claims.",
+      "alt": "Šedá dospělá kočka čeká, zatímco majitel dávkuje krmivo do její misky.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/jak-casto-krmit-kocku.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 129030,
+          "sha256": "446608837bc0f40d290842c24a4002190544c9e7667b11a5e57db7d4d84a138a"
+        },
+        {
+          "path": "static/img/editorial/jak-casto-krmit-kocku-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 34860,
+          "sha256": "bfc81b056d84a08ceb1fceb5f45e701c4460272c7b3ff70b284b69f502fb8e50"
+        }
+      ]
+    },
+    {
+      "slug": "jak-cesat-kocku",
+      "prompt": "Use case: photorealistic-natural. Asset type: featured cover for Czech article about gently brushing cats. New 3:2 landscape editorial photograph, natural warm window light in an authentic European living room with cream sofa, light wood and muted sage textile. A relaxed long-haired silver tabby cat lies naturally on a low padded seat beside its owner. One visible anatomically correct hand gently glides a small soft pet grooming brush over the shoulder and upper back in the direction of the fur, no tugging, no mats, no restraint. Cat's full face, ears, body and relaxed forepaws comfortably framed, detailed silky fur, calm eyes, no forced smile. Centered clear pet-care action, softly blurred uncluttered background and tasteful professional pet magazine style. No scissors, clippers, shedding piles, pain, text, logo, watermark, packaging or extra limbs.",
+      "alt": "Majitel jemně kartáčuje dlouhou srst klidné stříbrné mourovaté kočky.",
+      "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+      "assets": [
+        {
+          "path": "static/img/editorial/jak-cesat-kocku.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 138304,
+          "sha256": "a37f7a34889ed591885bdfe9b934a958bbeada0b1e2f24131db7a03b15b1a988"
+        },
+        {
+          "path": "static/img/editorial/jak-cesat-kocku-600.webp",
+          "width": 600,
+          "height": 400,
+          "bytes": 38786,
+          "sha256": "bd71950c668038e6af00f30ba53384bb0cafe26fb136dfd3a6789e41f2e338a9"
+        }
+      ]
+    }
+  ]
+}

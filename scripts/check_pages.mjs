@@ -33,7 +33,8 @@ sys.path.insert(0, "scripts")
 from zv.editorial import load_editorial
 data = load_editorial()
 print(json.dumps({key: [{"slug": item["slug"], "species": item["species"],
-                         "published": bool(item.get("published")),
+                         "published": item.get("published"),
+                         "image": item.get("image", {}).get("src"),
                          "table": any(section.get("table") for section in item.get("sections", []))}
                         for item in data[key]] for key in ("guides", "checklists", "breeds")}))
 `], { encoding: "utf8" }));
@@ -631,6 +632,55 @@ try {
     }
   });
 
+  await scenario("homepage shows newest articles with working featured images", async () => {
+    const newest = [...editorial.guides].sort((a, b) =>
+      (b.published || "").localeCompare(a.published || "") || (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0)).slice(0, 3);
+    try {
+      await page.setJavaScriptEnabled(true);
+      for (const width of [390, 1366]) {
+        cur.w = width;
+        await page.setViewport({ width, height: 900, isMobile: width < 760, hasTouch: width < 760 });
+        await visit("/");
+        for (let i = 1; i <= newest.length; i++) {
+          const selector = `#nejnovejsi-clanky .advice-grid > li:nth-child(${i}) img`;
+          await page.$eval(selector, (img) => img.scrollIntoView({ block: "center" }));
+          await page.waitForFunction((selector) => {
+            const img = document.querySelector(selector);
+            return img?.complete && img.naturalWidth > 0;
+          }, {}, selector);
+        }
+        await page.$eval('#nejnovejsi-clanky', (node) => node.scrollIntoView({ block: "start" }));
+        const cards = await page.$$eval('#nejnovejsi-clanky .advice-card', (nodes) => nodes.map((node) => ({
+          href: node.getAttribute("href"), published: node.querySelector("time")?.dateTime,
+          src: node.querySelector("img")?.getAttribute("src"),
+          responsive: !!node.querySelector("img[srcset][sizes][width][height][alt]")
+        })));
+        check(cards.length === newest.length && cards.every((card, i) =>
+          card.href === `/poradna/${newest[i].slug}/` && card.published === newest[i].published &&
+          card.src === newest[i].image && card.responsive),
+          "Homepage latest cards use file order, old dates or missing article covers");
+        await page.waitForFunction(() => [...document.querySelectorAll('#nejnovejsi-clanky img')]
+          .every((img) => img.complete && img.naturalWidth > 0));
+        await inspectLayout();
+        await page.screenshot({ path: `${outDir}/homepage-latest-${width}.png` });
+      }
+      const path = `/poradna/${newest[0].slug}/`;
+      await Promise.all([
+        page.waitForNavigation({ waitUntil: "networkidle0" }),
+        clickVisible(`#nejnovejsi-clanky .advice-card[href="${path}"]`),
+      ]);
+      cur.p = path;
+      check(new URL(page.url()).pathname === path, "Homepage card does not open its article");
+      check(await page.$eval('.blog-article-cover img', (img) => img.complete && img.naturalWidth > 0),
+        "Latest article cover is missing or fails to load");
+      await page.screenshot({ path: `${outDir}/latest-article-cover-1366.png` });
+    } finally {
+      await page.setJavaScriptEnabled(true);
+      cur.w = 360;
+      await page.setViewport({ width: 360, height: 900, isMobile: true, hasTouch: true });
+    }
+  });
+
   await scenario("advice indexes and sourced articles work without JavaScript", async () => {
     try {
       await page.setJavaScriptEnabled(false);
@@ -645,6 +695,9 @@ try {
         const linked = await page.$$eval('.blog-story-link[href]', (anchors) => anchors.map((a) => a.getAttribute("href")));
         check(linked.length === expected.length && expected.every((item) => linked.includes(`/poradna/${item.slug}/`)),
           "Species advice index omits an article or mixes species");
+        check(await page.$$eval('.blog-story-link', (nodes) => nodes.every((node) =>
+          node.querySelector('.blog-story-image img[srcset][sizes][alt]'))),
+          "Advice index hides featured article images");
         check(await page.$(`.blog-topic-nav a[aria-current="page"][href="${hub}"]`), "Advice index has no active species label");
         const article = expected.find((item) => item.published && item.table) || expected.find((item) => item.published);
         check(article, "Advice index has no new article");
@@ -656,6 +709,12 @@ try {
         cur.p = path;
         check(new URL(page.url()).pathname === path, "Advice card opened the wrong article");
         check((await page.$$("main h1")).length === 1, "Article must have one H1");
+        check(await page.$eval('.blog-article-cover img', (img) =>
+          img.complete && img.naturalWidth > 0 && !!img.getAttribute("alt")),
+          "Article cover is missing or fails to load");
+        check(await page.$eval('meta[property="og:image"]', (node) => node.content) === `https://zviratkum.cz${article.image}`,
+          "Social image differs from the article cover");
+        await page.screenshot({ path: `${outDir}/article-cover-${route}-390.png` });
         check((await page.$$(".blog-prose section.prose[id], .blog-prose section.prose[aria-labelledby^=section-]")).length >= 5,
           "Article is missing its static sections");
         check((await page.$$(".article-faq-item")).length >= 3, "Article is missing answered FAQs");

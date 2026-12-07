@@ -47,6 +47,14 @@ Hlavní `/poradna/` ukazuje šest vstupních témat pro psy a šest pro kočky. 
 
 Každý článek má samostatný meta description, viditelný nadpis H1, obsah s kotvami a strukturovaná data Article. Srovnávací tabulky se na mobilu skládají do označených bloků bez horizontálního posouvání. Nedeklarujeme FAQ rich results ani hodnocení, která na stránce nejsou.
 
+## Úvodní obrázky a nejnovější články
+
+Všech 28 článků má vlastní tematický obrázek v `static/img/editorial/`. Nových 24 obrázků vzniklo vestavěným nástrojem Imagegen; jsou označené jako ilustrace vytvořené s pomocí AI. Původní čtyři obrázky zůstávají zachované. Prompty a parametry nových souborů jsou v `docs/article-covers.json`.
+
+Každý obrázek má hlavní variantu WebP 1200 × 800 a menší 600 × 400 pro náhledy. HTML používá `srcset`, `sizes`, skutečné rozměry a popisný alternativní text. Úvodní obrázek článku má vysokou prioritu načtení, karty používají odložené načítání. Stejný obrázek je na detailu, v přehledech, souvisejícím čtení a metadatech pro sdílení. Chybějící obrázek nebo soubor zastaví sestavení.
+
+Homepage zobrazuje tři nejnovější články ze sloučeného obsahu. Rozhoduje skutečné `published` sestupně, při shodě data stabilně URL článku. Datum úpravy nemění pořadí novinek. Starší texty bez doloženého data publikace jsou za datovanými články; nevytváří se jim smyšlené datum. Další publikovaný článek se do výběru dostane při běžném sestavení bez ruční úpravy homepage.
+
 Odkazy do katalogu preferují skutečně zveřejněnou podkategorii, jinak použijí dostupnou nadřazenou kategorii. Ukázky produktů mají nejvýše tři položky a vybírají se pouze z aktuálních nabídek pro správný druh zvířete. Automatický výběr krmiv a veterinárních diet zůstává vypnutý. U fontán se odlišuje samotný výrobek od náhradních filtrů a čerpadel. Provize neovlivňuje pořadí příkladů.
 
 ## Provoz a kontrola

@@ -130,12 +130,14 @@
 .pg-editorial .blog-practical-links a{text-underline-offset:3px}
 
 /* The same image-first treatment appears in the homepage blog preview. */
+.pg-home #nejnovejsi-clanky{scroll-margin-top:170px}
 .pg-home .advice-card.advice-card-image{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;height:100%;background:#fff}
 .pg-home .advice-card-image .advice-cover{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;flex-shrink:0}
 .pg-home .advice-card-image .advice-card-content{display:flex;flex:1;flex-direction:column;padding:22px}
 .pg-home .advice-card-image .eyebrow{margin:0 0 10px;font-size:.7rem}
 .pg-home .advice-card-image h3{font-size:1.24rem;line-height:1.25;margin:0}
 .pg-home .advice-card-image p{font-size:.9rem;line-height:1.7;margin:12px 0 20px}
+.pg-home .advice-meta{display:flex;flex-wrap:wrap;gap:6px 15px;color:var(--muted);font-size:.76rem;line-height:1.6;margin:0 0 16px}
 .pg-home .advice-card-image .text-link{margin-top:auto;align-self:flex-start;line-height:1.5;font-size:.85rem}
 
 @media(max-width:1000px){
@@ -148,6 +150,7 @@
  .pg-editorial .blog-help>.btn{max-width:210px;text-align:center}
 }
 @media(max-width:760px){
+ .pg-home #nejnovejsi-clanky{scroll-margin-top:130px}
  .pg-editorial .blog-intro{margin:25px 0}
  .pg-editorial .blog-feature .blog-story-link{grid-template-columns:1fr}
  .pg-editorial .blog-feature .blog-story-image .blog-image{height:auto;min-height:0;max-height:none}

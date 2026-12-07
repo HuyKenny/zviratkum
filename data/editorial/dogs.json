@@ -319,7 +319,15 @@
       "category_paths": [
         "/psi/venceni/voditka/",
         "/psi/pece/sacky-na-exkrementy/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/jak-naucit-stene-curat-venku.webp",
+        "thumbnail": "/img/editorial/jak-naucit-stene-curat-venku-600.webp",
+        "alt": "Štěně v zeleném postroji dostává odměnu na trávníku při venčení.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "jak-naucit-psa-byt-sam",
@@ -479,7 +487,15 @@
       ],
       "category_paths": [
         "/psi/pelisky/pratelne/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/jak-naucit-psa-byt-sam.webp",
+        "thumbnail": "/img/editorial/jak-naucit-psa-byt-sam-600.webp",
+        "alt": "Klidný pes odpočívá na zeleném pelíšku v obývacím pokoji.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "stene-kouse",
@@ -651,7 +667,15 @@
       "category_paths": [
         "/psi/hracky/pretahovadla/",
         "/psi/hracky/na-pamlsky/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/stene-kouse.webp",
+        "thumbnail": "/img/editorial/stene-kouse-600.webp",
+        "alt": "Štěně kouše do přetahovací hračky při klidné hře s majitelkou.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "jak-naucit-psa-na-voditku",
@@ -814,7 +838,15 @@
       "category_paths": [
         "/psi/venceni/voditka/",
         "/psi/venceni/postroje/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/jak-naucit-psa-na-voditku.webp",
+        "thumbnail": "/img/editorial/jak-naucit-psa-na-voditku-600.webp",
+        "alt": "Černobílý pes jde vedle člověka na volném vodítku v parku.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "jak-naucit-psa-privolani",
@@ -976,7 +1008,15 @@
       ],
       "category_paths": [
         "/psi/venceni/stopovaci-voditka/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/jak-naucit-psa-privolani.webp",
+        "thumbnail": "/img/editorial/jak-naucit-psa-privolani-600.webp",
+        "alt": "Pes přichází k majitelce s odměnou při nácviku přivolání na zahradě.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "socializace-stenete",
@@ -1150,7 +1190,15 @@
       "category_paths": [
         "/psi/venceni/postroje/",
         "/psi/venceni/voditka/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/socializace-stenete.webp",
+        "thumbnail": "/img/editorial/socializace-stenete-600.webp",
+        "alt": "Štěně v postroji klidně pozoruje okolí vedle majitele na lavičce.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "jak-zabavit-psa-doma",
@@ -1321,7 +1369,15 @@
       "category_paths": [
         "/psi/hracky/cmuchaci-koberecky/",
         "/psi/hracky/interaktivni/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/jak-zabavit-psa-doma.webp",
+        "thumbnail": "/img/editorial/jak-zabavit-psa-doma-600.webp",
+        "alt": "Pes hledá pamlsky v čichacím koberečku pod dohledem majitele.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "cestovani-se-psem-v-aute",
@@ -1509,7 +1565,15 @@
       "category_paths": [
         "/psi/cestovani/prepravky/",
         "/psi/cestovani/pasy-do-auta/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/cestovani-se-psem-v-aute.webp",
+        "thumbnail": "/img/editorial/cestovani-se-psem-v-aute-600.webp",
+        "alt": "Pes v uzavřené cestovní přepravce upevněné v zavazadlovém prostoru zaparkovaného auta.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     }
   ]
 }

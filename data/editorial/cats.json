@@ -281,7 +281,15 @@
       "category_paths": [
         "/kocky/pece/toalety/",
         "/kocky/pelisky/skrabadla/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/prvni-dny-kotete-doma.webp",
+        "thumbnail": "/img/editorial/prvni-dny-kotete-doma-600.webp",
+        "alt": "Malé mourovaté kotě vychází z otevřené přepravky v klidném pokoji.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "jak-naucit-kocku-na-zachod",
@@ -437,7 +445,15 @@
       "category_paths": [
         "/kocky/pece/toalety/",
         "/kocky/pece/lopatky/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/jak-naucit-kocku-na-zachod.webp",
+        "thumbnail": "/img/editorial/jak-naucit-kocku-na-zachod-600.webp",
+        "alt": "Mourovatá kočka prozkoumává prostornou otevřenou toaletu v klidném koutě.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "jak-zabavit-kocku",
@@ -605,7 +621,15 @@
       "category_paths": [
         "/kocky/hracky/udice/",
         "/kocky/hracky/interaktivni/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/jak-zabavit-kocku.webp",
+        "thumbnail": "/img/editorial/jak-zabavit-kocku-600.webp",
+        "alt": "Mourovatá kočka si hraje s prutem na hračky vedeným rukou majitele.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "jak-seznamit-kocky",
@@ -766,7 +790,15 @@
       "category_paths": [
         "/kocky/pelisky/skrabadla/",
         "/kocky/pece/toalety/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/jak-seznamit-kocky.webp",
+        "thumbnail": "/img/editorial/jak-seznamit-kocky-600.webp",
+        "alt": "Dvě klidné kočky se pozorují z odstupu přes průhlednou dělicí bariéru.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "jak-seznamit-kocku-se-psem",
@@ -903,7 +935,15 @@
       ],
       "category_paths": [
         "/kocky/pelisky/skrabadla/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/jak-seznamit-kocku-se-psem.webp",
+        "thumbnail": "/img/editorial/jak-seznamit-kocku-se-psem-600.webp",
+        "alt": "Klidný pes a kočka se pozorují z odstupu přes průhlednou bariéru.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "kocka-sama-doma",
@@ -1051,7 +1091,15 @@
       "category_paths": [
         "/kocky/misky/krmitka-a-davkovace/",
         "/kocky/hracky/interaktivni/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/kocka-sama-doma.webp",
+        "thumbnail": "/img/editorial/kocka-sama-doma-600.webp",
+        "alt": "Kočka odpočívá na pohodlném místě u zavřeného okna v připraveném bytě.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "cestovani-s-kockou",
@@ -1188,7 +1236,15 @@
       ],
       "category_paths": [
         "/kocky/cestovani/prepravky/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/cestovani-s-kockou.webp",
+        "thumbnail": "/img/editorial/cestovani-s-kockou-600.webp",
+        "alt": "Černobílá kočka odpočívá v otevřené přepravce při domácím nácviku cestování.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "proc-kocka-mnouka-v-noci",
@@ -1347,7 +1403,15 @@
       ],
       "category_paths": [
         "/kocky/hracky/udice/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/proc-kocka-mnouka-v-noci.webp",
+        "thumbnail": "/img/editorial/proc-kocka-mnouka-v-noci-600.webp",
+        "alt": "Zrzavá kočka sedí ve večerním pokoji a s pootevřenou tlamou se ozývá.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     }
   ]
 }

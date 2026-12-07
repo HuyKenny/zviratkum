@@ -28,7 +28,7 @@ from zv import shipping as SH, seo as SEO  # noqa: E402
 from zv.category_content import render_guide, guide_for, guide_metrics  # noqa: E402
 from zv.html import Site, esc, czk, jsonld, icon, SITE, OPERATOR  # noqa: E402
 from zv.recommendations import comparable_products, small_food_packs  # noqa: E402
-from zv.editorial import build_editorial_pages, load_editorial  # noqa: E402
+from zv.editorial import build_editorial_pages, load_editorial, home_latest_articles  # noqa: E402
 
 DIST = Path(os.environ.get("ZV_DIST") or APP / "dist")
 STATE = APP / "data/state"
@@ -861,13 +861,7 @@ def main():
     live_shops = [shops[sid] for sid in shops if any(o["shop"] == sid and o["eligible"] for v in variants for o in v["offers"])]
     logo_strip = shop_strip(live_shops)
 
-    advice_cards = ''.join(
-        f'<li><a class="advice-card advice-card-image" href="/poradna/{esc(item["slug"])}/">'
-        f'<img class="advice-cover" src="{esc(item.get("image", {}).get("src", "/img/brand/hero-pets.webp"))}" '
-        f'width="1200" height="800" alt="{esc(item.get("image", {}).get("alt", item["title"]))}" loading="lazy" decoding="async">'
-        f'<div class="advice-card-content"><span class="eyebrow">{"Život se psem" if item["species"] == "pes" else "Život s kočkou"}</span><h3>{esc(item["title"])}</h3>'
-        f'<p>{esc(item["summary"])}</p><span class="text-link">Přečíst článek</span></div></a></li>'
-        for item in load_editorial()["guides"][:3])
+    latest_articles = home_latest_articles(load_editorial())
     home_products = (f'<section class="home-section"><div class="section-heading"><div><p class="eyebrow">Jeden produkt, více možností</p>'
                      f'<h2>Porovnejte, kde nakoupit</h2><p>Stejná varianta produktu v nabídce několika obchodů.</p></div>'
                      f'<a class="text-link" href="#druhy">Prohlédnout kategorie {icon("arrow-right")}</a></div>'
@@ -905,9 +899,7 @@ def main():
         f'<li><a href="/hlidani/">{icon("bell")}<span><b>Hlídání ceny</b><small>Kontrola při další návštěvě</small></span>{icon("arrow-right")}</a></li>'
         f'<li><a href="/vydaje/">{icon("wallet")}<span><b>Výdaje za mazlíčky</b><small>Vlastní přehled po měsících</small></span>{icon("arrow-right")}</a></li>'
         f'<li><a href="/denik/">{icon("calendar")}<span><b>Deník a připomínky</b><small>Poznámky a export do kalendáře</small></span>{icon("arrow-right")}</a></li></ul></section>'
-        '<section class="home-section"><div class="section-heading"><div><p class="eyebrow">Rozumět, pak vybírat</p>'
-        '<h2>Rady pro každodenní život spolu</h2></div>'
-        '<a class="text-link" href="/poradna/">Všechny články</a></div><ul class="advice-grid">' + advice_cards + '</ul></section>'
+        f'{latest_articles}'
         '<section class="transparency"><div><p class="eyebrow">Na rovinu</p><h2>Víte, odkud naše ceny pocházejí.</h2></div>'
         f'<div><p>Ceny načítáme z partnerských feedů obchodů. U nabídek uvádíme datum aktualizace; po {limits["stale_after_hours"]} hodinách je označíme jako zastaralé. '
         'Nákup dokončíte ve vybraném e-shopu, kde si ověříte aktuální cenu i dopravu.</p>'

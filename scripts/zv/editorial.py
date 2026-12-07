@@ -18,6 +18,7 @@ from .listings import SP_DAT, category_title, selections
 APP = Path(__file__).resolve().parents[2]
 DATA = APP / "data/editorial.json"
 GUIDE_DATA = APP / "data/editorial"
+CARD_IMAGE_SIZES = "(max-width: 760px) calc(100vw - 32px), (max-width: 1100px) 45vw, 380px"
 from .listings import SPECIES_SLUG  # noqa: E402  one source of truth for species URLs
 COLLECTIONS = {
     "guides": ("poradna", "Blog a poradna"),
@@ -93,10 +94,20 @@ def load_editorial(path=None):
                     date.fromisoformat(item[field])
             if item.get("published") and item.get("updated", item["published"]) < item["published"]:
                 raise ValueError("editorial update predates publication")
+            if key == "guides" and path is None and not item.get("image"):
+                raise ValueError("published guide needs a featured image")
             if item.get("image"):
                 image = item["image"]
-                if not re.fullmatch(r"/img/editorial/[a-z0-9-]+\.(?:webp|jpg|png)", image.get("src", "")) or not image.get("alt"):
+                assets = [image.get("src", "")]
+                if image.get("thumbnail"):
+                    assets.append(image["thumbnail"])
+                if not all(re.fullmatch(r"/img/editorial/[a-z0-9-]+\.(?:webp|jpg|png)", asset) for asset in assets) or not image.get("alt"):
                     raise ValueError("editorial image needs a local asset and descriptive alt text")
+                if any(not (APP / "static" / asset.lstrip("/")).is_file() for asset in assets):
+                    raise ValueError("editorial image asset is missing")
+                if any(type(image.get(field, default)) is not int or image.get(field, default) <= 0
+                       for field, default in (("width", 1200), ("height", 800))):
+                    raise ValueError("editorial image needs positive dimensions")
             if item.get("species") not in SPECIES_SLUG:
                 raise ValueError("unknown editorial species")
             if any(category not in T.CATEGORY_LABEL for category in item["categories"]):
@@ -162,13 +173,42 @@ def reading_minutes(item):
     return max(1, (word_count(item) + 199) // 200)
 
 
-def feature_image(item, eager=False, class_name="blog-image"):
+def feature_image(item, eager=False, class_name="blog-image",
+                  sizes="(max-width: 1100px) calc(100vw - 32px), 1040px"):
     image = item.get("image")
     if not image:
         return ""
     loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    responsive = (f' srcset="{esc(image["thumbnail"])} 600w, {esc(image["src"])} {image.get("width", 1200)}w"'
+                  f' sizes="{esc(sizes)}"') if image.get("thumbnail") else ""
     return (f'<img class="{esc(class_name)}" src="{esc(image["src"])}" alt="{esc(image["alt"])}" '
-            f'width="1200" height="800" {loading} decoding="async">')
+            f'width="{image.get("width", 1200)}" height="{image.get("height", 800)}"{responsive} {loading} decoding="async">')
+
+
+def latest_guides(guides, limit=3):
+    """Use publication dates, with a stable tie break; edits never make an old article new."""
+    return sorted(guides, key=lambda item: (-date.fromisoformat(item.get("published") or "0001-01-01").toordinal(),
+                                            item["slug"]))[:limit]
+
+
+def home_latest_articles(data):
+    cards = []
+    for item in latest_guides(data["guides"]):
+        published = item.get("published")
+        meta = (f'<span>Publikováno <time datetime="{esc(published)}">{format_date(published)}</time></span>'
+                if published else "")
+        cards.append(
+            f'<li><a class="advice-card advice-card-image" href="/poradna/{esc(item["slug"])}/">'
+            + feature_image(item, class_name="advice-cover", sizes=CARD_IMAGE_SIZES)
+            + f'<div class="advice-card-content"><span class="eyebrow">{"Život se psem" if item["species"] == "pes" else "Život s kočkou"}</span>'
+            + f'<h3>{esc(item["title"])}</h3><p>{esc(item["summary"])}</p>'
+            + f'<div class="advice-meta">{meta}<span>{reading_minutes(item)} min čtení</span></div>'
+            + '<span class="text-link">Přečíst článek</span></div></a></li>')
+    return ('<section id="nejnovejsi-clanky" class="home-section" aria-labelledby="latest-articles-title">'
+            '<div class="section-heading"><div><p class="eyebrow">Z poradny Zvířátkům</p>'
+            '<h2 id="latest-articles-title">Nejnovější články</h2></div>'
+            '<a class="text-link" href="/poradna/">Všechny články</a></div>'
+            '<ul class="advice-grid">' + "".join(cards) + '</ul></section>')
 
 
 def article_meta(item, reviewed, author=True):
@@ -418,17 +458,18 @@ def article_schema(path, item, sources, reviewed):
         "citation": [sources[s]["url"] for s in used_sources(item)],
     }
     if item.get("image"):
-        schema["image"] = {"@type": "ImageObject", "url": SITE + item["image"]["src"], "caption": item["image"]["alt"]}
+        schema["image"] = {"@type": "ImageObject", "url": SITE + item["image"]["src"], "caption": item["image"]["alt"],
+                           "width": item["image"].get("width", 1200), "height": item["image"].get("height", 800)}
     if item.get("published"):
         schema["datePublished"] = item["published"]
     return jsonld(schema)
 
 
-def blog_card(item, reviewed, featured=False, heading_level=2, compact=False):
+def blog_card(item, reviewed, featured=False, heading_level=2):
     path = f'/poradna/{item["slug"]}/'
     tag = item.get("category_label") or ("Pro psy" if item["species"] == "pes" else "Pro kočky")
     class_name = "blog-feature" if featured else "blog-card"
-    picture = f'<div class="blog-story-image">{feature_image(item, eager=featured)}</div>' if item.get("image") and not compact else ""
+    picture = f'<div class="blog-story-image">{feature_image(item, eager=featured, sizes=CARD_IMAGE_SIZES)}</div>' if item.get("image") else ""
     if not picture:
         class_name += " blog-card-text"
     return (f'<article class="{class_name}"><a class="blog-story-link" href="{path}">'
@@ -470,7 +511,7 @@ def blog_index(guides, reviewed, species=None):
         if not items:
             continue
         shown = items if species else items[:6]
-        cards = "".join(f'<li>{blog_card(item, reviewed, heading_level=3, compact=True)}</li>' for item in shown)
+        cards = "".join(f'<li>{blog_card(item, reviewed, heading_level=3)}</li>' for item in shown)
         more = (f'<a class="text-link" href="/poradna/{hub["slug"]}/">Všechny články: {hub["label"].lower()}</a>') if not species else ""
         heading = "Všechna témata" if species else hub["label"]
         sections.append(f'<section class="blog-latest" aria-labelledby="clanky-{hub["slug"]}">'

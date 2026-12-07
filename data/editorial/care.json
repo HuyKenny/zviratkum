@@ -340,7 +340,15 @@
       ],
       "category_paths": [
         "/psi/pece/sampony/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/jak-casto-koupat-psa.webp",
+        "thumbnail": "/img/editorial/jak-casto-koupat-psa-600.webp",
+        "alt": "Majitelka jemně oplachuje záda psa stojícího na protiskluzové podložce ve sprše.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "jak-cistit-psovi-zuby",
@@ -478,7 +486,15 @@
       "category_paths": [
         "/psi/pece/zubni-kartacky/",
         "/psi/pece/zubni-pasty/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/jak-cistit-psovi-zuby.webp",
+        "thumbnail": "/img/editorial/jak-cistit-psovi-zuby-600.webp",
+        "alt": "Klidný pes očichává malý zubní kartáček při nácviku domácí péče o zuby.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "jak-casto-krmit-stene",
@@ -640,7 +656,15 @@
       "category_paths": [
         "/psi/granule/pro-stenata/",
         "/psi/misky/na-krmivo-a-vodu/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/jak-casto-krmit-stene.webp",
+        "thumbnail": "/img/editorial/jak-casto-krmit-stene-600.webp",
+        "alt": "Zlaté štěně čeká u misky s odměřenou porcí granulí.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "jak-vybrat-pelisek-pro-psa",
@@ -802,7 +826,15 @@
       "category_paths": [
         "/psi/pelisky/pratelne/",
         "/psi/pelisky/matrace/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/jak-vybrat-pelisek-pro-psa.webp",
+        "thumbnail": "/img/editorial/jak-vybrat-pelisek-pro-psa-600.webp",
+        "alt": "Pes odpočívá natažený v prostorném měkkém pelíšku s nízkým okrajem.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "fontana-pro-kocky",
@@ -970,7 +1002,15 @@
         "nahrad",
         "adaptér",
         "adapter"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/fontana-pro-kocky.webp",
+        "thumbnail": "/img/editorial/fontana-pro-kocky-600.webp",
+        "alt": "Mourovatá kočka pije z keramické fontány s jemným proudem vody.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "jak-krmit-kote",
@@ -1109,7 +1149,15 @@
       "category_paths": [
         "/kocky/granule/pro-kotata/",
         "/kocky/misky/na-krmivo-a-vodu/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/jak-krmit-kote.webp",
+        "thumbnail": "/img/editorial/jak-krmit-kote-600.webp",
+        "alt": "Zrzavobílé kotě jí mokré krmivo z mělké keramické misky.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "jak-casto-krmit-kocku",
@@ -1243,7 +1291,15 @@
       "category_paths": [
         "/kocky/misky/krmitka-a-davkovace/",
         "/kocky/misky/na-krmivo-a-vodu/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/jak-casto-krmit-kocku.webp",
+        "thumbnail": "/img/editorial/jak-casto-krmit-kocku-600.webp",
+        "alt": "Šedá dospělá kočka čeká, zatímco majitel dávkuje krmivo do její misky.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     },
     {
       "slug": "jak-cesat-kocku",
@@ -1381,7 +1437,15 @@
       ],
       "category_paths": [
         "/kocky/pece/kartace-a-hrebeny/"
-      ]
+      ],
+      "image": {
+        "src": "/img/editorial/jak-cesat-kocku.webp",
+        "thumbnail": "/img/editorial/jak-cesat-kocku-600.webp",
+        "alt": "Majitel jemně kartáčuje dlouhou srst klidné stříbrné mourovaté kočky.",
+        "credit": "Ilustrační obrázek vytvořený s pomocí AI.",
+        "width": 1200,
+        "height": 800
+      }
     }
   ]
 }
