@@ -439,7 +439,8 @@ async function initFilters() {
   const [rows, M] = await Promise.all([catalogFetch(`/data/l/${box.dataset.listKey}.json`).then((r) => r.json()).catch(() => null), meta(), shops()]);
   if (!rows) return;
   const brands = [...new Set(rows.map((r) => r.b).filter(Boolean))].sort((a, b) => a.localeCompare(b, "cs"));
-  // Capped-out products have no page of their own; their cards link straight to the shop. Loaded only on request.
+  // Capped-out products have no page of their own; their cards link straight to the shop. Included in filter results
+  // by default (opt-out #x=0) and listed after the last catalogue page; their data loads only when needed.
   const extraCount = +box.dataset.extra || 0, extraParts = Math.min(+box.dataset.extraParts || 0, 100);
   let extraRows = null, extraLoading = null;
   const loadExtra = () => extraLoading ||= Promise.all(Array.from({ length: extraParts }, (_, i) =>
@@ -452,7 +453,7 @@ async function initFilters() {
     ${stages.length ? `<div><label for="f-l">Fáze života</label><select id="f-l"><option value="">Všechny</option>${stages.map((s) => `<option value="${s}">${lab("ls", s)}</option>`).join("")}</select></div>` : ""}
     <div><label for="f-s">Řazení</label><select id="f-s"><option value="">Doporučené (obchody, cena za jednotku)</option><option value="u">Cena za kg / l / ks</option><option value="p">Cena</option></select></div>
     <div class="chk"><input id="f-f" type="checkbox"><label for="f-f">Jen s aktuální nabídkou</label></div>
-    ${extraCount ? `<div class="chk"><input id="f-x" type="checkbox"><label for="f-x">I produkty z jediného obchodu (${extraCount.toLocaleString("cs-CZ")})</label></div>` : ""}
+    ${extraCount ? `<div class="chk"><input id="f-x" type="checkbox" checked><label for="f-x">I produkty z jediného obchodu (${extraCount.toLocaleString("cs-CZ")})</label></div>` : ""}
     ${pets.length ? `<div><label for="f-pet">Fáze podle mazlíčka</label><select id="f-pet"><option value="">Nevybráno</option>${pets.map((p) => `<option value="${h(p.id)}">${h(p.nick || lab("sp", p.species))}</option>`).join("")}</select></div>` : ""}
     <button type="reset" class="btn-s" id="f-clear" hidden>Zrušit filtry</button>
     <p class="fl-n" aria-live="polite"></p></form>`;
@@ -463,18 +464,48 @@ async function initFilters() {
   const more = $("button", moreBox), pageSize = 50;
   let page = 1;
   const el = { b: $("#f-b", box), l: $("#f-l", box), s: $("#f-s", box), f: $("#f-f", box), x: $("#f-x", box), pet: $("#f-pet", box) };
+  const withExtras = async () => {
+    await loadExtra();
+    const known = new Set([...el.b.options].map((o) => o.value));
+    const added = [...new Set(extraRows.map((r) => r.b).filter((b) => b && !known.has(b)))];
+    if (added.length) {
+      const current = el.b.value, all = [...known].filter(Boolean).concat(added).sort((a, b) => a.localeCompare(b, "cs"));
+      el.b.innerHTML = `<option value="">Všechny</option>${all.map((b) => `<option>${h(b)}</option>`).join("")}`;
+      el.b.value = current;
+    }
+  };
+  // After the last crawlable page: the best-ranked single-shop products, 50 at a time, loaded when scrolled near.
+  let tail = null;
+  if (extraCount && box.dataset.lastPage) {
+    tail = document.createElement("section"); tail.className = "extra-tail"; tail.setAttribute("aria-labelledby", "extra-h");
+    tail.innerHTML = `<div class="section-heading"><h2 id="extra-h">Další produkty z jednoho obchodu</h2><span class="section-hint">${extraCount.toLocaleString("cs-CZ")} produktů</span></div>
+      <p class="muted small">Tyto produkty prodává jen jeden obchod, proto u nich nemáme srovnání. Odkaz vede rovnou do obchodu.</p>
+      <ul class="grid" id="extra-grid"></ul><p class="filter-more"><button type="button" class="btn alt">Zobrazit další produkty</button></p>`;
+    (pager || moreBox).after(tail);
+    const tailGrid = $("#extra-grid", tail), tailMore = $(".filter-more", tail), tailBtn = $("button", tail);
+    let tailShown = 0;
+    const tailNext = async () => {
+      tailBtn.disabled = true;
+      await withExtras();
+      const batch = extraRows.slice(tailShown, tailShown + pageSize);
+      tailGrid.insertAdjacentHTML("beforeend", batch.map(extraCardHTML).join(""));
+      tailShown += batch.length; tailBtn.disabled = false;
+      tailMore.hidden = tailShown >= extraRows.length;
+      if (!tailShown) tail.hidden = true;
+    };
+    tailMore.hidden = true;
+    tailBtn.addEventListener("click", tailNext);
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); tailNext(); }
+    }, { rootMargin: "800px 0px" });
+    io.observe(tail);
+  }
   const apply = async () => {
-    const f = { b: el.b.value, l: el.l?.value || "", s: el.s.value, f: el.f.checked ? "1" : "", x: el.x?.checked ? "1" : "" };
-    if (f.x && !extraRows) {
+    const f = { b: el.b.value, l: el.l?.value || "", s: el.s.value, f: el.f.checked ? "1" : "", x: el.x && !el.x.checked ? "0" : "" };
+    if (tail) tail.hidden = Object.values(f).some(Boolean);
+    if (extraCount && f.x !== "0" && Object.values(f).some(Boolean) && !extraRows) {
       $(".fl-n", box).textContent = "Načítám další produkty…";
-      await loadExtra();
-      const known = new Set([...el.b.options].map((o) => o.value));
-      const added = [...new Set(extraRows.map((r) => r.b).filter((b) => b && !known.has(b)))];
-      if (added.length) {
-        const current = el.b.value, all = [...known].filter(Boolean).concat(added).sort((a, b) => a.localeCompare(b, "cs"));
-        el.b.innerHTML = `<option value="">Všechny</option>${all.map((b) => `<option>${h(b)}</option>`).join("")}`;
-        el.b.value = current;
-      }
+      await withExtras();
     }
     const active = Object.values(f).some(Boolean);
     $("#f-clear", box).hidden = !active && !el.pet?.value;
@@ -485,7 +516,7 @@ async function initFilters() {
       counters(); return;
     }
     const now = Date.now(), hours = M.stale_after_hours || L.STALE_HOURS_DEFAULT;
-    const r = L.listingResults(f.x && extraRows ? rows.concat(extraRows) : rows, f, now, hours);
+    const r = L.listingResults(f.x !== "0" && extraRows ? rows.concat(extraRows) : rows, f, now, hours);
     page = Math.max(1, Math.min(page, Math.ceil(r.length / pageSize) || 1));
     const shown = Math.min(page * pageSize, r.length), remaining = r.length - shown;
     const hash = new URLSearchParams(Object.entries(f).filter(([, value]) => value));
@@ -502,14 +533,14 @@ async function initFilters() {
     const state = new URLSearchParams(location.hash.slice(1));
     el.b.value = state.get("b") || ""; if (el.l) el.l.value = state.get("l") || "";
     el.s.value = state.get("s") || ""; el.f.checked = state.get("f") === "1";
-    if (el.x) el.x.checked = state.get("x") === "1";
+    if (el.x) el.x.checked = state.get("x") !== "0";
     if (el.pet) el.pet.value = "";
     page = /^\d{1,5}$/.test(state.get("p") || "") ? Math.max(1, +state.get("p")) : 1;
     apply();
   };
   const reset = () => {
     for (const input of Object.values(el)) if (input) {
-      if (input.type === "checkbox") input.checked = false;
+      if (input.type === "checkbox") input.checked = input === el.x;
       else input.value = "";
     }
     page = 1; apply();

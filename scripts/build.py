@@ -483,7 +483,8 @@ def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key, *,
                 f'{navigation if n == 1 else ""}'
                 f'<section aria-labelledby="produkty"><div class="section-heading catalog-products-heading"><h2 id="produkty">{esc(products_heading or "Porovnání cen a nabídek")}</h2><span class="section-hint">{len(shown)} produktů</span></div>'
                 f'<div class="filters js-only" data-list-key="{esc(list_key)}" data-total="{len(items)}"'
-                + (f' data-extra="{len(extra)}" data-extra-parts="{-(-len(extra) // EXTRA_CHUNK)}"' if extra else "") + '></div>'
+                + (f' data-extra="{len(extra)}" data-extra-parts="{-(-len(extra) // EXTRA_CHUNK)}"' if extra else "")
+                + (' data-last-page="1"' if n == len(pages) else "") + '></div>'
                 f'<p class="muted small">Řadíme podle počtu obchodů s aktuální nabídkou a pak podle ceny za jednotku. Provize pořadí neovlivňuje.</p>'
                 f'<ul class="grid" id="grid">{"".join(card(v, shops, i) for i, v in enumerate(chunk))}</ul>{pager}</section>'
                 f'{L.price_examples(items) if n == 1 else ""}{help_html if n == 1 else ""}')

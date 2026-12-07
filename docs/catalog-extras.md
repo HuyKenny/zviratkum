@@ -21,4 +21,4 @@ Since 7. 12. 2026 the capped-out products that still have a current offer are sh
   `/produkt/`.
 
 SEO: crawlable HTML, sitemaps and JSON-LD contain only products with a page; extras are client-side only.
-Tests: `tests/test_catalog_extras.py`, browser scenario "single-shop products load on request…".
+Tests: `tests/test_catalog_extras.py`, browser scenario "single-shop products join filter results…".

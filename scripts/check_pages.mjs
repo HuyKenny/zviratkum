@@ -973,12 +973,12 @@ try {
       await inspectLayout();
     });
     const extraPage = [...categories].find((path) => /data-extra="[1-9]/.test(readFileSync(`dist${path}index.html`, "utf8")));
-    if (extraPage) await scenario("single-shop products load on request and link straight to the shop", async () => {
+    if (extraPage) await scenario("single-shop products join filter results and link straight to the shop", async () => {
       await visit(extraPage);
       await page.waitForSelector("#f-x");
-      await page.click("#f-x");
-      await page.waitForFunction(() => location.hash.includes("x=1") && /odpovídajících/.test(document.querySelector(".fl-n")?.textContent || ""));
+      check(await page.$eval("#f-x", (node) => node.checked), "Single-shop products are not included by default");
       await page.select("#f-s", "p");
+      await page.waitForFunction(() => /odpovídajících/.test(document.querySelector(".fl-n")?.textContent || ""), { timeout: 20000 });
       await page.waitForFunction(() => document.querySelector("#grid .card-extra"), { timeout: 15000 }).catch(() => {});
       const extra = await page.$$eval("#grid .card-extra", (cards) => cards.slice(0, 3).map((card) => ({
         page: !!card.querySelector('a[href^="/produkt/"]'), go: card.querySelector("a.go")?.getAttribute("href") || "",
