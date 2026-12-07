@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
+from unittest.mock import patch
 
 APP = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(APP / "scripts"))
@@ -46,7 +47,7 @@ class Editorial(unittest.TestCase):
         cls.data = E.load_editorial()
 
     def test_curated_pages_have_sources_and_real_crosslinks(self):
-        self.assertEqual(len(self.data["guides"]), 4)
+        self.assertEqual(len(self.data["guides"]), 28)
         self.assertEqual(len(self.data["checklists"]), 2)
         self.assertEqual(len(self.data["breeds"]), 4)
         for key in E.COLLECTIONS:
@@ -67,6 +68,57 @@ class Editorial(unittest.TestCase):
             else:
                 data["guides"][0]["slug"] = "../../outside"
             with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "editorial.json"
+                path.write_text(json.dumps(data), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    E.load_editorial(path)
+
+    def test_batch_merge_refuses_replaced_sources_and_duplicate_routes(self):
+        base = json.loads(E.DATA.read_text(encoding="utf-8"))
+        guide = copy.deepcopy(base["guides"][0])
+        for kind in ("source", "route"):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                batch = {"version": 1, "sources": {}, "guides": [guide]}
+                if kind == "source":
+                    batch["sources"]["dog_toys"] = base["sources"]["dog_toys"]
+                root.joinpath("batch.json").write_text(json.dumps(batch), encoding="utf-8")
+                with patch.object(E, "GUIDE_DATA", root), self.assertRaises(ValueError):
+                    E.load_editorial()
+
+    def test_new_articles_have_distinct_complete_content_and_real_dates(self):
+        new = [item for item in self.data["guides"] if item.get("published")]
+        self.assertEqual(len(new), 24)
+        self.assertEqual(sum(item["species"] == "pes" for item in new), 12)
+        self.assertEqual(sum(item["species"] == "kocka" for item in new), 12)
+        paragraphs = set()
+        for item in new:
+            with self.subTest(article=item["slug"]):
+                self.assertEqual(item["published"], "2026-12-07")
+                self.assertGreaterEqual(item["reviewed"], item["published"])
+                self.assertTrue(item.get("meta_description"))
+                self.assertGreaterEqual(len(item["sections"]), 5)
+                self.assertGreaterEqual(len(item["faq"]), 3)
+                self.assertGreaterEqual(len(E.used_sources(item)), 3)
+                self.assertGreaterEqual(len({self.data["sources"][source_id]["url"] for source_id in E.used_sources(item)}), 3)
+                for section in item["sections"]:
+                    for block in (section, *section.get("subsections", [])):
+                        for text in block.get("paragraphs", []):
+                            self.assertNotIn(text, paragraphs, "Repeated full paragraph in new articles")
+                            paragraphs.add(text)
+
+    def test_article_validation_rejects_missing_faq_sources_and_broken_tables(self):
+        for kind in ("faq", "table", "date"):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as tmp:
+                data = copy.deepcopy(self.data)
+                guide = data["guides"][0]
+                if kind == "faq":
+                    guide["faq"][0]["sources"] = ["missing_source"]
+                elif kind == "table":
+                    guide["sections"][0]["table"] = {"headers": ["A", "B"], "rows": [["A"]]}
+                else:
+                    guide["published"] = "2026-12-07"
+                    guide["updated"] = "2026-12-06"
                 path = Path(tmp) / "editorial.json"
                 path.write_text(json.dumps(data), encoding="utf-8")
                 with self.assertRaises(ValueError):
@@ -102,6 +154,14 @@ class Editorial(unittest.TestCase):
                     product("wrong", "pelisky", "pes", title="Škrabadlo")]
         self.assertEqual([v["slug"] for v in E.select_products(item, variants)], ["scratch"])
 
+    def test_fountain_examples_exclude_replacement_parts(self):
+        item = {"species": "kocka", "categories": ["misky"], "product_terms": ["fontán"],
+                "product_exclude_terms": ["filtr", "čerpadl"]}
+        variants = [product("fountain", "misky", "kocka", title="Fontána pro kočky"),
+                    product("filter", "misky", "kocka", title="Filtr do fontány"),
+                    product("pump", "misky", "kocka", title="Čerpadlo do fontány")]
+        self.assertEqual([v["slug"] for v in E.select_products(item, variants)], ["fountain"])
+
     def test_examples_are_capped_and_include_several_categories(self):
         item = self.data["checklists"][0]
         variants = [product(f"toy-{i}", price=1000 + i) for i in range(10)]
@@ -121,11 +181,20 @@ class Editorial(unittest.TestCase):
         self.assertNotIn("/psi/hracky/", E.listing_paths_for(variants))
         self.assertIn("/psi/hracky/", E.listing_paths_for(variants + [product("six")]))
 
+    def test_specific_category_links_fall_back_when_not_published(self):
+        item = {"species": "kocka", "categories": ["misky"], "category_paths": ["/kocky/misky/fontany/"]}
+        html = E.category_links(item, {"/kocky/misky/", "/kocky/misky/fontany/"})
+        self.assertIn('href="/kocky/misky/fontany/"', html)
+        self.assertNotIn('href="/kocky/misky/"', html)
+        html = E.category_links(item, {"/kocky/misky/"})
+        self.assertIn('href="/kocky/misky/"', html)
+        self.assertNotIn('href="/kocky/misky/fontany/"', html)
+
     def test_full_library_is_ssr_indexable_and_sourced(self):
         out = MemoryOut()
         site = Site("production", "", [], "test")
         report = E.build_editorial_pages(out, site, [product("real-toy", title="Odolná hračka Extreme")], {}, listing_paths=set())
-        self.assertEqual(len(out.pages), 13)
+        self.assertEqual(len(out.pages), 39)
         self.assertEqual(set(report["pages"]), set(out.sitemap))
         guide = out.pages["/poradna/odolne-hracky-pro-psa/"]
         self.assertIn('content="index,follow"', guide)
@@ -148,8 +217,34 @@ class Editorial(unittest.TestCase):
         self.assertIn('class="tbl-wrap article-table"', guide)
         self.assertEqual(sum(tag == "h1" for tag, _ in Elements(guide).elements), 1)
         index = out.pages["/poradna/"]
-        self.assertEqual(sum(tag == "img" and attrs.get("class") == "blog-image" for tag, attrs in Elements(index).elements), 4)
+        self.assertIn('href="/poradna/psi/"', index)
+        self.assertIn('href="/poradna/kocky/"', index)
+        self.assertLessEqual(index.count('class="blog-story-link"'), 12)
+        for species, hub in E.GUIDE_HUBS.items():
+            path = f'/poradna/{hub["slug"]}/'
+            self.assertIn(path, out.sitemap)
+            hub_html = out.pages[path]
+            for item in self.data["guides"]:
+                self.assertEqual(f'class="blog-story-link" href="/poradna/{item["slug"]}/"' in hub_html,
+                                 item["species"] == species)
+        for item in self.data["guides"]:
+            article_html = out.pages[f'/poradna/{item["slug"]}/']
+            if item.get("published"):
+                schemas = [json.loads(value) for value in re.findall(r'<script type="application/ld\+json">(.*?)</script>', article_html)]
+                article = next(value for value in schemas if value["@type"] == "Article")
+                self.assertEqual(article["datePublished"], item["published"])
+                self.assertIn('content="' + E.esc(item["meta_description"]) + '"', article_html)
+                self.assertNotIn('<div class="blog-story-image"></div>', article_html)
         self.assertIn("Plemeno není předpis krmiva", out.pages["/plemena/jorksirsky-terier/"])
+
+    def test_food_guides_link_to_available_categories_without_claiming_no_offers(self):
+        item = {"slug": "feeding", "species": "pes", "categories": ["granule"],
+                "selection_note": "Porovnejte balení již zvoleného kompletního krmiva."}
+        html = E.product_examples(item, [product("food", category="granule")], {}, E.fallback_card,
+                                  {"/psi/granule/"}, article=True)
+        self.assertIn('href="/psi/granule/"', html)
+        self.assertNotIn("teď nemáme", html)
+        self.assertNotIn('class="card"', html)
 
     def test_empty_catalogue_keeps_useful_content_without_fake_products(self):
         out = MemoryOut()

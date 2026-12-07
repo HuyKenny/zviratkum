@@ -1,0 +1,1353 @@
+{
+  "version": 1,
+  "sources": {
+    "cats_kitten_home": {
+      "name": "Cats Protection: Bringing a new kitten home",
+      "url": "https://www.cats.org.uk/help-and-advice/getting-a-cat/bringing-a-new-kitten-home",
+      "supports": "Klidná výchozí místnost, dobrovolné opouštění přepravky, postupné seznamování s domácností a sledování kotěte."
+    },
+    "cats_prepare_home": {
+      "name": "Cats Protection: Preparing your home for a cat",
+      "url": "https://www.cats.org.uk/help-and-advice/getting-a-cat/preparing-for-a-cat",
+      "supports": "Oddělené umístění jídla, vody a toalety, klidné zázemí a význam známých pachů."
+    },
+    "cats_kitten_bluecross": {
+      "name": "Blue Cross: Bringing your kitten home",
+      "url": "https://www.bluecross.org.uk/advice/cat/wellbeing-and-care/bringing-your-new-kitten-home",
+      "supports": "Zachování známého krmiva při příchodu, opatrné seznamování s lidmi a ostatními zvířaty."
+    },
+    "cats_home_hazards": {
+      "name": "Cats Protection: Keeping your cat safe in the home",
+      "url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/home-and-environment/keeping-your-cat-safe",
+      "supports": "Rizika kabelů, provázků, gumiček, spotřebičů a otevřených či vyklopených oken."
+    },
+    "cats_litter_cp": {
+      "name": "Cats Protection: Cats and toileting",
+      "url": "https://www.cats.org.uk/help-and-advice/cat-behaviour/toileting",
+      "supports": "Dostupnost a umístění toalety, známé neparfémované stelivo, čistota a zákaz trestání za nehody."
+    },
+    "cats_litter_aaha": {
+      "name": "AAHA: General litter box considerations",
+      "url": "https://www.aaha.org/resources/2021-aaha-aafp-feline-life-stage-guidelines/general-litter-box-considerations/",
+      "supports": "Rozmístění více toalet, výchozí počet kočky plus jedna a nabídka jednotlivých druhů steliva odděleně."
+    },
+    "cats_house_soiling": {
+      "name": "FelineVMA: Not using the litter box",
+      "url": "https://catfriendly.com/signs-symptoms/not-use-the-litter-box/",
+      "supports": "Zdravotní, sociální a prostorové příčiny vylučování mimo toaletu a potřeba individuálního posouzení."
+    },
+    "cats_urinary": {
+      "name": "Cats Protection: Urinary problems",
+      "url": "https://www.cats.org.uk/help-and-advice/health/urinary-problems",
+      "supports": "Změny močení vyžadují veterinární posouzení; novou toaletu je vhodné přidat před odstraněním staré."
+    },
+    "cats_blocked": {
+      "name": "PDSA: Blocked bladder in cats",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/blocked-bladder-in-cats",
+      "supports": "Opakované pokusy močit s malým nebo žádným množstvím moči jsou důvodem k okamžitému veterinárnímu kontaktu."
+    },
+    "cats_play": {
+      "name": "Cats Protection: Cats and play",
+      "url": "https://www.cats.org.uk/help-and-advice/cat-behaviour/cats-and-play",
+      "supports": "Krátká společná hra, možnost ulovit hračku, střídání hraček a bezpečnost udic, provázků a poškozených hraček."
+    },
+    "cats_indoor_rspca": {
+      "name": "RSPCA: Keeping cats indoors",
+      "url": "https://education.rspca.org.uk/en/web/rspca/adviceandwelfare/pets/cats/environment/indoors",
+      "supports": "Potřeba hry, bezpečných vyvýšených míst, škrábání a kontaktu, který si kočka může zvolit."
+    },
+    "cats_environment_rspca": {
+      "name": "RSPCA: Creating a good home for cats",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/environment",
+      "supports": "Úkryty, pohodlný odpočinek, bezpečná výška a oddělení důležitých míst v domácnosti."
+    },
+    "cats_feeding_enrichment": {
+      "name": "UK Pet Food: Feeding enrichment for cats",
+      "url": "https://www.ukpetfood.org/pet-care-advice/cat-health-nutrition-advice/feeding-enrichment-for-cats.html",
+      "supports": "Postupné zavádění krmných hlavolamů a používání části denní dávky místo přidávání jídla navíc."
+    },
+    "cats_introducing_cp": {
+      "name": "Cats Protection: Introducing cats and kittens",
+      "url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/cats-and-your-family/introducing-cats",
+      "supports": "Postup od oddělených prostor přes pach a vizuální bariéru k dobrovolnému přímému kontaktu."
+    },
+    "cats_introducing_feline": {
+      "name": "FelineVMA: Introducing a new cat into your home",
+      "url": "https://catfriendly.com/be-a-cat-friendly-caregiver/adopting-a-cat/introducing-a-cat/",
+      "supports": "Seznamování podle pohodlí jednotlivých koček, rozdělení zdrojů, sledování napětí a návrat k lehčímu kroku."
+    },
+    "cats_intercat": {
+      "name": "FelineVMA: Intercat tension",
+      "url": "https://catfriendly.com/be-a-cat-friendly-caregiver/intercat-tension/",
+      "supports": "Skryté napětí může zahrnovat blokování průchodů, upřené zírání a omezování přístupu ke zdrojům."
+    },
+    "cats_adopting": {
+      "name": "FelineVMA: Adopting a cat",
+      "url": "https://catfriendly.com/be-a-cat-friendly-caregiver/adopting-a-cat/",
+      "supports": "Příprava samostatného prostoru a zdravotní i sociální potřeby nové a původní kočky."
+    },
+    "cats_dog_intro_cp": {
+      "name": "Cats Protection: Cats and dogs or other pets",
+      "url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/cats-and-your-family/dogs-and-other-pets",
+      "supports": "Bezpečná oblast pro kočku, příprava psa, kontrolovaný kontakt na vodítku a zachování možnosti kočky odejít."
+    },
+    "cats_dog_intro_bluecross": {
+      "name": "Blue Cross: Introducing dogs and cats",
+      "url": "https://www.bluecross.org.uk/advice/pets/introducing-dogs-and-cats",
+      "supports": "Prevence pronásledování, skutečně funkční bariéra a oddělení zvířat bez dozoru během seznamování."
+    },
+    "cats_stress_pdsa": {
+      "name": "PDSA: Recognising and preventing stress in cats",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/kittens-cats/preventing-stress-in-cats",
+      "supports": "Změny příjmu potravy, ukrývání a nedostupné zdroje mohou signalizovat problém; nejprve je nutné vyloučit zdravotní příčinu."
+    },
+    "cats_alone": {
+      "name": "Cats Protection: How long can you leave a cat alone?",
+      "url": "https://www.cats.org.uk/cats-blog/how-long-can-you-leave-a-cat-alone",
+      "supports": "Samota vyžaduje zohlednění věku, zdraví, krmení a dohledu; kotě a nemocná kočka potřebují častější péči."
+    },
+    "cats_holiday": {
+      "name": "Cats Protection: Going on holiday without your cat",
+      "url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/home-and-environment/going-on-holiday",
+      "supports": "Osobní péče při nepřítomnosti, seznámení s hlídačem, předání kontaktů, pokynů a náhradního přístupu."
+    },
+    "cats_separation": {
+      "name": "Cats Protection: Can cats get separation anxiety?",
+      "url": "https://www.cats.org.uk/cats-blog/can-cats-get-separation-anxiety",
+      "supports": "Odlišení krátké reakce na odchod od výrazného trápení, postupná změna režimu a odborné posouzení obtíží."
+    },
+    "cats_travel": {
+      "name": "Cats Protection: Travelling with your cat",
+      "url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/home-and-environment/travelling-with-your-cat",
+      "supports": "Pevná větraná přepravka, přiměřený prostor, omezení zbytečných cest a plánování klidné přepravy."
+    },
+    "cats_carrier": {
+      "name": "Cats Protection: How to choose and use a cat carrier",
+      "url": "https://www.cats.org.uk/help-and-advice/getting-a-cat/how-to-choose-and-use-a-cat-carrier",
+      "supports": "Postupný nácvik pobytu v přepravce a použití známé podložky místo honění kočky před odjezdem."
+    },
+    "cats_vet_trip": {
+      "name": "FelineVMA: Getting your cat to the veterinarian",
+      "url": "https://catfriendly.com/be-a-cat-friendly-caregiver/getting-cat-veterinarian/",
+      "supports": "Pozvolné zvykání na přepravku a auto, stabilní přenášení a konzultace výrazného stresu s veterinářem."
+    },
+    "cats_night": {
+      "name": "Cats Protection: Cats at night",
+      "url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/home-and-environment/cats-at-night",
+      "supports": "Vyšší aktivita za soumraku a svítání, zdravotní příčiny nočního buzení a přizpůsobení běžného režimu."
+    },
+    "cats_night_woodgreen": {
+      "name": "Woodgreen Pets Charity: Why does my cat meow at night?",
+      "url": "https://woodgreen.org.uk/pet-advice/cat/why-does-my-cat-meow-at-night/",
+      "supports": "Souvislost mňoukání s pozorností a krmením; nově vzniklé mňoukání či další změny vyžadují veterinární vyšetření."
+    },
+    "cats_senior": {
+      "name": "Cats Protection: Elderly cats care guide",
+      "url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/elderly-cats",
+      "supports": "Změny spánku, orientace a hlasových projevů u starších koček nelze automaticky přičítat věku."
+    }
+  },
+  "guides": [
+    {
+      "slug": "prvni-dny-kotete-doma",
+      "title": "První dny kotěte doma: klidný začátek krok za krokem",
+      "meta_description": "Připravte kotěti bezpečné zázemí. Jak zvládnout příjezd, první noc, krmení i seznamování a podle čeho poznat, že si doma postupně zvyká.",
+      "summary": "Kotěti nejprve připravte jednu klidnou místnost, známé krmivo a dostupnou toaletu. Nechte ho vyjít z přepravky vlastním tempem. První dny sledujte hlavně jídlo, vylučování a postupně rostoucí jistotu, ne ochotu k mazlení.",
+      "species": "kocka",
+      "category_label": "Kotě a nový domov",
+      "categories": [
+        "pece",
+        "misky",
+        "pelisky"
+      ],
+      "product_terms": [
+        "toalet",
+        "miska",
+        "misky",
+        "pelíš",
+        "pelis",
+        "škrab",
+        "skrab"
+      ],
+      "selection_note": "Vybavení pro první dny vybírejte podle velikosti kotěte a prostoru doma. Zkontrolujte nízký vstup do toalety, stabilitu a možnost bezpečného čištění.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Začněte jednou bezpečnou místností a rozšiřujte prostor podle chování kotěte.",
+        "Zachovejte známé krmivo a stelivo, další změny zavádějte jednotlivě.",
+        "Kotě z úkrytu nevytahujte; zároveň sledujte, zda jí, pije a používá toaletu."
+      ],
+      "sections": [
+        {
+          "heading": "Co připravit ještě před příjezdem",
+          "paragraphs": [
+            "První místnost má být klidná, ale použitelná pro běžnou péči. Hodí se prostor, kam můžete pravidelně přijít, sednout si a sledovat kotě bez hluku a pobíhání ostatních zvířat. Připravte úkryt, místo k ležení, škrábání, vodu, potravu a toaletu. Vše nestavte do jedné řady: kotě potřebuje mít možnost jednotlivé činnosti oddělit.",
+            "Prakticky si místnost projděte od podlahy. Dosáhnete za pohovku? Nezůstává pod skříňkou otvor, ze kterého kotě nedokážete bezpečně dostat při naléhavém odjezdu? Vyberte dostupný úkryt, například pevnou otevřenou krabici s dekou. Rozhodnutí, kde se bude schovávat, je lepší usnadnit předem než potom rozebírat nábytek."
+          ],
+          "sources": [
+            "cats_prepare_home"
+          ]
+        },
+        {
+          "heading": "Převezměte i informace, nejen kotě",
+          "paragraphs": [
+            "Před odjezdem si zapište přesný název dosavadního krmiva a steliva, běžný režim a kontakty na člověka, který se o kotě staral. Vyfoťte obal krmiva: samotné jméno značky nestačí, pokud má několik řad. Převezměte také dostupné zdravotní záznamy a domluvte první péči s veterinářem. Dávkování léčiv ani ochranu proti parazitům nepřebírejte podle zkušenosti s jiným zvířetem.",
+            "Blue Cross doporučuje zpočátku zachovat dosavadní potravu. Přestěhování tak nemusí doprovázet další náhlá změna. Nové granule, jinou misku i nový typ steliva si klidně připravte na později, ale první večer nemusíte vyzkoušet všechno, co jste koupili. Záznam známého režimu pomůže i dalším členům domácnosti."
+          ],
+          "sources": [
+            "cats_kitten_bluecross"
+          ]
+        },
+        {
+          "heading": "Příjezd a první hodiny bez nátlaku",
+          "paragraphs": [
+            "Přepravku postavte do připravené místnosti, zavřete dveře do ostatních částí bytu a teprve potom ji otevřete. Kotě nevysypávejte ani nevytahujte za tlapky. Může začít hned prozkoumávat, nebo zůstat uvnitř. Cats Protection doporučuje ponechat tempo na něm. Vaším úkolem je zajistit bezpečí a snadno dostupné základní potřeby.",
+            "Sedněte si trochu stranou a mluvte tiše. Když se kotě přiblíží, nemusí to ještě znamenat souhlas se zvednutím do náruče. Nechte je očichat ruku a sledovat vás. Návštěvu, společné rodinné fotografování i představování domácímu psovi odložte. Jeden klidný člověk je pro první seznámení přehlednější než pět rukou kolem přepravky."
+          ],
+          "sources": [
+            "cats_kitten_home"
+          ]
+        },
+        {
+          "heading": "Jak uspořádat první večer a noc",
+          "paragraphs": [
+            "Večer zkontrolujte vodu, jídlo, toaletu a zavření oken. Připravte pelíšek nebo deku v místě, kam se kotě snadno dostane. Vysoký strom není jediná možnost odpočinku a na první noc nemusí být nejpřehlednějším řešením. Pokud kotě hledá vaši blízkost, můžete mu věnovat tichou přítomnost; nevyvolávejte další divokou hru pokaždé, když se probudí.",
+            "Předem si rozdělte, kdo bude večer a ráno kontrolovat péči. Modelová situace: dva lidé se domnívají, že druhý už kotě nakrmil, a večerní dávka se vynechá. Jednoduchá poznámka v telefonu s časem podání je spolehlivější než odhad. U velmi mladého kotěte nebo kotěte s nemocí nastavte četnost péče podle veterináře."
+          ],
+          "sources": [
+            "cats_kitten_home"
+          ]
+        },
+        {
+          "heading": "Zabezpečení, na které se snadno zapomíná",
+          "paragraphs": [
+            "Nejde jen o chemii pod dřezem. Cats Protection upozorňuje také na provázky, gumičky, kabely, pračky a okna včetně vyklopených. Šňůrkovou hračku po společné hře ukliďte. Před spuštěním spotřebiče se podívejte dovnitř. Okno ponechané na ventilaci není bezpečná náhrada uzavřeného okna nebo správně instalovaného zabezpečení.",
+            "V domácnosti s dětmi domluvte dvě jednoduchá pravidla: odpočívající kotě se nebudí a úkryt se neotevírá kvůli hlazení. Na dveře první místnosti můžete dát upozornění pro návštěvu. Potřebujete-li větrat, přesuňte kotě nejprve do jiného bezpečného prostoru a ověřte, kde opravdu je, než okno otevřete."
+          ],
+          "sources": [
+            "cats_home_hazards"
+          ]
+        },
+        {
+          "heading": "Kdy otevřít další část bytu",
+          "paragraphs": [
+            "Rozhodujte podle pozorování. Kotě, které pravidelně používá své zázemí a začíná se o okolí zajímat, může dostat možnost prozkoumat další menší úsek pod dohledem. Původní místnost mu ponechte dostupnou. Otevření celého bytu najednou ztěžuje hledání toalety i kontrolu toho, kde se kotě nachází.",
+            "Zkuste si zapisovat malé konkrétní změny: samo vyšlo k misce, hrálo si, odpočívalo mimo úkryt. To je užitečnější než hodnocení „je pořád plaché“. U jiných koček a psa pokračujte samostatným postupným seznamováním. Otevřené dveře po pár dnech automaticky neznamenají, že jsou zvířata připravená na společný prostor."
+          ],
+          "sources": [
+            "cats_kitten_home",
+            "cats_kitten_bluecross"
+          ]
+        },
+        {
+          "heading": "Co každý den sledovat a kdy zavolat veterináři",
+          "paragraphs": [
+            "Zkontrolujte, zda potrava opravdu mizí, zda kotě používá toaletu a jak se jeho chování mění. Nepřístupný úkryt může tuto kontrolu zbytečně ztížit. Pokud kotě přestává jíst, je nápadně apatické, opakovaně zvrací nebo má jiné nové obtíže, kontaktujte veterináře a nečekejte, že vše vyřeší zvykání na domov. U malého kotěte si neodvozujte bezpečnou dobu čekání z rady pro dospělou kočku.",
+            "Připravte stručné údaje: kdy naposledy jedlo, co dostalo, zda močilo a jaké změny jste viděli. Stejný zápis pomůže odlišit skutečný posun od dojmu. Cílem prvních dnů je předvídatelné a bezpečné prostředí. Nové doplňky přidávejte až podle toho, co kotě využívá a co vám při péči reálně chybí."
+          ],
+          "sources": [
+            "cats_kitten_bluecross"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Jak dlouho si kotě zvyká na nový domov?",
+          "answer": "Jednotný počet dnů neplatí. Sledujte postupný zájem o okolí, přijímání potravy a používání toalety. Rozsah prostoru i kontaktu přizpůsobujte kotěti; samotná plachost není důvodem k nucenému mazlení.",
+          "sources": [
+            "cats_kitten_home"
+          ]
+        },
+        {
+          "question": "Mám kotě vytáhnout zpod postele?",
+          "answer": "Pokud je v bezpečí a nejde o naléhavou situaci, nenuťte je ven. Nabídněte klid a dostupné potřeby. Do budoucna připravte přístupný úkryt, abyste mohli kontrolovat péči a zvládnout nutnou cestu k veterináři.",
+          "sources": [
+            "cats_prepare_home"
+          ]
+        },
+        {
+          "question": "Potřebuji hned drahý kočičí strom?",
+          "answer": "Na začátku potřebujete hlavně bezpečný odpočinek, vhodné škrábání a dostupné základní potřeby. Velký strom vybírejte podle stability, prostoru a schopností kotěte. Cena ani počet pater neurychlí jeho důvěru.",
+          "sources": []
+        }
+      ],
+      "related": [
+        "vybava/pro-kocku",
+        "poradna/jak-krmit-kote",
+        "poradna/jak-naucit-kocku-na-zachod",
+        "poradna/jak-seznamit-kocky"
+      ],
+      "category_paths": [
+        "/kocky/pece/toalety/",
+        "/kocky/pelisky/skrabadla/"
+      ]
+    },
+    {
+      "slug": "jak-naucit-kocku-na-zachod",
+      "title": "Jak naučit kočku na záchod a řešit nehody bez trestání",
+      "meta_description": "Kotě i dospělá kočka potřebují dostupnou a čistou toaletu. Poradíme s umístěním, postupem, nehodami a příznaky, se kterými kontaktovat veterináře.",
+      "summary": "Kočičí záchod má být snadno dostupný, dost velký a v klidném místě. Začněte známým stelivem, ukažte kočce cestu a udržujte toaletu čistou. Náhlé nehody u dříve čistotné kočky nejprve řešte s veterinářem.",
+      "species": "kocka",
+      "category_label": "Toaleta a čistota",
+      "categories": [
+        "pece",
+        "stelivo"
+      ],
+      "product_terms": [
+        "toalet",
+        "záchod",
+        "zachod",
+        "steliv",
+        "lopatk"
+      ],
+      "selection_note": "U toalet porovnejte vnitřní prostor, výšku vstupu a čištění. U steliva vycházejte ze zvyku konkrétní kočky; nový výrobek sám neřeší zdravotní potíže.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Toaletu umístěte do klidu a zachovejte k ní volnou cestu.",
+        "Za nehodu kočku netrestejte, hledejte příčinu a měňte vždy jednu věc.",
+        "Tlačení s malým nebo žádným množstvím moči řešte ihned s veterinářem."
+      ],
+      "sections": [
+        {
+          "heading": "Začněte prostředím, které kočce dává smysl",
+          "paragraphs": [
+            "Většina koček nepotřebuje nacvičovat povel na vykonání potřeby. Potřebuje vhodné místo a možnost ho bez obav použít. První otázka tedy zní, zda se do toalety pohodlně vejde, zda se k ní dostane a zda jí její okolí nevadí. Neporovnávejte pouze vzhled krytu s nábytkem v koupelně.",
+            "Postavte se do místa, odkud kočka obvykle přichází. Nebouchají zde dveře? Neběží vedle hlučná pračka? Nemusí projít těsně kolem psího pelíšku? Taková prohlídka může ukázat více než nákup další značky steliva. Soukromí přitom neznamená obtížný přístup: toaleta za pravidelně zavíranými dveřmi není spolehlivě dostupná."
+          ],
+          "sources": [
+            "cats_litter_cp"
+          ]
+        },
+        {
+          "heading": "Jak kotěti ukázat toaletu",
+          "paragraphs": [
+            "V novém domově začněte v menším přehledném prostoru. Ukažte kotěti, kde toaleta je, a nechte ho ji prozkoumat bez držení uvnitř. Zpočátku použijte stelivo, které zná. Když je toaleta zakrytá, zvažte snadný otevřený vstup; první zkušenost nemá být současně překonáváním těžkých dvířek a vysokého okraje.",
+            "Po odpočinku nebo jídle kotěti usnadněte přístup k místu, ale netlačte jeho tlapky do steliva a netrvejte na výsledku. Jakmile začne toaletu používat, zbytečně ho při tom nevyrušujte. Praktická poznámka pro domácnost: „dveře do koupelny otevřené“ je jasnější pravidlo než „hlídejte, ať tam může“."
+          ],
+          "sources": [
+            "cats_litter_cp"
+          ]
+        },
+        {
+          "heading": "Kolik toalet a kam s nimi",
+          "paragraphs": [
+            "AAHA uvádí jako běžné výchozí pravidlo jednu toaletu na kočku a jednu navíc. Důležité je i rozložení. Dvě nádoby těsně vedle sebe nemusí nabídnout skutečně jinou možnost, pokud celý prostor blokuje druhé zvíře. Umístěte je do různých klidných a dostupných míst; u více podlaží zvažte pohodlný přístup i bez dlouhé cesty po schodech.",
+            "Nejde o soutěž v počtu nádob. Nakreslete si jednoduchý plánek a označte spánek, krmení, dveře a místa, kde se zvířata setkávají. Pokud kočka musí ke všem toaletám stejnou úzkou chodbou kolem druhé kočky, dalším kusem v téže koupelně hlavní problém nevyřešíte."
+          ],
+          "sources": [
+            "cats_litter_aaha"
+          ]
+        },
+        {
+          "heading": "Stelivo a údržbu měňte srozumitelně",
+          "paragraphs": [
+            "Při zkoušení jiného steliva nabídněte novou možnost vedle zachované známé volby. Cats Protection doporučuje novou toaletu nejdřív přidat a starou neodebrat hned. Chcete zjistit skutečnou preferenci, ne postavit kočku před jedinou náhlou změnu. Současná výměna typu nádoby, místa i náplně ztíží zjištění, co jí nevyhovuje.",
+            "Každý den odstraňujte znečištění a sledujte stav celé náplně i povrchu toalety. U úplného čištění respektujte návod výrobku a vhodnost prostředku pro kočky. Silnou vůní nepřekrývejte nedostatečnou údržbu. Lopatku, odpad a doplňovací stelivo si uložte tak, aby běžné uklizení trvalo krátce a nebylo důvod ho odkládat."
+          ],
+          "sources": [
+            "cats_litter_aaha",
+            "cats_urinary"
+          ]
+        },
+        {
+          "heading": "Co udělat po nehodě",
+          "paragraphs": [
+            "Nekřičte, kočku do nečistoty nenamáčejte a nenoste ji za trest do toalety. Bezpečně ukliďte místo vhodným prostředkem podle návodu a zaznamenejte okolnosti. Následující tabulka je domácí kontrolní pomůcka, ne určení diagnózy. U náhlé změny u dříve čistotné kočky patří veterinární posouzení na začátek řešení.",
+            "Zapisujte místo a čas, nikoli domnělý úmysl. Věta „loužička u dveří poté, co jsme je zavřeli“ pomáhá hledat souvislost. Věta „dělá nám to naschvál“ neříká nic o dostupnosti toalety, bolesti ani vztazích mezi zvířaty."
+          ],
+          "sources": [
+            "cats_house_soiling"
+          ],
+          "table": {
+            "headers": [
+              "Co pozorujete",
+              "Co prověřit"
+            ],
+            "rows": [
+              [
+                "Nehoda poblíž toalety",
+                "Průchod, čistotu, velikost, vstup a případné bolestivé používání."
+              ],
+              [
+                "Nehody po přestavění bytu",
+                "Co se změnilo v přístupu k toaletě a kde má kočka bezpečné zázemí."
+              ],
+              [
+                "Problém jen při přítomnosti druhé kočky",
+                "Blokování cesty, zírání a dostupnost jiné toalety."
+              ],
+              [
+                "Opakované tlačení bez moči",
+                "Ihned volejte veterináře, nezkoušejte další stelivo."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Kdy nečekat na zlepšení doma",
+          "paragraphs": [
+            "Pokud kočka opakovaně chodí na toaletu, tlačí a odchází jen malé množství moči nebo žádná, kontaktujte veterináře ihned. PDSA uvádí nemožnost močení jako akutní stav. Nečekejte do rána ani nezkoušejte mačkat břicho. Po telefonu stručně popište, co jste skutečně viděli a kdy naposledy normálně močila.",
+            "I bez této akutní situace je změna vylučování důvodem ke konzultaci. Krev, bolest, neobvykle časté návštěvy toalety nebo opakované nehody nelze spolehlivě vysvětlit nákupem nevhodné podestýlky. Vlastní záznam pozorování veterináři pomůže, nemá však vyšetření oddalovat."
+          ],
+          "sources": [
+            "cats_blocked",
+            "cats_urinary"
+          ]
+        },
+        {
+          "heading": "Jak poznat, že změna pomáhá",
+          "paragraphs": [
+            "Po odstranění zdravotních příčin sledujte, kterou toaletu kočka skutečně volí a za jakých okolností. Neměňte nastavení po každém jednotlivém použití. Pokud bezpečně používá klidnější místo, máte konkrétní vodítko pro dlouhodobé uspořádání. Původní problematický kout nemusí být vhodný jen proto, že v něm nádoba nejlépe vypadá.",
+            "Pro nákup si připravte krátké zadání: použitelný vnitřní prostor, přijatelný vstup, způsob čištění a rozměr místa doma. U automatické toalety navíc ověřte věkové a hmotnostní omezení i bezpečnostní pokyny výrobce. Nové zařízení nejdříve pozorujte při běžném provozu a zachovejte známou alternativu, než se na něj spolehnete."
+          ],
+          "sources": []
+        }
+      ],
+      "faq": [
+        {
+          "question": "Lze naučit na záchod i dospělou kočku?",
+          "answer": "Ano, vhodné prostředí lze vytvořit i dospělé kočce. Zjistěte, jaké místo a podklad používala dříve, a nabídněte dostupnou toaletu. U náhle vzniklého problému má přednost veterinární kontrola.",
+          "sources": [
+            "cats_house_soiling"
+          ]
+        },
+        {
+          "question": "Mám koupit parfémované stelivo proti zápachu?",
+          "answer": "Výrazná vůně může některé kočky odradit a nenahradí čištění. Začněte známou neparfémovanou variantou a případnou novinku nabídněte jako další možnost. Samostatný průvodce stelivem pomůže porovnat materiály a spotřebu.",
+          "sources": [
+            "cats_litter_cp"
+          ]
+        },
+        {
+          "question": "Proč kočka chodí vedle úplně čisté toalety?",
+          "answer": "Čistota je jen jedna podmínka. Vadit může vstup, rozměr, umístění, jiná kočka nebo bolest. Pozorování okolností pomůže, ale opakované či nové nehody je potřeba konzultovat s veterinářem.",
+          "sources": [
+            "cats_house_soiling"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/jak-vybrat-stelivo",
+        "poradna/prvni-dny-kotete-doma",
+        "poradna/jak-seznamit-kocky"
+      ],
+      "category_paths": [
+        "/kocky/pece/toalety/",
+        "/kocky/pece/lopatky/"
+      ]
+    },
+    {
+      "slug": "jak-zabavit-kocku",
+      "title": "Jak zabavit kočku doma: hry, které odpovídají jejímu tempu",
+      "meta_description": "Vyzkoušejte domácí hry pro kočku, lov s udicí i jednoduché hlavolamy. Jak zvolit obtížnost, střídat aktivity a vyhnout se nebezpečným hračkám.",
+      "summary": "Kočku nejlépe zabavíte střídáním krátké společné hry, jednoduchého hledání potravy a bezpečného prozkoumávání. Sledujte, co si sama vybírá. Hra má přinášet možnost uspět a skončit, ne nutnost běhat až do vyčerpání.",
+      "species": "kocka",
+      "category_label": "Hra a domácnost",
+      "categories": [
+        "hracky",
+        "pelisky",
+        "misky"
+      ],
+      "product_terms": [
+        "hračk",
+        "hrack",
+        "hlavolam",
+        "škrab",
+        "skrab",
+        "tunel"
+      ],
+      "selection_note": "Hračku vybírejte podle oblíbeného způsobu hry. U hlavolamu ověřte přístupnost odměny a čištění; udice a provázky jsou určené ke společné hře pod dohledem.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Pohyb hračky přizpůsobte kočce a nechte ji občas opravdu chytit.",
+        "Krmný hlavolam začněte snadnou úlohou a použijte část běžné dávky.",
+        "Střídejte několik vhodných hraček; bezpečné úkryty a odpočinek jsou stejně důležité."
+      ],
+      "sections": [
+        {
+          "heading": "Nejdřív zjistěte, jak si vaše kočka hraje",
+          "paragraphs": [
+            "Jedna kočka číhá u rohu, jiná chytá hračku tlapkami vleže a další ráda běží za předmětem po podlaze. Všímejte si, zda ji zaujme pohyb, zvuk, povrch nebo možnost schovat se. Cats Protection doporučuje hru napodobující přirozené číhání, pronásledování a chytání. Mávání hračkou těsně před obličejem proto nemusí fungovat.",
+            "Při první zkoušce změňte jen jednu věc. Stejnou udici táhněte pomalu za roh namísto rychlého pohybu nad hlavou. Pokud kočka pouze pozoruje, nemusí to být nezájem: může si připravovat příležitost. Vyhodnocujte celou situaci, ne počet skoků. Náhle menší zájem o běžnou hru může mít také zdravotní příčinu."
+          ],
+          "sources": [
+            "cats_play"
+          ]
+        },
+        {
+          "heading": "Společný lov s jasným začátkem i koncem",
+          "paragraphs": [
+            "Vyberte volnou plochu bez klouzajících koberečků a překážek, do nichž by kočka při hře narážela. Udici nebo jinou vhodnou hračku držte tak, abyste měli pohyb pod kontrolou. Střídejte posun, krátké zastavení a schování za bezpečnou překážku. Nenuťte kočku do výšky či směru, který sama nevolí.",
+            "Nechte ji hračku také chytit. Když stále uniká, není z každé hry uspokojivý úkol. Hru ukončujte postupně zklidněním pohybu a možností pustit se do odpočinku. Ruce ani chodidla nepoužívejte jako kořist. Udici poté uložte mimo dosah, protože provázek a malé díly nejsou vhodné pro hraní bez dozoru."
+          ],
+          "sources": [
+            "cats_play"
+          ]
+        },
+        {
+          "heading": "Jednoduchý hlavolam je lepší začátek než těžká hádanka",
+          "paragraphs": [
+            "Část běžné dávky krmiva můžete nabídnout způsobem, při kterém ji kočka snadno najde. UK Pet Food doporučuje začínat postupně a množství započítat do celodenní potravy. Nejdřív může odměna ležet v mělkém přístupném otvoru. Teprve když kočka rozumí principu, zvyšujte obtížnost jedním malým krokem.",
+            "Modelový postup: první pokus s jednou dobře viditelnou odměnou, další s několika místy, později o něco méně nápadné umístění. Nezakrývejte hned všechny otvory a nenechávejte celou porci v zařízení, které kočka ještě neumí používat. Pokud používá mokrou potravu, ověřte, zda je pomůcka pro tuto náplň určená a zda se dá důkladně vyčistit."
+          ],
+          "sources": [
+            "cats_feeding_enrichment"
+          ]
+        },
+        {
+          "heading": "Pět aktivit s různými nároky",
+          "paragraphs": [
+            "Následující přehled je nabídka možností, ne denní povinnost. V jednom malém bytě může fungovat hlavně společná hra na podlaze a pohodlné pozorování okolí. Jinde kočka využije i police. Důležité je, aby aktivita odpovídala její pohyblivosti a aby ji mohla opustit.",
+            "Po vyzkoušení si napište, které dvě činnosti vyhledávala a které ignorovala. Tato jednoduchá evidence má při dalším výběru hraček větší hodnotu než slib na obalu „zabaví každou kočku“."
+          ],
+          "sources": [
+            "cats_indoor_rspca",
+            "cats_environment_rspca"
+          ],
+          "table": {
+            "headers": [
+              "Aktivita",
+              "Jak ji zjednodušit",
+              "Co pohlídat"
+            ],
+            "rows": [
+              [
+                "Lov s hračkou",
+                "Pomalý pohyb po zemi a viditelná kořist.",
+                "Dohled, volnou plochu a stav spojů."
+              ],
+              [
+                "Prozkoumání krabice",
+                "Pevná otevřená krabice s volným vchodem.",
+                "Odstranění pásek, sponek a uvolněných částí."
+              ],
+              [
+                "Hledání odměny",
+                "Začněte na známém snadno dostupném místě.",
+                "Použití části dávky a kontrolu zbytků."
+              ],
+              [
+                "Tunel nebo úkryt",
+                "Krátký průchod, do kterého je vidět.",
+                "Stabilitu a možnost kdykoli odejít."
+              ],
+              [
+                "Pozorovací místo",
+                "Bezpečná nízká plošina u zajímavého výhledu.",
+                "Pevnost, přístup a zabezpečení okna."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Výšku a nové prostředí nabízejte bezpečně",
+          "paragraphs": [
+            "RSPCA uvádí vyvýšená místa, úkryty a prostor ke šplhání mezi důležitými prvky domácího prostředí. Neznamená to ale postavit vysoké škrabadlo doprostřed průchodu. Posuďte základnu, dostupnost jednotlivých ploch a možnost bezpečně sejít dolů. U kočky s omezenou pohyblivostí řešte přístup podle jejího stavu, případně s veterinářem.",
+            "U okna musí být bezpečný přístup oddělený od možnosti úniku nebo pádu. Pokud pohled na cizí kočky zvyšuje napětí, pozorovací místo přesuňte nebo výhled vhodně omezte. „Výhled do zahrady“ není automaticky zábava pro každé zvíře. Rozhoduje skutečné chování vaší kočky."
+          ],
+          "sources": [
+            "cats_environment_rspca",
+            "cats_home_hazards"
+          ]
+        },
+        {
+          "heading": "Střídejte pomůcky a ponechte prostor ke spánku",
+          "paragraphs": [
+            "Nemusíte každý týden kupovat novou sadu. Několik osvědčených hraček lze střídat, čistit a prohlížet, zatímco část zůstane uložená. V domácnosti s více kočkami nemusí všechny chtít společnou hru: nabídněte i oddělený čas a prostor. Jedna průbojnější kočka by neměla obsadit každou aktivitu.",
+            "Krátké pravidelné příležitosti bývají praktičtější než jeden dlouhý víkendový maraton. Zařaďte je do okamžiků, kdy je kočka přirozeně vzhůru a projevuje zájem. Neprobouzejte ji opakovaně jen proto, aby večer údajně lépe spala. Součástí vhodného prostředí je i možnost ničím nerušeného odpočinku."
+          ],
+          "sources": [
+            "cats_indoor_rspca"
+          ]
+        },
+        {
+          "heading": "Kdy hru změnit nebo zastavit",
+          "paragraphs": [
+            "Při vzdalování, schovávání nebo opakovaném odvracení pozornosti dejte kočce prostor. Nezvyšujte automaticky rychlost ani hlasitost hračky. U náhlé změny zájmu, bolestivého pohybu nebo neobvyklého chování proberte stav s veterinářem. Hra není diagnostický test a apatii neřešíte silnějším lákadlem.",
+            "Zničené díly, vlákna a uvolněné peří vyřaďte. Po použití hlavolamu spočítejte, co v něm zůstalo, a vyčistěte ho. Pro další nákup si vyberte konkrétní chybějící funkci: dobře omyvatelný hlavolam nebo stabilnější tunel. Tak zábavu rozšíříte srozumitelněji než přidáním náhodné drahé hračky."
+          ],
+          "sources": [
+            "cats_play"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Kolik minut denně si mám s kočkou hrát?",
+          "answer": "Neexistuje jedno číslo pro všechny kočky. Nabízejte krátké pravidelné hry, sledujte zájem a možnost odpočinku. Věk, pohyblivost a individuální preference jsou důležitější než splnění časového limitu.",
+          "sources": [
+            "cats_play"
+          ]
+        },
+        {
+          "question": "Proč kočka drahou hračku ignoruje?",
+          "answer": "Nemusí jí vyhovovat pohyb, povrch, umístění ani obtížnost. Zkuste nejdřív jiný způsob použití ve vhodnou chvíli. Jednoduchá hra s vámi může být zajímavější než samostatně běžící zařízení.",
+          "sources": []
+        },
+        {
+          "question": "Mohu nechat udici kočce, když odejdu?",
+          "answer": "Udici, provázky a hračky s částmi, do kterých se může zamotat nebo je spolknout, po společné hře ukliďte. Pro samostatnou aktivitu vybírejte nepoškozené pomůcky určené výrobcem k takovému použití.",
+          "sources": [
+            "cats_play"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/jak-vybrat-skrabadlo",
+        "poradna/kocka-sama-doma",
+        "poradna/proc-kocka-mnouka-v-noci"
+      ],
+      "category_paths": [
+        "/kocky/hracky/udice/",
+        "/kocky/hracky/interaktivni/"
+      ]
+    },
+    {
+      "slug": "jak-seznamit-kocky",
+      "title": "Jak seznámit kočky: postup krok za krokem",
+      "meta_description": "Seznamte dvě kočky postupně přes pach, bezpečnou bariéru a krátká setkání. Poznejte napětí, určete další krok a předejděte blokování misek i toalet.",
+      "summary": "Dvě kočky seznamujte postupně: nejdřív oddělené zázemí, potom pachy, bezpečný vizuální kontakt a krátká společná setkání. K dalšímu kroku přejděte podle klidu obou zvířat. Syčení ani schovávání neřešte nuceným kontaktem.",
+      "species": "kocka",
+      "category_label": "Soužití koček",
+      "categories": [
+        "pece",
+        "misky",
+        "pelisky"
+      ],
+      "product_terms": [
+        "toalet",
+        "miska",
+        "misky",
+        "pelíš",
+        "pelis",
+        "škrab",
+        "skrab"
+      ],
+      "selection_note": "Porovnejte vybavení oddělených míst pro krmení, odpočinek a toaletu. Velikost a rozmístění přizpůsobte oběma kočkám; žádný výrobek nezaručí jejich vzájemnou snášenlivost.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Každá kočka potřebuje vlastní bezpečný prostor a volný přístup k základním potřebám.",
+        "Při napětí se vraťte k jednoduššímu kroku, nečekejte na rvačku.",
+        "Úspěchem může být klidné soužití; společné spaní není nutná podmínka."
+      ],
+      "sections": [
+        {
+          "heading": "Před příchodem nové kočky zvažte obě zvířata",
+          "paragraphs": [
+            "Nová kočka není automatický lék na nudu původní kočky. FelineVMA doporučuje posoudit zdravotní stav, dosavadní zkušenosti, potřeby a možnosti domácnosti. Pokud nemáte prostor zvířata bezpečně oddělit, vyřešte tuto podmínku před příchodem. Seznamování se obtížně zpomaluje, když se obě kočky musí potkávat u jediné misky.",
+            "Zeptejte se původního pečovatele, jak nová kočka reaguje na jiná zvířata a jak tráví den. Popis „hodná“ je málo konkrétní. Užitečnější je vědět, zda vyhledává společnou hru, potřebuje hodně klidu nebo dosud žila sama. U veterináře vyřešte zdravotní otázky spojené s novým přírůstkem podle konkrétní situace."
+          ],
+          "sources": [
+            "cats_adopting"
+          ]
+        },
+        {
+          "heading": "Připravte oddělené zázemí i plán běžné péče",
+          "paragraphs": [
+            "Nová kočka má zpočátku svůj prostor s vodou, potravou, toaletou, úkrytem a možností odpočívat. Původní kočce ponechte co nejvíce jejího známého režimu. Nedělejte z jejího oblíbeného pelíšku povinně vybavení nového přírůstku. FelineVMA zdůrazňuje dostupné a prostorově oddělené zdroje, protože samotný počet misek konflikt nevyřeší.",
+            "Předem rozhodněte, kdo zavírá dveře a kde budou kočky během úklidu. Modelový problém: při vynášení steliva nechá člověk oboje dveře otevřené a dojde k prvnímu neplánovanému setkání v úzké chodbě. Pomůže jednoduché pořadí činností a domluva členů domácnosti. Tuto organizaci nenahradí difuzér ani nový kočičí strom."
+          ],
+          "sources": [
+            "cats_introducing_feline"
+          ]
+        },
+        {
+          "heading": "Nejdřív známé pachy bez přímého setkání",
+          "paragraphs": [
+            "Začněte výměnou měkkého předmětu, který kočka běžně používá, například části podložky. Dejte druhé kočce možnost nový pach prozkoumat i ignorovat. Netiskněte jí předmět k nosu. Pokud u něj zůstává napjatá nebo se mu vyhýbá, nezvyšujte hned intenzitu a vzdálenost upravte.",
+            "Při tomto kroku se učíte číst reakci obou koček. Krátké očichání a návrat k jiné činnosti je jiná situace než hlídání dveří a opakované syčení. Zapisujte si pozorování odděleně: nová kočka může být připravená na další fázi, zatímco původní potřebuje ještě klid. Tempo určuje ta, která se cítí méně bezpečně."
+          ],
+          "sources": [
+            "cats_introducing_cp"
+          ]
+        },
+        {
+          "heading": "Vizuální kontakt jen přes skutečně bezpečnou bariéru",
+          "paragraphs": [
+            "Až jsou kočky při dosavadním postupu klidné, umožněte krátký pohled přes bariéru. Musí zabránit přímému kontaktu i nečekanému přeskočení nebo protažení. Běžná nízká dětská zábrana nemusí pro kočku splnit tento účel. Ověřte konstrukci v prostoru a podle potřeby použijte jiný způsob oddělení.",
+            "Kočkám ponechte vzdálenost a možnost odvrátit se. Nemusí obě jíst s miskou těsně u překážky. Zvolte činnost, kterou každá zvládá v klidu, třeba krátkou hru na vlastní straně. Při upřeném zírání, zalehnutí u průchodu nebo snaze druhou kočku pronásledovat kontakt ukončete a další pokus zjednodušte."
+          ],
+          "sources": [
+            "cats_introducing_cp",
+            "cats_intercat"
+          ]
+        },
+        {
+          "heading": "Přímé setkání plánujte s možností ústupu",
+          "paragraphs": [
+            "Pro krátké společné setkání vyberte přehledný prostor s více cestami pryč. Nedržte kočky proti sobě v náručí a nezavírejte je do jedné malé místnosti, aby si vztah „vyřešily“. Připravte možnost bezpečného oddělení. Pokud se situace vyhrotí, nesahejte rukama mezi bojující zvířata.",
+            "Za úspěšný pokus považujte i to, že se kočky z dálky podívají a pak se každá věnuje něčemu jinému. Trvání zvyšujte podle průběhu, nikoli podle kalendáře. Před další delší částí si ověřte, že žádná kočka není zahnaná do kouta a že se obě po kontaktu vracejí ke svému normálnímu režimu."
+          ],
+          "sources": [
+            "cats_introducing_feline"
+          ]
+        },
+        {
+          "heading": "Napětí nemusí vypadat jako rvačka",
+          "paragraphs": [
+            "FelineVMA popisuje i nenápadné signály, například blokování průchodů, upřené zírání a omezování přístupu ke zdrojům. Kočka může vypadat tiše, protože se raději nehýbe. Proto nekontrolujte jen hlasité konflikty. Sledujte také, kdo se dostane k vodě, kdo čeká u dveří a zda se některá kočka nevzdala oblíbeného místa.",
+            "Tabulka pomůže rozhodnout o organizaci dalšího kroku. Není zárukou bezpečnosti ani náhradou odborné pomoci při opakovaném napětí. Při zdravotní změně řešte současně veterináře."
+          ],
+          "sources": [
+            "cats_intercat"
+          ],
+          "table": {
+            "headers": [
+              "Pozorování",
+              "Další postup"
+            ],
+            "rows": [
+              [
+                "Obě kočky se mohou vzdálit a věnují se svým činnostem",
+                "Zachovejte krátký klidný režim a postupujte pozvolna."
+              ],
+              [
+                "Jedna dlouze hlídá dveře nebo druhou sleduje",
+                "Zvětšete odstup, přerušte výhled a vraťte se k lehčí fázi."
+              ],
+              [
+                "Jedna se nedostává k misce nebo toaletě",
+                "Změňte rozmístění a umožněte samostatný přístup."
+              ],
+              [
+                "Dochází k pronásledování nebo fyzickému konfliktu",
+                "Bezpečně oddělte prostory a vyžádejte si odbornou pomoc."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Dlouhodobý cíl: volba a klid, ne povinné přátelství",
+          "paragraphs": [
+            "Po prvních klidných setkáních neodstraňujte okamžitě všechny úkryty a oddělené misky. Vztah se může měnit podle prostoru a činnosti. Kočky spolu mohou odpočívat, ale nechtít jíst z jedné nádoby. Uspořádání má fungovat i tehdy, když každá chce být sama.",
+            "Při opakovaném stresu, nehodách mimo toaletu nebo omezení příjmu potravy začněte veterinární konzultací a domluvte také kvalifikovanou pomoc s chováním. Odborník potřebuje konkrétní popis prostoru a reakcí, ideálně bezpečně pořízený záznam. Neopakujte neúspěšné těsné setkání jen proto, že už jste do vybavení investovali."
+          ],
+          "sources": [
+            "cats_adopting",
+            "cats_introducing_feline"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Za kolik dnů se dvě kočky skamarádí?",
+          "answer": "Pevný termín slíbit nelze. FelineVMA uvádí, že proces může být velmi různě dlouhý. Postupujte podle chování obou koček; cílem může být i klidné soužití s oddělenými místy.",
+          "sources": [
+            "cats_introducing_feline"
+          ]
+        },
+        {
+          "question": "Je normální, že kočka na novou kočku syčí?",
+          "answer": "Syčení je signál, že situaci potřebujete zpomalit a zvětšit odstup. Netrestejte ho a nečekejte na konflikt. Vraťte se k fázi, ve které obě kočky dokážou fungovat klidně.",
+          "sources": [
+            "cats_introducing_cp"
+          ]
+        },
+        {
+          "question": "Bude kotě pro dospělou kočku vždy snazší?",
+          "answer": "Ne. Aktivní kotě může dospělou nebo starší kočku obtěžovat. Rozhodují potřeby, zdravotní stav, zkušenosti a možnosti odděleného prostoru, nikoli jen velikost nového zvířete.",
+          "sources": [
+            "cats_adopting"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/prvni-dny-kotete-doma",
+        "poradna/jak-naucit-kocku-na-zachod",
+        "poradna/jak-zabavit-kocku"
+      ],
+      "category_paths": [
+        "/kocky/pelisky/skrabadla/",
+        "/kocky/pece/toalety/"
+      ]
+    },
+    {
+      "slug": "jak-seznamit-kocku-se-psem",
+      "title": "Jak seznámit kočku se psem a předejít pronásledování",
+      "meta_description": "Připravte kočce bezpečný prostor a seznamujte ji se psem přes pachy i bariéru. Praktický postup, signály napětí a situace pro pomoc odborníka.",
+      "summary": "Kočku a psa nejdřív oddělte, vyměňujte známé pachy a první pohled umožněte přes bezpečnou bariéru. Při dalším setkání mějte psa pod kontrolou a kočce ponechte cestu pryč. Honění nepovažujte za nutnou součást seznamování.",
+      "species": "kocka",
+      "category_label": "Kočka a pes",
+      "categories": [
+        "dvirka",
+        "pelisky",
+        "pece"
+      ],
+      "product_terms": [
+        "zábran",
+        "zabran",
+        "toalet",
+        "pelíš",
+        "pelis",
+        "škrab",
+        "skrab"
+      ],
+      "selection_note": "U zábran ověřte rozměry otvorů i možnost přeskočení konkrétním zvířetem. Úkryt a toaleta mají zůstat kočce dostupné v prostoru, kam pes nedosáhne.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Kočka musí mít bezpečnou oblast, kam pes nemůže.",
+        "Odměňujte klid psa a předcházejte rozběhnutí za kočkou.",
+        "Na přímý kontakt přejděte, až se oba dokážou v přítomnosti druhého uvolnit."
+      ],
+      "sections": [
+        {
+          "heading": "Nejdřív posuďte zkušenosti a možnosti domácnosti",
+          "paragraphs": [
+            "Před prvním setkáním zjistěte, jak pes reaguje na kočky venku a zda už s nějakou žil. U kočky se ptejte na dosavadní kontakt se psy. Dobrá zkušenost pomáhá, ale nezaručuje stejný výsledek s jiným zvířetem. Velikost ani pověst plemene nejsou dostatečnou informací o chování konkrétního psa.",
+            "Jestliže pes kočky intenzivně pronásleduje, nedokáže se od jejich sledování odpoutat nebo už jiné zvíře zranil, nezačínejte domácím pokusem bez odborného vedení. Domluvte kvalifikovanou pomoc před přímým kontaktem. Praktické rozhodnutí může zahrnovat i dlouhodobé oddělení. Cílem je bezpečí obou zvířat, ne fotografie společného pelíšku."
+          ],
+          "sources": [
+            "cats_dog_intro_cp"
+          ]
+        },
+        {
+          "heading": "Kočičí zóna má obsahovat skutečně vše potřebné",
+          "paragraphs": [
+            "Připravte kočce vodu, potravu, toaletu, úkryt a odpočinek tam, kam pes nemůže. Blue Cross upozorňuje, že bezpečné oblasti potřebuje i původní kočka při příchodu nového psa. Pokud jí vezmete jedinou cestu k toaletě, bude se muset setkání účastnit i tehdy, když nechce.",
+            "Zkuste doma projít modelový den: kde se nakrmí, kudy půjde k vodě a kde si odpočine, zatímco pes leží v chodbě. Každá z těchto cest musí fungovat samostatně. Vysoká police je užitečná jen tehdy, pokud se na ni kočka bezpečně dostane a nemusí z ní seskočit přímo k čekajícímu psovi."
+          ],
+          "sources": [
+            "cats_dog_intro_bluecross",
+            "cats_environment_rspca"
+          ]
+        },
+        {
+          "heading": "Zábranu zkoušejte bez přítomnosti druhého zvířete",
+          "paragraphs": [
+            "Označení „dětská“ nebo „pro mazlíčky“ samo nepotvrzuje vhodnost. Malé kotě se může protáhnout mezi příčkami, drobný pes projít otvorem pro kočku a větší zvíře překonat nedostatečnou výšku. Ověřte montáž podle výrobce, mezery a skutečnou funkci dveří. První kontrolu proveďte v klidu bez rozrušení z přítomnosti druhého zvířete.",
+            "Pokud bariéra nezabrání přímému kontaktu, používejte pevné zavřené dveře a zvolte jiný způsob pozdějšího vizuálního seznámení. Zábrana nemá sloužit jako místo, u kterého pes celé hodiny hlídkuje. Zvířata potřebují také odpočívat mimo vzájemný dohled. Při odchodu z domu je ponechte bezpečně oddělená."
+          ],
+          "sources": [
+            "cats_dog_intro_bluecross"
+          ]
+        },
+        {
+          "heading": "Nechte je nejdřív poznat pach druhého",
+          "paragraphs": [
+            "Po počátečním zklidnění můžete přenést menší měkký předmět z prostoru jednoho zvířete do prostoru druhého. Pach nabídněte na místě, od kterého lze odejít; nedávejte ho jako překážku přímo před misku nebo do jediného pelíšku. Sledujte, jestli zvíře očichá předmět a pokračuje dál, nebo naopak zůstává dlouho ve střehu.",
+            "V této fázi není potřeba vyvolávat setkání u škvíry dveří. Domácnost má dál fungovat v předvídatelném rytmu. Pro příští krok je užitečné, když oba v přítomnosti nového pachu zvládají své běžné činnosti. Opatrnější zvíře nepobízejte k rychlejšímu postupu jen proto, že druhé už působí zvědavě."
+          ],
+          "sources": [
+            "cats_dog_intro_cp"
+          ]
+        },
+        {
+          "heading": "Připravte psa na klidný pohled na kočku",
+          "paragraphs": [
+            "Nejdřív si bez kočky ověřte, že pes umí reagovat na svého člověka a zvládá jednoduchý známý úkol. Při vizuálním seznamování začněte v takové vzdálenosti, ve které dokáže od kočky odvrátit pozornost. Odměňujte klid a přesměrování pohledu. Pevné zírání a stupňující se napětí nejsou důvodem přiblížit ho ještě o krok.",
+            "Modelová situace: pes po krátkém pohledu na kočku přijme odměnu a obrátí se k vám. To vám umožní krátký klidný pokus. Jestliže přestane vnímat okolí, tlačí se vpřed nebo se rozštěká, zvětšete vzdálenost a přerušte výhled. Opakování ve stejné obtížnosti by mu pouze dávalo další příležitost rozrušit se."
+          ],
+          "sources": [
+            "cats_dog_intro_cp",
+            "cats_dog_intro_bluecross"
+          ]
+        },
+        {
+          "heading": "První společná místnost bez zadržování kočky",
+          "paragraphs": [
+            "Pro přímé setkání je výhodné mít dva dospělé, kteří zvládnou odděleně sledovat zvířata. Pes má být na vodítku a mimo dosah kočky i při plné délce vodítka. Kočka musí mít volný ústup a bezpečné vyvýšené místo. Nedržte ji v náručí před psem ani ji nezavírejte do malé přepravky jako předmět k očichání.",
+            "Krátkou klidnou zkušenost ukončete dřív, než se rozvine honička. Nezkoušejte, jestli si kočka „udělá respekt“ drápy. Při ústupu kočky musí člověk zabránit psovi vyrazit za ní. Když se situace vyhrotí, bezpečně zvířata oddělte a vraťte se k lehčímu nastavení. Každé opakování má být zvládnutelné pro oba."
+          ],
+          "sources": [
+            "cats_dog_intro_cp"
+          ]
+        },
+        {
+          "heading": "Sledujte běžný život i po zdánlivém úspěchu",
+          "paragraphs": [
+            "Klidné odpoledne ve společné místnosti ještě nevypovídá o chování u krmení nebo při prudkém rozběhnutí. Sledujte, zda se kočka neukrývá většinu dne, zda jí a používá toaletu. PDSA připomíná, že změna chování může souviset se stresem i nemocí. Výraznou nebo náhlou změnu proto řešte s veterinářem.",
+            "Bezpečné oddělené potřeby ponechte trvale dostupné. Zapsané situace, ve kterých napětí vzniká, pomohou trenérovi či odborníkovi na chování sestavit konkrétní postup. Pokud se společný režim nedaří, nezvyšujte tlak náhodným povolováním všech dveří. Dlouhodobé řešení musí být proveditelné i v době, kdy doma nejste."
+          ],
+          "sources": [
+            "cats_stress_pdsa",
+            "cats_dog_intro_bluecross"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Může se kočka se psem seznámit hned první den?",
+          "answer": "Přímé setkání první den není nutný cíl. Nejprve připravte oddělené zázemí a sledujte, jak obě zvířata zvládají nový pach a prostředí. Postup určují jejich reakce, nikoli pevný den v kalendáři.",
+          "sources": [
+            "cats_dog_intro_cp"
+          ]
+        },
+        {
+          "question": "Je vhodné kočku při setkání zavřít do přepravky?",
+          "answer": "Pro běžné seznamování potřebuje možnost ustoupit. Malá přepravka ji před dotěrným psem může dostat do situace bez úniku. Připravte bezpečnou oddělenou oblast a vhodnou bariéru, případně individuální plán s odborníkem.",
+          "sources": [
+            "cats_dog_intro_cp"
+          ]
+        },
+        {
+          "question": "Mohu je po několika klidných setkáních nechat samotné?",
+          "answer": "Počet setkání sám bezpečnost nepotvrzuje. Dokud si nejste jejich chováním spolehlivě jistí, ponechte je bez dohledu oddělené. U obtíží nebo rizika pronásledování konzultujte další postup s odborníkem.",
+          "sources": [
+            "cats_dog_intro_bluecross"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/prvni-dny-kotete-doma",
+        "poradna/jak-seznamit-kocky",
+        "poradna/kocka-sama-doma"
+      ],
+      "category_paths": [
+        "/kocky/pelisky/skrabadla/"
+      ]
+    },
+    {
+      "slug": "kocka-sama-doma",
+      "title": "Kočka sama doma: jak připravit den i hlídání na dovolenou",
+      "meta_description": "Jak připravit kočku na samotu, zajistit jídlo, vodu a bezpečí a domluvit hlídání. Rozdíl mezi běžným odchodem do práce a víkendem bez péče.",
+      "summary": "Při samotě rozhoduje věk, zdraví, krmení a dosavadní zkušenost kočky. Připravte bezpečný prostor, dostupné potřeby a lidskou kontrolu podle situace. Víkendovou nepřítomnost neřešte jen plnou miskou a kamerou.",
+      "species": "kocka",
+      "category_label": "Péče během nepřítomnosti",
+      "categories": [
+        "misky",
+        "hracky",
+        "stelivo"
+      ],
+      "product_terms": [
+        "krmít",
+        "krmit",
+        "dávkov",
+        "davkov",
+        "fontán",
+        "fontan",
+        "hlavolam",
+        "interaktiv",
+        "steliv"
+      ],
+      "selection_note": "Automatické krmítko a fontánu nejprve vyzkoušejte doma. Porovnejte čištění, provoz a záložní řešení; zařízení nenahradí člověka, který zkontroluje kočku.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Délku samoty plánujte podle konkrétní kočky, ne podle univerzálního maxima.",
+        "Delší nepřítomnost zajistěte osobní péčí a náhradním kontaktem.",
+        "Před odjezdem vyzkoušejte techniku i přístup hlídače do bytu."
+      ],
+      "sections": [
+        {
+          "heading": "Proč nestačí odpověď jedním počtem hodin",
+          "paragraphs": [
+            "Dospělá zdravá kočka zvyklá na pravidelný režim je v jiné situaci než čerstvě přivezené kotě, senior nebo kočka potřebující léky. Cats Protection doporučuje tyto potřeby zohlednit při plánování nepřítomnosti. Horní číslo z obecné rady proto neberte jako běžný denní cíl ani záruku bezpečí.",
+            "Před odchodem si položte konkrétní otázky: kdy má dostat další čerstvou potravu, kdy někdo ověří její stav a co se stane, pokud se zdržíte? Pokud na poslední otázku nemáte odpověď, připravte náhradní řešení. Běžný pracovní den i mimořádný večerní odchod se lépe plánují podle péče než podle toho, kolik hodin kočka obvykle prospí."
+          ],
+          "sources": [
+            "cats_alone"
+          ]
+        },
+        {
+          "heading": "Samotu zavádějte v předvídatelném režimu",
+          "paragraphs": [
+            "U nově příchozí kočky nejprve zjistěte, jak funguje doma, když jste poblíž. Potom zkoušejte krátké nenápadné odchody a návraty. Cats Protection doporučuje plánovanou změnu režimu zavádět postupně. Prodloužení nepřítomnosti má navazovat na to, že kočka zvládá dosavadní situaci bez výrazného trápení.",
+            "Pokud můžete ovlivnit rozvrh, nezačínejte velkou změnou ze stálé společnosti na celý den bez kontroly. Modelový plán může zahrnovat krátký nákup a domluvenou kontrolu známým člověkem při prvním delším odchodu. Není to univerzální tréninkový kalendář: délku i další krok přizpůsobte věku a reakci kočky."
+          ],
+          "sources": [
+            "cats_separation"
+          ]
+        },
+        {
+          "heading": "Před odchodem projděte potřeby a bezpečnost",
+          "paragraphs": [
+            "Zkontrolujte čerstvou vodu, krmení podle známého režimu a vyčištěnou dostupnou toaletu. U více koček ověřte, že se všechny dostanou ke svým potřebám, i když některá obsadí oblíbené místo. Připravte vhodný odpočinek a nepoškozené pomůcky, které kočka může bezpečně používat sama.",
+            "Provázkové hračky ukliďte, zavřete nebezpečné spotřebiče a zabezpečte okna. Cats Protection mezi riziky výslovně uvádí i vyklopená okna, gumičky a volné kabely. Průvan může zavřít dveře k vodě nebo toaletě; před delším odchodem proto ověřte i jejich polohu a zajištění vhodné pro vaši domácnost."
+          ],
+          "sources": [
+            "cats_home_hazards"
+          ]
+        },
+        {
+          "heading": "Co automatika umí a co za vás neudělá",
+          "paragraphs": [
+            "Krmítko může uvolnit připravenou dávku a fontána nabídnout tekoucí vodu. Nezjistí ale spolehlivě, že kočka přestala jíst, onemocněla nebo se nedostává k misce. Kamera může doplnit pozorování, avšak nevyčistí toaletu a nepřiveze zvíře k veterináři. Hodnotu techniky posuzujte podle konkrétní funkce, ne podle slibu bezstarostné dovolené.",
+            "Před použitím vyzkoušejte plný běžný cyklus. Zkontrolujte otevírání, přístup kočky, údržbu a chování při výpadku napájení podle návodu. Pro vodu ponechte vhodné záložní řešení. Mokré krmivo nenechávejte dlouho stát bez ohledu na skladovací podmínky; řiďte se jeho obalem a možnostmi použitého zařízení."
+          ],
+          "sources": [
+            "cats_alone"
+          ]
+        },
+        {
+          "heading": "Na víkend nebo dovolenou domluvte člověka",
+          "paragraphs": [
+            "Cats Protection doporučuje při dovolené zajistit hlídače nebo jinou odpovídající péči. Četnost a rozsah návštěv musí pokrýt konkrétní potřeby kočky; u kotěte, nemocného zvířete či složitějšího režimu nestačí běžné krátké doplnění misek. Domluvte návštěvu předem, aby hlídač znal byt a kočka měla možnost poznat jeho přítomnost.",
+            "Součástí návštěvy má být i skutečné ověření kočky, jejího jídla, vody a toalety. Domluvte si stručnou zprávu s pozorováním. Fotografie plné misky nepotvrzuje, že se kočka najedla. Pokud se ráda schovává, ukažte bezpečné úkryty a vysvětlete, jak ji zkontrolovat bez nahánění."
+          ],
+          "sources": [
+            "cats_holiday"
+          ]
+        },
+        {
+          "heading": "Předávací seznam, který je užitečný v praxi",
+          "paragraphs": [
+            "Pokyny pište tak, aby je zvládl i náhradník, který vaši domácnost dobře nezná. Místo „normální dávka“ uveďte skutečný postup domluvený pro vaši kočku. U léků předejte přesné platné pokyny veterináře a ujistěte se, že je pečující člověk umí dodržet. Neimprovizujte změnu podávání těsně před cestou.",
+            "Klíče nebo jiný přístup vyzkoušejte společně v reálné situaci. Připravte také záložní kontakt pro případ ztraceného klíče, zpoždění nebo poruchy zařízení. Informace o veterináři mají být snadno dohledatelné, ne ukryté ve staré konverzaci."
+          ],
+          "sources": [
+            "cats_holiday"
+          ],
+          "bullets": [
+            "Kde je krmivo, náhradní voda, stelivo a čisticí pomůcky.",
+            "Kdy a jak podávat potravu a případnou předepsanou péči.",
+            "Kde kočka běžně odpočívá a co je pro ni neobvyklé chování.",
+            "Kontakt na vás, záložní osobu a veterináře.",
+            "Umístění přepravky a dohoda, kdo zajistí nutný převoz."
+          ]
+        },
+        {
+          "heading": "Kdy je samota pro kočku problém",
+          "paragraphs": [
+            "Krátké zamňoukání u dveří samo o sobě nepotvrzuje separační úzkost. Sledujte, zda kočka po odchodu přejde k běžné činnosti, nebo zůstává výrazně rozrušená. Při trvajícím trápení je vhodné odborné posouzení. Náhlá změna chování, nechutenství nebo potíže s vylučováním patří nejprve k veterináři.",
+            "Při přípravě konzultace si poznamenejte čas odchodu, návratu a průběh pozorovaný kamerou či hlídačem, pokud tyto informace máte. Nezvyšujte automaticky dobu samoty ve snaze kočku „otužit“. Druhá kočka také není univerzální řešení. Může přidat sociální napětí a sama potřebuje postupné seznamování i péči."
+          ],
+          "sources": [
+            "cats_separation"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Může kočka zůstat sama celý víkend?",
+          "answer": "Víkend bez osobní kontroly a péče neplánujte. Zajistěte spolehlivého člověka nebo vhodné jiné hlídání. Rozsah návštěv nastavte podle věku, zdraví, krmení a dalších potřeb konkrétní kočky.",
+          "sources": [
+            "cats_holiday"
+          ]
+        },
+        {
+          "question": "Nahradí automatické krmítko hlídače?",
+          "answer": "Ne. Zajišťuje pouze určitou část podávání potravy a může mít poruchu. Člověk musí ověřit stav kočky, pití, příjem potravy i toaletu a podle potřeby zasáhnout.",
+          "sources": []
+        },
+        {
+          "question": "Pomůže druhá kočka, aby se první necítila sama?",
+          "answer": "Není to jisté. Některé kočky společnost přijmou, jiné může zatěžovat. Nejdřív posuďte příčinu obtíží a možnosti domácnosti. Příchod další kočky vždy vyžaduje přípravu a postupné seznamování.",
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zabavit-kocku",
+        "poradna/fontana-pro-kocky",
+        "poradna/jak-seznamit-kocky",
+        "poradna/cestovani-s-kockou"
+      ],
+      "product_exclude_terms": [
+        "filtr",
+        "čerpad",
+        "cerpad",
+        "náhrad",
+        "nahrad"
+      ],
+      "category_paths": [
+        "/kocky/misky/krmitka-a-davkovace/",
+        "/kocky/hracky/interaktivni/"
+      ]
+    },
+    {
+      "slug": "cestovani-s-kockou",
+      "title": "Cestování s kočkou: přepravka, nácvik a klidnější cesta autem",
+      "meta_description": "Připravte kočku na cestu autem od výběru přepravky po příjezd. Nácvik po malých krocích, bezpečné upevnění, plán zastávek i kontrola výbavy.",
+      "summary": "Na cestu s kočkou připravte pevnou větranou přepravku a zvykání začněte doma. V autě ji zajistěte způsobem určeným pro konkrétní model. Kočku za jízdy nepouštějte volně a výrazný stres nebo nevolnost proberte předem s veterinářem.",
+      "species": "kocka",
+      "category_label": "Cestování",
+      "categories": [
+        "cestovani"
+      ],
+      "product_terms": [
+        "přeprav",
+        "preprav",
+        "transport"
+      ],
+      "selection_note": "U přepravky ověřte vnitřní rozměry, uzávěry, větrání, nosnost a výslovný způsob umístění a upevnění v autě. Tvrzení o nárazovém testu musí patřit ke konkrétnímu modelu.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Přepravku ponechte doma přístupnou a nácvik rozdělte do malých kroků.",
+        "Před jízdou ověřte zámky, montáž a způsob fixace podle výrobce.",
+        "Při zastávce neotevírejte přepravku v nezajištěném prostoru, odkud by kočka mohla utéct."
+      ],
+      "sections": [
+        {
+          "heading": "Nejdřív rozhodněte, zda je cesta potřebná",
+          "paragraphs": [
+            "Cesta k veterináři nebo stěhování bývá nutná, víkendový výlet už nemusí být pro kočku přínosem. Cats Protection připomíná, že mnoho koček cestování zatěžuje. Při dovolené proto porovnejte nejen cenu přepravky, ale i možnost spolehlivého hlídání ve známém prostředí.",
+            "Pokud cestu potřebujete, napište si její skutečný průběh: přesun k autu, délku jízdy, případné čekání a podmínky v cíli. Půlhodina na silnici může být součástí několikahodinové návštěvy. Podle toho připravíte vodu, náhradní podložku a přístup k péči. Zdravotní stav a výraznou nesnášenlivost cest řešte s veterinářem před plánovaným odjezdem."
+          ],
+          "sources": [
+            "cats_travel"
+          ]
+        },
+        {
+          "heading": "Přepravku posuzujte podle kočky i způsobu přepravy",
+          "paragraphs": [
+            "Kočka má mít uvnitř dost prostoru pro přirozený postoj a změnu polohy, přitom přepravka musí být pevná a dobře větraná. Změřte její použitelné vnitřní rozměry, ne jen vnější obal. Zkontrolujte uzavření dvířek a spojení horní a spodní části. Pro běžnou návštěvu veterináře může být praktická konstrukce, kterou lze pohodlně otevřít i shora.",
+            "Doma ověřte, jak se model vejde do plánovaného místa v autě. Bezpečné upevnění není totožné s přidáním náhodného popruhu kolem madla. Ptejte se na konkrétní návod pro dané použití a model. Pokud obchod tvrdí, že výrobek absolvoval nárazový test, hledejte dostupné údaje vztahující se právě k němu."
+          ],
+          "sources": [
+            "cats_travel",
+            "cats_vet_trip"
+          ]
+        },
+        {
+          "heading": "Nácvik začíná otevřenými dvířky doma",
+          "paragraphs": [
+            "Přepravku neuklízejte po každé cestě do sklepa. FelineVMA doporučuje udělat z ní známou součást prostředí. Postavte ji do používaného prostoru, dejte dovnitř vhodnou známou podložku a nechte kočku prozkoumávat bez zavírání. Odměna může podpořit příjemnou zkušenost, ale nevytvářejte past, při které za kočkou pokaždé rychle zaklapnou dvířka.",
+            "Jednotlivé kroky oddělte: klid u přepravky, dobrovolné vejití, krátké zavření, opětovné otevření a až později zvednutí. Jakmile kočka začne zřetelně zápasit nebo panikařit, další pokus zjednodušte. Délku nezvyšujte automaticky při každém opakování. Lepší je dobře zvládnutý lehký krok než dlouhé setrvání v obtížné situaci."
+          ],
+          "sources": [
+            "cats_carrier",
+            "cats_vet_trip"
+          ]
+        },
+        {
+          "heading": "Auto přidejte jako další samostatný krok",
+          "paragraphs": [
+            "Kočka může přijímat přepravku v obýváku, ale ještě nezvládat pohyb auta. Nejprve si připravte klidný nácvik přenesení a pobytu v bezpečně stojícím vozidle za vhodných podmínek. Potom zvažte krátkou zkušební cestu. Vyhodnoťte nejen samotnou jízdu, ale také to, jak se kočka vrací k běžné činnosti po návratu.",
+            "Pokud sliní, opakovaně zvrací nebo je nápadně rozrušená, proberte další postup s veterinářem. Sami nepodávejte lidské léky na nevolnost ani uklidnění. Také krmení před cestou řešte podle věku a zdravotního stavu; obecné doporučení hladovění není vhodný univerzální postup pro kotě či nemocnou kočku."
+          ],
+          "sources": [
+            "cats_travel",
+            "cats_vet_trip"
+          ]
+        },
+        {
+          "heading": "Balení a kontrola před odjezdem",
+          "paragraphs": [
+            "Připravte věci tak, aby byly dostupné bez vykládání celého kufru. Náhradní podložka schovaná pod několika taškami nepomůže, když ji potřebujete rychle vyměnit. U delší cesty si předem určete bezpečné místo pro případnou péči a zvažte, zda k tomu potřebujete dalšího člověka.",
+            "Kontrolní seznam níže přizpůsobte délce cesty. Neznamená to vozit kompletní byt při každé krátké návštěvě. Naopak dokumenty nebo léky nutné pro konkrétní péči nenechávejte doma jen proto, že obvykle nejsou potřeba."
+          ],
+          "sources": [],
+          "bullets": [
+            "Přepravka se správně zavřenými dvířky a zkontrolovanými spoji.",
+            "Známá čistá podložka a náhradní savá vrstva.",
+            "Voda, vhodná miska a krmivo podle plánu péče.",
+            "Při delší cestě dostupné toaletní potřeby a sáčky na odpad.",
+            "Kontakt na veterináře, potřebné dokumenty a předepsané léky.",
+            "Návod k upevnění přepravky a připravené místo ve vozidle."
+          ]
+        },
+        {
+          "heading": "Za jízdy i při zastávce zabraňte úniku",
+          "paragraphs": [
+            "Kočka musí zůstat během jízdy v uzavřené zajištěné přepravce. Volný pohyb po autě ohrožuje ji i řidiče. Konkrétní umístění a fixaci volte podle návodu výrobce; obecné rady o pásu nejsou použitelné pro každou konstrukci. Při přenášení podpírejte dno a snažte se o stabilní polohu.",
+            "Přepravku při zastávce neotvírejte vedle otevřených dveří auta ani na parkovišti. Případnou péči provádějte až v bezpečně uzavřeném prostoru. Kočku v autě nenechávejte bez dozoru. Kryt přes část přepravky může omezit rušivé podněty, nesmí však zakrýt větrání nebo přispět k přehřívání."
+          ],
+          "sources": [
+            "cats_vet_trip",
+            "cats_travel"
+          ]
+        },
+        {
+          "heading": "Příjezd si připravte stejně pečlivě jako odjezd",
+          "paragraphs": [
+            "Před otevřením přepravky nejprve zkontrolujte cílovou místnost. Zavřete východy, připravte známé potřeby a domluvte s ostatními, že nebudou hned vstupovat se psem nebo zavazadly. Nechte kočku vyjít vlastním tempem a ponechte jí přepravku dostupnou jako známý bod.",
+            "Po cestě si zapište, co bylo náročné: přenášení po schodech, prudké zvuky, samotná jízda nebo čekání. Díky tomu může příští příprava řešit konkrétní problém. U plánované zahraniční cesty si samostatně a včas ověřte aktuální požadavky cílové země, návratu a dopravce; domácí nácvik ani koupená přepravka potřebné doklady nenahrazují."
+          ],
+          "sources": []
+        }
+      ],
+      "faq": [
+        {
+          "question": "Může být kočka v autě jen na postroji?",
+          "answer": "Pro běžnou cestu použijte vhodnou uzavřenou a zajištěnou přepravku. Samotný postroj neřeší volný pohyb ani ochranu kočky. Umístění a fixaci přepravky ověřte podle výrobce konkrétního modelu.",
+          "sources": [
+            "cats_travel",
+            "cats_vet_trip"
+          ]
+        },
+        {
+          "question": "Jak rychle kočku naučím na přepravku?",
+          "answer": "Záleží na předchozí zkušenosti a reakci kočky. Začněte doma s otevřenou přepravkou a jednotlivé obtíže přidávejte postupně. Nutnou veterinární návštěvu neodkládejte kvůli nedokončenému nácviku; při potížích požádejte ordinaci o konkrétní postup.",
+          "sources": [
+            "cats_carrier"
+          ]
+        },
+        {
+          "question": "Co když kočka celou cestu mňouká?",
+          "answer": "Není to důvod pustit ji za jízdy ven. Při opakovaném výrazném stresu či nevolnosti proberte přípravu s veterinářem a upravte nácvik. Samostatně zvolený uklidňující přípravek není univerzální řešení.",
+          "sources": [
+            "cats_travel"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/prvni-dny-kotete-doma",
+        "poradna/kocka-sama-doma",
+        "vybava/pro-kocku"
+      ],
+      "category_paths": [
+        "/kocky/cestovani/prepravky/"
+      ]
+    },
+    {
+      "slug": "proc-kocka-mnouka-v-noci",
+      "title": "Proč kočka mňouká v noci a co zkontrolovat jako první",
+      "meta_description": "Noční mňoukání může souviset s režimem i zdravím. Co pozorovat, kdy volat veterináře a jak po vyloučení potíží upravit krmení, hru a prostředí.",
+      "summary": "Noční mňoukání může souviset s aktivitou, hladem, kontaktem, změnou prostředí i zdravotní potíží. Pokud vzniklo nově nebo se přidaly další změny, začněte veterinární konzultací. Teprve potom upravujte režim a reakce domácnosti.",
+      "species": "kocka",
+      "category_label": "Chování a každodenní péče",
+      "categories": [
+        "hracky",
+        "misky",
+        "pelisky"
+      ],
+      "product_terms": [
+        "udic",
+        "škádl",
+        "skadl",
+        "krmít",
+        "krmit",
+        "dávkov",
+        "davkov",
+        "pelíš",
+        "pelis"
+      ],
+      "selection_note": "Hračku, pelíšek nebo časované krmítko vybírejte až podle konkrétní potřeby. Žádná z těchto pomůcek nenahrazuje vyšetření nově vzniklého nočního neklidu.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Nové výrazné mňoukání a další změny chování nejprve proberte s veterinářem.",
+        "Zapisujte čas, okolnosti a vlastní reakce místo odhadování jediné příčiny.",
+        "Po vyloučení zdravotních potíží měňte režim postupně a držte společnou domluvu domácnosti."
+      ],
+      "sections": [
+        {
+          "heading": "Nejdřív rozlište obvyklé chování od nové změny",
+          "paragraphs": [
+            "Kočky bývají aktivnější kolem soumraku a svítání, takže jejich rytmus nemusí odpovídat lidskému spánku. To však nevysvětluje každé noční volání. Cats Protection doporučuje při neklidu a výrazném mňoukání vyloučit zdravotní příčinu. Důležité je, zda se kočka chová jinak než dříve, ne jen zda vás budí.",
+            "Zeptejte se ostatních doma, co pozorují přes den. Nezměnilo se pití, příjem potravy, hmotnost, pohyb nebo používání toalety? Pokud ano, předejte informace veterináři. Ani u mladé kočky neplatí, že musí jít o rozmar. U starší kočky zase není bezpečné novou změnu uzavřít slovy „to už je věkem“."
+          ],
+          "sources": [
+            "cats_night",
+            "cats_senior"
+          ]
+        },
+        {
+          "heading": "Které situace vyžadují rychlou pomoc",
+          "paragraphs": [
+            "Jestliže kočka mňouká při opakovaném tlačení na toaletě a odchází jen minimum moči nebo žádná, volejte veterináře ihned. Podle PDSA je nemožnost močení akutní stav. Nečekejte na ráno ani na účinek výměny steliva. Podobně nenechávejte bez rychlé konzultace zjevnou bolest, výrazné zhoršení celkového stavu nebo dýchací potíže.",
+            "U nového nočního volání bez těchto akutních příznaků domluvte zdravotní kontrolu, zejména pokud pozorujete další změny. Telefonický popis „budí nás“ doplňte o čas vzniku a konkrétní projevy. Záznam může pomoci, ale nepořizujte dlouhé video místo včasného kontaktování ordinace."
+          ],
+          "sources": [
+            "cats_blocked",
+            "cats_night_woodgreen"
+          ]
+        },
+        {
+          "heading": "Uděláte si jasno jednoduchým deníkem",
+          "paragraphs": [
+            "Pokud nejde o naléhavou situaci, zapisujte několik běžných večerů a nocí: čas krmení, hry, odchodu do postele, mňoukání a reakci člověka. Přidejte, u jakého místa kočka byla. Miska, zavřené dveře a okno do zahrady ukazují odlišné souvislosti, ale samy neurčují diagnózu.",
+            "Modelový zápis může znít: „Ve 4:50 mňoukání u kuchyně, v 4:55 jsme doplnili granule.“ Je přesnější než „má v noci hlad“. Pomůže zjistit, zda se čas opakuje a co události předchází. Nehodnoťte každou noc jiným měřítkem; sledujte dobu, četnost a běžné fungování kočky také přes den."
+          ],
+          "sources": [],
+          "table": {
+            "headers": [
+              "Co zaznamenat",
+              "K čemu to pomůže"
+            ],
+            "rows": [
+              [
+                "První výskyt a další změny",
+                "Podklad pro veterinární konzultaci."
+              ],
+              [
+                "Místo a čas mňoukání",
+                "Porovnání souvislosti s režimem či okolím."
+              ],
+              [
+                "Večerní krmení a hra",
+                "Posouzení celého dne místo samotného probuzení."
+              ],
+              [
+                "Co udělal člověk",
+                "Odhalení opakujícího se vzorce reakce."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Po zdravotní kontrole upravte průběh dne",
+          "paragraphs": [
+            "Pokud veterinář neodhalí příčinu vyžadující léčbu, podívejte se na denní příležitosti ke hře, kontaktu a odpočinku. Cats Protection popisuje přizpůsobení režimu kočce, která bývá brzy ráno aktivní. Nabídněte společnou hru i mimo těsně předspánkový čas a vyberte činnosti, které vaše kočka skutečně využívá.",
+            "Večer může pomoci klidná hra přiměřená pohyblivosti a obvyklé krmení v domluveném plánu. Nevyhánějte kočku opakovaně ze spánku ve dne ani ji nenuťte do vyčerpávajícího běhání. Úprava má být dlouhodobě proveditelná. Člověk, který přijde pozdě z práce, potřebuje jinou organizaci než domácnost s někým přítomným celý den."
+          ],
+          "sources": [
+            "cats_night"
+          ]
+        },
+        {
+          "heading": "Krmení plánujte, nepřidávejte náhodné dávky",
+          "paragraphs": [
+            "Woodgreen upozorňuje, že opakované podávání jídla jako odpověď na mňoukání může tuto reakci posilovat. Neznamená to přehlížet potřeby kotěte, hlad kvůli nedostatečnému krmení nebo známky nemoci. Nejprve musí být krmný režim vhodný pro konkrétní zvíře.",
+            "Při změně rozložení běžné dávky se domluvte se všemi, kdo krmí. Pokud použijete časované krmítko, ověřte funkci, čištění a vhodnost pro daný typ potravy. Příklad: část dosavadní dávky se přesune do jiného času, nikoli přidá jako další nepočítaná porce. Potřebujete-li změnit celkové množství nebo zdravotní dietu, řešte to s veterinářem."
+          ],
+          "sources": [
+            "cats_night_woodgreen"
+          ]
+        },
+        {
+          "heading": "Zkontrolujte noční prostředí a vztahy v domácnosti",
+          "paragraphs": [
+            "Je toaleta dostupná i po zavření dveří ložnice? Zůstala voda v prostoru, kam kočka může? Nehlídá jiná kočka jediný průchod? Projděte byt v uspořádání, které skutečně používáte v noci. Denní kontrola s otevřenými dveřmi může problém přehlédnout.",
+            "U seniora sledujte také orientaci a pohodlný přístup k základním potřebám. Cats Protection zdůrazňuje, že změny spánku a hlasových projevů mohou mít různé zdravotní souvislosti. O úpravách prostředí se poraďte podle jeho konkrétního stavu. Náhlé hlasité volání po přesunutí pelíšku neřešte dalšími několika změnami najednou."
+          ],
+          "sources": [
+            "cats_senior"
+          ]
+        },
+        {
+          "heading": "Domluvte stejné reakce a neslibujte si okamžitý výsledek",
+          "paragraphs": [
+            "Po vyřešení zdravotních a základních potřeb si stanovte společný plán. Jeden člověk by neměl při každém zavolání začít divokou hru, zatímco druhý očekává klidný předvídatelný režim. Kontakt a pozornost nabídněte pravidelně také v klidných chvílích. Kočku netrestejte křikem nebo stříkáním vody.",
+            "Obecné doporučení „všechno ignorujte“ není vhodné pro rozrušené kotě, nemocnou kočku ani nově vzniklé trápení. Pokud obtíže pokračují navzdory péči a domluvenému režimu, obraťte se na veterináře a kvalifikovaného odborníka na kočičí chování. Připravte své poznámky a popis prostoru. Lepší výsledek přinese rozbor konkrétního vzorce než další náhodně koupený uklidňující výrobek."
+          ],
+          "sources": [
+            "cats_night_woodgreen"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Mám noční mňoukání úplně ignorovat?",
+          "answer": "Nejdřív je potřeba ověřit zdraví a základní potřeby. Nové či výrazné trápení neignorujte. U naučeného žádání o pozornost až potom pomáhá jednotný režim a odměňování klidných situací, ideálně podle individuální rady.",
+          "sources": [
+            "cats_night_woodgreen"
+          ]
+        },
+        {
+          "question": "Znamená mňoukání starší kočky demenci?",
+          "answer": "Samotný hlasový projev diagnózu neurčí. Změny mohou mít více příčin a je vhodné veterinární vyšetření. Poznamenejte si i změny orientace, pití, chuti k jídlu, pohybu a toalety.",
+          "sources": [
+            "cats_senior"
+          ]
+        },
+        {
+          "question": "Vyřeší problém automatické krmítko?",
+          "answer": "Může pomoci s konkrétním časováním běžné dávky, pokud příčina souvisí s režimem. Neřeší bolest, stres ani nevhodné prostředí a nemá nahrazovat vyšetření nově vzniklého mňoukání.",
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zabavit-kocku",
+        "poradna/jak-casto-krmit-kocku",
+        "poradna/jak-naucit-kocku-na-zachod",
+        "poradna/kocka-sama-doma"
+      ],
+      "category_paths": [
+        "/kocky/hracky/udice/"
+      ]
+    }
+  ]
+}

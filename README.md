@@ -34,6 +34,7 @@ python3 scripts/verify_no_secrets.py        # repo + dist/ against secret values
 - [docs/operations.md](docs/operations.md) – architecture, quotas, budgets, schedule, failure handling, rollback
 - [docs/data-quality.md](docs/data-quality.md) – variants, matching, units, provenance, feature switches
 - [docs/feature-status.md](docs/feature-status.md) - delivered features and honest data/service boundaries
+- [docs/article-library.md](docs/article-library.md) - sourced dog and cat articles, search topics and publishing checks
 
 Fonts: Gabarito and Onest, SIL OFL 1.1 (`static/fonts/OFL.txt`). Product data, images and texts belong to the shops and are
 not part of this repository.

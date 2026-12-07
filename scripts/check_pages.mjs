@@ -26,9 +26,19 @@ const navigationFixture = execFileSync("python3", ["tests/test_header_navigation
 const categoryNavigationFixturePath = "/__checks/category-navigation/";
 const categoryNavigationFixture = execFileSync("python3", ["tests/test_category_navigation.py", "--fixture", assetVersion, catalogueMeta.built], { encoding: "utf8" });
 const prods = searchRows.slice(0, 3).map((row) => `/produkt/${row[0]}/`);
-const editorial = JSON.parse(readFileSync("data/editorial.json", "utf8"));
+// Use the production loader so every reviewed content batch is checked.
+const editorial = JSON.parse(execFileSync("python3", ["-c", `
+import json, sys
+sys.path.insert(0, "scripts")
+from zv.editorial import load_editorial
+data = load_editorial()
+print(json.dumps({key: [{"slug": item["slug"], "species": item["species"],
+                         "published": bool(item.get("published")),
+                         "table": any(section.get("table") for section in item.get("sections", []))}
+                        for item in data[key]] for key in ("guides", "checklists", "breeds")}))
+`], { encoding: "utf8" }));
 const editorialPaths = [
-  "/poradna/", "/vybava/", "/plemena/",
+  "/poradna/", "/poradna/psi/", "/poradna/kocky/", "/vybava/", "/plemena/",
   ...editorial.guides.map((item) => `/poradna/${item.slug}/`),
   ...editorial.checklists.map((item) => `/vybava/${item.slug}/`),
   ...editorial.breeds.map((item) => `/plemena/${item.slug}/`),
@@ -613,6 +623,57 @@ try {
         await page.$eval(".category-comparison", (node) => node.scrollIntoView({ block: "center" }));
         await inspectLayout();
         await page.screenshot({ path: `${outDir}/category-editorial-comparison-${width}.png` });
+      }
+    } finally {
+      await page.setJavaScriptEnabled(true);
+      cur.w = 360;
+      await page.setViewport({ width: 360, height: 900, isMobile: true, hasTouch: true });
+    }
+  });
+
+  await scenario("advice indexes and sourced articles work without JavaScript", async () => {
+    try {
+      await page.setJavaScriptEnabled(false);
+      cur.w = 390;
+      await page.setViewport({ width: 390, height: 900, isMobile: true, hasTouch: true });
+      await visit("/poradna/");
+      for (const [species, route] of [["pes", "psi"], ["kocka", "kocky"]]) {
+        const hub = `/poradna/${route}/`;
+        check(await page.$(`.blog-topic-nav a[href="${hub}"]`), "Advice overview has no species navigation");
+        await visit(hub);
+        const expected = editorial.guides.filter((item) => item.species === species);
+        const linked = await page.$$eval('.blog-story-link[href]', (anchors) => anchors.map((a) => a.getAttribute("href")));
+        check(linked.length === expected.length && expected.every((item) => linked.includes(`/poradna/${item.slug}/`)),
+          "Species advice index omits an article or mixes species");
+        check(await page.$(`.blog-topic-nav a[aria-current="page"][href="${hub}"]`), "Advice index has no active species label");
+        const article = expected.find((item) => item.published && item.table) || expected.find((item) => item.published);
+        check(article, "Advice index has no new article");
+        const path = `/poradna/${article.slug}/`;
+        await Promise.all([
+          page.waitForNavigation({ waitUntil: "networkidle0" }),
+          clickVisible(`.blog-story-link[href="${path}"]`),
+        ]);
+        cur.p = path;
+        check(new URL(page.url()).pathname === path, "Advice card opened the wrong article");
+        check((await page.$$("main h1")).length === 1, "Article must have one H1");
+        check((await page.$$(".blog-prose section.prose[id], .blog-prose section.prose[aria-labelledby^=section-]")).length >= 5,
+          "Article is missing its static sections");
+        check((await page.$$(".article-faq-item")).length >= 3, "Article is missing answered FAQs");
+        const schema = await page.$$eval('script[type="application/ld+json"]', (nodes) =>
+          nodes.map((node) => JSON.parse(node.textContent)).find((value) => value["@type"] === "Article"));
+        check(schema?.datePublished && schema?.citation?.length >= 3 && schema?.author?.name === "Redakce Zvířátkům",
+          "Article lacks its actual publication date, editorial author or sources");
+        check(await page.$(`.crumbs a[href="${hub}"]`), "Article has no route back to its species advice index");
+        check(await page.$('#examples-title'), "Article has no next step to relevant equipment");
+        if (article.table) {
+          check(await page.$eval('.article-table', (node) =>
+            node.scrollWidth <= node.clientWidth + 1 && [...node.querySelectorAll('td')].every((cell) => cell.dataset.label)),
+            "Mobile article table requires horizontal scrolling or lacks labels");
+          await page.$eval('.article-table', (node) => node.scrollIntoView({ block: "center" }));
+          await page.screenshot({ path: `${outDir}/article-table-${route}-390.png` });
+        }
+        await inspectLayout();
+        await visit("/poradna/");
       }
     } finally {
       await page.setJavaScriptEnabled(true);
