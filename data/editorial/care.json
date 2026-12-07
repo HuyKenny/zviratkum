@@ -1,0 +1,1387 @@
+{
+  "version": 1,
+  "sources": {
+    "care_bath_animaltrust": {
+      "name": "Animal Trust: Grooming Your Dog",
+      "url": "https://www.animaltrust.org.uk/pet-health-advice-hub/dog-grooming-guide",
+      "supports": "Individuální potřeba koupání, vlažná voda, šetrné zacházení a kožní změny vyžadující veterináře."
+    },
+    "care_bath_bluecross": {
+      "name": "Blue Cross: How often should you wash your dog?",
+      "url": "https://www.bluecross.org.uk/advice/dog/wellbeing-and-care/how-often-should-you-wash-your-dog",
+      "supports": "Postupné zvykání na vanu, vodu a její zvuk; omezení koupání po operaci a u malých štěňat."
+    },
+    "care_bath_woodgreen": {
+      "name": "Woodgreen: How to give your dog a bath",
+      "url": "https://woodgreen.org.uk/pet-advice/dog/how-to-give-your-dog-a-bath/",
+      "supports": "Protiskluzová podložka, psí šampon, vlažná voda, ochrana očí a postup při koupání."
+    },
+    "care_bath_pdsa": {
+      "name": "PDSA: How often should you groom your pet?",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/grooming-pets",
+      "supports": "Kdy stačí oplach nečistot a proč volit šampon určený pro psa podle stavu kůže."
+    },
+    "care_bath_grooming": {
+      "name": "Blue Cross: How to groom your dog",
+      "url": "https://www.bluecross.org.uk/advice/dog/how-to-groom-a-dog",
+      "supports": "Kontrola a rozčesání srsti před koupáním, důkladný oplach, vysušení a ochrana obličeje."
+    },
+    "care_teeth_pdsa": {
+      "name": "PDSA: Dental disease in dogs",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/dental-disease-in-dogs",
+      "supports": "Příznaky onemocnění dutiny ústní, pasta pro psy a pomalé odměňované zvykání na čištění."
+    },
+    "care_teeth_cornell": {
+      "name": "Cornell University: Dental disease and home dental care",
+      "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/dental-disease-and-home-dental-care",
+      "supports": "Rozdíl domácí prevence a odborného ošetření, nebezpečí tvrdých předmětů a příznaky vyžadující vyšetření."
+    },
+    "care_teeth_vohc": {
+      "name": "Veterinary Oral Health Council: Brushing",
+      "url": "https://vohc.org/brushing/",
+      "supports": "Denní mechanické čištění, pozornost vnějším plochám zubů a přizpůsobení techniky konkrétnímu zvířeti."
+    },
+    "care_teeth_products": {
+      "name": "Veterinary Oral Health Council: Accepted Products",
+      "url": "https://vohc.org/accepted-products/",
+      "supports": "Ověřitelné rozlišení konkrétních výrobků a jejich tvrzení o plaku a zubním kameni; schválení není obecné pro celou značku."
+    },
+    "care_teeth_training": {
+      "name": "Dogs Trust: Cleaning your dog’s teeth",
+      "url": "https://www.dogstrust.org.uk/dog-advice/health-wellbeing/at-home/dog-dental-hygiene",
+      "supports": "Nácvik po malých krocích, jemné zvednutí pysku, práce kartáčkem a přerušení při nepohodlí."
+    },
+    "care_puppy_ukpet": {
+      "name": "UK Pet Food: Puppy nutrition",
+      "url": "https://www.ukpetfood.org/pet-care-advice/advice-for-dogs/feeding-guides-for-dogs-puppies/puppy-nutrition-created-as-a-page.html",
+      "supports": "Menší častější porce, odměřování denní dávky, orientační změna četnosti jídel a pozvolná změna krmiva."
+    },
+    "care_puppy_msd": {
+      "name": "MSD Veterinary Manual: Feeding Practices in Small Animals",
+      "url": "https://www.msdvetmanual.com/management-and-nutrition/nutrition-small-animals/feeding-practices-in-small-animals",
+      "supports": "Individuální krmení v růstu, vhodné krmivo pro velká plemena a rizika nadbytečných minerálních doplňků."
+    },
+    "care_puppy_fediaf": {
+      "name": "FEDIAF: Choosing the right food for your dog and cat",
+      "url": "https://europeanpetfood.org/pet-food-facts/fact-sheets/nutrition/choosing-the-right-food-for-your-dog-and-cat/",
+      "supports": "Údaj o nutriční úplnosti, životní fázi a krmná tabulka jako počáteční vodítko upravované podle kondice."
+    },
+    "care_puppy_treats": {
+      "name": "WSAVA: Feeding treats to your dog",
+      "url": "https://wsava.org/wp-content/uploads/2024/06/Feeding-treats-to-your-dog-v2.pdf",
+      "supports": "Odměny se počítají do energie; mají tvořit méně než deset procent denního energetického příjmu a nenahrazují kompletní jídlo."
+    },
+    "care_nutrition_tufts": {
+      "name": "Tufts University: Nutrition FAQs",
+      "url": "https://vet.tufts.edu/foster-hospital-small-animals/specialty-services/nutrition/nutrition-faqs",
+      "supports": "Krmivo určené pro růst, samostatné potřeby velkých štěňat a koťat a sledování kondice během růstu."
+    },
+    "care_bed_rspca": {
+      "name": "RSPCA: How to choose a dog bed",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/environment/dogbeds",
+      "supports": "Prostor pro různé polohy, typy pelíšků, pratelný materiál a samostatná místa k odpočinku."
+    },
+    "care_bed_safespace": {
+      "name": "Dogs Trust: How to build a den for your dog",
+      "url": "https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/at-home/creating-safe-space",
+      "supports": "Klidné bezpečné místo, dobrovolný přístup a nerušený odpočinek bez používání pelíšku jako trestu."
+    },
+    "care_bed_senior": {
+      "name": "Blue Cross: Caring for older dogs",
+      "url": "https://www.bluecross.org.uk/advice/dog/caring-for-older-dogs",
+      "supports": "Přístupná místa pro odpočinek, měkké podložení a neklouzavé povrchy u starších psů."
+    },
+    "care_bed_pdsa": {
+      "name": "PDSA: Arthritis in dogs",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/arthritis-in-dogs",
+      "supports": "Pohodlné lůžko jako součást domácího prostředí, nikoli náhrada vyšetření a léčby bolestivosti."
+    },
+    "care_bed_ruffwear": {
+      "name": "Ruffwear: Highlands Dog Pad, Materials & Care",
+      "url": "https://ruffwear.com/products/highlands-camping-dog-pad",
+      "supports": "Příklad konkrétní cestovní podložky s ručním praním a sušením na vzduchu; pokyny nelze zobecnit na jiné pelíšky."
+    },
+    "care_water_cats": {
+      "name": "Cats Protection: Cats and drinking",
+      "url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/diet/cats-and-drinking",
+      "supports": "Stálý přístup k vodě, individuální preference, více míst k pití a změny pití vyžadující veterinární kontrolu."
+    },
+    "care_water_catit_clean": {
+      "name": "Catit: PIXI Stainless Steel UV-C Fountain, Cleaning Guide",
+      "url": "https://www.catit.com/spotlight/catit-pixi-stainless-steel-uv-c-fountain-cleaning-guide/",
+      "supports": "Konkrétní modelový návod: odpojení elektřiny, pravidelná údržba, čištění čerpadla a omezení dílů vhodných do myčky."
+    },
+    "care_water_catit_flow": {
+      "name": "Catit: Flower Fountain Q&A",
+      "url": "https://www.catit.com/spotlight/discover-products/catit-flower-fountain-qa/",
+      "supports": "Hladina vody, stabilní umístění a zanesené čerpadlo jako možné příčiny změny hlučnosti a průtoku konkrétní fontány."
+    },
+    "care_water_petsafe": {
+      "name": "PetSafe: Drinkwell Original Fountain Manual",
+      "url": "https://www.petsafe.net/media/manuals/PWW00-13704_Drinkwell_Original_Fountain_Manual.pdf",
+      "supports": "Rozlišení mytí těla, čerpadla a výměny filtru; filtr se nemyje saponátem a pumpa se nevkládá do myčky."
+    },
+    "care_kitten_icat": {
+      "name": "International Cat Care: Caring for your new kitten",
+      "url": "https://icatcare.org/resources/icatcare-kitten-booklet-2024.pdf",
+      "supports": "Výživa odstaveného kotěte, zachování známého kompletního krmiva a rozdíl mezi kompletním a doplňkovým krmivem."
+    },
+    "care_kitten_rvc": {
+      "name": "Royal Veterinary College: Your kitten",
+      "url": "https://www.rvc.ac.uk/Media/Default/Guides/BSAH%20Kitten%20Care%20Guide.pdf",
+      "supports": "Menší časté porce pro kotě, určení dávky podle etikety a úpravy podle individuálního růstu a kondice."
+    },
+    "care_kitten_ukpet": {
+      "name": "UK Pet Food: Kitten nutrition",
+      "url": "https://www.ukpetfood.org/pet-care-advice/cat-health-nutrition-advice/feeding-guides-for-cats-kittens/kitten-nutrition-created-as-a-page.html",
+      "supports": "Kompletní krmivo pro růst, odvážená denní zásoba, oddělené krmení více koček a opatrnost s doplňky."
+    },
+    "care_kitten_treats": {
+      "name": "WSAVA: Feeding treats to your cat",
+      "url": "https://wsava.org/wp-content/uploads/2024/06/Feeding-treats-to-your-cat-v2.pdf",
+      "supports": "Energetický podíl odměn, nevhodnost nahrazování kompletního krmiva pochoutkami a posouzení individuální vhodnosti."
+    },
+    "care_food_hygiene": {
+      "name": "FDA: Tips for Safe Handling of Pet Food and Treats",
+      "url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/tips-safe-handling-pet-food-and-treats",
+      "supports": "Mytí misek a pomůcek, skladování suchého krmiva v původním obalu a rychlé chlazení zbylého mokrého krmiva."
+    },
+    "care_adult_cornell_frequency": {
+      "name": "Cornell University: How often should you feed your cat?",
+      "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/health-topics/how-often-should-you-feed-your-cat",
+      "supports": "Četnost jídel závislá na věku, zdraví a preferencích; kontrola porcí a riziko neomezeného přístupu ke krmivu u některých koček."
+    },
+    "care_adult_cornell_food": {
+      "name": "Cornell University: Feeding Your Cat",
+      "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/feeding-your-cat",
+      "supports": "Výběr kompletního krmiva podle životní fáze, odlišnosti mokré a suché stravy a riziko nedostatečného příjmu potravy."
+    },
+    "care_adult_catsprotection": {
+      "name": "Cats Protection: Feeding your cat",
+      "url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/diet/feeding",
+      "supports": "Oddělená klidná místa k jídlu, čerstvost porcí a řešení náhlých změn chuti k jídlu s veterinářem."
+    },
+    "care_adult_feeding_program": {
+      "name": "FelineVMA: Feline Feeding Programs consensus statement",
+      "url": "https://catvets.com/resource/how-to-feed-how-to-feed-a-cat-consensus-statement/",
+      "supports": "Menší častější porce, přirozené hledání potravy, jednoduché hlavolamy a individuální režim v domácnosti s více kočkami."
+    },
+    "care_adult_wsava": {
+      "name": "WSAVA: Frequently Asked Questions and Myths",
+      "url": "https://wsava.org/wp-content/uploads/2020/01/Frequently-Asked-Questions-and-Myths.pdf",
+      "supports": "Individuální způsob krmení, pozvolná změna potravy a veterinární posouzení koček, které nejedí; nenutit do jídla."
+    },
+    "care_groom_cats": {
+      "name": "Cats Protection: Grooming your cat",
+      "url": "https://www.cats.org.uk/help-and-advice/caring-for-your-cat/grooming",
+      "supports": "Volba pomůcek podle délky srsti, krátký nácvik bez silného omezování a změny v péči kočky o srst."
+    },
+    "care_groom_mats": {
+      "name": "Cats Protection: Tips for grooming long-haired cats",
+      "url": "https://www.cats.org.uk/cats-blog/tips-for-grooming-long-haired-cats",
+      "supports": "Riziko tahu za zplstnatění a stříhání nůžkami blízko kůže; řešení těsných smotků u veterináře."
+    },
+    "care_groom_rspca": {
+      "name": "RSPCA: Grooming your cat",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats/health/grooming",
+      "supports": "Česání ve směru růstu, riziková místa pro cuchání, krátké návštěvy péče a signály k přerušení."
+    },
+    "care_groom_pdsa": {
+      "name": "PDSA: Cat health",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/kittens-cats/cat-health",
+      "supports": "Pravidelná kontrola srsti, odlišné potřeby dlouhosrstých a krátkosrstých koček a změny vyžadující vyšetření."
+    },
+    "care_groom_battersea": {
+      "name": "Battersea: How to groom your cat",
+      "url": "https://www.battersea.org.uk/pet-advice/cat-advice/cat-grooming",
+      "supports": "Dobrovolná spolupráce, postup od příjemných doteků, citlivost břicha a přizpůsobení péče starším kočkám."
+    }
+  },
+  "guides": [
+    {
+      "slug": "jak-casto-koupat-psa",
+      "title": "Jak často koupat psa a jak zvládnout koupání v klidu",
+      "meta_description": "Zjistěte, kdy psa koupat, kdy stačí oplach a jak vybrat šampon. Praktický postup od přípravy koupelny po sušení a péči o citlivou kůži.",
+      "summary": "Psa koupejte podle znečištění, typu srsti a stavu kůže. Jediný správný interval pro všechny psy neexistuje. Na blátivé tlapky často stačí voda; celé koupání potřebuje vhodný šampon, neklouzavý povrch a klidný postup.",
+      "species": "pes",
+      "category_label": "Srst a hygiena",
+      "categories": [
+        "pece"
+      ],
+      "product_terms": [
+        "šampon",
+        "sampon",
+        "ručník",
+        "rucnik"
+      ],
+      "selection_note": "Pomůcky pro běžnou hygienu psa. U šamponu ověřte určení, návod a vhodnost pro konkrétní srst. Při kožních potížích vybírejte přípravek po domluvě s veterinářem.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Rozlišujte špinavé místo, celou znečištěnou srst a problém s kůží.",
+        "Vanu i vodu nacvičujte předem a nenechte psa na kluzkém povrchu.",
+        "Šampon důkladně vypláchněte a řiďte se návodem konkrétního výrobku."
+      ],
+      "sections": [
+        {
+          "heading": "Nejdřív rozhodněte, co opravdu potřebujete umýt",
+          "paragraphs": [
+            "Po procházce si prohlédněte tlapky, břicho a srst pod obojkem. Je rozdíl mezi několika zaschlými cákanci, mastnou nečistotou a zápachem, který se rychle vrací i po umytí. PDSA uvádí, že při běžném blátě může stačit oplach vodou. Není nutné pokaždé namočit psa od hlavy k ocasu.",
+            "Pomůže jednoduché rozhodnutí: lze špinavé místo očistit vlhkým hadříkem nebo lokálním oplachem? Pokud ano, začněte tím. Celou koupel plánujte, když je znečištění rozsáhlé nebo lokální očista nestačí. Nepoužívejte silnější parfemaci jen proto, abyste překryli pach, jehož původ neznáte."
+          ],
+          "sources": [
+            "care_bath_pdsa"
+          ]
+        },
+        {
+          "heading": "Jak často psa koupat: kalendář přizpůsobte srsti a kůži",
+          "paragraphs": [
+            "Zdravý pes, který chodí hlavně po čistých cestách, může potřebovat koupel jinak často než pes pravidelně se válející v nečistotách. Veterináři Animal Trust zdůrazňují, že rozhoduje i typ srsti a zdravotní stav. Pevné doporučení „každou neděli“ proto není dobrý výchozí plán.",
+            "Zapište si datum koupání, použitý přípravek a případnou reakci kůže. Pokud po konkrétním šamponu pozorujete výraznější svědění, neopakujte automaticky stejný postup. U psa s předepsaným mycím režimem má přednost veterinární plán; běžná rada o omezení koupání se na léčebné mytí nemusí vztahovat."
+          ],
+          "sources": [
+            "care_bath_animaltrust"
+          ]
+        },
+        {
+          "heading": "Co připravit ještě před příchodem psa",
+          "paragraphs": [
+            "Nachystejte protiskluzovou podložku, ručníky, psí šampon a nádobu nebo sprchu s ovladatelným proudem. Woodgreen doporučuje vlažnou vodu a stabilní povrch. Vše položte do dosahu, abyste nemuseli od mokrého psa odcházet pro zapomenutý ručník.",
+            "Předem vyřešte i vstup a výstup. Velkého psa nezvedejte sami způsobem, při kterém neudržíte bezpečně jeho tělo. Pokud koupelna nemá vhodný přístup, může být praktičtější sprchový kout nebo pomoc člověka, kterého pes zná. Uzavřete cestu na kluzké schody, ale nepřipravte situaci, ve které psa budete muset honit a zahánět."
+          ],
+          "sources": [
+            "care_bath_woodgreen"
+          ]
+        },
+        {
+          "heading": "Na vanu zvykejte bez vody a bez spěchu",
+          "paragraphs": [
+            "Nácvik oddělte od dne, kdy se pes vrátí opravdu špinavý. Blue Cross doporučuje nejprve klidné seznamování se suchou vanou či sprchou, potom se zvukem vody a teprve následně s jejím dotykem. Psa odměňujte za dobrovolnou spolupráci a obtížnost zvyšujte podle jeho reakce.",
+            "Modelová situace: pes bez potíží vstoupí do sprchového koutu, ale při spuštění sprchy odchází. Dalším úkolem není celá koupel. Zkuste zvuk vody nejprve krátce a z větší vzdálenosti. Pomůže rozdělit úkol na menší části a ukončit pokus ještě ve chvíli, kdy je pes klidný. Pokud panika trvá, řešte postup s odborníkem na šetrné zacházení."
+          ],
+          "sources": [
+            "care_bath_bluecross"
+          ]
+        },
+        {
+          "heading": "Postup mytí od srsti po poslední oplach",
+          "paragraphs": [
+            "Nejdřív zkontrolujte zacuchaná místa. Těsné zplstnatění netrhejte ani nestříhejte naslepo u kůže. Blue Cross upozorňuje, že namočení může zamotanou srst zkomplikovat. U zvládnutelné srsti pokračujte podle návodu šamponu: případné ředění i doba působení se liší a více přípravku nemusí znamenat lepší výsledek."
+          ],
+          "sources": [
+            "care_bath_grooming"
+          ],
+          "bullets": [
+            "Ověřte vlažnou teplotu a srst postupně namočte, proud nesměrujte do očí a uší.",
+            "Naneste přípravek podle etikety a jemně jej rozdělte do potřebných míst.",
+            "Obličej čistěte opatrně navlhčeným hadříkem, bez proudící vody do zvukovodu.",
+            "Oplachujte i pod břichem, v podpaží a kolem krku, dokud ve srsti nezůstává pěna.",
+            "Psa nechte bezpečně stát a přestávku udělejte dříve, než začne výrazně bojovat."
+          ]
+        },
+        {
+          "heading": "Jak vybírat šampon a čemu nevěřit na obalu",
+          "paragraphs": [
+            "Hledejte určení pro psy, návod, omezení použití a kontakt výrobce. Lidský nebo dětský šampon není automaticky šetrnější pro psí kůži. Ani označení „přírodní“ neříká, zda konkrétní směs vyhovuje vašemu zvířeti. U předepsaného přípravku se nepokoušejte změnit dobu působení podle běžné kosmetiky.",
+            "Při porovnání cen sledujte objem a způsob ředění. Dvě lahve stejné velikosti nemusí vystačit na stejný počet mytí. Do nákupní poznámky si uložte celý název výrobku, aby se další objednávka řídila skutečnou zkušeností s daným přípravkem. Nekupujte zásobu několika lahví, dokud nevíte, že vám vyhovuje práce s ním."
+          ],
+          "sources": [
+            "care_bath_pdsa"
+          ]
+        },
+        {
+          "heading": "Sušení je součást koupání",
+          "paragraphs": [
+            "Po posledním oplachu srst šetrně vysušte ručníkem a dejte psovi klidné místo bez průvanu. Neodhadujte suchost jen podle hladkého povrchu: hustá srst může být vlhká blíž ke kůži. Blue Cross doporučuje při použití fénu nízkou teplotu a sledování pohodlí psa. Pokud se zvuku bojí, nedržte jej násilím pod proudem vzduchu.",
+            "Pro domácí organizaci je užitečné mít dva ručníky: první zachytí většinu vody, druhý zůstane sušší pro dokončení. Mokré pomůcky potom rozložte k vyschnutí. Pes, který se po koupeli otírá o koberec, nemusí potřebovat další dávku šamponu; nejdřív zkontrolujte, zda ve srsti nezůstal přípravek nebo nepříjemná vlhkost."
+          ],
+          "sources": [
+            "care_bath_grooming"
+          ]
+        },
+        {
+          "heading": "Kdy přestat s domácími pokusy",
+          "paragraphs": [
+            "Přetrvávající svědění, zarudnutí, bolestivost nebo neobvyklý pach jsou důvodem obrátit se na veterináře. Častější mytí samo nevysvětlí jejich příčinu. Při konzultaci pomůže fotografie změny a informace, co jste použili a kdy se potíže objevily.",
+            "Po operaci, při ráně nebo u malého štěněte se nejprve zeptejte na vhodnost koupání. U přípravků aplikovaných na kůži dodržujte jejich návod, včetně případného odstupu od mytí. Tím si ušetříte situaci, kdy dvě jinak běžné pečující činnosti provedete v nevhodném pořadí."
+          ],
+          "sources": [
+            "care_bath_animaltrust",
+            "care_bath_bluecross"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Můžu psa umýt jen vodou?",
+          "answer": "Při obyčejném blátě nebo místním znečištění často ano. Pokud voda nestačí, použijte přípravek určený pro psy. Neznámou chemickou nečistotu neřešte náhodným rozpouštědlem; poraďte se s veterinářem.",
+          "sources": [
+            "care_bath_pdsa"
+          ]
+        },
+        {
+          "question": "Může se použít dětský šampon?",
+          "answer": "Pro běžnou péči zvolte psí šampon. Označení pro děti nevypovídá o vhodnosti pro kůži psa. Výjimku či léčebný přípravek má určit veterinář podle konkrétní situace.",
+          "sources": [
+            "care_bath_woodgreen"
+          ]
+        },
+        {
+          "question": "Musím psa po každé procházce vykoupat?",
+          "answer": "Ne. Prohlédněte špinavá místa a podle potřeby očistěte tlapky či břicho. Celé koupání plánujte podle znečištění a stavu srsti, ne jen podle počtu vycházek.",
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-cistit-psovi-zuby",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ],
+      "category_paths": [
+        "/psi/pece/sampony/"
+      ]
+    },
+    {
+      "slug": "jak-cistit-psovi-zuby",
+      "title": "Jak čistit psovi zuby a postupně ho naučit spolupracovat",
+      "meta_description": "Praktický návod na čištění psích zubů: správný kartáček a pasta, nácvik po malých krocích, denní rutina i příznaky, se kterými jít k veterináři.",
+      "summary": "Základem domácí péče o psí zuby je pravidelné jemné čištění vhodným kartáčkem a pastou pro psy. Začněte nácvikem doteku pysku a přidávejte malé kroky. Bolest, krvácení ani výrazný zápach neřešte silnějším drhnutím.",
+      "species": "pes",
+      "category_label": "Zuby a běžná péče",
+      "categories": [
+        "pece"
+      ],
+      "product_terms": [
+        "kartáček",
+        "kartacek",
+        "zubní pasta",
+        "zubni pasta"
+      ],
+      "selection_note": "Pomůcky k běžné péči o chrup. Ověřte určení pro psy a velikost kartáčku. Výpis není doporučením léčby ani náhradou kontroly dutiny ústní veterinářem.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Psa učte nejprve klidně přijmout dotyk, teprve potom kartáček.",
+        "Mířte k dennímu čištění, intenzitu však nezvyšujte přes bolest nebo strach.",
+        "Dentální označení ověřujte u konkrétního výrobku, ne jen podle značky."
+      ],
+      "sections": [
+        {
+          "heading": "Co čištění zvládne a co už patří veterináři",
+          "paragraphs": [
+            "Kartáček pomáhá odstraňovat měkký povlak. Pokud už jsou zuby pokryté tvrdými nánosy nebo jsou dásně bolestivé, domácí čištění nemusí stačit. Cornell University rozlišuje prevenci doma od odborného vyšetření a ošetření, při kterém lze zkontrolovat i oblasti pod dásní.",
+            "Než začnete u psa, kterému jste zuby dosud nečistili, prohlédněte jej jen v rozsahu, který bezpečně dovolí. Zápach, krev, otok, zlomený zub nebo potíže s jídlem řešte s ordinací. Škrabkou ani ostrým nástrojem zubní kámen doma neodstraňujte. Cílem je vybudovat pravidelnou péči v nebolestivé tlamě, ne dokončit čištění za každou cenu."
+          ],
+          "sources": [
+            "care_teeth_cornell"
+          ]
+        },
+        {
+          "heading": "Připravte pomůcky podle velikosti tlamy",
+          "paragraphs": [
+            "Vyberte malý měkký kartáček, se kterým se dostanete ke zubům bez páčení pysku. Prstový návlek může některým psům usnadnit začátek, jiným se lépe snáší kartáček s drobnou hlavicí. Pasta musí být určená pro psy a použitá podle návodu. Lidskou pastu nenahrazujte ani dětskou variantou.",
+            "Před nákupem porovnejte rozměr hlavice, tuhost štětin a způsob čištění pomůcky. Velká sada s mnoha nástavci nepomůže, pokud se základní kartáček nevejde k zadním zubům. PDSA doporučuje postupné seznamování a vybavení bezpečné pro zvíře, které pastu nevyplivuje. Není potřeba kupovat několik příchutí současně; začněte jednou vhodnou pastou a jednoduchým nástrojem."
+          ],
+          "sources": [
+            "care_teeth_pdsa"
+          ]
+        },
+        {
+          "heading": "Nácvik rozdělte na samostatné dovednosti",
+          "paragraphs": [
+            "Začněte v klidném místě, kde pes nemusí balancovat na kluzké podlaze. Nejdřív odměňte, že u vás chvíli zůstane. Pak krátce sáhněte na vnější stranu pysku a ruku oddalte. Při další práci přidejte jemné nadzvednutí pysku. Dogs Trust doporučuje vracet se k lehčímu kroku, když se pes odtahuje nebo je nejistý.",
+            "Nespojujte v první lekci držení hlavy, novou chuť pasty a dlouhé čištění. Modelově: pokud pes klidně přijme dotyk pysku, ale při pohledu na kartáček uhýbá, nacvičujte nejprve pouhou přítomnost kartáčku. Úspěch lze zapsat jako „dovolil dotyk jednoho zubu“. To je užitečnější měřítko než počet minut, po které jste ho udrželi na místě."
+          ],
+          "sources": [
+            "care_teeth_training"
+          ]
+        },
+        {
+          "heading": "Jak postupovat při samotném čištění",
+          "paragraphs": [
+            "Když pes jednotlivé kroky přijímá, jemně nadzvedněte pysk a začněte několika pohyby na snadno dostupných zubech. Tlamu není nutné násilím rozevírat. Postupně přidávejte další úseky a sledujte, jestli pes zůstává uvolněný. Přesnou techniku si nechte ukázat ve veterinární ordinaci, zejména pokud má nepravidelně postavené zuby.",
+            "VOHC doporučuje pravidelnou pozornost vnějším plochám zubů, zvlášť u horního oblouku, a jako cíl denní čištění. Tlak nenahrazuje pravidelnost. Pokud zvládnete jen krátký úsek, pokračujte v nácviku a přiměřeně rozšiřujte rozsah. Není vhodné pokaždé čistit pouze dva přední zuby a předpokládat, že je hotovo."
+          ],
+          "sources": [
+            "care_teeth_vohc"
+          ]
+        },
+        {
+          "heading": "Zaveďte jednoduchou rutinu pro celou domácnost",
+          "paragraphs": [
+            "Vyberte okamžik, který se snadno opakuje, například klidnou část večera. Pomůcky mějte pohromadě a po použití je vyčistěte podle návodu. Když péči střídá více lidí, domluvte si stejný postup a jedno místo, kam se zaznamená provedení. Pes pak nezažívá pokaždé jiný způsob držení a manipulace.",
+            "Praktický záznam může mít jen tři políčka: čištění proběhlo, co pes pohodlně zvládl a zda jste si všimli změny. Vynechaný den nedohánějte delším drhnutím. Místo toho upravte čas nebo přípravu tak, aby další pokus byl snadno proveditelný. Při dlouhodobých obtížích požádejte ordinaci o kontrolu techniky i možných příčin odporu."
+          ],
+          "sources": []
+        },
+        {
+          "heading": "Jak posoudit dentální pamlsky a další výrobky",
+          "paragraphs": [
+            "Nápis „dental“ není sám o sobě výsledkem zkoušky účinnosti. Ve veřejném seznamu VOHC lze ověřit konkrétní výrobek a rozlišit, zda se jeho uznání týká plaku, zubního kamene nebo obou. Název i variantu porovnávejte přesně; z uvedení jednoho produktu nelze vyvozovat stejné vlastnosti celé značky.",
+            "Při nákupu se ptejte, jak má být výrobek používán, pro jakou velikost psa je určený a zda potřebuje dohled. Pamlsek počítejte do celkového krmení. Pokud už veterinář stanovil individuální dietu nebo omezení, předejte mu složení produktu před použitím. Doplňková pomůcka má mít v péči jasnou roli a nezakrývat, že kartáček zatím neumíte používat."
+          ],
+          "sources": [
+            "care_teeth_products"
+          ]
+        },
+        {
+          "heading": "Tvrdší žvýkání nemusí znamenat lepší čištění",
+          "paragraphs": [
+            "Nesnažte se zanedbanou péči vyřešit co nejtvrdším předmětem. Cornell upozorňuje na opotřebení a zlomeniny zubů při kousání tvrdých materiálů, včetně kostí a paroží. Prodejní označení „dlouhá výdrž“ tedy neříká, že je předmět vhodný právě pro chrup vašeho psa.",
+            "Oddělte výběr hračky ke hře od cíle pečovat o zuby. Hračka může být zajímavá a přesto nemusí mít doložený účinek na plak. Při porovnání položek na webu proto neposuzujte dentální přínos jen podle hrbolků na povrchu nebo obalu. Pokud hledáte alternativu pro psa, kterému zuby čistit nelze, domluvte konkrétní plán s veterinářem."
+          ],
+          "sources": [
+            "care_teeth_cornell"
+          ]
+        },
+        {
+          "heading": "Když se dosud klidný pes začne bránit",
+          "paragraphs": [
+            "Nově vzniklý odpor může souviset i s nepohodlím. PDSA upozorňuje, že řada psů pokračuje v jídle přesto, že mají problém se zuby. To, že pes sní granule, proto není spolehlivým potvrzením, že tlama nebolí. Zkontrolujte změny příjmu potravy, zápach a slinění a při podezření kontaktujte ordinaci.",
+            "Pokud se pes jen leká nového postupu, vraťte se k jednoduššímu nácviku. Pokud bolestivě reaguje na dotek, krvácí nebo má otok, dále netrénujte přes problém. Po odborném ošetření si vyžádejte informaci, kdy a jak domácí čištění obnovit. Stejná rutina nemusí být vhodná bezprostředně po zákroku."
+          ],
+          "sources": [
+            "care_teeth_pdsa"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Jak často psovi čistit zuby?",
+          "answer": "Cílem je každodenní mechanické čištění. Nejprve ale vytvořte postup, který pes klidně snáší. Způsob čištění přizpůsobte stavu jeho dutiny ústní a doporučení veterináře.",
+          "sources": [
+            "care_teeth_vohc"
+          ]
+        },
+        {
+          "question": "Stačí dentální tyčinka místo kartáčku?",
+          "answer": "Nespoléhejte na ni jako na automaticky rovnocennou náhradu. Ověřte konkrétní produkt, jeho účel i vhodnost pro psa. Pokud kartáček nelze používat, nechte si nastavit jiný plán péče.",
+          "sources": [
+            "care_teeth_products"
+          ]
+        },
+        {
+          "question": "Mám čistit i štěněti?",
+          "answer": "Na jemný dotyk kolem tlamy a přítomnost pomůcek lze zvykat od mládí. Během výměny zubů postup přizpůsobte citlivosti a případným doporučením veterináře; nečistěte násilím přes bolest.",
+          "sources": [
+            "care_teeth_training"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/jak-casto-koupat-psa",
+        "poradna/stene-kouse",
+        "poradna/jak-casto-krmit-stene"
+      ],
+      "category_paths": [
+        "/psi/pece/zubni-kartacky/",
+        "/psi/pece/zubni-pasty/"
+      ]
+    },
+    {
+      "slug": "jak-casto-krmit-stene",
+      "title": "Jak často krmit štěně a nastavit denní krmnou dávku",
+      "meta_description": "Jak rozdělit štěněti jídlo během dne, číst krmnou tabulku a započítat odměny. Praktický plán bez univerzální gramáže pro všechna plemena.",
+      "summary": "Odstavené štěně potřebuje několik menších jídel z odměřené denní dávky kompletního krmiva pro růst. U mladých štěňat se běžně začíná třemi až čtyřmi porcemi; další režim závisí na věku, velikosti a individuálních potřebách.",
+      "species": "pes",
+      "category_label": "Krmení štěněte",
+      "categories": [
+        "granule",
+        "mokre-krmivo",
+        "misky"
+      ],
+      "product_terms": [],
+      "selection_note": "Porovnávejte krmiva výslovně určená pro růst a příslušnou velikost psa. Tento článek neurčuje individuální denní dávku ani vhodnou veterinární dietu.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Denní množství nejdřív odměřte, až pak ho rozdělte do jídel.",
+        "Zkontrolujte určení pro růst a způsob čtení krmné tabulky.",
+        "Odměny i další sousta započítejte a sledujte vývoj hmotnosti i kondice."
+      ],
+      "sections": [
+        {
+          "heading": "Kolikrát denně krmit: užitečný rámec, ne pevný předpis",
+          "paragraphs": [
+            "U mladého odstaveného štěněte se často používají tři až čtyři menší porce během dne. UK Pet Food uvádí postupné snižování četnosti s věkem; MSD Veterinary Manual zdůrazňuje individualizaci a vyšší četnost u některých malých štěňat. Z toho neplyne, že se v den konkrétních narozenin musí režim skokově změnit.",
+            "Začněte informací od původního pečovatele a proberte ji při první veterinární kontrole. Zjistěte nejen časy, ale i skutečné denní množství a přesný výrobek. Štěně, které mění domov, nemusí zároveň dostat jinou značku, jiný počet jídel a nový typ odměn. Více změn najednou ztěžuje poznání, co mu vyhovuje."
+          ],
+          "sources": [
+            "care_puppy_ukpet",
+            "care_puppy_msd"
+          ]
+        },
+        {
+          "heading": "Nejdřív vyberte správné určení krmiva",
+          "paragraphs": [
+            "Na obalu hledejte označení kompletního krmiva pro štěňata nebo růst. „Doplňkové“ krmivo samo o sobě celý jídelníček nepokrývá. U velkých a obřích plemen ověřte určení pro jejich růst; malé granule nebo obrázek štěněte na přední straně nejsou dostatečnou informací.",
+            "Veterinární nutriční pracoviště Tufts zdůrazňuje, že rostoucí zvířata mají jiné potřeby než dospělí. Náhodný přechod na dospělácké krmivo není vhodný způsob, jak řešit rychlý růst. Pokud si nejste jistí očekávanou velikostí křížence, nehádejte ji z fotografie. Pro volbu kategorie krmiva využijte hmotnostní vývoj a konzultaci s veterinářem."
+          ],
+          "sources": [
+            "care_nutrition_tufts"
+          ]
+        },
+        {
+          "heading": "Jak správně přečíst krmnou tabulku",
+          "paragraphs": [
+            "Než vyberete řádek, ověřte jednotky a vysvětlivky. Některé tabulky kombinují aktuální věk s očekávanou hmotností dospělého psa. Pokud do takové tabulky dosadíte dnešní hmotnost štěněte, můžete dojít k nesprávnému množství. Také si všimněte, zda výrobce uvádí denní dávku, nebo porci.",
+            "FEDIAF popisuje doporučení na obalu jako výchozí vodítko, které se upravuje podle konkrétního zvířete. Vyfoťte si tabulku společně s celým názvem receptury. Při změně výrobku dávku zkontrolujte znovu: stejný počet gramů dvou krmiv nemusí dodat stejné množství energie. Odměrka navíc není univerzální mezi různě velkými granulemi, proto je pro domácí přehled praktičtější váha."
+          ],
+          "sources": [
+            "care_puppy_fediaf"
+          ]
+        },
+        {
+          "heading": "Sestavte den tak, aby porce někdo nepřidal dvakrát",
+          "paragraphs": [
+            "Připravte odměřenou denní zásobu a určete, kdo nabídne jednotlivá jídla. V domácnosti s více pečujícími lidmi pomáhá jednoduchá poznámka: ráno hotovo, další porce připravena. Jde o organizaci, nikoli o nutnost držet čas na minuty. Režim má být předvídatelný a zvládnutelný i v pracovním dni.",
+            "Modelový plán pro štěně, kterému vyhovují čtyři jídla, může rozdělit den na ráno, poledne, odpoledne a večer. Konkrétní gramáž zde neurčujeme. Pokud veterinář doporučil tři porce, stejný princip rozdělení použijete třikrát. Do plánu patří i člověk, který přijde v době vaší nepřítomnosti; větší snídaně sama nenahradí potřebnou péči."
+          ],
+          "sources": [],
+          "table": {
+            "headers": [
+              "Část přípravy",
+              "Co si poznamenat"
+            ],
+            "rows": [
+              [
+                "Krmivo",
+                "Celý název receptury a údaj pro růst."
+              ],
+              [
+                "Denní dávka",
+                "Množství stanovené podle výrobku a aktuálního plánu."
+              ],
+              [
+                "Rozdělení",
+                "Počet jídel a pečující osoba."
+              ],
+              [
+                "Odměny",
+                "Co se použije při nácviku a odkud se porce odebere."
+              ],
+              [
+                "Kontrola",
+                "Hmotnost, změny chuti a případné otázky pro veterináře."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Pamlsky nejsou neviditelná část jídelníčku",
+          "paragraphs": [
+            "WSAVA doporučuje, aby odměny tvořily méně než deset procent denního energetického příjmu psa. Jde o energii, ne o desetinu hmotnosti krmiva. Malý kalorický pamlsek může mít jiný význam než stejně těžká granule. Při častém nácviku si proto vyhraďte část běžné dávky nebo vhodné odměny plánujte s veterinárním týmem.",
+            "Přehled má zahrnovat i žvýkací pochoutku od babičky a sousta, která dostane pes při péči o srst. Jedna společná nádoba s denními odměnami může být jednodušší než zákaz všech pamlsků. Pokud energetickou hodnotu neznáte, vyžádejte si ji od výrobce. Odhad podle velikosti obalu nedává spolehlivý výsledek."
+          ],
+          "sources": [
+            "care_puppy_treats"
+          ]
+        },
+        {
+          "heading": "Sledujte růst, ne závod o nejvyšší hmotnost",
+          "paragraphs": [
+            "Štěně má růst přiměřeně, ne co nejrychleji. Pravidelné záznamy hmotnosti a posouzení kondice umožní včas upravit krmení. MSD upozorňuje, že překrmování během růstu není žádoucí a přidávání vápníku či jiných minerálů ke kompletní růstové stravě nemusí být potřebné a může škodit.",
+            "Na kontrolu vezměte fotografie obalů, přehled porcí a odměn i hmotnostní záznamy. Věta „dáváme jednu misku“ obsahuje méně informací než odvážené množství. Nápadně pomalý růst, náhlá ztráta chuti nebo jiné potíže neřešte jen větší porcí. Nechte posoudit příčinu a plán upravte podle výsledku."
+          ],
+          "sources": [
+            "care_puppy_msd"
+          ]
+        },
+        {
+          "heading": "Mokré a suché krmivo kombinujte v jednom rozpočtu",
+          "paragraphs": [
+            "Pokud používáte oba typy krmiva, zkontrolujte návod pro kombinované krmení. Celá doporučená dávka granulí plus celá doporučená dávka konzervy obvykle znamená, že počítáte dvě denní zásoby místo jedné. Vodu v mokrém krmivu navíc nelze zaměnit za energetickou hodnotu.",
+            "Při porovnávání ceny si proto napište cenu balení, jeho hmotnost a množství, které podle plánu skutečně použijete. Modelový výpočet nákladů je cena balení dělená počtem dnů, po které vystačí. Nevypovídá však sám o kvalitě ani vhodnosti krmiva. Vhodné životní určení a snášenlivost jsou důležitější než nejnižší cena za kilogram."
+          ],
+          "sources": [
+            "care_puppy_fediaf"
+          ]
+        },
+        {
+          "heading": "Kdy měnit režim a co si ověřit před nákupem",
+          "paragraphs": [
+            "Snižování počtu jídel i přechod z růstového krmiva plánujte podle konkrétního psa. Menší počet porcí nemusí znamenat okamžité snížení celkové dávky a dosažení určitého věku nemusí znamenat ukončený růst. Změnu receptury provádějte postupně podle doporučení výrobce nebo veterináře.",
+            "Před další objednávkou ověřte přesnou recepturu, velikost balení a možnosti skladování. Výhodný velký pytel nemusí být praktický, pokud rychle měníte dávku nebo teprve zjišťujete snášenlivost. Poznamenejte si, kolik dní běžně vydrží menší balení. Další nákup pak vychází z reálné spotřeby místo odhadu podle velikosti štěněte."
+          ],
+          "sources": [
+            "care_puppy_ukpet"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Kolik gramů má dostat tříměsíční štěně?",
+          "answer": "Bez konkrétního krmiva, velikosti psa a jeho kondice nelze uvést vhodné číslo. Začněte správně přečtenou tabulkou výrobku a plán ověřte s veterinářem. Dávka se mění s růstem.",
+          "sources": [
+            "care_puppy_fediaf"
+          ]
+        },
+        {
+          "question": "Mám přidávat vápník pro pevné kosti?",
+          "answer": "Ke kompletnímu krmivu pro růst nepřidávejte minerály automaticky. Vhodnost doplňku má mít konkrétní důvod posouzený veterinářem; více minerálů neznamená automaticky lepší vývoj.",
+          "sources": [
+            "care_puppy_msd"
+          ]
+        },
+        {
+          "question": "Když štěně všechno sní, potřebuje přidat?",
+          "answer": "Prázdná miska sama nestačí k určení dávky. Posuzujte růst, kondici, příjem energie i zdravotní stav. Žebráním se nedá spolehlivě změřit nutriční potřeba.",
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-naucit-stene-curat-venku",
+        "poradna/socializace-stenete",
+        "poradna/stene-kouse"
+      ],
+      "category_paths": [
+        "/psi/granule/pro-stenata/",
+        "/psi/misky/na-krmivo-a-vodu/"
+      ]
+    },
+    {
+      "slug": "jak-vybrat-pelisek-pro-psa",
+      "title": "Jak vybrat pelíšek pro psa podle velikosti a způsobu spaní",
+      "meta_description": "Vyberte psí pelíšek podle skutečné lehací plochy, polohy při spaní a údržby. Zjistěte, co změřit, kam ho dát a které údaje ověřit před nákupem.",
+      "summary": "Pelíšek vybírejte podle prostoru, který pes skutečně potřebuje při odpočinku, ne jen podle písmena M nebo názvu plemene. Rozhoduje vnitřní lehací plocha, pohodlný vstup, podložení a údržba, kterou zvládnete doma.",
+      "species": "pes",
+      "category_label": "Pohodlí doma",
+      "categories": [
+        "pelisky"
+      ],
+      "product_terms": [
+        "pelíš",
+        "pelis",
+        "matrac",
+        "podložk",
+        "podlozk"
+      ],
+      "selection_note": "Pelíšky a podložky k porovnání. Před objednáním ověřte vnitřní rozměry, výšku vstupu a návod k praní. Označení ortopedický samo nedokládá léčebný účinek.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Změřte místo zabrané nataženým psem a srovnejte je s vnitřní plochou.",
+        "Prověřte, co lze vyprat a jak dlouho bude výplň schnout.",
+        "Klidné umístění a snadný vstup mají větší význam než vzhled na fotografii."
+      ],
+      "sections": [
+        {
+          "heading": "Nejprve pozorujte, kde a jak pes odpočívá",
+          "paragraphs": [
+            "Během několika klidných situací si všimněte, zda se pes stáčí do klubíčka, leží na boku s nataženými končetinami nebo si opírá hlavu o okraj. RSPCA doporučuje prostor pro přirozené změny polohy. Pelíšek, ve kterém se pes pohodlně stočí, proto ještě nemusí stačit pro jeho celé spaní.",
+            "Poznamenejte si i oblíbené místo. Pokud pes vyhledává rodinný pokoj, ale nový pelíšek postavíte do hlučné chodby, problém nemusí být v matraci. Záznam polohy a umístění je lepší podklad pro nákup než fotografie stejného plemene v e-shopu. Mezi dvěma psy podobné velikosti mohou být výrazné rozdíly v tom, co používají."
+          ],
+          "sources": [
+            "care_bed_rspca"
+          ]
+        },
+        {
+          "heading": "Měřte použitelnou plochu, ne pouze vnější obrys",
+          "paragraphs": [
+            "Když pes dobrovolně odpočívá natažený, změřte prostor, který zabírá, a přidejte praktickou rezervu pro změnu polohy. Nenuťte jej kvůli měření ležet v nepřirozené pozici. U obdélníku sledujte délku a šířku, u kulatého modelu průměr rovné plochy uvnitř lemu.",
+            "Modelový příklad: dva pelíšky mají uvedenou šířku 90 centimetrů. Jeden je rovná matrace, druhý má po obou stranách široký polstrovaný lem. Jejich využitelná plocha může být odlišná. Pokud prodejce uvádí pouze vnější rozměr, požádejte o vnitřní rozměry. Předem také změřte místo v bytě včetně prostoru, kterým pes vstupuje."
+          ],
+          "sources": []
+        },
+        {
+          "heading": "Vyberte konstrukci podle způsobu používání",
+          "paragraphs": [
+            "Tvar vám pomůže zúžit výběr, ale není předpisem pro určité plemeno. Lem může sloužit jako opora hlavy a otevřená matrace nechává více prostoru pro natažení. Zakrytý model posuzujte podle velikosti otvoru a přístupu ke čištění. U každého typu potřebujete skutečné rozměry, nikoli pouze kategorii „pro velké psy“."
+          ],
+          "sources": [
+            "care_bed_rspca"
+          ],
+          "table": {
+            "headers": [
+              "Typ",
+              "Co při porovnání ověřit",
+              "Typická nákupní chyba"
+            ],
+            "rows": [
+              [
+                "Matrace nebo otevřený polštář",
+                "Lehací plochu, podložení a neklouzavost.",
+                "Výběr podle vnější velikosti bez kontroly výplně."
+              ],
+              [
+                "Pelíšek s lemem",
+                "Vnitřní prostor a výšku místa pro vstup.",
+                "Započítání širokých okrajů do plochy pro psa."
+              ],
+              [
+                "Zakrytý pelíšek",
+                "Velikost otvoru, stabilitu a přístup dovnitř.",
+                "Model, do kterého pes nerad vstupuje."
+              ],
+              [
+                "Cestovní podložka",
+                "Sbalený rozměr, hmotnost, povrch a údržbu.",
+                "Očekávání stejného podložení jako u domácí matrace."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Výplň a potah posuzujte odděleně",
+          "paragraphs": [
+            "Na fotce je vidět hlavně potah, při ležení se ale uplatňuje i výplň. Zjistěte její typ, tloušťku a to, zda ji lze oddělit od obalu. Výška nafouknutého polštáře v produktové fotografii nevypovídá o tom, jak bude působit pod konkrétním psem. Když zásadní údaj chybí, je rozumnější se zeptat než si vlastnost domyslet.",
+            "Potah vybírejte podle každodenního provozu: zachytávání chlupů, dostupnosti zipu, možnosti náhradního obalu a způsobu čištění. Pes, který textil trhá, potřebuje také dohled a řešení příčiny tohoto chování. Tvrzení „nezničitelný“ nepovažujte za důvod nechat poškozený pelíšek s dostupnou výplní dál používat."
+          ],
+          "sources": []
+        },
+        {
+          "heading": "U staršího psa rozhoduje také cesta dovnitř",
+          "paragraphs": [
+            "Měkké podložení samo nepomůže, pokud se pes musí přes vysoký lem obtížně přehoupnout. Blue Cross při úpravě prostředí pro starší psy zdůrazňuje dostupná místa a neklouzavé povrchy. Podívejte se proto i na podlahu před pelíškem: klouzající tlapky při vstávání mohou znehodnotit jinak pohodlné místo.",
+            "PDSA zmiňuje pohodlná lůžka jako součást péče o psy s pohybovými potížemi. Pelíšek však nenahrazuje vyšetření. Když pes nově obtížně vstává, odmítá uléhat nebo opakovaně mění polohu, nevyvozujte z toho jen potřebu dražší matrace. S veterinářem proberte příčinu a konkrétní potřeby dříve, než objednáte výrobek s léčebně znějícím názvem."
+          ],
+          "sources": [
+            "care_bed_senior",
+            "care_bed_pdsa"
+          ]
+        },
+        {
+          "heading": "Praní ověřte ještě před zaplacením",
+          "paragraphs": [
+            "Rozlišujte „snímatelný potah“, „pratelný potah“ a „pratelný celý pelíšek“. Jsou to různé údaje. Zkontrolujte teplotu, doporučený program, možnost sušičky a rozměr dílu, který se má vejít do pračky. Pokud výplň nelze prát, zvažte způsob ochrany a dostupnost náhradního potahu.",
+            "Konkrétní příklad ukazuje cestovní podložka Ruffwear Highlands: výrobce uvádí ruční praní a sušení na vzduchu. Tento postup nelze přenést na všechny matrace ani na jiné řady stejné značky. Pro svůj model si uložte návod. Předem vyřešte, na čem pes bude ležet během schnutí; dobře vypadá i jednoduchý plán s náhradní čistou podložkou."
+          ],
+          "sources": [
+            "care_bed_ruffwear"
+          ]
+        },
+        {
+          "heading": "Kam pelíšek dát a jak ho představit",
+          "paragraphs": [
+            "Dogs Trust doporučuje bezpečný prostor, do kterého může pes dobrovolně přicházet a odcházet a kde jej nikdo neruší. Zvolte stabilní místo mimo průvan, rušné dveře a kabely. Některému psovi vyhovuje klidný kout poblíž rodiny, jiný ocení i další místo stranou provozu.",
+            "Nový pelíšek nabídněte bez nucení. Můžete jej položit tam, kde pes už rád odpočívá, a nechat ho prozkoumat. Pelíšek nepoužívejte jako trest a psa z něj netahejte za obojek. Domluvte tato pravidla i s dětmi a návštěvami. Pokud má více psů rozdílné preference, neřešte to jedním společným místem jen proto, že vypadá úsporně."
+          ],
+          "sources": [
+            "care_bed_safespace"
+          ]
+        },
+        {
+          "heading": "Nákup dokončete podle přesného modelu a velikosti",
+          "paragraphs": [
+            "Při srovnání nabídek kontrolujte celý název, velikost i obsah balení. Fotografie může zobrazovat potah s výplní, zatímco levnější varianta nabízí pouze náhradní obal. Do celkové ceny započítejte dopravu a praktické doplňky, které skutečně potřebujete, například druhý potah.",
+            "Připravte si před objednáním stručný seznam: vnitřní plocha, snadný vstup, údržba a místo v bytě. Potom porovnávejte podobně použitelné výrobky. Nejnižší cena většího pelíšku nemusí být výhodná, jestli jej nevyperete nebo se nevejde do vybraného prostoru. Po doručení zkontrolujte provedení a sledujte, zda se pes může pohodlně otočit a odpočívat v obvyklé poloze."
+          ],
+          "sources": []
+        }
+      ],
+      "faq": [
+        {
+          "question": "Jak velký pelíšek potřebuje labrador?",
+          "answer": "Název plemene nestačí. Změřte prostor, který zabírá konkrétní pes při nataženém ležení, a porovnejte jej s použitelnou plochou uvnitř pelíšku. Označení L ani XL není jednotné.",
+          "sources": []
+        },
+        {
+          "question": "Je ortopedický pelíšek vždy lepší?",
+          "answer": "Samotné označení neříká, jak je výrobek konstruovaný ani zda vyhoví konkrétnímu psovi. Ověřte materiál, podložení a přístup. Při bolesti či obtížném vstávání řešte potřeby s veterinářem.",
+          "sources": [
+            "care_bed_pdsa"
+          ]
+        },
+        {
+          "question": "Co když pes nový pelíšek ignoruje?",
+          "answer": "Zkuste nejprve známé klidné místo a dobrovolné seznamování. Zkontrolujte rozměr, povrch a okolní provoz. Nenuťte psa zůstat uvnitř a nevyvozujte z prvního dne, že potřebuje jinou značku.",
+          "sources": [
+            "care_bed_safespace"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/jak-naucit-psa-byt-sam",
+        "poradna/jak-casto-koupat-psa",
+        "vybava/pro-psa"
+      ],
+      "category_paths": [
+        "/psi/pelisky/pratelne/",
+        "/psi/pelisky/matrace/"
+      ]
+    },
+    {
+      "slug": "fontana-pro-kocky",
+      "title": "Fontána pro kočky: kdy dává smysl a jak ji udržovat",
+      "meta_description": "Má pro vaši kočku smysl fontána? Porovnejte hlučnost, čištění, filtry a provozní náklady. Praktický průvodce výběrem bez slibů zdravotního účinku.",
+      "summary": "Fontána může vyhovovat kočce, která dává přednost pohybující se vodě. Není však povinnou výbavou ani náhradou čisté misky. Při výběru řešte hlavně snadné rozebrání, dostupné filtry, hluk a pravidelnou údržbu.",
+      "species": "kocka",
+      "category_label": "Voda a vybavení",
+      "categories": [
+        "misky"
+      ],
+      "product_terms": [
+        "fontán",
+        "fontan"
+      ],
+      "selection_note": "Fontány k porovnání podle konstrukce a provozu. Ověřte přesný model, dostupnost filtrů a návod. Výběr fontány není doporučením léčby ani zárukou vyššího příjmu vody.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Nechte kočce k dispozici čistou vodu i mimo fontánu.",
+        "Před koupí zjistěte, jak se čistí čerpadlo a kolik stojí výměnné díly.",
+        "Klesající průtok a nečistoty řešte údržbou podle návodu, ne jen doléváním."
+      ],
+      "sections": [
+        {
+          "heading": "Nejprve zjistěte, zda potřebujete jiné místo, nebo jinou nádobu",
+          "paragraphs": [
+            "Kočka může odmítat vodu kvůli místu, hluku nebo nečisté nádobě. Cats Protection doporučuje více dostupných zdrojů vody a připomíná, že některé kočky preferují proudící vodu. Z toho neplyne, že každá kočka bude používat fontánu nebo že automaticky vypije větší množství.",
+            "Před nákupem zkuste čistou misku na klidnějším místě mimo toaletu a odděleně od jídla. Sledujte, kde kočka skutečně pije. Jestli pravidelně vyhledává tekoucí vodu, je fontána rozumná možnost k vyzkoušení. Pokud už pohodlně používá misky, nemusí mít dražší zařízení žádnou praktickou výhodu pro vaši domácnost."
+          ],
+          "sources": [
+            "care_water_cats"
+          ]
+        },
+        {
+          "heading": "Porovnávejte přístup k vodě, ne jen objem zásobníku",
+          "paragraphs": [
+            "Údaj o litrech říká, kolik vody se vejde dovnitř. Neříká, odkud a v jaké poloze se kočka napije ani zda je voda dostupná při vypnutí přístroje. Podívejte se na výšku nádobky, plochu hladiny, tvar proudu a stabilitu základny. Vhodnost se hodnotí podle konkrétního zvířete i místa v bytě.",
+            "Pokud produktová fotografie ukazuje jen horní pohled, najděte video rozebrání nebo manuál. V něm si ověřte, co se stane při nízké hladině a jaká kontrolka či zvuk na ni upozorňuje. Automatické vypnutí chrání některé přístroje, ale samo kočce vodu nedoplní. Doplňková obyčejná miska je jednoduchá záloha i při údržbě."
+          ],
+          "sources": []
+        },
+        {
+          "heading": "Pět údajů, které mají při nákupu praktický význam",
+          "paragraphs": [
+            "Vytvořte si krátký seznam požadavků a teprve podle něj porovnávejte design a cenu. Příslušenství navíc má smysl, když usnadňuje skutečné používání. Displej ani připojení k telefonu nevyřeší úzký kanálek, do kterého se při mytí nedostanete."
+          ],
+          "sources": [],
+          "table": {
+            "headers": [
+              "Parametr",
+              "Co zjistit před objednáním"
+            ],
+            "rows": [
+              [
+                "Rozebrání",
+                "Dostanete se k čerpadlu, rotoru a vodním kanálkům?"
+              ],
+              [
+                "Údržba",
+                "Které konkrétní díly smějí do myčky a které musí zůstat suché?"
+              ],
+              [
+                "Filtry",
+                "Jaký typ model používá, kolik stojí a kde je dostupný?"
+              ],
+              [
+                "Napájení",
+                "Je adaptér součástí balení a lze bezpečně umístit kabel?"
+              ],
+              [
+                "Náhradní díly",
+                "Lze koupit čerpadlo, těsnění nebo jiný potřebný díl zvlášť?"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Jak fontánu kočce nabídnout",
+          "paragraphs": [
+            "Postavte ji na rovnou stabilní podložku tak, aby kabel nepřekážel a nebyl snadným předmětem hry. Ponechte původní vodu na známém místě. Seznámení nepodmiňujte odebráním všech ostatních misek; potřebujete zjistit preferenci, ne přimět kočku přijmout jedinou možnost.",
+            "Nechte ji zařízení prohlédnout a sledujte chování při běžném provozu. Modelová situace: kočka se přiblíží k nové fontáně, ale odejde při zabzučení čerpadla. Ověřte správné sestavení a hladinu, případně zkuste vhodnější místo. Přenášení kočky k výtoku a namáčení čenichu není užitečná zkouška, zda jí výrobek vyhovuje."
+          ],
+          "sources": []
+        },
+        {
+          "heading": "Co kontrolovat denně a co při rozebrání",
+          "paragraphs": [
+            "Při běžné kontrole se podívejte na vodu, dostupnou hladinu, chlupy a chod zařízení. Pravidelné dolévání není totéž jako výměna a čištění. Při údržbě dodržujte návod konkrétního modelu, zejména odpojení od sítě a ochranu elektrických částí.",
+            "U Catit PIXI Stainless Steel UV-C výrobce popisuje pravidelné čištění nádrže a tácu, ideálně týdně, a důkladnější rozebrání podle provozu. Do myčky výslovně připouští jen nerezové díly. Tento příklad ukazuje, proč nestačí obecná vlastnost „omyvatelná fontána“. Jiná verze může mít jiný materiál, pumpu i postup rozebrání."
+          ],
+          "sources": [
+            "care_water_catit_clean"
+          ]
+        },
+        {
+          "heading": "Filtr, povrch a čerpadlo mají rozdílnou údržbu",
+          "paragraphs": [
+            "Filtr může zachytávat část nečistot, ale neumyje stěny nádrže ani dutinu čerpadla. Manuál Drinkwell Original odděluje výměnu filtru od mytí těla a údržby pumpy. Výslovně upozorňuje, aby se uhlíkový filtr nemyl saponátem a pumpa nevkládala do myčky.",
+            "Při čištění si odkládejte malé díly v pořadí vyjmutí. Vyhnete se hledání těsnění nebo záměně víček při skládání. Použijte pomůcky a čisticí prostředky povolené výrobcem, potom důkladně opláchněte určené omyvatelné části. Výměnný filtr objednávejte podle přesného modelu; podobný tvar neprokazuje správnou velikost ani průtok."
+          ],
+          "sources": [
+            "care_water_petsafe"
+          ]
+        },
+        {
+          "heading": "Když fontána hučí, teče pomaleji nebo kočku nezajímá",
+          "paragraphs": [
+            "Catit u Flower Fountain uvádí jako důležité správnou hladinu, rovný pevný podklad a čisté čerpadlo. Při poklesu průtoku proto nejdřív zkontrolujte sestavení a možné zanesení podle manuálu. Změnu zvuku nepřehlušujte jiným spotřebičem a nenechávejte zařízení běžet mimo předepsaný rozsah vody.",
+            "Pokud je vše v pořádku a kočka stále pije z obyčejné misky, není to selhání zvířete. Používejte variantu, kterou přijímá a kterou dokážete udržet čistou. Náhlá výrazná změna pití, ať směrem nahoru nebo dolů, patří k veterinárnímu posouzení. Výběr nového výtoku nemá odkládat řešení zdravotní změny."
+          ],
+          "sources": [
+            "care_water_catit_flow",
+            "care_water_cats"
+          ]
+        },
+        {
+          "heading": "Spočítejte cenu používání, ne pouze nákupu",
+          "paragraphs": [
+            "K ceně přístroje přidejte spotřební filtry, případné náhradní čerpadlo a elektřinu. Modelový výpočet filtrů je jednoduchý: cena jednoho kusu krát počet výměn podle návodu a skutečného provozu. Pokud sada obsahuje několik filtrů, přepočítejte cenu na jeden kus. Do srovnání nezahrnujte automaticky nejdelší možný interval výměny.",
+            "Praktický náklad je také čas na rozebrání a místo, kde mohou omyté části bezpečně schnout. Levná fontána s nedostupnými filtry nebo obtížně přístupnou pumpou může být méně použitelná než jednodušší model. Před proklikem do obchodu si ověřte příslušenství v balení a srovnávejte stejnou variantu výrobku, ne jen shodnou značku."
+          ],
+          "sources": []
+        }
+      ],
+      "faq": [
+        {
+          "question": "Zaručí fontána, že kočka bude víc pít?",
+          "answer": "Ne. Některým kočkám proudící voda vyhovuje, jiné preferují misku. Zajistěte čistou vodu na dostupných místech a sledujte konkrétní kočku. Zdravotní účinek z koupě fontány nelze slíbit.",
+          "sources": [
+            "care_water_cats"
+          ]
+        },
+        {
+          "question": "Stačí vodu jen dolévat?",
+          "answer": "Nestačí tím nahradit čištění. Tělo zařízení, kanálky a čerpadlo potřebují údržbu podle návodu a znečištění. Filtr se řeší samostatně podle typu a podmínek používání.",
+          "sources": [
+            "care_water_petsafe"
+          ]
+        },
+        {
+          "question": "Může celá fontána do myčky?",
+          "answer": "Ověřte manuál konkrétního modelu. Povolení často platí jen pro vybrané části. Elektroniku a čerpadlo nevkládejte do myčky na základě obecného popisku „snadné čištění“.",
+          "sources": [
+            "care_water_catit_clean"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/jak-casto-krmit-kocku",
+        "poradna/kocka-sama-doma",
+        "vybava/pro-kocku"
+      ],
+      "category_paths": [
+        "/kocky/misky/fontany/",
+        "/kocky/misky/filtry-do-fontan/"
+      ],
+      "product_exclude_terms": [
+        "filtr",
+        "čerpad",
+        "cerpad",
+        "pump",
+        "náhrad",
+        "nahrad",
+        "adaptér",
+        "adapter"
+      ]
+    },
+    {
+      "slug": "jak-krmit-kote",
+      "title": "Jak krmit kotě: krmivo pro růst, porce a denní režim",
+      "meta_description": "Jak krmit odstavené kotě v novém domově: vhodné krmivo pro růst, menší porce, kombinace kapsiček a granulí, odměny i jednoduchý přehled krmení.",
+      "summary": "Odstavené kotě potřebuje kompletní krmivo určené pro růst, dostupnou vodu a více menších jídel během dne. Denní množství určujte podle konkrétního výrobku a vývoje kotěte. Tento postup není návodem k ručnímu odchovu novorozenců.",
+      "species": "kocka",
+      "category_label": "Krmení kotěte",
+      "categories": [
+        "granule",
+        "mokre-krmivo",
+        "misky"
+      ],
+      "product_terms": [],
+      "selection_note": "Kategorie pomohou porovnat krmiva podle věkového určení a balení. Vhodnost konkrétní receptury a denní dávku posuzujte podle kotěte, etikety a veterinárního doporučení.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Na obalu ověřte kompletní krmivo určené pro koťata nebo růst.",
+        "Převzatý režim nejprve zjistěte, změny provádějte postupně.",
+        "Počet jídel, denní množství a přijaté odměny sledujte odděleně."
+      ],
+      "sections": [
+        {
+          "heading": "Při příchodu domů si předejte přesné informace",
+          "paragraphs": [
+            "Od původního pečovatele si vyžádejte celý název krmiva, fotografii etikety, velikost porcí a časy krmení. Informace „jí kuřecí kapsičky“ nerozlišuje recepturu ani to, zda jde o kompletní nebo doplňkové krmivo. Poznamenejte si také, jestli už kotě přijímá suché i mokré krmivo a zda se objevily potíže.",
+            "International Cat Care doporučuje v novém domově navázat na známou vhodnou kompletní stravu. Stěhování tak nemusí doprovázet náhlá změna chuti, konzistence i režimu. Pokud je dosavadní jídelníček zjevně nevhodný, neprodlužujte jej jen kvůli zvyku. Domluvte přechod s veterinářem, zejména když si nejste jistí věkem nebo zdravotním stavem kotěte."
+          ],
+          "sources": [
+            "care_kitten_icat"
+          ]
+        },
+        {
+          "heading": "Co znamená kompletní krmivo pro růst",
+          "paragraphs": [
+            "Krmivo musí odpovídat životní fázi. Označení pro dospělé kočky není totéž jako receptura určená pro koťata. Doplňkové masové kapsičky, polévky a pamlsky mohou vypadat jako hlavní jídlo, ale samy nemusí pokrýt všechny potřeby rostoucího zvířete. Čtěte proto funkční označení na obalu, ne pouze procento masa nebo obrázek.",
+            "UK Pet Food upozorňuje také na opatrnost s doplňky. K hotové kompletní stravě nepřidávejte automaticky vitaminy či minerály s představou rychlejšího růstu. Při výběru si napište otázky, na které etiketa neodpovídá, a pošlete je výrobci. Průhledná odpověď o určení výrobku je užitečnější než reklamní slovo „superprémiové“."
+          ],
+          "sources": [
+            "care_kitten_ukpet"
+          ]
+        },
+        {
+          "heading": "Jak často krmit kotě a co měnit s věkem",
+          "paragraphs": [
+            "Mladá odstavená koťata potřebují menší časté porce. Royal Veterinary College uvádí u mladých koťat tři až čtyři krmení denně a další úpravu s vývojem. Různé odborné podklady se v orientačních mezích liší, proto počet jídel nepovažujte za ostré pravidlo platné od konkrétního data.",
+            "Začněte rozvrhem, který odpovídá věku a dosavadnímu režimu, a konzultujte jej při kontrole. Váš pracovní den je praktická podmínka, ale neurčuje sám potřeby kotěte. Pokud mezi jídly nemůže nikdo přijít, vyřešte péči předem. Velká jednorázová porce není automatickou náhradou chybějícího krmení a dohledu."
+          ],
+          "sources": [
+            "care_kitten_rvc"
+          ]
+        },
+        {
+          "heading": "Denní dávku oddělte od velikosti jednotlivé porce",
+          "paragraphs": [
+            "Nejprve se podívejte na krmnou tabulku konkrétního výrobku: zda vychází z věku, hmotnosti nebo jejich kombinace. Denní údaj potom rozdělte do plánovaných jídel. U více typů potravy použijte doporučení pro kombinované krmení; celá dávka granulí plus celá dávka mokrého krmiva nemusí být vhodná.",
+            "V modelové domácnosti připraví první pečující člověk ráno denní přehled a ostatní zapisují podané porce. Zapisujte i zbytky, ne jen to, co se naservírovalo. Tím poznáte rozdíl mezi kotětem, které dojí vše samo, a domácností, kde mu část sní druhá kočka. Přehled přineste na kontrolu, aby se úprava dávky opírala o konkrétní údaje."
+          ],
+          "sources": [
+            "care_kitten_rvc"
+          ]
+        },
+        {
+          "heading": "Mokré a suché krmivo mají různé praktické vlastnosti",
+          "paragraphs": [
+            "Rozhodující je vhodné určení a skutečný příjem, nikoli povinnost používat jeden formát. U mokrého krmiva řešíte čerstvost otevřeného balení, u granulí velikost zásoby a dobré uzavření. Pokud zavádíte jinou konzistenci, začněte malým množstvím a sledujte, zda ji kotě přijímá.",
+            "Pro srovnání nákladů si uložte velikost balení a spotřebu podle vašeho plánu. Cenu jedné kapsičky nesrovnávejte přímo s cenou jedné odměrky granulí. Množství vody a energie se liší. Zvolte praktickou velikost nákupu, kterou spotřebujete podle pokynů výrobce, místo zásoby několika nevyzkoušených receptur jen kvůli slevě."
+          ],
+          "sources": [
+            "care_kitten_ukpet"
+          ]
+        },
+        {
+          "heading": "Připravte klidné místo a udržujte pomůcky čisté",
+          "paragraphs": [
+            "Kotě musí potravu i vodu snadno najít. Umístění misek oddělte od toalety a u více koček umožněte klidné samostatné krmení. Pokud jedno zvíře blokuje cestu, samotné přidání větší misky neřeší přístup druhého. Sledujte celou cestu k jídlu, ne jen obsah nádoby.",
+            "FDA doporučuje umývat misky a pomůcky po použití a zbytky mokrého krmiva včas uložit do chladu nebo vyhodit. Otevřený obal označte datem a držte se návodu k uchování. Granule skladujte v původním uzavřeném obalu na suchém chladnějším místě. Nádobu neplňte pořád novým krmivem přes staré zbytky, aniž ji vyčistíte."
+          ],
+          "sources": [
+            "care_kitten_ukpet",
+            "care_food_hygiene"
+          ]
+        },
+        {
+          "heading": "Odměny používejte cíleně, ne ke každému kontaktu",
+          "paragraphs": [
+            "WSAVA připomíná, že pamlsky nenahrazují kompletní jídlo a jejich energie patří do denního příjmu. Pro kočky doporučuje udržet odměny pod deseti procenty celkové energie. Nejde o deset procent hmotnosti jídla. U rostoucího kotěte konkrétní množství i vhodnost proberte podle jeho potřeb.",
+            "Při nácviku česání nebo příchodu na jméno může stačit malá plánovaná odměna; někdy je vhodná i hra nebo kontakt, který kotě vyhledává. Domluvte se v rodině, kdo a za co odměňuje. Když každý nepozorovaně přidá vlastní pochoutku, ztratíte přehled o tom, kolik kotě skutečně snědlo."
+          ],
+          "sources": [
+            "care_kitten_treats"
+          ]
+        },
+        {
+          "heading": "Kontrolujte růst a neřešte odmítání jídla hladověním",
+          "paragraphs": [
+            "Zapisujte hmotnost ve srovnatelných podmínkách a nechte si ukázat, jak hodnotit kondici. Samotné plné břicho po jídle není měřítkem dobrého vývoje. S růstem a po kastraci se může plán měnit; nevyměňujte však krmivo jen podle toho, že dospělá kočka ve stejné domácnosti už jí něco jiného.",
+            "Když kotě odmítá jídlo, je nezvykle slabé, zvrací nebo má jiné potíže, kontaktujte veterináře včas. Nezkoušejte jej vyhladovět, aby přijalo levnější recepturu. U neodstaveného kotěte nebo nalezeného velmi malého mláděte potřebujete zvláštní plán péče a krmení od veterináře; porce pro běžné odstavené kotě se na takovou situaci nepřenášejí."
+          ],
+          "sources": [
+            "care_kitten_rvc",
+            "care_kitten_icat"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Jak krmit tříměsíční kotě?",
+          "answer": "Použijte kompletní krmivo pro růst a denní množství rozdělte do menších jídel. Četnost a dávku odvoďte od výrobku, dosavadního režimu a vývoje kotěte; neexistuje jedna gramáž pro všechna koťata.",
+          "sources": [
+            "care_kitten_rvc"
+          ]
+        },
+        {
+          "question": "Stačí koťátku čisté maso?",
+          "answer": "Samotné maso ani doplňková masová kapsička nejsou spolehlivě kompletní jídelníček pro růst. Vhodná domácí receptura vyžaduje odborné sestavení; nezaměňujte ji za směs surovin podle odhadu.",
+          "sources": [
+            "care_kitten_icat"
+          ]
+        },
+        {
+          "question": "Jak dlouho nechat kapsičku v misce?",
+          "answer": "Mokré krmivo nenechávejte stát celý den. Postupujte podle podmínek uchování výrobce, teploty prostředí a hygieny; zbytek včas chlaďte nebo vyhoďte a misku umyjte.",
+          "sources": [
+            "care_food_hygiene"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/prvni-dny-kotete-doma",
+        "poradna/jak-naucit-kocku-na-zachod",
+        "poradna/jak-casto-krmit-kocku"
+      ],
+      "category_paths": [
+        "/kocky/granule/pro-kotata/",
+        "/kocky/misky/na-krmivo-a-vodu/"
+      ]
+    },
+    {
+      "slug": "jak-casto-krmit-kocku",
+      "title": "Jak často krmit kočku a rozdělit její denní porci",
+      "meta_description": "Nastavte krmení dospělé kočky podle jejího režimu. Jak rozdělit denní dávku, kombinovat kapsičky s granulemi a udržet přehled v domácnosti s více kočkami.",
+      "summary": "U zdravé dospělé kočky začněte celkovou denní dávkou a rozdělte ji do režimu, který kočce vyhovuje. Řadě koček sedí více menších jídel. Četnost není návodem k neomezenému dosypávání a nenahrazuje kontrolu kondice.",
+      "species": "kocka",
+      "category_label": "Krmení dospělé kočky",
+      "categories": [
+        "granule",
+        "mokre-krmivo",
+        "misky"
+      ],
+      "product_terms": [],
+      "selection_note": "Porovnání krmiv a pomůcek nenahrazuje individuální krmný plán. U konkrétní receptury ověřte kompletnost, životní určení, energetickou hodnotu a doporučení k podávání.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Stanovte denní množství a teprve potom počet porcí.",
+        "Při kombinaci krmiv nepočítejte dvě plné denní dávky současně.",
+        "U více koček sledujte příjem každé zvlášť a nabídněte klidná místa."
+      ],
+      "sections": [
+        {
+          "heading": "Proč nestačí odpověď „dvakrát denně“",
+          "paragraphs": [
+            "Četnost krmení závisí na věku, zdraví a preferencích. Cornell University uvádí, že u mnoha dospělých koček může fungovat krmení jednou či dvakrát denně. Doporučení zaměřená na přirozené chování zároveň pracují s více menšími jídly. Nejde tedy o univerzální soutěž, který počet je jediný správný.",
+            "Všímejte si, zda kočka sní porci najednou, vrací se k ní postupně nebo odchází kvůli ruchu. Podle toho nastavte rozdělení odměřené denní zásoby. Článek se týká běžného režimu zdravé dospělé kočky; kotě, kočka s onemocněním nebo zvíře s předepsanou dietou potřebuje odpovídající individuální plán."
+          ],
+          "sources": [
+            "care_adult_cornell_frequency"
+          ]
+        },
+        {
+          "heading": "Denní množství určujte podle konkrétního krmiva",
+          "paragraphs": [
+            "Ověřte, že je krmivo kompletní pro příslušnou životní fázi. Velikost kočky, aktivita a kondice pak ovlivňují, jaké množství jí vyhovuje. Při čtení etikety rozlišujte denní dávku od jedné porce a kontrolujte i způsob kombinování s dalším typem potravy.",
+            "Praktický první krok je sepsat vše, co kočka za den dostane: granule, kapsičky, odměny i sousta od jiných členů domácnosti. Pokud neznáte energetickou hodnotu, zeptejte se výrobce. Přechod na jinou recepturu znamená znovu zkontrolovat dávkování. Stejná miska naplněná po stejnou rysku neprokazuje stejný příjem energie."
+          ],
+          "sources": [
+            "care_adult_cornell_food"
+          ]
+        },
+        {
+          "heading": "Vyberte režim, který zvládnete pravidelně",
+          "paragraphs": [
+            "Stanovisko FelineVMA k programům krmení podporuje možnost menších častějších jídel a přirozeného získávání potravy. To lze zařídit i jednoduchým rozdělením denní porce. Nemusíte pořídit několik přístrojů a každý den připravovat složitou hru.",
+            "Modelová situace: dospělá kočka ráno nedojí větší porci, ale přijímá malé dávky. Můžete část plánovaného množství nabídnout ráno, část během dne prostřednictvím vhodně nastaveného krmítka a zbytek večer. Počet a velikost porcí přizpůsobte kočce. U mokrého krmiva ověřte, jak přístroj udržuje čerstvost; časovač bez odpovídajícího chlazení není univerzální řešení."
+          ],
+          "sources": [
+            "care_adult_feeding_program"
+          ]
+        },
+        {
+          "heading": "Granule v misce celý den: kdy ztrácíte přehled",
+          "paragraphs": [
+            "Některé kočky se při volném přístupu umějí regulovat, jiné přijímají příliš mnoho. Cornell proto upozorňuje na individuální rozdíly. Pokud během dne jen doplňujete misku, je obtížné poznat skutečnou spotřebu a změny chuti. Přitom právě ty mohou být pro posouzení stavu kočky důležité.",
+            "Odvážená denní zásoba pomůže i tehdy, když ji nabízíte postupně. Sledujte zbytky a vývoj hmotnosti. U více zvířat společná miska neukazuje, kolik snědla která kočka. Nelze z ní usoudit, že obě dostávají dost jídla, jen protože na konci dne nic nezbylo."
+          ],
+          "sources": [
+            "care_adult_cornell_frequency"
+          ]
+        },
+        {
+          "heading": "Mokré a suché krmivo sčítejte podle energie",
+          "paragraphs": [
+            "Kapsička a granule se liší obsahem vody i energetickou hustotou. Oba formáty mohou být kompletní, ale jedna kapsička nemá automaticky roli celodenní dávky ani pouhé odměny. Rozhoduje konkrétní etiketa a plán. Pokud výrobce uvádí kombinované krmení, ověřte, pro kterou recepturu a velikost balení doporučení platí.",
+            "Pro orientaci v nákupu si napište, kolik daného výrobku za běžný den skutečně použijete. Denní náklad vypočtete z ceny a spotřeby každé části jídelníčku. Nižší cena za kilogram suché stravy sama neprokazuje vhodnější výživu. A pokud měníte pouze příchuť, zkontrolujte, zda se spolu s ní nezměnilo nutriční určení."
+          ],
+          "sources": [
+            "care_adult_cornell_food"
+          ]
+        },
+        {
+          "heading": "Klid u jídla a čistá miska jsou součást režimu",
+          "paragraphs": [
+            "Cats Protection doporučuje oddělit krmení od toalety a nabídnout více kočkám samostatná klidná místa. Misky těsně vedle sebe nemusí vyhovovat jen proto, že kočky jindy spí na stejné pohovce. Sledujte čekání za rohem, rychlé polykání nebo vytlačování od nádoby.",
+            "Mokré jídlo podávejte v čerstvých porcích a misky pravidelně umývejte. Před další dávkou neschovávejte starý zaschlý zbytek pod nový. Modelově může problém, který vypadá jako vybíravost, vyřešit přesun místa a čistá nádoba. Náhlou ztrátu chuti ale nejprve konzultujte s veterinářem; změna zařízení nesmí odsunout potřebné vyšetření."
+          ],
+          "sources": [
+            "care_adult_catsprotection"
+          ]
+        },
+        {
+          "heading": "Hlavolam má zpestřit jídlo, ne zablokovat přístup",
+          "paragraphs": [
+            "Část obvyklé potravy lze využít při jednoduchém hledání nebo v dobře zvoleném hlavolamu. Odborné stanovisko FelineVMA zdůrazňuje přizpůsobení konkrétní kočce. Začněte úkolem, u kterého může snadno uspět, a sledujte, zda potravu opravdu získává. Věk, pohyblivost a zkušenost mění vhodnou obtížnost.",
+            "Neodebírejte všechny snadno dostupné porce s představou, že hlad kočku donutí naučit se nový přístroj. Modelový první pokus může znamenat několik kousků běžné dávky v otevřených přihrádkách a zbytek obvyklým způsobem. Úspěch není čas strávený u pomůcky, ale klidné používání bez opakované frustrace."
+          ],
+          "sources": [
+            "care_adult_feeding_program"
+          ]
+        },
+        {
+          "heading": "Kdy režim upravit a kdy zavolat veterináři",
+          "paragraphs": [
+            "Po změně aktivity, kastraci nebo při postupné změně hmotnosti se vyplatí znovu projít dávku a kondici. Nesnižujte potravu skokově jen podle fotografie. Domluvte konkrétní plán a termín kontroly, aby úprava měla jasný cíl a nevedla k nedostatečnému příjmu.",
+            "WSAVA doporučuje rychlé veterinární posouzení zvířat, která nejedí nebo nepřijímají dost potravy. Kočku nevyhladovějte kvůli přijetí nové receptury a nekrmte násilím bez odborného vedení. Při telefonátu pomůže vědět, co a kolik snědla, od kdy se chování změnilo a zda má další potíže. Náhlou změnu neodkládejte na další nákupní akci."
+          ],
+          "sources": [
+            "care_adult_wsava"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Je nutné krmit kočku přesně ve stejnou minutu?",
+          "answer": "Důležitý je předvídatelný a zvládnutelný režim. U zdravé dospělé kočky nejde o přesnost na minutu. Přesné načasování může být důležité u konkrétního zdravotního plánu, který stanoví veterinář.",
+          "sources": []
+        },
+        {
+          "question": "Kolik kapsiček má kočka dostat za den?",
+          "answer": "Počet závisí na velikosti a energetické hodnotě kapsičky, potřebách kočky a dalších podávaných krmivech. Zkontrolujte kompletnost a doporučení konkrétního výrobku. Samotný počet sáčků neměří vhodnou denní dávku.",
+          "sources": []
+        },
+        {
+          "question": "Mám přidat jídlo pokaždé, když kočka mňouká?",
+          "answer": "Neurčujte dávku pouze podle mňoukání. Nejprve ověřte skutečný denní příjem, režim a další potřeby. Náhlou změnu chuti nebo chování řešte s veterinářem, místo abyste jen zvětšovali porce.",
+          "sources": [
+            "care_adult_catsprotection"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/jak-krmit-kote",
+        "poradna/fontana-pro-kocky",
+        "poradna/jak-zabavit-kocku",
+        "poradna/proc-kocka-mnouka-v-noci"
+      ],
+      "category_paths": [
+        "/kocky/misky/krmitka-a-davkovace/",
+        "/kocky/misky/na-krmivo-a-vodu/"
+      ]
+    },
+    {
+      "slug": "jak-cesat-kocku",
+      "title": "Jak česat kočku podle srsti a zvládnout péči bez tahání",
+      "meta_description": "Jak česat krátkosrstou i dlouhosrstou kočku, vybrat kartáč a poznat, kdy přestat. Praktický postup, práce s cucháním a péče o citlivá místa.",
+      "summary": "Kočku česejte po krátkých úsecích ve směru srsti a s pomůckou odpovídající její délce i citlivosti. Dlouhá srst potřebuje častější kontrolu. Těsné smotky u kůže neroztrhávejte ani nestříhejte naslepo nůžkami.",
+      "species": "kocka",
+      "category_label": "Srst a běžná péče",
+      "categories": [
+        "pece"
+      ],
+      "product_terms": [
+        "kartáč",
+        "kartac",
+        "hřeben",
+        "hreben",
+        "rukavic"
+      ],
+      "selection_note": "Kartáče, hřebeny a rukavice pro porovnání. Ověřte určení pro typ srsti, tvar zubů a způsob použití. Bolestivé zplstnatění a kožní změny řešte s veterinářem.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Začněte několika příjemnými tahy a umožněte kočce odejít.",
+        "Kontrolujte i místa za ušima a v podpaží, nejen snadno dostupný hřbet.",
+        "Náhlá změna péče o srst nebo citlivost je důvodem k vyšetření."
+      ],
+      "sections": [
+        {
+          "heading": "Jak často kočku česat: sledujte srst i její vlastní péči",
+          "paragraphs": [
+            "Dlouhosrsté kočky často potřebují každodenní kontrolu a česání, aby se srst nezačala spojovat do uzlů. Krátkosrstým může stačit méně častá pomoc. PDSA uvádí odlišnou potřebu podle typu srsti a připomíná pravidelné kontroly. Frekvenci proto upravujte podle stavu konkrétní kočky a rychlosti cuchání.",
+            "Pozorujte také, zda se kočka sama dostane na obvyklá místa a zda se její rutina nezměnila. Pokud se dříve dobře upravená srst náhle stává zanedbanou, nejde automaticky o lenost. Stejně tak nadměrné olizování jedné oblasti nemusí být běžná péče. V takové situaci si poznamenejte začátek změny a obraťte se na veterináře."
+          ],
+          "sources": [
+            "care_groom_pdsa"
+          ]
+        },
+        {
+          "heading": "Pomůcku vybírejte podle úkolu, ne množství vyčesaných chlupů",
+          "paragraphs": [
+            "Cats Protection rozlišuje hřebeny vhodné pro delší srst, měkčí kartáče a česací rukavice pro některé krátkosrsté kočky. První výběr by měl odpovídat tomu, co potřebujete udělat: odstranit volné chlupy, jemně pročesat délku nebo zkontrolovat konkrétní místo.",
+            "Velká hromada chlupů po použití sama nedokládá šetrnost pomůcky. Před nákupem si prohlédněte zuby, velikost hlavice a návod. Pokud nevíte, jak pracovat s nástrojem na podsadu, požádejte zkušeného odborníka o ukázku. Není důvod kupovat kompletní sadu ostrých a úzce zaměřených pomůcek, když zatím kočka přijímá jen měkký kartáček."
+          ],
+          "sources": [
+            "care_groom_cats"
+          ]
+        },
+        {
+          "heading": "Seznámení začíná dřív než prvním česáním",
+          "paragraphs": [
+            "Vyberte klidnou chvíli, kdy kočka sama vyhledává kontakt. Ukažte jí kartáč a nechte ji rozhodnout, zda se přiblíží. Battersea doporučuje možnost volby a postup od míst, kde je dotek kočce příjemný. Není nutné kočku převracet na záda nebo držet za kůži na krku.",
+            "Modelový začátek může tvořit pohlazení, jeden jemný tah a přestávka. Pokud se kočka vrátí a zůstává uvolněná, přidejte další. Úspěchem první lekce nemusí být vyčesaný celý hřbet. Vytváříte předvídatelnou situaci, ve které kartáč neznamená nevyhnutelný dlouhý zápas."
+          ],
+          "sources": [
+            "care_groom_battersea"
+          ]
+        },
+        {
+          "heading": "Postupujte ve směru růstu a po malých plochách",
+          "paragraphs": [
+            "Začněte na místě, které kočka dobře snáší, a pracujte jemně ve směru srsti. RSPCA doporučuje krátká pravidelná sezení. U dlouhé srsti postupně kontrolujte i oblasti, kde vznikají uzlíky, například za ušima, v podpaží a na zadní straně končetin. Nezůstávejte jen na hřbetě proto, že je nejsnadnější.",
+            "Když hřeben narazí na odpor, netlačte silněji. Zastavte a prohlédněte příčinu. Můžete mít příliš hustý nástroj, nevhodný úhel nebo skutečný smotek. Na citlivém břiše postup přizpůsobte kočce; potřeba zkontrolovat srst není oprávnění přidržovat ji přes zjevný strach. Obtížně přístupná místa proberte s veterinářem či zkušeným odborníkem."
+          ],
+          "sources": [
+            "care_groom_rspca"
+          ]
+        },
+        {
+          "heading": "Poznejte rozdíl mezi volným zacucháním a těsným smotkem",
+          "paragraphs": [
+            "Volná zamotaná délka srsti a pevné zplstnatění přitažené ke kůži jsou odlišné situace. Cats Protection varuje před násilným rozčesáváním těsných smotků i stříháním nůžkami: kůže může být do zplstnatění vtažená a snadno se poraní. Pokud nevidíte, kde končí srst a začíná kůže, nepokračujte naslepo.",
+            "Při rozsáhlém zplstnatění, bolesti nebo odmítání doteku se domluvte s veterinářem na bezpečném odstranění. Nepoužívejte doma sedativa ani náhodné přípravky, aby kočka „vydržela“. Po vyřešení problému si nechte ukázat, jakou pomůckou a v jakém intervalu udržovat dané oblasti. Prevence je snazší, když přesně víte, kde smotky vznikaly."
+          ],
+          "sources": [
+            "care_groom_mats"
+          ]
+        },
+        {
+          "heading": "Které reakce znamenají přestávku",
+          "paragraphs": [
+            "Švihání ocasem, škubání kůže, vrčení nebo syčení jsou podle RSPCA signály, že je vhodné skončit. Nečekejte až na kousnutí. Položte pomůcku, dejte kočce prostor a příště začněte kratší nebo jednodušší činností. Náhlé ztuhnutí také není spolehlivým důkazem, že je kočka spokojená.",
+            "Zapisujte si prakticky, co vadilo: určitá oblast, typ nástroje, dlouhá délka sezení nebo konkrétní místo. Takový záznam pomůže změnit jednu věc po druhé. Pokud kočka dříve česání snášela a nyní bolestivě reaguje, řešte nejprve možné nepohodlí s veterinářem. Zvětšování odměny nemusí odstranit důvod, proč dotek odmítá."
+          ],
+          "sources": [
+            "care_groom_rspca"
+          ]
+        },
+        {
+          "heading": "Kotě, senior a kočka s hustou srstí potřebují odlišné tempo",
+          "paragraphs": [
+            "U kotěte trénujte klidný dotyk a přítomnost pomůcek v krátkých chvílích. U starší kočky zase počítejte s tím, že některé polohy mohou být nepříjemné. Battersea upozorňuje, že seniorům může být těžší dosáhnout na část těla a že potřebují citlivé zacházení. Podložka, na které nekloužou, usnadní práci oběma.",
+            "Hustá srst nemusí znamenat, že potřebujete více síly. Rozdělte péči do úseků a sledujte stav blíž ke kůži. Pokud delší sezení nezvládnete, vytvořte si vlastní přehled oblastí na několik krátkých návštěv. Ten slouží organizaci; bolestivá nebo rychle se zhoršující místa neodkládejte jen proto, že na ně ještě nepřišla řada."
+          ],
+          "sources": [
+            "care_groom_battersea"
+          ]
+        },
+        {
+          "heading": "Co kontrolovat po česání a při dalším nákupu",
+          "paragraphs": [
+            "Prohlédněte pomůcku a odstraňte zachycené chlupy. Zkontrolujte, zda nemá poškozené zuby nebo drsná místa. Vyčistěte ji podle návodu a uložte suchou. Pokud používáte nástroje pro více zvířat, mějte přehled, který patří komu, a mezi použitím řešte čistotu.",
+            "Při nákupu náhrady srovnávejte skutečný typ nástroje, velikost a účel. Stejná barva nebo slovo „profesionální“ neříká, zda bude mít příjemné zakončení zubů. Vlastní poznámka „kočka klidně snáší měkký kartáček na zádech, hřeben u boků zatím ne“ pomůže lépe než seznam nejprodávanějších výrobků. Nový nástroj zavádějte znovu postupně."
+          ],
+          "sources": []
+        }
+      ],
+      "faq": [
+        {
+          "question": "Potřebuje česat i krátkosrstá kočka?",
+          "answer": "Podle srsti a vlastní péče může potřebovat jen občasnou pomoc. Pravidelně však kontrolujte stav kůže a volných chlupů. Krátká klidná sezení upravte podle toho, zda jí česání vyhovuje.",
+          "sources": [
+            "care_groom_cats"
+          ]
+        },
+        {
+          "question": "Můžu ustřihnout uzlík u kůže?",
+          "answer": "Těsný smotek u kůže nestříhejte naslepo nůžkami. Kůže může být vtažená mezi chlupy a poranění vznikne snadno. Při pevném zplstnatění se domluvte s veterinářem.",
+          "sources": [
+            "care_groom_mats"
+          ]
+        },
+        {
+          "question": "Pomůže koupel místo rozčesání?",
+          "answer": "Koupel není obecnou náhradou péče o zacuchanou srst. Většina koček běžné koupání nepotřebuje. Pokud je srst silně znečištěná, zplstnatělá nebo je podezření na dráždivou látku, zeptejte se na vhodný postup.",
+          "sources": [
+            "care_groom_battersea"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/prvni-dny-kotete-doma",
+        "poradna/jak-zabavit-kocku",
+        "poradna/jak-krmit-kote"
+      ],
+      "category_paths": [
+        "/kocky/pece/kartace-a-hrebeny/"
+      ]
+    }
+  ]
+}

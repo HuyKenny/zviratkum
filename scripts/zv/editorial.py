@@ -12,16 +12,31 @@ from urllib.parse import urlsplit
 
 from . import taxonomy as T
 from .html import SITE, czk, esc, jsonld
-from .listings import SP_DAT
+from .listings import SP_DAT, category_title, selections
 
 
 APP = Path(__file__).resolve().parents[2]
 DATA = APP / "data/editorial.json"
+GUIDE_DATA = APP / "data/editorial"
 from .listings import SPECIES_SLUG  # noqa: E402  one source of truth for species URLs
 COLLECTIONS = {
     "guides": ("poradna", "Blog a poradna"),
     "checklists": ("vybava", "Výbava pro nového mazlíčka"),
     "breeds": ("plemena", "Plemena psů"),
+}
+GUIDE_HUBS = {
+    "pes": {
+        "slug": "psi", "label": "Psi a štěňata", "title": "Rady pro psy a štěňata",
+        "summary": "Praktické postupy pro první dny se štěnětem, výchovu, krmení, péči a cestování se psem. Vyberte si téma, které právě řešíte.",
+        "featured": ("jak-naucit-stene-curat-venku", "jak-naucit-psa-byt-sam", "jak-casto-krmit-stene",
+                     "jak-zabavit-psa-doma", "cestovani-se-psem-v-aute", "jak-naucit-psa-na-voditku"),
+    },
+    "kocka": {
+        "slug": "kocky", "label": "Kočky a koťata", "title": "Rady pro kočky a koťata",
+        "summary": "Srozumitelné rady pro první dny s kotětem, krmení, kočičí toaletu, společné soužití a cestování. Postupy, podle kterých se můžete doma zařídit.",
+        "featured": ("prvni-dny-kotete-doma", "jak-naucit-kocku-na-zachod", "jak-seznamit-kocky",
+                     "jak-krmit-kote", "jak-zabavit-kocku", "cestovani-s-kockou"),
+    },
 }
 BREED_NOTE = (
     "Plemeno není předpis krmiva. Z této stránky neodvozujeme denní dávku, "
@@ -41,6 +56,17 @@ def load_editorial(path=None):
     data = json.loads(Path(path or DATA).read_text(encoding="utf-8"))
     if data.get("version") != 1:
         raise ValueError("unsupported editorial data version")
+    # Explicit fixture paths are self-contained. Production adds reviewed batches
+    # without rewriting the existing guides, checklists or publication dates.
+    if path is None:
+        for batch_path in sorted(GUIDE_DATA.glob("*.json")):
+            batch = json.loads(batch_path.read_text(encoding="utf-8"))
+            if batch.get("version") != 1 or not batch.get("guides") or not isinstance(batch.get("sources"), dict):
+                raise ValueError("invalid editorial batch")
+            if set(data["sources"]) & set(batch["sources"]):
+                raise ValueError("duplicate editorial source id")
+            data["sources"].update(batch["sources"])
+            data["guides"].extend(batch["guides"])
     date.fromisoformat(data["reviewed"])
     sources = data["sources"]
     for source in sources.values():
@@ -51,7 +77,7 @@ def load_editorial(path=None):
             raise ValueError("editorial source needs a name and a scope")
     known_paths = set()
     for key, (base, _) in COLLECTIONS.items():
-        seen = set()
+        seen = {hub["slug"] for hub in GUIDE_HUBS.values()} if key == "guides" else set()
         if not data.get(key):
             raise ValueError("editorial collections cannot be empty")
         for item in data[key]:
@@ -62,9 +88,11 @@ def load_editorial(path=None):
             known_paths.add(f"{base}/{slug}")
             if not item.get("title") or not item.get("summary"):
                 raise ValueError("editorial page needs title and summary")
-            for field in ("published", "updated"):
+            for field in ("published", "updated", "reviewed"):
                 if item.get(field):
                     date.fromisoformat(item[field])
+            if item.get("published") and item.get("updated", item["published"]) < item["published"]:
+                raise ValueError("editorial update predates publication")
             if item.get("image"):
                 image = item["image"]
                 if not re.fullmatch(r"/img/editorial/[a-z0-9-]+\.(?:webp|jpg|png)", image.get("src", "")) or not image.get("alt"):
@@ -73,6 +101,21 @@ def load_editorial(path=None):
                 raise ValueError("unknown editorial species")
             if any(category not in T.CATEGORY_LABEL for category in item["categories"]):
                 raise ValueError("unknown editorial category")
+            species_base = f'/{SPECIES_SLUG[item["species"]]}/'
+            category_choices = {f'{species_base}{row["parent"]}/{row["slug"]}/' for row in selections(item["species"])
+                                if row["parent"] in item["categories"]}
+            if any(path not in category_choices for path in item.get("category_paths", [])):
+                raise ValueError("unknown editorial category destination")
+            for section in item.get("sections", []):
+                for block in (section, *section.get("subsections", [])):
+                    if not block.get("heading") or not (block.get("paragraphs") or block.get("bullets")):
+                        raise ValueError("empty editorial section")
+                    table = block.get("table")
+                    if table and (not 2 <= len(table.get("headers", [])) <= 4 or not table.get("rows")
+                                  or any(len(row) != len(table["headers"]) for row in table["rows"])):
+                        raise ValueError("invalid editorial table")
+            if any(not row.get("question") or not row.get("answer") for row in item.get("faq", [])):
+                raise ValueError("empty editorial answer")
             for source_id in used_sources(item):
                 if source_id not in sources:
                     raise ValueError("unknown editorial source")
@@ -92,11 +135,13 @@ def used_sources(item):
         result.extend(section.get("sources", []))
         for subsection in section.get("subsections", []):
             result.extend(subsection.get("sources", []))
+    for row in item.get("faq", []):
+        result.extend(row.get("sources", []))
     return list(dict.fromkeys(result))
 
 
-def reading_minutes(item):
-    """Approximate reading time from the actual editorial text, not catalogue cards."""
+def word_count(item):
+    """Count the actual editorial copy, excluding repeated UI and product cards."""
     texts = [item["title"], item["summary"], item.get("intro", "")]
     texts.extend(item.get("takeaway", []))
     for section in item.get("sections", []):
@@ -109,8 +154,12 @@ def reading_minutes(item):
         texts.extend(cell for row in table.get("rows", []) for cell in row)
     for faq in item.get("faq", []):
         texts.extend((faq["question"], faq["answer"]))
-    words = len(re.findall(r"\S+", " ".join(str(text) for text in texts)))
-    return max(1, (words + 199) // 200)
+    return len(re.findall(r"\S+", " ".join(str(text) for text in texts)))
+
+
+def reading_minutes(item):
+    """Approximate reading time from the actual editorial text, not catalogue cards."""
+    return max(1, (word_count(item) + 199) // 200)
 
 
 def feature_image(item, eager=False, class_name="blog-image"):
@@ -125,7 +174,8 @@ def feature_image(item, eager=False, class_name="blog-image"):
 def article_meta(item, reviewed, author=True):
     updated = item.get("updated", reviewed)
     byline = '<span class="blog-byline">Redakce Zvířátkům</span>' if author else ""
-    return (f'<div class="blog-meta">{byline}<span>Aktualizováno '
+    label = "Publikováno" if item.get("published") == updated else "Aktualizováno"
+    return (f'<div class="blog-meta">{byline}<span>{label} '
             f'<time datetime="{esc(updated)}">{format_date(updated)}</time></span>'
             f'<span>{reading_minutes(item)} min čtení</span></div>')
 
@@ -153,6 +203,7 @@ def select_products(item, variants, limit=6):
     No fallbacks to other species or food are allowed when data is missing.
     """
     terms = [term.casefold() for term in item.get("product_terms", [])]
+    excluded = [term.casefold() for term in item.get("product_exclude_terms", [])]
     buckets = {category: [] for category in item["categories"] if category not in T.FOOD_CATS}
     for variant in variants:
         if variant.get("species") != item["species"] or variant.get("category") not in buckets:
@@ -162,6 +213,8 @@ def select_products(item, variants, limit=6):
         if not any(offer.get("eligible") for offer in variant.get("offers", [])):
             continue
         if terms and not any(term in variant.get("title", "").casefold() for term in terms):
+            continue
+        if any(term in variant.get("title", "").casefold() for term in excluded):
             continue
         buckets[variant["category"]].append(variant)
     for bucket in buckets.values():
@@ -205,11 +258,13 @@ def render_sections(item, sources):
         table_html = ""
         table = section.get("table")
         if table:
-            headers = "".join(f'<th scope="col">{esc(text)}</th>' for text in table["headers"])
-            rows = "".join("<tr>" + "".join(f'<td>{esc(text)}</td>' for text in row) + "</tr>" for row in table["rows"])
-            table_html = (f'<div class="tbl-wrap article-table" tabindex="0" role="region" '
-                          f'aria-label="{esc(section["heading"])}"><table><thead><tr>{headers}</tr></thead>'
-                          f'<tbody>{rows}</tbody></table></div>')
+            headers = "".join(f'<th scope="col" role="columnheader">{esc(text)}</th>' for text in table["headers"])
+            rows = "".join('<tr role="row">' + "".join(
+                f'<td role="cell" data-label="{esc(table["headers"][i])}">{esc(text)}</td>'
+                for i, text in enumerate(row)) + "</tr>" for row in table["rows"])
+            table_html = (f'<div class="tbl-wrap article-table" role="region" '
+                          f'aria-label="{esc(section["heading"])}"><table role="table"><thead role="rowgroup"><tr role="row">{headers}</tr></thead>'
+                          f'<tbody role="rowgroup">{rows}</tbody></table></div>')
         subsections = "".join(f'<h3>{esc(subsection["heading"])}</h3>{content(subsection)}'
                               for subsection in section.get("subsections", []))
         parts.append(f'<section class="prose" aria-labelledby="section-{i}"><h2 id="section-{i}">{esc(section["heading"])}</h2>'
@@ -217,12 +272,15 @@ def render_sections(item, sources):
     return "".join(parts)
 
 
-def render_faq(item):
+def render_faq(item, sources=None):
     questions = item.get("faq", [])
     if not questions:
         return ""
-    rows = "".join(f'<div class="article-faq-item"><h3>{esc(row["question"])}</h3><p>{esc(row["answer"])}</p></div>' for row in questions)
-    return f'<section class="prose article-faq" aria-labelledby="caste-otazky"><h2 id="caste-otazky">Časté otázky</h2>{rows}</section>'
+    rows = []
+    for row in questions:
+        refs = ('<p class="hint article-references">Podklad: ' + source_links(row["sources"], sources) + ".</p>") if sources and row.get("sources") else ""
+        rows.append(f'<div class="article-faq-item"><h3>{esc(row["question"])}</h3><p>{esc(row["answer"])}</p>{refs}</div>')
+    return f'<section class="prose article-faq" aria-labelledby="caste-otazky"><h2 id="caste-otazky">Časté otázky</h2>{"".join(rows)}</section>'
 
 
 def table_of_contents(item):
@@ -230,6 +288,7 @@ def table_of_contents(item):
                     for i, section in enumerate(item.get("sections", []), 1))
     if item.get("faq"):
         links += '<li><a href="#caste-otazky">Časté otázky</a></li>'
+    links += '<li><a href="#examples-title">Související výbava</a></li>'
     links += '<li><a href="#zdroje">Zdroje a redakční poznámka</a></li>'
     return (f'<aside class="blog-sidebar"><nav class="article-toc" aria-labelledby="obsah-clanku">'
             f'<h2 id="obsah-clanku">V tomto článku</h2><ol>{links}</ol></nav></aside>')
@@ -244,6 +303,7 @@ def render_takeaway(item):
 
 
 def render_sources(item, sources, reviewed):
+    reviewed = item.get("reviewed", reviewed)
     ids = used_sources(item)
     rows = "".join(
         f'<li><a href="{esc(sources[s]["url"])}" rel="noopener">{esc(sources[s]["name"])}</a>'
@@ -263,10 +323,15 @@ def format_date(value):
 def category_links(item, listing_paths):
     links = []
     base = f'/{SPECIES_SLUG[item["species"]]}/'
+    choices = {f'{base}{row["parent"]}/{row["slug"]}/': row["label"] for row in selections(item["species"])}
     for category in item["categories"]:
         path = base + category + "/"
-        if path in listing_paths:
-            links.append(f'<li><a href="{path}">{esc(T.CATEGORY_LABEL[category])}</a></li>')
+        preferred = [target for target in item.get("category_paths", [])
+                     if target.startswith(path) and target in listing_paths and target in choices]
+        if preferred:
+            links.extend(f'<li><a href="{target}">{esc(choices[target])}</a></li>' for target in preferred)
+        elif path in listing_paths:
+            links.append(f'<li><a href="{path}">{esc(category_title(item["species"], category))}</a></li>')
     return ('<nav aria-label="Související kategorie"><ul class="chips">' + "".join(links) + "</ul></nav>") if links else ""
 
 
@@ -289,6 +354,10 @@ def product_examples(item, variants, shops, card_fn, listing_paths, breed=False,
     products = select_products(item, candidates, limit=3 if article else 6)
     note = BREED_SELECTION_NOTE if breed else item["selection_note"]
     links = category_links(item, listing_paths)
+    if not products and links and set(item["categories"]).issubset(T.FOOD_CATS):
+        return ('<section class="editorial-products editorial-products-empty" aria-labelledby="examples-title">'
+                '<div><p class="eyebrow">Až budete vědět, co hledáte</p><h2 id="examples-title">Porovnejte nabídky krmiv</h2>'
+                f'<p class="hint">{esc(note)}</p></div>{links}</section>')
     if not products:
         # A published species hub is a useful exit when no thematic category exists.
         # The paths supplied by the builder contain only actual live listings.
@@ -355,27 +424,62 @@ def article_schema(path, item, sources, reviewed):
     return jsonld(schema)
 
 
-def blog_card(item, reviewed, featured=False, heading_level=2):
+def blog_card(item, reviewed, featured=False, heading_level=2, compact=False):
     path = f'/poradna/{item["slug"]}/'
     tag = item.get("category_label") or ("Pro psy" if item["species"] == "pes" else "Pro kočky")
     class_name = "blog-feature" if featured else "blog-card"
+    picture = f'<div class="blog-story-image">{feature_image(item, eager=featured)}</div>' if item.get("image") and not compact else ""
+    if not picture:
+        class_name += " blog-card-text"
     return (f'<article class="{class_name}"><a class="blog-story-link" href="{path}">'
-            f'<div class="blog-story-image">{feature_image(item, eager=featured)}</div><div class="blog-story-body">'
+            f'{picture}<div class="blog-story-body">'
             f'<span class="blog-category">{esc(tag)}</span><h{heading_level}>{esc(item["title"])}</h{heading_level}>'
             f'<p>{esc(item["summary"])}</p>{article_meta(item, reviewed, author=False)}'
             '<span class="blog-read-more">Číst článek</span></div></a></article>')
 
 
-def blog_index(guides, reviewed):
-    cards = "".join(f'<li>{blog_card(item, reviewed)}</li>' for item in guides[1:])
+def guide_navigation(guides, active=None):
+    links = [('/poradna/', "Všechna témata", active is None)]
+    for species, hub in GUIDE_HUBS.items():
+        count = sum(item["species"] == species for item in guides)
+        if count:
+            links.append((f'/poradna/{hub["slug"]}/', f'{hub["label"]} ({count})', active == species))
+    return ('<nav class="blog-topic-nav" aria-label="Články podle mazlíčka"><ul>'
+            + "".join(f'<li><a href="{path}"' + (' aria-current="page"' if current else '') + f'>{esc(label)}</a></li>'
+                      for path, label, current in links) + '</ul></nav>')
+
+
+def ordered_guides(guides, species):
+    """Keep practical entry points first without changing existing article data."""
+    preferred = GUIDE_HUBS[species]["featured"]
+    return sorted((item for item in guides if item["species"] == species),
+                  key=lambda item: (preferred.index(item["slug"]) if item["slug"] in preferred else len(preferred),
+                                    item["title"].casefold()))
+
+
+def blog_index(guides, reviewed, species=None):
+    title = GUIDE_HUBS[species]["title"] if species else "Rady pro vaše mazlíčky"
+    lead = GUIDE_HUBS[species]["summary"] if species else (
+        "Jak zvládnout první dny, každodenní péči a společné soužití. Praktické články pro pejskaře a kočičí domácnosti "
+        "s konkrétními postupy, odpověďmi na časté otázky a uvedenými zdroji.")
+    sections = []
+    for sp, hub in GUIDE_HUBS.items():
+        if species and species != sp:
+            continue
+        items = ordered_guides(guides, sp)
+        if not items:
+            continue
+        shown = items if species else items[:6]
+        cards = "".join(f'<li>{blog_card(item, reviewed, heading_level=3, compact=True)}</li>' for item in shown)
+        more = (f'<a class="text-link" href="/poradna/{hub["slug"]}/">Všechny články: {hub["label"].lower()}</a>') if not species else ""
+        heading = "Všechna témata" if species else hub["label"]
+        sections.append(f'<section class="blog-latest" aria-labelledby="clanky-{hub["slug"]}">'
+                        f'<div class="section-heading"><h2 id="clanky-{hub["slug"]}">{esc(heading)}</h2>{more}</div>'
+                        f'<ul class="blog-card-grid">{cards}</ul></section>')
     return ('<div class="blog-index"><header class="blog-intro"><p class="eyebrow">Blog a poradna Zvířátkům</p>'
-            '<h1>Rady pro vaše mazlíčky</h1><p class="lead">Jak vybrat správnou výbavu a usnadnit si společný život. '
-            'Praktické články pro pejskaře a kočičí domácnosti, s konkrétními radami a uvedenými zdroji.</p></header>'
-            + blog_card(guides[0], reviewed, featured=True)
-            + '<section class="blog-latest" aria-labelledby="dalsi-clanky"><div class="section-heading">'
-            '<h2 id="dalsi-clanky">Další články</h2><p>Od prvního měření po každodenní péči</p></div>'
-            f'<ul class="blog-card-grid">{cards}</ul></section>'
-            '<aside class="blog-help"><div><h2>Chystáte se na nového člena domácnosti?</h2>'
+            f'<h1>{esc(title)}</h1><p class="lead">{esc(lead)}</p></header>'
+            + guide_navigation(guides, species) + "".join(sections)
+            + '<aside class="blog-help"><div><h2>Chystáte se na nového člena domácnosti?</h2>'
             '<p>Seznam výbavy vám pomůže připravit vše potřebné a na nic nezapomenout.</p></div>'
             '<a class="btn alt" href="/vybava/">Seznamy základní výbavy</a></aside></div>')
 
@@ -401,14 +505,14 @@ def blog_article(item, data, variants, shops, card_fn, listing_paths, page_map):
     return (f'<article class="article blog-article"><header class="blog-article-header"><p class="eyebrow">{esc(tag)}</p>'
             f'<h1>{esc(item["title"])}</h1><p class="lead">{esc(item["summary"])}</p>{article_meta(item, reviewed)}</header>'
             + cover + '<div class="blog-reading-layout">' + table_of_contents(item)
-            + '<div class="blog-prose">' + render_takeaway(item) + render_sections(item, sources) + render_faq(item)
+            + '<div class="blog-prose">' + render_takeaway(item) + render_sections(item, sources) + render_faq(item, sources)
             + render_sources(item, sources, reviewed) + '</div></div>'
             + product_examples(item, variants, shops, card_fn, listing_paths, article=True)
             + related_articles(item, data["guides"], page_map, reviewed) + '</article>')
 
 
 def build_editorial_pages(out, site, variants, shops, card_fn=None, listing_paths=None, min_listing_count=6):
-    """Write 13 useful static pages and return their paths and counts.
+    """Write the sourced library and crawlable indexes; return paths and counts.
 
     out supplies page(path, html, index=True); site is zv.html.Site.
     card_fn(variant, shops) can be the existing build.card implementation.
@@ -427,7 +531,7 @@ def build_editorial_pages(out, site, variants, shops, card_fn=None, listing_path
         paths.append(path)
 
     indexes = {
-        "guides": ("Blog a poradna pro chovatele", "Praktické články o výběru hraček, postrojů, škrabadel a steliva. Rady pro psy a kočky, uvedené zdroje a aktuální nabídky obchodů.",
+        "guides": ("Blog a poradna pro chovatele", "Rady pro psy, kočky, štěňata a koťata. Praktické postupy pro výchovu, krmení, domácnost a cestování, s odbornými zdroji a související výbavou.",
                    "Každý průvodce uvádí zdroje, otázky před nákupem a údaje, které zbývá ověřit. Články nepředstírají osobní testy výrobků ani individuální veterinární radu."),
         "checklists": ("Výbava pro nového mazlíčka", "Připravte domácnost pro psa nebo kočku. Začněte tím, co už máte, upravte poznámky a vyberte si konkrétní produkty až podle potřeb svého zvířete.",
                        "Checklist je praktická příprava, ne povinný nákupní balíček. Nabídky pod seznamem pocházejí ze skutečného katalogu; nic se automaticky neobjednává."),
@@ -442,7 +546,20 @@ def build_editorial_pages(out, site, variants, shops, card_fn=None, listing_path
                                   "url": SITE + "/poradna/", "inLanguage": "cs",
                                   "blogPost": [{"@type": "Article", "headline": item["title"], "url": SITE + f'/poradna/{item["slug"]}/'} for item in data[key]]})
             publish(f"/{base}/", title, lead, body, [("Úvod", "/"), (collection_label, f"/{base}/")],
-                    extra_head=blog_schema, image=data[key][0].get("image"))
+                    extra_head=blog_schema)
+            for species, hub in GUIDE_HUBS.items():
+                articles = ordered_guides(data[key], species)
+                if not articles:
+                    continue
+                hub_path = f'/poradna/{hub["slug"]}/'
+                hub_schema = jsonld({"@context": "https://schema.org", "@type": "CollectionPage",
+                                     "name": hub["title"], "url": SITE + hub_path, "inLanguage": "cs",
+                                     "mainEntity": {"@type": "ItemList", "numberOfItems": len(articles),
+                                                    "itemListElement": [{"@type": "ListItem", "position": i,
+                                                                         "url": SITE + f'/poradna/{item["slug"]}/'}
+                                                                        for i, item in enumerate(articles, 1)]}})
+                publish(hub_path, hub["title"], hub["summary"], blog_index(data[key], reviewed, species),
+                        [("Úvod", "/"), (collection_label, f"/{base}/"), (hub["label"], hub_path)], extra_head=hub_schema)
         else:
             cards = "".join(f'<li class="card editorial-card"><a class="card-a" href="/{base}/{item["slug"]}/">'
                             f'<h2>{esc(item["title"])}</h2></a><p>{esc(item["summary"])}</p></li>' for item in data[key])
@@ -454,8 +571,10 @@ def build_editorial_pages(out, site, variants, shops, card_fn=None, listing_path
             path = f'/{base}/{item["slug"]}/'
             if key == "guides":
                 body = blog_article(item, data, variants, shops, card_fn, listing_paths, page_map)
-                publish(path, item["title"], item["summary"], body,
-                        [("Úvod", "/"), (collection_label, f"/{base}/"), (item["title"], path)],
+                hub = GUIDE_HUBS.get(item["species"])
+                parent = [(hub["label"], f'/poradna/{hub["slug"]}/')] if hub else []
+                publish(path, item["title"], item.get("meta_description", item["summary"]), body,
+                        [("Úvod", "/"), (collection_label, f"/{base}/"), *parent, (item["title"], path)],
                         article_schema(path, item, sources, reviewed), image=item.get("image"), og_type="article")
                 continue
             intro = ""
@@ -474,4 +593,6 @@ def build_editorial_pages(out, site, variants, shops, card_fn=None, listing_path
             publish(path, item["title"], item["summary"], body,
                     [("Úvod", "/"), (collection_label, f"/{base}/"), (item["title"], path)],
                     article_schema(path, item, sources, reviewed), og_type="article")
-    return {"pages": paths, "guides": len(data["guides"]), "checklists": len(data["checklists"]), "breeds": len(data["breeds"])}
+    counts = [word_count(item) for item in data["guides"]]
+    return {"pages": paths, "guides": len(data["guides"]), "checklists": len(data["checklists"]), "breeds": len(data["breeds"]),
+            "guide_words": sum(counts), "guide_words_min": min(counts), "guide_words_max": max(counts)}

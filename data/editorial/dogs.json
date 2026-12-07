@@ -1,0 +1,1515 @@
+{
+  "version": 1,
+  "sources": {
+    "dogs_toilet_dt": {
+      "name": "Dogs Trust: House or toilet training",
+      "url": "https://www.dogstrust.org.uk/dog-advice/training/basics/house-or-toilet-training",
+      "supports": "Příležitosti k venčení, rozpoznání potřeby, bezprostřední odměna a klidná reakce na nehodu."
+    },
+    "dogs_toilet_rspca": {
+      "name": "RSPCA: Toilet training your dog",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/training/toilettraining",
+      "supports": "Dohled, souvislost venčení s denními aktivitami a odměňování vhodného místa."
+    },
+    "dogs_toilet_blue": {
+      "name": "Blue Cross: Toilet training a puppy",
+      "url": "https://www.bluecross.org.uk/advice/dog/behaviour-and-training/toilet-training-a-puppy",
+      "supports": "Klidné venčení s člověkem, řešení nehod, čištění a omezení dočasných podložek."
+    },
+    "dogs_urine_pdsa": {
+      "name": "PDSA: Urine and bladder problems in dogs",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/urine-and-bladder-problems-in-dogs",
+      "supports": "Krev, bolest a změny močení jsou důvodem k veterinární konzultaci; nemožnost močit vyžaduje urgentní pomoc."
+    },
+    "dogs_alone_dt": {
+      "name": "Dogs Trust: Helping your dog get used to spending time alone",
+      "url": "https://www.dogstrust.org.uk/dog-advice/training/home/time-alone",
+      "supports": "Postupné odloučení, běžný režim a přizpůsobení náročnosti reakcím psa."
+    },
+    "dogs_alone_rspca": {
+      "name": "RSPCA: Training your dog to be left alone",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/training/leftalone",
+      "supports": "Sledování psa kamerou, nenápadné známky nepohody a nácvik pod hranicí stresu."
+    },
+    "dogs_alone_blue": {
+      "name": "Blue Cross: Separation anxiety in dogs",
+      "url": "https://www.bluecross.org.uk/advice/dog/home-alone-separation-anxiety-in-dogs",
+      "supports": "Příprava známého prostoru, postupné oddělení v domácnosti a práce s odchodovými signály."
+    },
+    "dogs_alone_battersea": {
+      "name": "Battersea: Dealing with separation anxiety in dogs",
+      "url": "https://www.battersea.org.uk/pet-advice/dog-advice/stressed-dog-care",
+      "supports": "Různé příčiny chování při samotě, pozorování souvislostí a plán nácviku podle individuálního stavu."
+    },
+    "dogs_separation_rspca": {
+      "name": "RSPCA: Separation anxiety in dogs",
+      "url": "https://www.rspca.org.uk/en/adviceandwelfare/pets/dogs/behaviour/separationrelatedbehaviour",
+      "supports": "Nevhodnost ponechání psa v silném stresu, zajištění péče a návaznost na veterináře a odborníka na chování."
+    },
+    "dogs_bite_dt": {
+      "name": "Dogs Trust: Mouthing, nipping and biting",
+      "url": "https://www.dogstrust.org.uk/dog-advice/training/unwanted-behaviours/mouthing-nipping-and-biting",
+      "supports": "Kousání při hře, přetažení, strachu či bolesti a potřeba řešit náhlé změny chování s veterinářem."
+    },
+    "dogs_bite_blue": {
+      "name": "Blue Cross: Puppy biting and mouthing",
+      "url": "https://www.bluecross.org.uk/advice/dog/behaviour-and-training/puppy-biting-and-mouthing",
+      "supports": "Přesměrování na hračku, odpočinek, omezení lákavého oblečení a bezpečné oddělení dětí a štěněte."
+    },
+    "dogs_bite_battersea": {
+      "name": "Battersea: How to stop a puppy mouthing or biting",
+      "url": "https://www.battersea.org.uk/pet-advice/dog-advice/how-stop-my-puppy-mouthing",
+      "supports": "Všímání si spouštěčů, odměňování klidné alternativy a přestávky v příliš vzrušující hře."
+    },
+    "dogs_humane_avsab": {
+      "name": "AVSAB: Position statements on humane dog training",
+      "url": "https://avsab.org/resources/position-statements/",
+      "supports": "Stanovisko veterinárních odborníků k výcviku založenému na odměnách a odmítnutí fyzického i psychického trestání."
+    },
+    "dogs_leash_dt": {
+      "name": "Dogs Trust: Teach your dog to walk nicely on a lead",
+      "url": "https://www.dogstrust.org.uk/dog-advice/training/outdoors/walking-nicely-training",
+      "supports": "Odměňování chůze na volném vodítku, zastavení při napnutí a snižování náročnosti v rušném prostředí."
+    },
+    "dogs_leash_rspca": {
+      "name": "RSPCA: Train your dog to stop pulling on the lead",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/training/walknicely",
+      "supports": "Krátký postup od pozornosti v klidu k chůzi a využití přístupu k zajímavému místu jako odměny."
+    },
+    "dogs_leash_battersea": {
+      "name": "Battersea: How to train your dog to walk on a lead",
+      "url": "https://www.battersea.org.uk/pet-advice/dog-advice/teach-walk-on-lead",
+      "supports": "Rozlišení chůze u člověka a volnějšího zkoumání, postupné přenášení nácviku ven a ukazatele pokroku."
+    },
+    "dogs_leash_pdsa": {
+      "name": "PDSA: How to train your dog not to pull on the lead",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/puppies-dogs/training-dogs-not-to-pull",
+      "supports": "Tahání souvisí se vzrušením, průzkumem i naučeným postupem; doporučení odměnového tréninku."
+    },
+    "dogs_leash_blue": {
+      "name": "Blue Cross: How to stop your dog pulling on the lead",
+      "url": "https://www.bluecross.org.uk/advice/dog/behaviour-and-training/how-to-stop-your-dog-pulling-on-the-lead",
+      "supports": "Důslednost, význam odměny a skutečnost, že pomůcka sama nenahradí nácvik chůze."
+    },
+    "dogs_recall_dt": {
+      "name": "Dogs Trust: How to train your dog to come back when called",
+      "url": "https://www.dogstrust.org.uk/dog-advice/training/basics/recall-training",
+      "supports": "Stálý přivolávací signál, postupné zvětšování vzdálenosti, rušivé podněty a dlouhé vodítko na postroji."
+    },
+    "dogs_recall_rspca": {
+      "name": "RSPCA: Train your dog to come when called",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/training/come",
+      "supports": "Pozitivní návrat k člověku, nácvik bezpečného připnutí a přivolávání i před pokračováním hry."
+    },
+    "dogs_recall_battersea": {
+      "name": "Battersea: How to teach your dog a recall",
+      "url": "https://www.battersea.org.uk/pet-advice/dog-advice/how-teach-your-dog-recall",
+      "supports": "Bezpečné prostředí, postupný přechod ven a nácvik s kontrolovatelným rozptýlením."
+    },
+    "dogs_recall_blue": {
+      "name": "Blue Cross: Dog recall training",
+      "url": "https://www.bluecross.org.uk/advice/dog/behaviour-and-training/dog-recall-training",
+      "supports": "Shoda přivolávacího signálu v rodině, odměna podle psa a přenos dovednosti do různých míst."
+    },
+    "dogs_social_dt": {
+      "name": "Dogs Trust: Introducing your puppy to the world around them",
+      "url": "https://www.dogstrust.org.uk/dog-advice/puppy/puppy-socialisation-introduction",
+      "supports": "Postupné pozitivní seznamování s běžnými podněty, manipulací, lidmi a zvuky; ukončení při strachu."
+    },
+    "dogs_social_battersea": {
+      "name": "Battersea: How to socialise your puppy",
+      "url": "https://www.battersea.org.uk/pet-advice/dog-advice/puppy-socialisation",
+      "supports": "Možnost volby a odstupu, klidné kontakty a snižování intenzity nepříjemného podnětu."
+    },
+    "dogs_social_avsab": {
+      "name": "AVSAB: Position Statement on Puppy Socialization",
+      "url": "https://avsab.org/wp-content/uploads/2024/12/Puppy-Socialization-Position-Statement-FINAL.pdf",
+      "supports": "Význam rané socializace a hledání bezpečných možností ještě před dokončením očkovacího programu."
+    },
+    "dogs_puppy_rspca": {
+      "name": "RSPCA: Puppy care",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/health/puppycare",
+      "supports": "Bezpečné seznamování doma a venku, očkování podle veterináře a výběr lekcí s odměnovými metodami."
+    },
+    "dogs_enrichment_dt": {
+      "name": "Dogs Trust: Enrichment activities for dogs",
+      "url": "https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/enrichment/enrichment-activities-for-dogs",
+      "supports": "Různorodé aktivity podle preference psa, společná hra, učení a potřeba odpočinku."
+    },
+    "dogs_enrichment_blue": {
+      "name": "Blue Cross: Enrichment for dogs",
+      "url": "https://www.bluecross.org.uk/advice/dog/enrichment-for-dogs",
+      "supports": "Čichové, potravní a myšlenkové obohacení, přiměřená obtížnost a možnosti volby."
+    },
+    "dogs_games_battersea": {
+      "name": "Battersea: Brain games for dogs",
+      "url": "https://www.battersea.org.uk/pet-advice/dog-advice/brain-games-dogs",
+      "supports": "Využití části denního krmiva při hrách, jednoduchý začátek, dohled a oddělení více psů u potravy."
+    },
+    "dogs_games_blue": {
+      "name": "Blue Cross: Indoor games for pets",
+      "url": "https://www.bluecross.org.uk/advice/pets/behaviour-and-training/indoor-games-for-pets",
+      "supports": "Jednoduché hledání potravy nebo oblíbené hračky v domácím prostředí."
+    },
+    "dogs_car_dt": {
+      "name": "Dogs Trust: How to train your dog to travel in the car",
+      "url": "https://www.dogstrust.org.uk/dog-advice/training/outdoors/car-travel",
+      "supports": "Postupné zvykání na stojící auto, zvuk motoru a jízdu, klidné nastupování a vystupování. Britské právní pasáže nepřebíráme."
+    },
+    "dogs_car_pdsa": {
+      "name": "PDSA: Safe car travel for pets",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/all-pets/safe-car-travel-for-pets",
+      "supports": "Přestávky, voda, teplota u zvířete, rizika vystrkování hlavy z okna a ponechání zvířete v autě."
+    },
+    "dogs_motion_pdsa": {
+      "name": "PDSA: Car sickness and motion sickness in dogs",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/car-sickness-and-motion-sickness-in-dogs",
+      "supports": "Možné projevy nevolnosti, potřeba včasné veterinární konzultace a nevhodnost samostatného podávání lidských léků."
+    },
+    "dogs_car_cps": {
+      "name": "Center for Pet Safety: CPS Certified Products",
+      "url": "https://centerforpetsafety.org/cps-certified/",
+      "supports": "Veřejný přehled nezávisle zkoušených přepravních postrojů, boxů a přepravek; ověření konkrétního výrobku."
+    },
+    "dogs_car_cornell": {
+      "name": "Cornell University College of Veterinary Medicine: Traveling safely with your dog",
+      "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/traveling-safely-with-your-dog-cars-planes-and-pet-friendly-stays",
+      "supports": "Vhodné zádržné vybavení pro přepravu, postupné zvykání a rizika volného pohybu psa v autě."
+    },
+    "dogs_travel_svs": {
+      "name": "Státní veterinární správa: Cestování se zvířaty v zájmovém chovu",
+      "url": "https://svs.gov.cz/cestovani-se-zviraty-v-zajmovem-chovu/",
+      "supports": "Aktuální oficiální přehled podmínek zahraničních cest, včetně rozlišení cílových zemí a neobchodních přesunů."
+    }
+  },
+  "guides": [
+    {
+      "slug": "jak-naucit-stene-curat-venku",
+      "title": "Jak naučit štěně čůrat venku: režim, odměny a řešení nehod",
+      "meta_description": "Jak naučit štěně čůrat venku bez trestů. Praktický režim po spánku, jídle a hře, řešení nehod v bytě i situace, které patří veterináři.",
+      "summary": "Štěně učte čistotě častými příležitostmi venku a odměnou hned po vyčůrání. Sledujte jeho rytmus po spánku, jídle a hře. Nehoda v bytě je podnět k úpravě režimu; trest štěněti správné místo nevysvětlí.",
+      "species": "pes",
+      "category_label": "Štěně doma",
+      "categories": [
+        "pece",
+        "venceni"
+      ],
+      "product_terms": [
+        "podlož",
+        "podloz",
+        "čistič",
+        "cistic",
+        "odstraň",
+        "odstran"
+      ],
+      "selection_note": "Pomůcky pro úklid a venčení porovnávejte podle použití a rozměrů. Podložka ani čisticí prostředek nenahradí pravidelné venčení a učení správného místa.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Ven nabídněte včas, zejména po probuzení, krmení a hře.",
+        "Odměnu předejte venku hned po dokončení potřeby.",
+        "Při bolesti, krvi nebo náhlé změně močení kontaktujte veterináře."
+      ],
+      "sections": [
+        {
+          "heading": "Nejdřív si připravte cestu ven",
+          "paragraphs": [
+            "Vyberte dosažitelné, klidné místo, kam se dostanete i rozespalí nebo v dešti. V bytě si připravte vodítko, sáčky, boty a odměny tak, abyste neztráceli čas hledáním. U malého štěněte proberte s veterinářem, které venkovní prostředí je pro něj bezpečné s ohledem na očkování a místní rizika. Zahrada a frekventovaný psí trávník nejsou stejná situace.",
+            "Na začátku potřebujete hlavně příležitosti pozorovat. Pokud štěně může volně obíhat celý byt, snadno přehlédnete, že se vzdálilo do chodby. Připravte příjemnou část domácnosti, kde s vámi může pobývat a kde jeho chování vidíte. Omezený prostor nemá sloužit k dlouhému zavírání ani k nucenému zadržování potřeby."
+          ],
+          "sources": [
+            "dogs_puppy_rspca",
+            "dogs_toilet_rspca"
+          ]
+        },
+        {
+          "heading": "Režim navazujte na události, ne na univerzální tabulku",
+          "paragraphs": [
+            "Častější nabídka venčení pomůže více než očekávání, že štěně vydrží podle vzorce „věk plus jedna hodina“. Dogs Trust doporučuje myslet na venčení po spánku, jídle, pití, hře a vzrušení. Konkrétní rytmus se liší. Když se štěně probudí dříve, má přednost jeho potřeba před budíkem v telefonu.",
+            "Zkuste si několik dní zapisovat čas probuzení, jídla, úspěšného venčení a nehody. Nejde o měření výkonu psa, ale o hledání okamžiku, který vám uniká. Modelový příklad: pokud nehody přicházejí během přípravy snídaně, vezměte štěně ven hned po probuzení a až potom se věnujte kuchyni. Domluvte také, kdo venčí při střídání členů rodiny."
+          ],
+          "sources": [
+            "dogs_toilet_dt"
+          ]
+        },
+        {
+          "heading": "Jak má vypadat jedno učící venčení",
+          "paragraphs": [
+            "Vyjděte na zvolené místo, zůstaňte poblíž a dejte štěněti prostor čichat. Když je prostředí rušné, vyhledejte klidnější část. V neuzavřeném prostoru ho bezpečně jistěte. Nesnažte se potřebu uspíšit neustálým oslovováním a nerozjíždějte před ní honičku.",
+            "Jakmile štěně dokončí potřebu, klidně ho pochvalte a nabídněte malou vhodnou odměnu. Mějte ji už u sebe. Odměna až doma se totiž snadno spojí s návratem ke dveřím. Pokud to podmínky dovolí, může potom následovat krátké očichání okolí, aby každé vyčůrání automaticky neukončovalo pobyt venku.",
+            "Když se nic nestane, vraťte se bez výčitek domů, štěně dál sledujte a brzy nabídněte další příležitost. Celou dobu ho nenechávejte samotné na zahradě. Potřebujete vědět, zda se skutečně vyvenčilo, a být přítomní u vhodného okamžiku pro pochvalu."
+          ],
+          "sources": [
+            "dogs_toilet_rspca",
+            "dogs_toilet_blue"
+          ]
+        },
+        {
+          "heading": "Signály, kterých si můžete všimnout doma",
+          "paragraphs": [
+            "Čichání po podlaze, kroužení, neklid nebo přesun na dříve použité místo mohou předcházet potřebě. Není nutné čekat, až se štěně naučí stát u dveří nebo zazvoní na zvonek. Takové upozornění zatím znát nemusí. Vezměte ho ven už při podezření a průběžně ověřujte, které signály u něj skutečně fungují.",
+            "Rozlišujte také dohled a pouhou přítomnost doma. Při telefonátu nebo vaření snadno ztratíte přehled. Praktická domluva může znít: „Teď ho sleduji já, po probuzení jde ven.“ Ušetří to situaci, kdy každý předpokládá, že venčil někdo jiný. Vlastní záznamy pak porovnávejte po podobných částech dne."
+          ],
+          "sources": [
+            "dogs_toilet_dt"
+          ]
+        },
+        {
+          "heading": "Nehoda v bytě: klid, úklid a úprava dalšího pokusu",
+          "paragraphs": [
+            "Loužičku nalezenou zpětně pouze ukliďte. Křik ani strkání čenichu do moči nevysvětlí správné místo a mohou vést k tomu, že se štěně začne vyprazdňovat skrytě. Jestli potřebu už vykonává, nelekejte ho a nemanipulujte s ním prudce. Po uklizení si položte jednoduchou otázku: kterou předchozí příležitost jsem mohl nabídnout dříve?",
+            "Použijte prostředek určený na zvířecí znečištění a vhodný pro daný povrch. Dodržte ředění, dobu působení i pokyny pro přístup zvířete. Nepřidávejte vlastní směs chemikálií. Modelový úklidový seznam může obsahovat savé utěrky, rukavice, ověřený čistič a sáček na odpad. Dražší přípravek nemusí být lepší volba, pokud není vhodný pro vaši podlahu."
+          ],
+          "sources": [
+            "dogs_toilet_blue"
+          ]
+        },
+        {
+          "heading": "Podložky, noc a život bez zahrady",
+          "paragraphs": [
+            "Podložka může dočasně usnadnit úklid tam, kde nejde každou situaci zvládnout okamžitým odchodem. Sama ale neučí, že cílové místo je venku. Používejte ji s vědomým plánem: kde bude, kdy ji potřebujete a jak budete dál nabízet venčení. Neměla by ospravedlnit dlouhou nepřítomnost bez odpovídající péče.",
+            "Na noc si připravte stejnou krátkou trasu a klidné chování. Neudělejte z nočního venčení dlouhou hru. Vodu neomezujte jen kvůli snaze vyhnout se loužičce; individuální zdravotní režim patří veterináři. Pokud bydlíte vysoko, promyslete výtah, otevírání dveří i oblečení předem. Čím méně logistických kroků musíte vymýšlet za pochodu, tím snáze nabídnete příležitost včas."
+          ],
+          "sources": [
+            "dogs_toilet_blue",
+            "dogs_toilet_rspca"
+          ]
+        },
+        {
+          "heading": "Kdy přestat řešit pouze trénink",
+          "paragraphs": [
+            "Krev v moči, bolest, neobvykle časté pokusy, úniky moči nebo změna žízně jsou důvodem kontaktovat veterináře. Jestli pes opakovaně tlačí a nedokáže se vyčůrat, řešte to okamžitě s veterinární pohotovostí. Nečekejte na výsledek dalšího tréninku. Náhlý návrat nehod u dříve čistotného psa také neoznačujte automaticky za neposlušnost.",
+            "Pro konzultaci si připravte stručný popis: odkdy se změna objevuje, jak často pes močí, zda při tom působí bolestivě a co dalšího je jinak. V běžném učení naopak sledujte trend: přibývá úspěšných venčení a lépe odhadujete rytmus? Jedna nehoda po náročném dni nemusí vymazat dosavadní pokrok."
+          ],
+          "sources": [
+            "dogs_urine_pdsa"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Za jak dlouho se štěně naučí čůrat venku?",
+          "answer": "Pevný termín nejde slíbit. Záleží na vývoji, předchozích zkušenostech, režimu i zdravotním stavu. Sledujte postupný pokrok a to, zda nabízíte dostatek příležitostí. Při dlouhodobých obtížích nebo neobvyklých příznacích se poraďte s veterinářem.",
+          "sources": [
+            "dogs_toilet_dt"
+          ]
+        },
+        {
+          "question": "Proč se štěně vyčůrá hned po návratu z procházky?",
+          "answer": "Venku ho mohou odvádět pachy, lidé nebo hra. Zkuste klidnější místo a ověřte, že potřebu opravdu vykonalo. Po neúspěšném pokusu ho doma sledujte a brzy znovu vyjděte. Zkrácení rušivé části venčení může být užitečnější než prodlužování procházky.",
+          "sources": [
+            "dogs_toilet_blue"
+          ]
+        },
+        {
+          "question": "Mám štěně odměňovat i za čůrání na podložku?",
+          "answer": "Nejdřív si určete, zda je podložka dočasným nouzovým místem, nebo potřebnou součástí vašeho režimu. Při cíli venkovního venčení nabízejte dostatek příležitostí venku a odměňujte právě je. Nekárejte štěně za použití místa, které jste mu sami zpřístupnili."
+        },
+        {
+          "question": "Pomůže zvonek u dveří?",
+          "answer": "Může být naučeným signálem, ale základ tvoří pravidelná nabídka venčení a dohled. Nejprve potřebujete vědět, že štěně rozumí správnému místu. Zvonek bez nácviku nemá význam a nenahradí vaši reakci na jeho potřebu."
+        }
+      ],
+      "related": [
+        "vybava/pro-psa",
+        "poradna/jak-naucit-psa-byt-sam",
+        "poradna/socializace-stenete"
+      ],
+      "category_paths": [
+        "/psi/venceni/voditka/",
+        "/psi/pece/sacky-na-exkrementy/"
+      ]
+    },
+    {
+      "slug": "jak-naucit-psa-byt-sam",
+      "title": "Jak naučit psa být sám doma: postup podle jeho reakcí",
+      "meta_description": "Jak učit psa samotě po malých krocích, poznat nepohodu a připravit domácnost. Praktický záznam nácviku i situace, kdy potřebujete odbornou pomoc.",
+      "summary": "Samotu začněte nacvičovat v tak malé míře, kterou pes zvládá v klidu. Dobu prodlužujte podle jeho chování, ne podle pevného kalendáře. Při známkách stresu se vraťte k jednoduššímu kroku a zajistěte potřebnou péči.",
+      "species": "pes",
+      "category_label": "Společný život",
+      "categories": [
+        "pelisky",
+        "dvirka"
+      ],
+      "product_terms": [
+        "pelíš",
+        "pelis",
+        "zábran",
+        "zabran"
+      ],
+      "selection_note": "Pelíšek nebo domácí zábrana mohou pomoci připravit známý prostor. Vybavení samo neřeší strach z odloučení a musí odpovídat potřebám i bezpečnosti konkrétního psa.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Začněte krátkým oddělením doma a sledujte skutečnou reakci psa.",
+        "Při nepohodě náročnost snižte; nečekejte, až se pes „vypláče“.",
+        "Delší nutnou nepřítomnost řešte péčí druhého člověka, dokud ji pes nezvládá."
+      ],
+      "sections": [
+        {
+          "heading": "Nejdřív zjistěte, co se po odchodu děje",
+          "paragraphs": [
+            "Ticho za dveřmi ještě neznamená pohodový odpočinek. Pes může přecházet, ztuhnout, slinit nebo sledovat vchod, aniž by hlasitě štěkal. RSPCA proto doporučuje občasný videozáznam. Sledujte průběh od začátku a také okamžik, kdy případné jídlo nebo hračka přestanou psa zaměstnávat.",
+            "Záznam má sloužit k včasné úpravě nácviku, nikoli k testování, jak dlouhou tíseň pes vydrží. Jestli už před odchodem panikaří nebo se snaží uniknout, neprovádějte dlouhý zkušební odchod. Domluvte veterinární posouzení a odborníka pracujícího s odměnovými metodami. Zachycení konkrétního chování jim může pomoci."
+          ],
+          "sources": [
+            "dogs_alone_rspca"
+          ]
+        },
+        {
+          "heading": "Připravte prostor, který neznamená jen váš odchod",
+          "paragraphs": [
+            "Vyberte místo, kde pes běžně dobrovolně odpočívá. Může to být část obývacího pokoje s pelíškem, voda a bezpečně uspořádané okolí. Jestli místnost používáte výhradně při odchodu, pes si ji může spojit s nepříjemným odloučením. Zvykejte ho na pobyt tam i tehdy, když doma normálně fungujete.",
+            "Zábrana ve dveřích někdy umožní krátký odstup při zachování výhledu na člověka. Jinému psovi může vadit samotné omezení pohybu. Volbu posuzujte podle reakce, nikoli podle fotografie cizí domácnosti. Klec není automatickou odpovědí na strach ze samoty. Zavřením vystresovaného psa problém nevyřešíte a při snaze uniknout může dojít k poranění."
+          ],
+          "sources": [
+            "dogs_alone_blue",
+            "dogs_alone_battersea"
+          ]
+        },
+        {
+          "heading": "Začněte odstupem, který je pro psa opravdu snadný",
+          "paragraphs": [
+            "Vyberte dobu, kdy má pes zajištěné běžné potřeby a umí se uvolnit. Nejprve může jít jen o váš klidný pohyb po místnosti nebo krátké přerušení kontaktu. Vstaňte, udělejte jeden běžný úkon a vraťte se. Dalším krokem může být pohyb ke dveřím a teprve později velmi krátké zmizení z dohledu.",
+            "Není povinné začít jednou minutou. Pro některého psa je i několik sekund příliš. Zůstaňte u úrovně, kde se jeho chování výrazně nemění a nemusí se za vámi úzkostně vydávat. Pokud vstane a pozorně sleduje každý pohyb, zpomalte. Odměňujte přirozeně klidné okamžiky; nepotřebujete psa celou dobu zaměstnávat povelem „zůstaň“.",
+            "Modelová situace: pes dál odpočívá, když dojdete k polici, ale při zmizení za rohem vyskočí. Pro další nácvik se vraťte k pohybu v dosahu pohledu. Váš příští cíl je menší mezikrok, ne pět dalších opakování obtížného odchodu."
+          ],
+          "sources": [
+            "dogs_alone_dt"
+          ]
+        },
+        {
+          "heading": "Měňte vždy jen jednu náročnou věc",
+          "paragraphs": [
+            "Odchod za dveře, zvuk klíčů, obutí, delší doba i jiná denní hodina mohou mít různý význam. Když vše změníte současně, těžko poznáte, co psovi vadilo. Jakmile krátký krok zvládá opakovaně, zkuste o trochu jinou situaci. Mezi náročnější pokusy zařazujte i ty snadné.",
+            "Jednoduchý pracovní záznam vám pomůže odlišit dojem od pozorování. Následující tabulka je model způsobu zapisování, nikoli univerzální rozvrh. Důležitější než rekord v délce je stav psa během celé nepřítomnosti i to, jak se po návratu uklidní."
+          ],
+          "sources": [
+            "dogs_alone_blue"
+          ],
+          "table": {
+            "headers": [
+              "Co zaznamenat",
+              "Užitečný příklad poznámky"
+            ],
+            "rows": [
+              [
+                "Situace před nácvikem",
+                "Po běžném venčení, doma klid, pes si sám lehl."
+              ],
+              [
+                "Co člověk udělal",
+                "Došel ke dveřím, otevřel je, ještě nevyšel."
+              ],
+              [
+                "Reakce psa",
+                "Zvedl hlavu, pak znovu položil hlavu na pelíšek."
+              ],
+              [
+                "Rozhodnutí pro příště",
+                "Stejný krok zopakovat, zatím nepřidávat delší odchod."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Hračka může pomoci, ale neprokazuje, že pes samotu zvládá",
+          "paragraphs": [
+            "Některý pes se u známé bezpečné aktivity pohodlně zabaví. Jiný se pustí do jídla a zneklidní až po jeho dojedení. Proto posuzujte celý záznam. Jestli pes po odchodu odmítá oblíbenou potravu, berte to jako důvod lépe prozkoumat situaci, ne jako požadavek koupit dražší pamlsek.",
+            "Pomůcku nejprve vyzkoušejte pod dohledem. Nevhodné jsou předměty, z nichž váš pes dokáže odtrhnout nebo spolknout části. Během nácviku také nezkoušejte současně nové krmivo, nový hlavolam a nový prostor. Když použijete známé věci, budete lépe rozumět tomu, co se změnilo. Kamera ani automatický dávkovač nenahrazují péči člověka."
+          ],
+          "sources": [
+            "dogs_alone_battersea"
+          ]
+        },
+        {
+          "heading": "Co dělat při kňučení, štěkání nebo ničení",
+          "paragraphs": [
+            "Pokud se objeví známky stresu, vraťte se klidně a další pokus zjednodušte. Nečekejte za dveřmi na úplné vyčerpání nebo „prolomení odporu“. Cílem je vybudovat pocit bezpečí, ne pouze dosáhnout ticha. Trest po návratu psovi nevysvětlí, co měl během vaší nepřítomnosti udělat jinak.",
+            "Ničení, močení nebo hlasové projevy samy o sobě neurčí příčinu. Může se překrývat nedostatek podnětů, reakce na zvuky z chodby, frustrace i závažnější potíže s odloučením. Při opakovaném trápení, sebepoškozování nebo náhlé změně chování řešte stav s veterinářem a kvalifikovaným odborníkem na chování. Obecný internetový postup nemusí být pro takového psa dostatečný."
+          ],
+          "sources": [
+            "dogs_separation_rspca",
+            "dogs_alone_battersea"
+          ]
+        },
+        {
+          "heading": "Jak skloubit nácvik s prací a běžným životem",
+          "paragraphs": [
+            "Nácvik neurychlíte tím, že po několika krátkých pokusech psa necháte celý pracovní den samotného. Pokud zatím potřebný čas nezvládá, zajistěte známého člověka, hlídání nebo jinou vhodnou organizaci dne. Předem ověřte, zda je psovi konkrétní forma péče příjemná. Psí školka není automaticky správná pro každého psa.",
+            "Domluvte se v domácnosti na stejném postupu a zapisujte i neplánované změny. Zlepšení může být nerovnoměrné, například po stěhování nebo změně režimu. Pro další krok používejte aktuální reakci psa. To, že kdysi zvládal delší nepřítomnost, neznamená, že se v jiné situaci bude cítit stejně.",
+            "Před odchodem si zkontrolujte praktické věci: venčení, přístup k vodě, teplotu v místnosti, odstranění nebezpečných předmětů a kontakt na člověka, který může pomoci. Takový plán má větší hodnotu než slib výrobku, že samotu vyřeší za vás."
+          ],
+          "sources": [
+            "dogs_alone_dt",
+            "dogs_separation_rspca"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Jak dlouho může být pes sám doma?",
+          "answer": "Neexistuje jedno číslo bezpečné pro všechny psy. Rozhoduje věk, zdraví, potřeba venčení a především to, co pes v klidu zvládá. Dlouhou nepřítomnost plánujte s odpovídající péčí a nepřenášejte zkušenost jednoho psa na druhého.",
+          "sources": [
+            "dogs_alone_rspca"
+          ]
+        },
+        {
+          "question": "Mám se vrátit, když štěně pláče?",
+          "answer": "Když se štěně trápí, vraťte se klidně a příště zvolte lehčí krok. Nenechávejte ho dlouho plakat s představou, že si musí zvyknout. Smyslem nácviku je předcházet silnému stresu a postupně budovat pohodovou zkušenost.",
+          "sources": [
+            "dogs_separation_rspca"
+          ]
+        },
+        {
+          "question": "Vyřeší samotu druhý pes?",
+          "answer": "Pořízení dalšího zvířete není spolehlivou léčbou potíží s odloučením. Nejprve zjistěte, co konkrétnímu psovi vadí, a pracujte na tom s odbornou podporou. Druhý pes přináší vlastní potřeby a nelze předpokládat, že nahradí přítomnost člověka."
+        },
+        {
+          "question": "Jak poznám pokrok, když pes pořád vstává?",
+          "answer": "Zapisujte, zda se po vašem pohybu zase sám uvolní, přestává vás nepřetržitě sledovat a zvládá stejné snadné situace opakovaně. Samotné setrvání na místě není jediným cílem. Při nejistotě ukažte záznam odborníkovi, který posoudí celý projev."
+        }
+      ],
+      "related": [
+        "poradna/jak-zabavit-psa-doma",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "poradna/jak-naucit-stene-curat-venku"
+      ],
+      "category_paths": [
+        "/psi/pelisky/pratelne/"
+      ]
+    },
+    {
+      "slug": "stene-kouse",
+      "title": "Štěně kouše ruce a nohavice: co dělat při hře i během dne",
+      "meta_description": "Kouše štěně ruce, nohy nebo oblečení? Naučte se rozeznat spouštěče, bezpečně přerušit hru a nabídnout vhodnou alternativu bez trestů a křiku.",
+      "summary": "Když štěně kouše při hře, zklidněte pohyb, přerušte divokou interakci a nabídněte vhodnou hračku. Sledujte také únavu a přetažení. Opakované bolestivé kousání, strach nebo náhlá změna chování potřebují individuální posouzení.",
+      "species": "pes",
+      "category_label": "Výchova štěněte",
+      "categories": [
+        "hracky",
+        "dvirka"
+      ],
+      "product_terms": [
+        "štěn",
+        "sten",
+        "puppy",
+        "přetah",
+        "pretah",
+        "zábran",
+        "zabran"
+      ],
+      "selection_note": "Hračku vybírejte podle aktuální velikosti štěněte a určení výrobce. Domácí zábrana může pomoci bezpečně oddělit prostor; pomůcky samy nezmění příčinu kousání.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Předvídejte situace, ve kterých štěně nejčastěji kouše.",
+        "Nabídněte hračku a oceňujte klidný kontakt dříve, než se hra rozjede.",
+        "Děti a štěně potřebují aktivní dohled dospělého a možnost bezpečného oddělení."
+      ],
+      "sections": [
+        {
+          "heading": "Ne každé kousnutí má stejnou příčinu",
+          "paragraphs": [
+            "Štěňata zkoumají okolí tlamou a při hře mohou chytat ruce i oblečení. Častější kousání může souviset také s přezubováním, přehnaným vzrušením nebo frustrací. Stejná akce ale někdy slouží k odvrácení nepříjemného kontaktu. Všímejte si celého děje, ne pouze zubů na ruce.",
+            "Dogs Trust upozorňuje, že náhlé nebo zesílené kousání může mít i zdravotní souvislost. Pokud se objevilo nově, zejména při doteku určité části těla, začněte veterinární konzultací. Pevný termín, kdy to každé štěně přestane dělat, nelze slíbit. Smyslem domácího postupu je učit bezpečnou interakci a současně nepřehlédnout problém, který běžná hra nevysvětluje."
+          ],
+          "sources": [
+            "dogs_bite_dt"
+          ]
+        },
+        {
+          "heading": "Co udělat přímo ve chvíli, kdy chytne ruku",
+          "paragraphs": [
+            "Zkuste zklidnit pohyb. Prudké cukání rukou, pobíhání nebo hlasité pištění může pro některá štěňata připomínat pokračování honičky. Přestaňte divoce hrát a vytvořte si bezpečný odstup. Netrestejte štěně úderem, sevřením tlamy ani převracením na záda. AVSAB doporučuje výcvik postavený na odměnách, bez fyzického a psychického trestání.",
+            "Jestli je schopné pokračovat klidněji, přesměrujte pozornost na vhodnou hračku s dostatkem místa pro váš úchop. Při dalším rozjíždění hru ukončete a nabídněte klidnější situaci. Nemusíte štěně odnášet v náručí, pokud právě při zvedání kouše. Předem připravená zábrana nebo prostor, do kterého může ustoupit člověk, může být praktičtější.",
+            "Přerušení má být krátké a klidné, nikoli odložení psa na dlouho „za trest“. Jestli štěně po oddělení znervózní, přístup upravte. Nechcete ke kousání přidat obavu ze samoty. Smyslem je změnit průběh interakce a dát oběma stranám prostor znovu se uklidnit."
+          ],
+          "sources": [
+            "dogs_bite_blue",
+            "dogs_humane_avsab"
+          ]
+        },
+        {
+          "heading": "Najděte chvíli těsně před kousáním",
+          "paragraphs": [
+            "Největší prostor pro změnu bývá ještě před prvním chycením nohavice. Zapište si několik konkrétních situací: přišel někdo domů, hra trvala dlouho, štěně se probudilo, nebo jste mu začali zapínat postroj? U každé si všimněte, co se stalo před kousnutím a co následovalo.",
+            "Modelový příklad: štěně každý večer chytá župan, když procházíte chodbou. Připravte u průchodu vhodnou hračku, omezte volně vlající části oblečení a nabídněte krátkou klidnou aktivitu ještě před cestou kolem něj. Pokud je přetažené, řešením nemusí být další hra. Zkontrolujte, zda mělo možnost odpočívat v nerušeném prostoru.",
+            "Záznam nemusí obsahovat každou minutu. Stačí tři sloupce: situace, reakce, co příště změním. Když stejný vzorec vidíte několik dní, můžete upravit právě jeho, místo abyste zkoušeli pět nových „triků“ najednou."
+          ],
+          "sources": [
+            "dogs_bite_battersea",
+            "dogs_bite_blue"
+          ]
+        },
+        {
+          "heading": "Učte jasnou alternativu ke kousání lidí",
+          "paragraphs": [
+            "Všímejte si okamžiků, kdy štěně samo zvolí hračku nebo přijde ke klidnému kontaktu. Nabídněte pozornost právě tehdy. Při hře používejte předmět, který může dobře uchopit, a udržujte prsty mimo část, kterou kouše. Hračku nepředvádějte prudce těsně u obličeje dítěte.",
+            "Pomůže i jednoduchá předem naučená dovednost, například následování hračky nebo klidný dotek čenichem do nabídnuté dlaně. Trénujte ji v pohodové chvíli, nikoli poprvé uprostřed rozbouřené hry. Když štěně už nedokáže reagovat, snižte vzrušení a dejte mu pauzu.",
+            "Pozor na opakující se řetězec „kousnu, dostanu akční hru“. Nabízejte hru průběžně také za vhodné chování. Nečekejte pokaždé až na bolestivý kontakt. Následující vlastní přehled vám může pomoci rozdělit přípravu mezi členy domácnosti."
+          ],
+          "sources": [
+            "dogs_bite_battersea"
+          ],
+          "table": {
+            "headers": [
+              "Častá situace",
+              "Co připravit předem",
+              "Co sledovat"
+            ],
+            "rows": [
+              [
+                "Vítání návštěvy",
+                "Prostor pro odstup a známou hračku.",
+                "Zda štěně zvládá kontakt bez skákání a chytání oblečení."
+              ],
+              [
+                "Hra s dospělým",
+                "Vhodný úchop hračky a krátké přestávky.",
+                "Jestli štěně dokáže hru na chvíli přerušit."
+              ],
+              [
+                "Oblékání postroje",
+                "Samostatný klidný nácvik manipulace.",
+                "Zda mu nevadí konkrétní dotek nebo pohyb přezky."
+              ],
+              [
+                "Večerní neklid",
+                "Nerušené místo a klidnější režim.",
+                "Zda nepotřebuje odpočinek místo dalšího dovádění."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Jak vybrat hračku pro kousající štěně",
+          "paragraphs": [
+            "Hledejte skutečné rozměry, věkové určení a návod výrobce. Nápis „puppy“ je začátek orientace, ne důkaz, že konkrétní kus sedí vašemu psovi. Při první hře sledujte, zda neodděluje části, výplň či vlákna. Poškozenou pomůcku odeberte.",
+            "Pro společnou hru může být užitečná dostatečně dlouhá měkká hračka, která vytvoří odstup mezi rukou a tlamou. Pro samostatné okusování potřebujete výrobek určený k tomuto použití. Tvrdost, cena a pískání samy vhodnost neurčují. V nákupním seznamu si raději poznamenejte konkrétní problém: „Při přetahování má ruce příliš blízko“ nebo „Z této látky trhá nitě“. To vám pomůže vybírat přesněji."
+          ],
+          "sources": [
+            "dogs_bite_blue"
+          ]
+        },
+        {
+          "heading": "Děti, návštěvy a společná domácí pravidla",
+          "paragraphs": [
+            "Řízení situace je odpovědnost dospělých. Malé dítě nedokáže vždy zůstat klidné a nemusí se umět z kontaktu bezpečně vyvázat. Dohled proto znamená aktivně sledovat hru a včas zasáhnout. Když se nemůžete soustředit, zajistěte pohodlné oddělené prostory.",
+            "Domluvte jednoduchá pravidla: lidé nepoužívají ruce jako zápasnickou hračku, nehoní štěně za chytání oděvu a neruší jeho odpočinek. Návštěvě krátce ukažte, jak nabídnout hračku a kdy kontakt ukončit. Pokud jeden člověk kousání podporuje drsnou hrou a druhý ho za stejné chování trestá, štěně dostává nejasnou informaci.",
+            "Zábrana má umožnit bezpečnou organizaci bytu, ne izolovat štěně od běžného života. Potřebuje odpočinek i přiměřený kontakt. Vytvořte režim, ve kterém se dá obojí zajistit bez toho, aby každý příchod dítěte znamenal honičku."
+          ],
+          "sources": [
+            "dogs_bite_blue",
+            "dogs_bite_battersea"
+          ]
+        },
+        {
+          "heading": "Kdy požádat o pomoc",
+          "paragraphs": [
+            "Konzultaci neodkládejte, pokud kousání sílí, opakovaně poraňuje, souvisí se strachem či hlídáním zdrojů nebo ho doma nezvládáte bezpečně řídit. U náhlé změny začněte veterinářem. Pro další práci hledejte kvalifikovaného trenéra či odborníka na chování, který vysvětlí postup a pracuje bez zastrašování.",
+            "Připravte popis běžného dne a konkrétních spouštěčů. Krátké video může pomoci, ale nevytvářejte kvůli natáčení nebezpečnou situaci. Do konzultace snižte kontakt v problematických chvílích a chraňte všechny členy domácnosti vhodným uspořádáním prostoru."
+          ],
+          "sources": [
+            "dogs_bite_dt",
+            "dogs_humane_avsab"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Je kousání štěněte známka dominance?",
+          "answer": "Samotné kousání takový závěr neumožňuje. Sledujte hru, únavu, strach, frustraci a možné nepohodlí. Užitečnější než nálepka je popis situace a změna jejích podmínek. Fyzické trestání může narušit bezpečí kontaktu.",
+          "sources": [
+            "dogs_bite_dt",
+            "dogs_humane_avsab"
+          ]
+        },
+        {
+          "question": "Mám při kousnutí zakňučet jako štěně?",
+          "answer": "Vysoký zvuk některá štěňata ještě více rozruší. Bezpečnější je zklidnit interakci, omezit prudké pohyby a podle situace nabídnout hračku nebo přestávku. Sledujte, zda vaše reakce kousání opravdu snižuje.",
+          "sources": [
+            "dogs_bite_blue"
+          ]
+        },
+        {
+          "question": "Pomůže delší procházka, aby se štěně unavilo?",
+          "answer": "Ne vždy. Kousání může zesílit i při přetažení. Vyvažujte přiměřenou aktivitu, krátké učení a nerušený odpočinek. Potřeby konkrétního štěněte konzultujte podle věku a zdravotního stavu, místo abyste ho cíleně vyčerpávali.",
+          "sources": [
+            "dogs_bite_battersea"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/odolne-hracky-pro-psa",
+        "poradna/jak-zabavit-psa-doma",
+        "poradna/socializace-stenete"
+      ],
+      "category_paths": [
+        "/psi/hracky/pretahovadla/",
+        "/psi/hracky/na-pamlsky/"
+      ]
+    },
+    {
+      "slug": "jak-naucit-psa-na-voditku",
+      "title": "Jak naučit psa chodit na vodítku bez tahání",
+      "meta_description": "Jak naučit psa na vodítku bez tahání: první kroky doma, odměňování venku, práce s rušivými podněty a výběr pohodlného vodítka a postroje.",
+      "summary": "Chůzi bez tahání začněte v klidném místě. Odměňujte volné vodítko a krátké úseky společné chůze, potom postupně přidávejte rozptýlení. Postroj pomůže s bezpečným vedením, ale sám psa nové chování nenaučí.",
+      "species": "pes",
+      "category_label": "Venčení a výcvik",
+      "categories": [
+        "venceni"
+      ],
+      "product_terms": [
+        "vodít",
+        "vodit",
+        "postroj"
+      ],
+      "selection_note": "Porovnávejte vodítka a postroje podle skutečných rozměrů, konstrukce a určení. Označení „proti tahání“ není zárukou výsledku ani správného usazení na vašem psovi.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Začněte tam, kde pes dokáže vnímat vás i odměnu.",
+        "Oceňujte volné vodítko ještě před tím, než se napne.",
+        "K nácviku patří také čichání, přestávky a přiměřené prostředí."
+      ],
+      "sections": [
+        {
+          "heading": "Určete si, co má pes na procházce zvládnout",
+          "paragraphs": [
+            "Běžná chůze na volném vodítku nemusí znamenat nepřetržité sportovní „k noze“. Praktický cíl je, aby se vodítko nenapínalo, pes měl přiměřený prostor a dokázal s vámi měnit směr. U přechodu potřebujete jiný režim než na klidné cestě, kde může čichat.",
+            "Battersea rozlišuje soustředěnější společnou chůzi a volnější zkoumání okolí. Oba režimy můžete označit srozumitelnými signály a přecházet mezi nimi. Pro domácnost si sepište jednoduchou dohodu: jakým slovem zahájíte krátký nácvik, čím jej ukončíte a co uděláte, když se vodítko napne. Důležité je, aby venčící lidé postupovali podobně."
+          ],
+          "sources": [
+            "dogs_leash_battersea"
+          ]
+        },
+        {
+          "heading": "Proč pes tahá a kdy zvolit snazší trasu",
+          "paragraphs": [
+            "Zajímavé pachy, rychlejší tempo, očekávání parku nebo dlouhodobá zkušenost, že tahem dosáhne cíle, mohou tahání udržovat. PDSA připomíná, že takové chování není důvodem k trestání. Nejdřív se podívejte na okolnosti: táhne pes za něčím, od něčeho utíká, nebo ho běžná trasa přetěžuje?",
+            "Pokud venku nereaguje na známé oslovení, neustále se rozhlíží nebo se bojí, začněte v méně náročném prostředí. Při silné reakci na psy či provoz nepomůže jen mechanicky zastavovat. Zvětšete odstup, přejděte na klidnější místo a při trvalých potížích vyhledejte odbornou podporu.",
+            "Modelový příklad: na úzkém chodníku pes táhne ke každému kolemjdoucímu, ale na široké klidné cestě vás pravidelně sleduje. První tréninky naplánujte tam, kde má prostor. Rušnější úsek projděte bezpečně s realistickým očekáváním, místo abyste z celé cesty do parku udělali nekonečnou zkoušku."
+          ],
+          "sources": [
+            "dogs_leash_pdsa",
+            "dogs_leash_dt"
+          ]
+        },
+        {
+          "heading": "Připravte vybavení, které nepřekáží učení",
+          "paragraphs": [
+            "Zkontrolujte usazení postroje nebo pohodlného obojku, stav přezek a karabiny. Vodítko má odpovídat velikosti psa a prostředí. Při základním nácviku je přehledné běžné vodítko s předvídatelnou délkou. Na volnější čichání můžete použít delší variantu, pokud ji umíte bezpečně ovládat.",
+            "Než koupíte další výrobek, pojmenujte, co současnému vybavení chybí: odírá, příliš se posouvá, nedovoluje pohodlný úchop nebo se špatně nastavuje? Blue Cross výslovně upozorňuje, že pomůcka musí být doplněna odpovídajícím nácvikem. Samotné marketingové označení „anti-pull“ tuto práci neudělá.",
+            "Odměny připravte do kapsy či pamlskovníku, odkud je rychle vyndáte. Nepotřebujete po celou dobu držet jídlo psovi před nosem. Chcete zachytit vhodný okamžik a odměnu podat srozumitelně. Pamlsky vybírejte podle toho, co pes snáší a má rád, a započítejte je do jeho denního příjmu."
+          ],
+          "sources": [
+            "dogs_leash_blue",
+            "dogs_leash_battersea"
+          ]
+        },
+        {
+          "heading": "První kroky: od pozornosti v klidu k pohybu",
+          "paragraphs": [
+            "Začněte doma, na bezpečné zahradě nebo jinde bez velkého rozptýlení. Stůjte klidně a oceňte, když se pes sám obrátí k vám. Pak udělejte několik snadných kroků. Odměňte chvíli, kdy jde s vámi a vodítko zůstává prověšené. Na začátku může být úspěchem jediný plynulý krok.",
+            "RSPCA doporučuje krátká pravidelná opakování. Přidávejte vzdálenost postupně, ne rovnou celý okruh kolem domu. Podávejte odměnu tam, kde chcete psa mít, a vyzkoušejte přitom i plynulé tempo. Jestli po každé odměně zastavíte, může se zastavování stát součástí vašeho vzorce.",
+            "Nácvik ukončete v době, kdy oba ještě dokážete pracovat klidně. Zapište si, zda bylo těžké začít, udržet společný pohyb, nebo odolat konkrétnímu podnětu. Taková poznámka vám usnadní příští lekci více než neurčité hodnocení „zase neposlouchal“."
+          ],
+          "sources": [
+            "dogs_leash_rspca",
+            "dogs_leash_dt"
+          ]
+        },
+        {
+          "heading": "Co udělat, když se vodítko napne",
+          "paragraphs": [
+            "V bezpečné situaci se zastavte a netahejte psa zpátky škubnutím. Znovu se dejte do pohybu, když se napětí uvolní a pes je schopen pokračovat s vámi. Ještě účinnější je všímat si volného vodítka před dosažením jeho konce a tyto chvíle průběžně oceňovat.",
+            "Pokud vzniká stále stejný řetězec „prudce vyrazí, vrátí se pro odměnu a znovu vyrazí“, zkraťte obtížný úsek a odměňujte dříve. Potřebujete více zkušeností s pohodovou chůzí, ne jen se zastavením po tahu. Když už se opakovaně nedaří, změňte prostředí nebo přidejte pauzu.",
+            "U silného psa nezkoušejte postup v místě, kde by vás mohl strhnout do vozovky. Bezpečnost má přednost před dokončením lekce. Pokud ho nedokážete spolehlivě vést, domluvte individuální práci s kvalifikovaným trenérem a vyzkoušení vhodného vybavení."
+          ],
+          "sources": [
+            "dogs_leash_dt",
+            "dogs_leash_battersea"
+          ]
+        },
+        {
+          "heading": "Čichání použijte jako součást procházky",
+          "paragraphs": [
+            "Pro psa může být přístup k zajímavému místu významnou odměnou. Když dokáže kus cesty projít na volném vodítku, dovolte mu na vhodném místě očichat trávník. Není nutné požadovat neustálý oční kontakt. Včasný signál pro přestávku vám také pomůže oddělit krátký soustředěný nácvik od běžného prozkoumávání.",
+            "Následující přehled je praktickou pomůckou pro plán trasy. Nenahrazuje posouzení konkrétní reakce psa, ale může vám pomoci vybrat rozumný další krok."
+          ],
+          "sources": [
+            "dogs_leash_rspca",
+            "dogs_leash_battersea"
+          ],
+          "table": {
+            "headers": [
+              "Situace",
+              "Vhodný další krok"
+            ],
+            "rows": [
+              [
+                "Doma jde několik kroků plynule.",
+                "Zkuste stejný krátký úkol v klidném venkovním místě."
+              ],
+              [
+                "Venku sleduje každý pach.",
+                "Dejte nejdřív prostor k očichání a zkraťte tréninkový úsek."
+              ],
+              [
+                "Při míjení psa ztratí kontakt.",
+                "Přidejte odstup a pracujte na snadnější vzdálenosti."
+              ],
+              [
+                "Oba jste unavení a podráždění.",
+                "Lekci ukončete a naplánujte příští v klidnější dobu."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Jak poznat skutečný pokrok",
+          "paragraphs": [
+            "Sledujte, zda se prodlužují klidné úseky, pes se častěji sám orientuje na vás a po rozptýlení se snáze vrací ke společné chůzi. Porovnávejte podobné podmínky. Jedna hektická procházka o víkendu nevypovídá totéž co pravidelná klidná ranní trasa.",
+            "Postupně přenášejte dovednost k dalším členům domácnosti a do jiných míst. Při změně prostředí může být potřeba znovu častěji odměňovat. Pokud se pes začne procházek bát, odmítá pohyb nebo náhle mění chování, řešte příčinu s veterinářem či odborníkem. Více opakování stejného úkolu nemusí být správnou odpovědí."
+          ],
+          "sources": [
+            "dogs_leash_battersea"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Je lepší obojek, nebo postroj?",
+          "answer": "Záleží na bezpečném usazení, zdravotních potřebách a způsobu vedení. Postroj musí dobře sedět a neumožnit snadné vyvléknutí. Ani dobře vybraný kus nenahradí nácvik. Pokud pes silně táhne nebo se leká, vybavení řešte individuálně."
+        },
+        {
+          "question": "Musí pes chodit celou procházku u levé nohy?",
+          "answer": "Pro běžnou procházku obvykle potřebujete především volné vodítko a bezpečné míjení. Stranu si při nácviku sjednoťte, aby byl úkol čitelný. Dopřejte také přiměřený prostor k čichání a jasně rozlišujte soustředěný úsek a volnější pohyb.",
+          "sources": [
+            "dogs_leash_battersea"
+          ]
+        },
+        {
+          "question": "Proč doma umí chodit, ale venku táhne?",
+          "answer": "Venku se zvyšuje obtížnost kvůli pachům, pohybu a zvukům. Začněte znovu krátkými lehkými úseky v klidném místě. Teprve podle úspěchu přidávejte podněty. Přenos dovednosti do nového prostředí je další část učení.",
+          "sources": [
+            "dogs_leash_dt"
+          ]
+        },
+        {
+          "question": "Za jak dlouho psa tahání odnaučím?",
+          "answer": "Jednotný termín není poctivé slíbit. Rozhoduje dosavadní zkušenost, prostředí, pravidelnost a schopnost reagovat na konkrétního psa. Měřte pokrok na srovnatelných úsecích a při neúspěchu upravte podmínky nebo vyhledejte podporu."
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-naucit-psa-privolani",
+        "poradna/socializace-stenete"
+      ],
+      "category_paths": [
+        "/psi/venceni/voditka/",
+        "/psi/venceni/postroje/"
+      ]
+    },
+    {
+      "slug": "jak-naucit-psa-privolani",
+      "title": "Jak naučit psa přivolání: od prvního povelu po rušivé prostředí",
+      "meta_description": "Jak naučit psa přivolání krok za krokem. Zvolte signál a odměnu, nacvičte bezpečné připnutí a postupně přidávejte vzdálenost i rušivé podněty.",
+      "summary": "Přivolání budujte jako příjemný návrat k člověku. Začněte z malé vzdálenosti bez rušení, příchod odměňte a postupně přidávejte obtížnost. Dokud reakce není spolehlivá v daném prostředí, využijte bezpečné jištění.",
+      "species": "pes",
+      "category_label": "Venčení a výcvik",
+      "categories": [
+        "venceni"
+      ],
+      "product_terms": [
+        "stopov",
+        "výcvikové vodít",
+        "vycvikove vodit",
+        "postroj"
+      ],
+      "selection_note": "Dlouhé vodítko a dobře sedící postroj mohou jistit nácvik. Před nákupem porovnejte délku, hmotnost, úchop a vhodnost pro konkrétního psa; nejde o garanci přivolání.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Používejte jeden srozumitelný přivolávací signál.",
+        "Odměňujte návrat a někdy psa znovu uvolněte k bezpečné aktivitě.",
+        "Vzdálenost a rozptýlení zvyšujte odděleně, s vhodným jištěním."
+      ],
+      "sections": [
+        {
+          "heading": "Domluvte signál a odměnu, které mají pro psa význam",
+          "paragraphs": [
+            "Přivolávací signál může být krátké slovo nebo konkrétní zvuk píšťalky. V domácnosti se dohodněte na stejném provedení. Jméno psa často znamená jen „věnuj mi pozornost“, proto se hodí rozlišit oslovení a samotné přivolání. Vyberte kombinaci, kterou dokážete použít srozumitelně i venku.",
+            "Odměnu vybírejte podle konkrétního psa. Může to být vhodné jídlo, společná hra nebo jiná aktivita, kterou má rád. Blue Cross doporučuje vytvořit příjemné očekávání spojené se signálem. Připravte odměnu tak, abyste po příchodu psa nezdržovali hledáním na dně batohu.",
+            "Praktický první úkol pro rodinu: napište na stejné místo signál, způsob odměny a uvolňovací slovo. Je to drobnost, ale zabrání tomu, aby každý člověk používal jinou větu a od psa očekával totéž. Dovednost potom procvičujte i s dalšími venčícími lidmi."
+          ],
+          "sources": [
+            "dogs_recall_blue"
+          ]
+        },
+        {
+          "heading": "První pokusy udělejte doma nebo v bezpečně uzavřeném prostoru",
+          "paragraphs": [
+            "Začněte velmi blízko, když pes není plně zaměstnaný něčím jiným. Získejte jeho pozornost, přívětivě ho pozvěte k sobě a při příchodu odměňte. Pokud potřebuje pomoc, můžete v bezpečném prostoru udělat krok od něj, aby vás chtěl následovat. Když porozumí jednoduchému pohybu, přidejte sjednocený signál.",
+            "Každý pokus plánujte tak, aby měl velkou šanci na úspěch. Zpočátku stačí několik krátkých opakování. Nepoužívejte přivolání současně k ukončení hry, nepříjemné manipulaci a zákazu všeho zajímavého. Pes potřebuje dostatek zkušeností, že příchod k vám stojí za to.",
+            "Vlastní modelový plán může mít tři prostředí: nejprve pokoj, potom chodbu a nakonec klidný bezpečný venkovní prostor. Nejde o povinné tři dny. Ke změně přistupte, až je předchozí situace pro psa snadná, a v novém místě zase zkraťte vzdálenost."
+          ],
+          "sources": [
+            "dogs_recall_dt",
+            "dogs_recall_battersea"
+          ]
+        },
+        {
+          "heading": "Návrat dokončete u člověka, ne metr před ním",
+          "paragraphs": [
+            "Praktické přivolání končí tam, kde můžete psa bezpečně připnout. Postupně ho zvykejte na klidný dotek u obojku nebo postroje a na manipulaci s karabinou. Tuto část nacvičujte samostatně v příjemné situaci. Pokud se doteku vyhýbá, nesahejte po něm pokaždé rychle shora.",
+            "RSPCA doporučuje, aby přivolání neznamenalo výhradně připnutí a konec zábavy. Někdy po odměně znovu umožněte pokračovat v bezpečné aktivitě. Pes tak nemusí řešit, zda se návratem vzdá všeho zajímavého na zbytek procházky.",
+            "Modelový příklad: na oplocené ploše psa přivoláte, odměníte, krátce připnete a znovu uvolníte. Jindy po stejném úkonu procházka skutečně skončí. Cílem je, aby samotný příchod a připnutí nebyly vždy předzvěstí ztráty příjemné činnosti."
+          ],
+          "sources": [
+            "dogs_recall_rspca"
+          ]
+        },
+        {
+          "heading": "Přidávejte jednu obtížnost a sledujte kvalitu reakce",
+          "paragraphs": [
+            "Vzdálenější pes, nové místo a hra s jiným psem jsou různé úkoly. Pokud je přidáte současně, skok může být příliš velký. Nejprve procvičujte o něco větší vzdálenost ve známém prostředí. Při prvním drobném rozptýlení se zase přibližte.",
+            "Battersea doporučuje připravit kontrolovatelnou situaci s pomocníkem. Ten může na chvíli ukončit méně zajímavou aktivitu, zatímco druhý člověk psa přivolá a odmění. Rušení musí jít přizpůsobit. Náhodná smečka v parku je pro první nácvik odvolání od psů nepřehledná.",
+            "Následující vlastní přehled pomáhá rozhodnout, co zjednodušit. Nejde o test, podle kterého se automaticky povoluje volný pohyb."
+          ],
+          "sources": [
+            "dogs_recall_battersea"
+          ],
+          "table": {
+            "headers": [
+              "Co se děje",
+              "Co upravit v příštím pokusu"
+            ],
+            "rows": [
+              [
+                "Pes reaguje doma, v parku nevnímá oslovení.",
+                "Zvolte klidnější místo a menší vzdálenost."
+              ],
+              [
+                "Přijde, ale uhne při sahání na postroj.",
+                "Odděleně nacvičte příjemný dotek a připnutí."
+              ],
+              [
+                "Otáčí se až po několika opakováních signálu.",
+                "Zjednodušte situaci a používejte signál uvážlivě."
+              ],
+              [
+                "Přijde ke svému člověku, k partnerovi ne.",
+                "Dejte partnerovi snadné pokusy a stejný způsob odměňování."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Dlouhé vodítko je jištění, ne nástroj k cukání",
+          "paragraphs": [
+            "Dogs Trust při venkovním nácviku doporučuje dlouhé vodítko připnuté k dobře sedícímu postroji. Délku vybírejte podle prostoru a schopnosti vodítko bezpečně spravovat. U chodníku, dětí, cyklistů nebo většího počtu psů může dlouhá šňůra překážet a vytvořit další riziko.",
+            "Nedovolte, aby pes ve vysoké rychlosti narazil do konce šňůry, a neomotávejte ji kolem ruky nebo těla. Před skutečným tréninkem si nacvičte držení a zkracování v klidu. Pokud je pes velmi silný nebo se prudce rozbíhá, nechte si bezpečnou manipulaci ukázat trenérem.",
+            "Záměrem je dovolit přiměřený pohyb a přitom předcházet útěku do nebezpečí. Vodítko nenahrazuje odpovídající místo ani dohled. Úspěšný pokus u domu sám neznamená, že je bezpečné psa odepnout poblíž zvěře, silnice nebo hospodářských zvířat."
+          ],
+          "sources": [
+            "dogs_recall_dt"
+          ]
+        },
+        {
+          "heading": "Co dělat, když pes nepřijde",
+          "paragraphs": [
+            "Neopakujte signál bez konce a nesnažte se překřičet situaci, která je nad jeho současné schopnosti. Zachovejte bezpečné jištění, přibližte se tak, abyste mohli získat pozornost, a další nácvik výrazně usnadněte. V otevřeném nebezpečném prostoru nemá přednost dokončení povelu, ale bezpečné zajištění psa.",
+            "Když nakonec dorazí, netrestejte samotný návrat. Pro další plán si poznamenejte, co jej zaujalo a z jaké vzdálenosti ještě dokázal reagovat. Místo závěru „musí dostat důraznější povel“ máte konkrétní údaj pro změnu podmínek.",
+            "Častým problémem je také příliš brzké zrušení odměny. Spolehlivý návrat z náročné situace má hodnotu. Průběžně ho oceňujte a přemýšlejte, zda je nabízená odměna pro psa v danou chvíli opravdu zajímavá. Nemusí být stejná při každé procházce."
+          ],
+          "sources": [
+            "dogs_recall_rspca",
+            "dogs_recall_blue"
+          ]
+        },
+        {
+          "heading": "Plán pro další týdny a reálné hranice",
+          "paragraphs": [
+            "V jednoduchém zápisu rozlišujte místo, vzdálenost, typ rozptýlení a to, zda pes přišel na první přivolání. Nemusíte počítat každý pokus, ale pomůže poznat, že nová obtížnost nebyla připravená. Při změně venčící osoby nebo prostředí se vraťte k jednodušší verzi.",
+            "Přivolání nemá stoprocentní záruku. V rizikovém prostředí nebo tam, kde je vyžadováno vedení na vodítku, použijte jištění i u dobře trénovaného psa. Pokud opakovaně odbíhá za zvěří, bojí se vracet nebo jej neumíte bezpečně zvládnout, domluvte individuální výcvik. Cílem je bezpečný společný pohyb, ne splnění termínu pro odložení vodítka."
+          ],
+          "sources": [
+            "dogs_recall_battersea"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Můžu naučit přivolání i dospělého psa?",
+          "answer": "Ano, začít lze i v dospělosti. Zohledněte jeho zkušenosti a budujte jednoduché pozitivní pokusy. Pokud má starý signál spojený s nepříjemnými situacemi, může odborník doporučit nový. Samotná výměna slova ale nenahradí nácvik.",
+          "sources": [
+            "dogs_recall_blue"
+          ]
+        },
+        {
+          "question": "Je píšťalka lepší než hlas?",
+          "answer": "Píšťalka může nabídnout dobře opakovatelný zvuk, ale význam se pes musí naučit stejně jako u slova. Zvolte způsob, který budete mít dostupný a používat konzistentně. Předem domluvte přesný zvuk se všemi, kdo psa venčí.",
+          "sources": [
+            "dogs_recall_dt"
+          ]
+        },
+        {
+          "question": "Proč se pes vrací, jen když vidí pamlsek?",
+          "answer": "Možná se naučil následovat viditelnou odměnu místo reakce na signál. V jednoduchém prostředí mějte odměnu připravenou, ale ne stále před jeho nosem. Oceňte příchod a obtížnost přidávejte pozvolna. Při nejasném postupu si nechte nácvik zkontrolovat."
+        },
+        {
+          "question": "Kdy mohu přestat používat dlouhé vodítko?",
+          "answer": "Rozhodujte podle spolehlivosti v konkrétním prostředí, bezpečnosti místa a platných místních pravidel. Jeden povedený pokus nestačí. Kolem silnice, zvěře či jiných rizik je jištění rozumné i při dobrém přivolání."
+        }
+      ],
+      "related": [
+        "poradna/jak-naucit-psa-na-voditku",
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-zabavit-psa-doma"
+      ],
+      "category_paths": [
+        "/psi/venceni/stopovaci-voditka/"
+      ]
+    },
+    {
+      "slug": "socializace-stenete",
+      "title": "Socializace štěněte: co poznávat a jak ho nepřetížit",
+      "meta_description": "Socializace štěněte v praxi: lidé, psi, zvuky, manipulace i nové prostředí. Naučte se volit tempo a bezpečné zkušenosti podle reakcí svého psa.",
+      "summary": "Socializace znamená postupné příjemné seznamování s běžným životem. Štěně nemusí zdravit každého psa ani zažít vše najednou. Důležité jsou klidné zkušenosti, možnost odstoupit a bezpečný plán dohodnutý s veterinářem.",
+      "species": "pes",
+      "category_label": "Výchova štěněte",
+      "categories": [
+        "venceni"
+      ],
+      "product_terms": [
+        "postroj",
+        "vodít",
+        "vodit"
+      ],
+      "selection_note": "Pro bezpečný pohyb venku porovnávejte dobře sedící postroje a vhodná vodítka. Pomůcka nenahrazuje odstup, dohled ani plán socializace podle reakcí štěněte.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Sledujte kvalitu zkušenosti, ne počet odškrtnutých setkání.",
+        "Štěně má mít možnost zůstat dál nebo kontakt ukončit.",
+        "Možnosti před dokončením očkování proberte s veterinářem."
+      ],
+      "sections": [
+        {
+          "heading": "Co se štěně při socializaci učí",
+          "paragraphs": [
+            "Běžný život zahrnuje více než kontakt s jinými psy: návštěvu, zvuk výtahu, kočárek, mokrý chodník, jízdu autem i jemné osahání tlapky. Socializací pomáháte štěněti tyto situace poznávat bez nadměrného strachu. Vedle sociálních kontaktů tedy připravujete i zkušenosti s prostředím a péčí.",
+            "AVSAB zdůrazňuje význam prvních měsíců života. Z toho neplyne závod o co nejvíce zážitků ani záruka povahy v dospělosti. Dobrá zkušenost může být velmi nenápadná: štěně z pohodlné vzdálenosti pozoruje projíždějící vozík, zůstává uvolněné a potom se vrátí ke své činnosti. Nemusí dojít až k vozíku a nechat se u něj vyfotit."
+          ],
+          "sources": [
+            "dogs_social_avsab"
+          ]
+        },
+        {
+          "heading": "Jak začít před dokončením očkování",
+          "paragraphs": [
+            "Potřeba časných zkušeností se potkává s ochranou před infekcí. Bezpečné možnosti proberte s veterinářem, který zná očkování štěněte a místní podmínky. Není vhodné přebírat z internetu univerzální datum, kdy má každé štěně začít chodit po veřejných plochách.",
+            "RSPCA uvádí například postupné seznamování doma a pozorování venku z náruče či vhodného způsobu přenášení. Konkrétní řešení musí být pohodlné a bezpečné pro štěně i člověka. Při seznamování se známými psy ověřte jejich zdravotní stav a vhodnost kontaktu s veterinářem. Rušný psí park není nezbytnou první zastávkou.",
+            "Připravte si před konzultací vlastní podmínky: bydlíte v centru města, máte uzavřenou zahradu, známého klidného psa nebo potřebujete používat výtah? S konkrétními otázkami dostanete použitelnější plán než s obecným „může už ven?“. Domácí zvuky, různé oděvy lidí a klidná manipulace mezitím nabízejí řadu malých příležitostí."
+          ],
+          "sources": [
+            "dogs_puppy_rspca",
+            "dogs_social_avsab"
+          ]
+        },
+        {
+          "heading": "Jednu zkušenost rozdělte na několik snadných částí",
+          "paragraphs": [
+            "U nové věci lze měnit vzdálenost, hlasitost, rychlost pohybu i délku pobytu. Začněte nejjednodušší verzí. Vysavač může nejprve stát vypnutý v místnosti; hlasitý provoz a pohyb současně by byly mnohem těžší. Štěně se nemusí přiblížit jen proto, že mu předmět ukazujete.",
+            "Dogs Trust doporučuje seznamování v době, kdy je štěně klidné, a ukončení při známkách strachu nebo přetížení. Pokud přijímá vhodnou odměnu, můžete příjemné zkušenosti propojit, ale jídlem ho nelákejte až do situace, ze které by jinak chtělo odejít.",
+            "Modelový příklad: cílem je klid u výtahu. Nejprve můžete pozorovat chodbu v klidné době, jindy slyšet otevření dveří z větší vzdálenosti a až při pohodové reakci se posunout blíž. Nemusíte během jedné lekce vstoupit, zavřít dveře a absolvovat jízdu. Konec u snadného kroku je plnohodnotná zkušenost."
+          ],
+          "sources": [
+            "dogs_social_dt"
+          ]
+        },
+        {
+          "heading": "Lidé a psi: prostor pro volbu je součástí plánu",
+          "paragraphs": [
+            "Při setkání požádejte druhého člověka, aby se na štěně nevrhal a nesahal mu hned nad hlavu. Může stát nebo sedět stranou a nechat mu prostor k vlastnímu přiblížení. Některá štěňata uvítají kontakt, jiná nejprve potřebují pozorovat. Děti musí mít přiměřenou aktivní podporu dospělých.",
+            "U psích kontaktů vybírejte vhodné prostředí a klidného známého psa. Sledujte obě zvířata, umožněte přestávku a ukončete situaci, pokud jedno opakovaně uniká nebo je zahlcované. Štěně nemusí hrát s každým kolemjdoucím psem. Klidné míjení z dostatečného odstupu je také užitečná dovednost.",
+            "Pro vlastní výběr setkání si položte tři otázky: mohu kontakt snadno ukončit, je kolem dost místa a chová se druhá strana předvídatelně? Když některá odpověď zní ne, zvolte jinou situaci. Právě tato organizace často rozhoduje, zda bude zkušenost přiměřená."
+          ],
+          "sources": [
+            "dogs_social_battersea"
+          ]
+        },
+        {
+          "heading": "Praktický přehled toho, co poznávat",
+          "paragraphs": [
+            "Seznam používejte jako připomínku oblastí života, ne jako požadavek dokončit vše v jednom týdnu. Vyberte zejména situace, které vaše domácnost skutečně potřebuje. U každé si zapište reakci a příští snadný krok. Následující tabulka je vlastní organizační pomůcka sestavená pro běžný den."
+          ],
+          "sources": [
+            "dogs_social_dt"
+          ],
+          "table": {
+            "headers": [
+              "Oblast",
+              "Příklad snadného začátku",
+              "Užitečná poznámka"
+            ],
+            "rows": [
+              [
+                "Lidé",
+                "Klidná návštěva bez nuceného hlazení.",
+                "Může štěně samo přijít i odejít?"
+              ],
+              [
+                "Zvuky",
+                "Krátký tichý zvuk z pohodlné vzdálenosti.",
+                "Zůstává uvolněné i po zaznění?"
+              ],
+              [
+                "Povrchy",
+                "Bezpečný neklouzavý povrch vedle známého.",
+                "Zkoumá ho dobrovolně?"
+              ],
+              [
+                "Manipulace",
+                "Krátký jemný dotek a pauza.",
+                "Nevyhýbá se další nabídce kontaktu?"
+              ],
+              [
+                "Doprava",
+                "Klidné pozorování stojícího auta.",
+                "Co přidat příště: přiblížení, nástup, nebo zvuk?"
+              ],
+              [
+                "Psi",
+                "Pozorování vhodného psa s odstupem.",
+                "Má obě zvířata pod kontrolou jejich člověk?"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Kdy zvolnit a co udělat po leknutí",
+          "paragraphs": [
+            "Uhýbání, snaha schovat se, ztuhnutí nebo opakovaný pokus odejít jsou důvodem situaci usnadnit. Jeden projev posuzujte v souvislostech: například zívnutí může mít více významů. Když ale vidíte, že se štěně necítí dobře, nepotřebujete čekat na dokonale jistou interpretaci všech signálů.",
+            "Přidejte odstup nebo odejděte na klidné místo. Nesnažte se štěně držet u zdroje strachu, dokud „si nezvykne“. Po zklidnění můžete jindy vyzkoušet slabší verzi podnětu. Pokud je reakce silná nebo se opakuje i při velmi lehké variantě, požádejte o odbornou pomoc.",
+            "Po náročném zážitku nepřidávejte automaticky další úkol jen kvůli připravenému seznamu. Pro domácí záznam je užitečné napsat, co jste změnili a zda to pomohlo. Zápis „u stejného auta klid z větší vzdálenosti“ má praktickou hodnotu; pouhé „auta splněna“ další rozhodnutí neusnadní."
+          ],
+          "sources": [
+            "dogs_social_battersea"
+          ]
+        },
+        {
+          "heading": "Jak vybrat lekci pro štěňata a pokračovat doma",
+          "paragraphs": [
+            "Ptejte se předem na velikost skupiny, dohled, zdravotní podmínky, způsob oddělování psů a používané metody. Dobrá lekce umožňuje odstup, pauzu a individuální tempo. Pusťte z hlavy představu, že smyslem kurzu musí být neřízená společná hra všech štěňat.",
+            "RSPCA doporučuje výcvik založený na odměnách. Vyberte člověka, který vysvětlí, co pozoruje, a dovolí vám úkol přerušit. Otázka „co uděláte, když se moje štěně bojí?“ bývá při výběru užitečnější než seznam triků, které mají účastníci zvládnout.",
+            "Na doma si odneste jeden či dva konkrétní kroky podle své situace. Pokračujte v klidných zkušenostech i v dalších měsících a při nových obtížích se vraťte k lehčí verzi. Socializace nepřestává být důležitá jen proto, že skončil jeden kurz nebo jste vyplnili tabulku."
+          ],
+          "sources": [
+            "dogs_puppy_rspca"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Musí štěně při socializaci poznat co nejvíce psů?",
+          "answer": "Počet kontaktů není hlavním měřítkem. Vybírejte vhodné, klidné situace a učte i pozorování či míjení bez kontaktu. Jedno příjemné setkání s možností odstupu může být užitečnější než zahlcující hra v davu.",
+          "sources": [
+            "dogs_social_battersea"
+          ]
+        },
+        {
+          "question": "Mám čekat na všechna očkování, než začnu?",
+          "answer": "S bezpečnými zkušenostmi můžete začít doma. Konkrétní venkovní možnosti a setkání se psy proberte s veterinářem podle očkování a místních rizik. AVSAB zdůrazňuje význam rané socializace a hledání bezpečných cest k ní.",
+          "sources": [
+            "dogs_social_avsab"
+          ]
+        },
+        {
+          "question": "Co když si štěně nechce vzít pamlsek?",
+          "answer": "Může být syté, rozptýlené nebo v nepohodě. Posuzujte celou situaci a zkuste menší náročnost. Odmítání potravy nepřekonávejte tím, že ho nalákáte ještě blíž k věci, které se vyhýbá. Cílem je dobrovolná pohodová zkušenost."
+        },
+        {
+          "question": "Je po třetím nebo čtvrtém měsíci pozdě?",
+          "answer": "Rané období má význam, ale péče o zkušenosti psa pokračuje dál. U staršího štěněte přizpůsobte tempo tomu, co zná a zvládá. Silný strach řešte individuálně; krátká lhůta v internetové tabulce není důvodem vystavit psa zahlcení."
+        }
+      ],
+      "related": [
+        "poradna/stene-kouse",
+        "poradna/jak-naucit-psa-na-voditku",
+        "poradna/cestovani-se-psem-v-aute"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/venceni/voditka/"
+      ]
+    },
+    {
+      "slug": "jak-zabavit-psa-doma",
+      "title": "Jak zabavit psa doma: jednoduché hry, čichání a klidný odpočinek",
+      "meta_description": "Jak zabavit psa doma i bez drahých hraček. Vyzkoušejte hledání potravy a hraček, krátké učení i jednoduchý plán aktivit podle jeho potřeb.",
+      "summary": "Doma střídejte krátké hledání, společnou hru, jednoduché učení a odpočinek. Začněte snadno a sledujte zájem psa. Hlavolam nemusí být složitý ani drahý; důležité je, aby ho pes zvládal bezpečně a bez frustrace.",
+      "species": "pes",
+      "category_label": "Hry a domácnost",
+      "categories": [
+        "hracky",
+        "misky"
+      ],
+      "product_terms": [
+        "hlavolam",
+        "čmuch",
+        "cmuch",
+        "plnic",
+        "interaktiv",
+        "lízac",
+        "lizac",
+        "zpomalovac"
+      ],
+      "selection_note": "Hlavolamy a krmné hračky porovnávejte podle velikosti, snadnosti čištění a možnosti jednoduchého začátku. První použití sledujte; nákup pomůcky nenahrazuje společný čas ani přiměřený pohyb.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Začněte jednoduchým úkolem, ve kterém pes snadno uspěje.",
+        "Jídlo použité při hrách započítejte do jeho denního příjmu.",
+        "Hru ukončete nebo usnadněte, pokud pes ničí pomůcku nebo je přetížený."
+      ],
+      "sections": [
+        {
+          "heading": "Nejdřív se podívejte, co váš pes potřebuje",
+          "paragraphs": [
+            "Jinou aktivitu ocení pes, který vyhledává čichání, a jinou ten, který rád spolupracuje s člověkem. Zpozorněte také, zda se opravdu nudí, nebo je unavený a neumí v rušné domácnosti odpočívat. Další míček nemusí odpovědět na každé pobíhání po bytě.",
+            "Dogs Trust popisuje více podob obohacení: průzkum, společnou hru, učení i možnost volby. Na doma z toho plyne praktický postup: nenabízejte celý koš hraček naráz. Vyberte jednu krátkou aktivitu a pozorujte, zda o ni pes stojí, zda ji zvládá a jak se chová potom.",
+            "Pro vlastní přehled si vytvořte tři skupiny: „baví ho“, „zatím moc těžké“ a „nevyhledává“. Do první mohou patřit hry zdarma, do druhé koupený hlavolam a do třetí oblíbená hračka sousedova psa. Takový seznam pomůže utrácet podle skutečných preferencí."
+          ],
+          "sources": [
+            "dogs_enrichment_dt"
+          ]
+        },
+        {
+          "heading": "Hledání potravy: začněte několika viditelnými kousky",
+          "paragraphs": [
+            "Na čistou bezpečnou plochu dejte několik kousků vhodného krmiva a nechte psa hledat. Na začátku je nemusíte důkladně skrývat. Smyslem je, aby pochopil jednoduchou aktivitu a zažil úspěch. Postupně můžete zvětšit plochu nebo mírně ztížit umístění.",
+            "Battersea doporučuje využít část běžné denní dávky. Pokud přidáváte pamlsky navíc, zohledněte je v krmení. Při zdravotně stanoveném jídelníčku nevymýšlejte vlastní náplně; použijte to, co má pes schválené. Krmivo neschovávejte na nebezpečná nebo obtížně čistitelná místa.",
+            "Modelové provedení v malém bytě: vyhraďte kousek snadno omyvatelné podlahy, odložte tam malé množství krmiva a potom plochu zkontrolujte. Není potřeba zásobit celý obývák. Záznam „ochotně hledal, pak odešel odpočívat“ vám napoví více než čas měřený na stopkách."
+          ],
+          "sources": [
+            "dogs_games_battersea"
+          ]
+        },
+        {
+          "heading": "Dvě hry bez nákupu: oblíbená hračka a jednoduché hledání",
+          "paragraphs": [
+            "Pro psa, který rád nosí konkrétní hračku, ji nejdřív položte na viditelné místo a povzbuďte ho k nalezení. Až pochopí princip, může hračka částečně vykukovat zpoza bezpečného předmětu. Neschovávejte ji vysoko ani do prostoru, kde by pes musel převracet nábytek. Blue Cross uvádí hledání hračky jako alternativu k potravní hře.",
+            "Jinou vlastní variantou je krátká domácí stezka se dvěma snadnými úkoly: najít hračku a přinést ji na známé místo, pokud přinášení už umí. Nemusíte přidávat všechny kroky současně. Nejprve procvičte každý zvlášť a pak je propojte.",
+            "Při hledání člověka se schovejte jen na snadno dostupné bezpečné místo a přivolejte psa, který už tento signál zná. Neutíkejte přes kluzkou podlahu a nevybízejte ho ke skokům přes nábytek. Připravte prostředí tak, aby i nadšené hledání mohlo proběhnout bez nečekaných překážek."
+          ],
+          "sources": [
+            "dogs_games_blue"
+          ]
+        },
+        {
+          "heading": "Hlavolam, čmuchací kobereček nebo plnicí hračka?",
+          "paragraphs": [
+            "Pomůcku vybírejte podle toho, jak pes pracuje. U potravního hlavolamu musí být srozumitelné, co má zkusit. Začněte s lehce dostupnou odměnou a pomozte mu snížením obtížnosti, pokud úkol neumí vyřešit. Štěkání, odhazování nebo kousání celé konstrukce nemusí znamenat, že ho hra správně zaměstnává.",
+            "Blue Cross zdůrazňuje přiměřenou obtížnost a postupné změny. Nekupujte automaticky nejsložitější variantu. Důležité jsou také rozměry otvorů, stabilita a čištění. U čmuchacího koberečku sledujte, zda pes opravdu hledá, nebo polyká textil. U plnicí hračky ověřte, že z ní neodděluje části.",
+            "Následující přehled shrnuje praktické otázky před nákupem. Nejlépe využijete pomůcku, jejíž funkci potřebujete a kterou dokážete pravidelně udržovat."
+          ],
+          "sources": [
+            "dogs_enrichment_blue"
+          ],
+          "table": {
+            "headers": [
+              "Pomůcka",
+              "Co si ověřit"
+            ],
+            "rows": [
+              [
+                "Čmuchací kobereček",
+                "Materiál, praní a to, zda pes netrhá či nepolyká pásky."
+              ],
+              [
+                "Plnicí hračka",
+                "Velikost, přístup k náplni a možnost vyčistit vnitřek."
+              ],
+              [
+                "Posuvný hlavolam",
+                "Jednoduchý počáteční úkol, velikost dílů a stabilitu."
+              ],
+              [
+                "Zpomalovací miska",
+                "Vhodný tvar pro psa a snadné úplné umytí."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Krátké učení může být součástí společné zábavy",
+          "paragraphs": [
+            "Vyberte jednu jednoduchou dovednost, kterou využijete v běžném životě: příchod na zavolání z malé vzdálenosti, klidné čekání na podložce nebo dobrovolné přiblížení k postroji. V několika snadných pokusech odměňujte to, co chcete vidět. Délku přizpůsobte zájmu a soustředění psa.",
+            "Není nutné předvádět pokročilé triky. Pro deštivé odpoledne může být hodnotnější krátký příjemný nácvik manipulace než divoké běhání za míčkem po bytě. Nepřidávejte fyzicky náročné pohyby jen proto, že na videu vypadají efektně. U štěněte, seniora nebo psa v rekonvalescenci řešte omezení s veterinářem.",
+            "Po lekci pomůcky ukliďte a umožněte přechod ke klidnější činnosti. Když pes ztrácí zájem, nepokoušejte se udržet ho neustálým zvyšováním intenzity. Nabídka může skončit i po několika povedených okamžicích."
+          ],
+          "sources": [
+            "dogs_enrichment_dt"
+          ]
+        },
+        {
+          "heading": "Více psů, jídlo a bezpečnost při hře",
+          "paragraphs": [
+            "Potravní aktivity nabízejte více psům podle jejich vztahu a potřeb; často je vhodné umožnit každému vlastní oddělený prostor. Nenechte rychlejšího psa obcházet ostatní a vybírat jejich pomůcky. Při hlídání potravy nebo napětí situaci dál nezkoušejte vyhrocovat a pro další plán vyhledejte odbornou pomoc.",
+            "Battersea doporučuje dohled nad hlavolamy a krmnými hračkami kvůli možnému kousání či polknutí částí. Domácí improvizace z krabice nebo textilu není automaticky bezpečnější než výrobek z obchodu. Když pes materiál trhá a jí, zvolte jinou aktivitu. Nedávejte mu předměty s drobnými snadno oddělitelnými součástmi.",
+            "Po skončení zkontrolujte stav pomůcky a zbytky potravy. Hygiena je součástí používání, ne drobný detail při výběru. Před koupí si představte, jak výrobek po každé konkrétní náplni rozeberete a umyjete."
+          ],
+          "sources": [
+            "dogs_games_battersea"
+          ]
+        },
+        {
+          "heading": "Jak sestavit běžný den bez neustálého programu",
+          "paragraphs": [
+            "Zkuste navázat jednu krátkou aktivitu na přirozenou část dne, například několik hledacích pokusů po příchodu domů a jednoduché učení v klidné odpolední chvíli. Nevyplňujte každou pauzu zábavou. Pes potřebuje i nerušený odpočinek a přiměřený pohyb podle svých možností.",
+            "Pro vlastní plán stačí tři otázky: co mu dnes udělalo radost, co bylo příliš náročné a měl prostor odpočívat? Neexistuje spolehlivý převod typu „deset minut hlavolamu nahradí hodinu venčení“. Rozhodujte podle potřeb konkrétního psa. Domácí hry také samy neřeší strach z odloučení.",
+            "Pokud se navzdory přiměřenému režimu objevuje dlouhodobý neklid, náhlá změna chování nebo pes neumí odpočívat, proberte situaci s veterinářem a případně odborníkem na chování. Vhodně zvolená rada může pomoci více než rozšíření koše hraček."
+          ],
+          "sources": [
+            "dogs_enrichment_dt",
+            "dogs_enrichment_blue"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Jak zabavit psa, když venku prší?",
+          "answer": "Zvolte krátké hledání krmiva či hračky, jednoduché učení a přiměřenou společnou hru. Venčení a potřebu pohybu upravte podle psa a podmínek; domácí hlavolam není univerzální náhradou pobytu venku."
+        },
+        {
+          "question": "Můžu nechat psa s hlavolamem samotného?",
+          "answer": "První použití vždy sledujte. Pokud pomůcku kouše, trhá nebo polyká části, není pro takové použití vhodná. Dodržujte pokyny výrobce. Zábavná pomůcka sama nepotvrzuje, že pes zvládá odloučení.",
+          "sources": [
+            "dogs_games_battersea"
+          ]
+        },
+        {
+          "question": "Musím na každou hru použít pamlsky?",
+          "answer": "Nemusíte. Některé psy baví hledat hračku nebo spolupracovat s člověkem. Když používáte jídlo, lze podle vhodnosti využít část běžné dávky. Rozhoduje zájem psa a to, co mu vyhovuje.",
+          "sources": [
+            "dogs_games_blue"
+          ]
+        },
+        {
+          "question": "Jak poznám, že je hlavolam příliš těžký?",
+          "answer": "Sledujte, zda se pes pokouší řešit úkol a postupně uspívá, nebo se opakovaně rozčiluje, pomůcku jen kouše a vzdává ji. Zpřístupněte odměnu a vraťte se k jednodušší verzi. Výrobek není lepší jen proto, že na něj pes dlouho nemůže přijít.",
+          "sources": [
+            "dogs_enrichment_blue"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/odolne-hracky-pro-psa",
+        "poradna/jak-naucit-psa-byt-sam",
+        "poradna/jak-naucit-psa-privolani"
+      ],
+      "category_paths": [
+        "/psi/hracky/cmuchaci-koberecky/",
+        "/psi/hracky/interaktivni/"
+      ]
+    },
+    {
+      "slug": "cestovani-se-psem-v-aute",
+      "title": "Cestování se psem v autě: příprava, jištění a pohodová cesta",
+      "meta_description": "Cestování se psem v autě krok za krokem: výběr jištění, zvykání na jízdu, přestávky, nevolnost i praktický seznam věcí před odjezdem.",
+      "summary": "Pohodová cesta začíná vhodným jištěním a postupným zvykáním na auto. Připravte vodu, bezpečné přestávky a zkontrolujte podmínky přímo u psa. Opakovanou nevolnost nebo silný strach řešte před další cestou s veterinářem.",
+      "species": "pes",
+      "category_label": "Cestování se psem",
+      "categories": [
+        "cestovani",
+        "misky"
+      ],
+      "product_terms": [
+        "přeprav",
+        "preprav",
+        "aut",
+        "cestov"
+      ],
+      "selection_note": "Přepravní vybavení porovnávejte podle přesného modelu, rozměrů a návodu k upevnění. Zařazení do katalogu nepotvrzuje absolvování nárazových zkoušek ani vhodnost do vašeho auta.",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "reviewed": "2026-12-07",
+      "takeaway": [
+        "Použijte vybavení určené pro převoz a správně je upevněte.",
+        "Nácvik začíná u stojícího auta, ne dlouhým výletem.",
+        "Psa nenechávejte samotného v autě; při obtížích jízdu bezpečně přerušte."
+      ],
+      "sections": [
+        {
+          "heading": "Vyřešte místo a jištění ještě před první delší cestou",
+          "paragraphs": [
+            "Pes by neměl volně přecházet po autě, dostávat se k řidiči ani být držen pouze na klíně. Cornell University doporučuje vhodné přepravní vybavení s doloženým testováním. Vyberte řešení, které odpovídá psovi i možnostem konkrétního vozidla, a použijte ho podle návodu.",
+            "Nejdřív si změřte místo v autě a aktuální rozměry psa. U boxu potřebujete ověřit vnitřní prostor i možnost bezpečného upevnění. U cestovního postroje sledujte velikost, konstrukci a předepsaný způsob připojení. Běžný vycházkový postroj není automaticky ověřené zádržné zařízení pro jízdu.",
+            "Před objednáním si zapište přesný model a variantu. Fotografie stejné značky nestačí, pokud test nebo návod platí jen pro jiný výrobek. Praktický kontrolní krok je otevřít návod výrobce ještě před nákupem a porovnat jej s úchyty a uspořádáním vašeho auta."
+          ],
+          "sources": [
+            "dogs_car_cornell",
+            "dogs_car_cps"
+          ]
+        },
+        {
+          "heading": "Jak posoudit tvrzení „testováno“ nebo „bezpečnostní“",
+          "paragraphs": [
+            "Hledejte dohledatelný výsledek pro konkrétní výrobek a popis podmínek použití. Center for Pet Safety zveřejňuje přehled nezávisle certifikovaných přepravních postrojů, boxů a přepravek. Takový údaj má jinou hodnotu než samotné reklamní slovo na nákupní kartě.",
+            "Certifikace ani nárazová zkouška nejsou slibem nulového rizika. Správný rozměr a montáž zůstávají podstatné. Pokud informace chybí, požádejte obchod nebo výrobce o odkaz na návod a podklady. Nevyvozujte ochranu při nárazu z pevného vzhledu karabiny nebo tloušťky textilu.",
+            "Následující vlastní nákupní přehled pomůže porovnat nabídky bez hodnocení, které by předstíralo naše fyzické testování."
+          ],
+          "sources": [
+            "dogs_car_cps"
+          ],
+          "table": {
+            "headers": [
+              "Co porovnat",
+              "Co potřebujete dohledat"
+            ],
+            "rows": [
+              [
+                "Určení výrobku",
+                "Výslovné použití při přepravě v autě."
+              ],
+              [
+                "Rozměr a varianta",
+                "Aktuální míry psa a označení správné velikosti."
+              ],
+              [
+                "Upevnění",
+                "Návod, potřebné úchyty a slučitelnost s vozidlem."
+              ],
+              [
+                "Doložené testování",
+                "Přesný model a veřejné podklady k výsledku."
+              ],
+              [
+                "Běžné používání",
+                "Pohodlný přístup, čištění a kontrola opotřebení."
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Zvykání rozdělte na stání, nastupování a krátký pohyb",
+          "paragraphs": [
+            "Začněte u zaparkovaného auta v bezpečném místě. Pes se může nejprve klidně přiblížit, prozkoumat okolí a odejít. Pak přidejte nastoupení, krátký pobyt v určeném prostoru a zvykání na cestovní výbavu. Motor a samotnou jízdu přidávejte až podle pohodové reakce.",
+            "Dogs Trust doporučuje postupné seznamování se zvukem i pohybem auta. První nácvik není potřeba spojovat se všemi dalšími novinkami. Nový box, hlučný motor a dlouhá cesta na neznámé místo mohou být velký skok. Příjemné krátké jízdy pomohou vytvořit rozmanitější zkušenost než převoz výhradně k nepříjemným úkonům.",
+            "Modelový plán: jedno setkání věnujete pohodovému pobytu u otevřeného zaparkovaného vozu, další snadnému nastoupení a vystoupení. Teprve později přijde krátká klidná jízda. Nejde o povinný počet dnů. Při váhání nebo silném strachu krok zjednodušte a zajistěte odbornou podporu."
+          ],
+          "sources": [
+            "dogs_car_dt"
+          ]
+        },
+        {
+          "heading": "Co připravit a zkontrolovat před odjezdem",
+          "paragraphs": [
+            "Věci používané při přestávkách dejte na dostupné místo, nikoli pod všechny kufry. Jiné předměty naopak bezpečně zajistěte, aby se při brzdění nepohybovaly kolem psa. Ještě doma si ověřte, že dokážete pohodlně otevřít box, připnout vodítko a vyvést psa bez útěku do vozovky.",
+            "Vlastní praktický seznam může vypadat takto. Upravte ho podle délky cesty a potřeb psa, místo abyste pořizovali kompletní cestovní sadu bez rozmyslu."
+          ],
+          "sources": [],
+          "bullets": [
+            "Voda, vhodná miska a dostatečná zásoba pro případ zdržení.",
+            "Vodítko a dobře sedící vybavení dostupné před otevřením auta.",
+            "Sáčky, savý ručník, úklidové pomůcky a náhradní pratelná podložka.",
+            "Známé krmivo a případné léky pouze v režimu domluveném s veterinářem.",
+            "Kontakt na vlastní ordinaci a předem nalezenou veterinární pomoc v cíli.",
+            "Potřebné doklady podle trasy, ubytování a aktuálních podmínek cesty."
+          ]
+        },
+        {
+          "heading": "Přestávka musí být bezpečná také při vystupování",
+          "paragraphs": [
+            "Volte místo, kde můžete psa vyvést s odstupem od provozu. Než otevřete dveře nebo box, připravte si vodítko a způsob jeho zajištění. Domluvte, kdo se věnuje psovi a kdo ostatním věcem. V rušném prostředí může i běžně klidný pes reagovat jinak.",
+            "Během delší cesty nabídněte přiměřené možnosti napití, vyvenčení a protažení. PDSA doporučuje přestávky a průběžnou kontrolu komfortu. Jednotný interval pro všechny psy nedává smysl; záleží na věku, zdraví, délce jízdy i počasí. Pro plán trasy je praktické mít vybrané nejen hlavní zastavení, ale i náhradní místo.",
+            "Při návratu do auta zkontrolujte zapnutí a upevnění stejně pečlivě jako při prvním odjezdu. Po krátké zastávce se snadno zapomene na krok, který byl před delší cestou samozřejmý."
+          ],
+          "sources": [
+            "dogs_car_pdsa",
+            "dogs_car_dt"
+          ]
+        },
+        {
+          "heading": "Teplotu posuzujte přímo u psa",
+          "paragraphs": [
+            "Příjemný vzduch u řidiče nezaručuje stejnou teplotu v zadní části vozu. Sledujte proudění vzduchu a přímé slunce v prostoru psa. Přepravka nesmí být zakrytá způsobem, který omezuje potřebné větrání. Nenechte psa vystrkovat hlavu z okna.",
+            "Psa nenechávejte samotného v zaparkovaném autě. Pootevřené okno ani stín nejsou spolehlivým řešením. Při plánování nákupu, jídla či návštěvy zvolte variantu, kdy může být pes bezpečně s člověkem mimo vůz. Pokud to nejde zajistit, upravte program.",
+            "Když pes výrazně zrychleně dýchá, slábne nebo působí nemocně, bezpečně zastavte a kontaktujte veterináře. Nespoléhejte na to, že vše vyřeší příjezd do cíle. Výrazné obtíže vyžadují rychlé individuální řešení."
+          ],
+          "sources": [
+            "dogs_car_pdsa"
+          ]
+        },
+        {
+          "heading": "Nevolnost a strach řešte včas",
+          "paragraphs": [
+            "Nevolnost při cestování nemusí znamenat jen zvracení. PDSA uvádí také slinění, opakované polykání, olizování či dávení. Strach a nevolnost se mohou překrývat. Poznamenejte si, zda potíže začínají už u auta, po nastartování, nebo až při pohybu, a proberte je s veterinářem.",
+            "Nepodávejte lidské léky proti nevolnosti nebo uklidnění bez veterinárního doporučení. Změnu času krmení domluvte podle potřeb konkrétního psa, zejména u štěněte nebo při onemocnění. Internetový univerzální půst není vhodný plán pro každé zvíře.",
+            "Pokud je nezbytná cesta před dokončením nácviku, sdělte to veterináři předem. Pomůže posoudit zdravotní a praktické možnosti. Pro další trénink se vraťte k části, kterou pes ještě zvládá, a nezkoušejte nepohodu „rozjezdit“ opakovanými dlouhými výlety."
+          ],
+          "sources": [
+            "dogs_motion_pdsa"
+          ]
+        },
+        {
+          "heading": "Zahraniční cestu připravujte podle aktuálních pravidel",
+          "paragraphs": [
+            "Před výjezdem do zahraničí ověřte požadavky cílové země, případného tranzitu a návratu. Aktuální přehled zveřejňuje Státní veterinární správa. Podle konkrétní trasy s veterinářem včas proberte doklady, identifikaci a veterinární podmínky. Neodvozujte je pouze od toho, co platilo při minulé dovolené.",
+            "Zároveň si ověřte podmínky ubytování a plán dne v cíli: kam může pes s vámi, kde bude odpočívat a zda máte řešení pro aktivity, na které nesmí. Kvalitní cestovní plán není hotový nákupem boxu. Musí fungovat od prvního připnutí až po bezpečné místo k odpočinku po příjezdu."
+          ],
+          "sources": [
+            "dogs_travel_svs"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Stačí běžný postroj a pás do auta?",
+          "answer": "Bez ověření určení a návodu nelze potvrdit vhodnost sestavy. Hledejte přepravní výrobek pro konkrétní velikost psa a doložené podklady. Kombinace dvou samostatných pomůcek nemusí odpovídat testovanému způsobu použití.",
+          "sources": [
+            "dogs_car_cornell",
+            "dogs_car_cps"
+          ]
+        },
+        {
+          "question": "Může pes cestovat na klíně spolujezdce?",
+          "answer": "Bezpečnější je vhodné upevněné přepravní vybavení. Držení na klíně neposkytuje spolehlivé jištění při prudkém brzdění a pes se může dostat do prostoru řidiče. Zvolte řešení podle psa i auta.",
+          "sources": [
+            "dogs_car_cornell"
+          ]
+        },
+        {
+          "question": "Co dělat, když pes v autě zvrací?",
+          "answer": "Cestu bezpečně přerušte a opakované potíže řešte s veterinářem ještě před dalším výjezdem. Popište i slinění, strach a okamžik nástupu obtíží. Léky nebo hladovění neurčujte sami podle obecných internetových rad.",
+          "sources": [
+            "dogs_motion_pdsa"
+          ]
+        },
+        {
+          "question": "Musím kupovat výbavu pro každou cestu novou?",
+          "answer": "Ne. Zkontrolujte aktuální velikost psa, stav materiálu a pokyny výrobce. Poškozený nebo nevhodný výrobek vyměňte. Jinak má větší smysl důkladně znát správné používání vhodného vybavení než kupovat novinky jen podle označení „cestovní“."
+        }
+      ],
+      "related": [
+        "poradna/socializace-stenete",
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-naucit-psa-byt-sam"
+      ],
+      "category_paths": [
+        "/psi/cestovani/prepravky/",
+        "/psi/cestovani/pasy-do-auta/"
+      ]
+    }
+  ]
+}
