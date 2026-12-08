@@ -55,3 +55,14 @@
   A product's brand link falls back to the hub. `/znacky/` lists them; both are in `sitemap-listings.xml`.
 - Subcategory title links can differ from the H1 (`listings.CHILD_SEO_TITLES`: "Kočičí záchody a toalety", "Kurníky
   pro slepice"). Pages 2+ get their own short lead; listings carry `og:image` of their first product.
+- Page files move with their URL (`urls.public_file`); the build stops if a moved listing is still written under its
+  internal path (first deploy of round 2 had that bug for ~1 h: old URL 200, canonical to a 404).
+- **Breeds wave 1**: 23 dog breeds (FCI standard: origin, group, height, weight, coat, working trial) and 6 cat breeds
+  (FIFe: category, size in words, coat) in `data/editorial.json`; facts only from the standard PDFs, no health or
+  feeding advice, links to harness, bed and grooming categories only (never food). `/plemena/` groups dogs and cats.
+- **Buying guides** `data/editorial/buying.json`: ten guides for the phrases with buying intent (dry food for dogs and
+  cats, daily amount, rabbit/hamster/guinea pig cages, litter tray, heat and cooling mats, coop size, first aquarium),
+  every number from WSAVA, FEDIAF, iCatCare, Cats Protection, PDSA, RSPCA, Wood Green, BHWT or OATA. Rodents, poultry
+  and fish share the `/poradna/dalsi-zvirata/` hub (`editorial.hub_of`).
+- Measurement: `scripts/zviratkum/index-vzorek.py` in the workspace (URL Inspection sample, report in
+  `reports/zviratkum/`). Checks around 21 December and 4 January.
