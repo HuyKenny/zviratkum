@@ -1,4 +1,4 @@
-# SEO: technical and on-page rules (7 December 2026)
+# SEO: technical and on-page rules (7–8 December 2026)
 
 ## Sitemaps and lastmod
 - `sitemap.xml` is a sitemap index: `sitemap-listings.xml` (species hubs, categories, subcategories, brand pages),
@@ -36,3 +36,22 @@
 - First listing row loads eagerly (first card `fetchpriority=high`) for LCP; `/img/*` cached for a week.
 - `/pruvodce/` and `/kalkulacka-krmeni/` carry server-rendered explanations, so they are not empty without JavaScript.
 - Trailing slash: static assets answer 307 for URLs without it; every internal link ends with `/` (tested).
+
+## Round 2 (8 December 2026)
+- **Public URLs** (`zv/urls.py`): listings whose internal path did not read like the search phrase are published under
+  a new URL (`/kocky/skrabadla/`, `/kocky/toalety/`, `/akvaristika/dekorace-do-akvaria/`, `/teraristika/teraria/` …).
+  Internal keys, content profiles and state keep the internal path; `Out.write` rewrites every output file, the old URLs
+  answer 301 (`_redirects`: exact rules first, then `strana/*` and moved-parent splats; a rule only when its target exists).
+- **Dry food stays dry**: a pouch, pâté or can in a shop's "Granule" branch is wet food (`taxonomy.WET_TITLE`) unless the
+  name is a dry bag. "od X Kč" in titles and descriptions ignores samples and dry-food packs under 500 g
+  (`listings.is_sample`) while anything else is on offer.
+- **Product pages**: an own lead from measured data (`seo.product_summary`: shops, price range, cheapest shop, unit price,
+  a better-value pack, recorded low) is the visible summary, the meta description (whole sentences) and the JSON-LD
+  description. The shop's text sits folded under "Popis". A product with a current offer in only one shop is
+  `noindex,follow` and out of the sitemap (`build.comparable`); listings still show it. Product sitemaps are ordered by
+  the number of shops, so `sitemap-products-1.xml` carries the most compared products.
+- **Brand hubs** `/znacky/<slug>/` (`data/brands.json`, Marketing Miner volumes): every product of the brand, links to the
+  brand x category pages and the categories it appears in; text from catalogue facts only; at least 12 current products.
+  A product's brand link falls back to the hub. `/znacky/` lists them; both are in `sitemap-listings.xml`.
+- Subcategory title links can differ from the H1 (`listings.CHILD_SEO_TITLES`: "Kočičí záchody a toalety", "Kurníky
+  pro slepice"). Pages 2+ get their own short lead; listings carry `og:image` of their first product.

@@ -66,6 +66,54 @@ def product_description(name, n_offers, min_h=None, max_h=None, unit="", cheapes
     return text
 
 
+def cz_day(iso):
+    y, m, d = iso[:10].split("-")
+    return f"{int(d)}. {int(m)}. {y}"
+
+
+def product_summary(name, n_shops, min_h, max_h=None, cheapest_shop="", unit="", better_pack=None, other_sizes=(),
+                    history=(), history_min_points=7):
+    """Our own lead for a product page: only figures this site measured (offers, unit price, pack sizes, recorded
+    prices). It replaces the copied shop text as the page's description and structured-data description."""
+    if not min_h:
+        return f"{name}: aktuální cenu teď žádný obchod neuvádí. Starší nabídky najdete níže."
+    if n_shops > 1:
+        prep = "ve" if n_shops in (2, 3, 4, 12, 13, 14) or 20 <= n_shops < 50 else "v"
+        out = [f"{name} teď srovnáváme {prep} {n_shops} obchodech za {price(min_h)}"
+               + (f" až {price(max_h)}" if max_h and max_h != min_h else "") + "."]
+        if cheapest_shop:
+            gap = (max_h - min_h) if max_h else 0
+            out.append(f"Nejlevnější nabídku má {cheapest_shop}" + (f", o {price(gap)} méně než nejdražší obchod" if gap >= 100 else "") + ".")
+    else:
+        out = [f"{name} teď nabízí {cheapest_shop or 'jeden obchod'} za {price(min_h)}."]
+    if unit:
+        out.append(f"Za jednotku to vychází na {unit}.")
+    if better_pack:
+        out.append(f"Výhodnější cenu za jednotku má balení {better_pack[0]} ({better_pack[1]}).")
+    elif other_sizes:
+        out.append("Srovnáváme i balení " + ", ".join(other_sizes[:3]) + ".")
+    if len(history) >= history_min_points:
+        low = min(history, key=lambda x: x[1])
+        if low[1] < min_h:
+            out.append(f"Od {cz_day(history[0][0])} jsme zaznamenali nejnižší cenu {price(low[1])} ({cz_day(low[0])}).")
+        else:
+            out.append(f"Od {cz_day(history[0][0])} je to nejnižší cena, kterou jsme zaznamenali.")
+    return " ".join(out)
+
+
+def fit_sentences(text, limit=DESC_MAX):
+    """Whole sentences while they fit; the first one is clipped at a word boundary if it alone is too long."""
+    out = ""
+    for sentence in re.split(r"(?<=\.)\s+", text.strip()):
+        if not out:
+            out = clip_words(sentence, limit)
+        elif len(out) + 1 + len(sentence) <= limit:
+            out += " " + sentence
+        else:
+            break
+    return out
+
+
 def gtin_fields(gtin):
     """Stored GTINs are 14 digits with leading zeros. Schema.org wants the real length: gtin8/12/13/14."""
     g = re.sub(r"\D", "", gtin or "")

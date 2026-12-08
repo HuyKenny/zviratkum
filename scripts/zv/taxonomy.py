@@ -42,6 +42,7 @@ CATEGORIES = [  # (id, label, regex), first match wins - equipment before food, 
 ]
 CATEGORY_LABEL = {c: l for c, l, _ in CATEGORIES}
 FOOD_CATS = {"granule", "mokre-krmivo", "krmivo", "pamlsky"}
+WET_TITLE = r"\b(?:kapsič\w*|kapsa|paštik\w*|pate|paté|konzerv\w*|konz\.|vaničk\w*|v omáčce|v želé|v šťávě|gravy|jelly|mousse|ragú|ragout)"
 
 FOOD_TYPE_LABEL = {"kompletni": "Kompletní krmivo", "doplnkove": "Doplňkové krmivo", "pamlsek": "Pamlsek"}
 VET = r"\b(veterinárn\w*\s+(?:diet\w*|krmiv\w*)|veterinary(?:\s+diet\w*)?|vet\s+diet\w*|prescription\s+diet\w*)\b"
@@ -274,6 +275,11 @@ def classify(path, title, desc="", title_first=False):
     # product name identifies general feed, not granules or nutritional completeness.
     if category in (None, "granule") and re.search(r"\bkrmn\w*\s+těstovin\w*\b", title, re.I):
         category = "krmivo"
+    # A shop's "Granule" branch also holds its pouches, pâtés and cans. An explicit wet-food word in the product name
+    # wins unless the name is a dry-food bag (granules, or a kilogram pack with a free pouch on top).
+    if category == "granule" and re.search(WET_TITLE, title, re.I) and not re.search(
+            r"\bgranul\w*|\bsuch\w* krmiv\w*|\b\d+(?:[.,]\d+)?\s*kg\b", title, re.I):
+        category = "mokre-krmivo"
     food_type = None
     if category in FOOD_CATS:
         txt = " ".join((title, desc, path))

@@ -104,7 +104,11 @@ class ProductionBuild(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.dist = Path(cls.tmp.name) / "dist"
-        env = dict(os.environ, ZV_SYNTHETIC="1", ZV_ENV="production", ZV_DIST=str(cls.dist))
+        brands = Path(cls.tmp.name) / "brands.json"
+        brands.write_text(json.dumps({"minimum": 3, "brands": [
+            {"slug": "testfixture", "name": "Testfixture", "prefixes": ["testfixture"], "demand": {"keyword": "x", "volume": 10}},
+            {"slug": "nobody", "name": "Nobody", "prefixes": ["nobodyatall"], "demand": {"keyword": "y", "volume": 99}}]}))
+        env = dict(os.environ, ZV_SYNTHETIC="1", ZV_ENV="production", ZV_DIST=str(cls.dist), ZV_BRANDS=str(brands))
         cls.r = subprocess.run([sys.executable, str(APP / "scripts/build.py")], env=env, capture_output=True, text=True)
 
     @classmethod
@@ -140,11 +144,35 @@ class ProductionBuild(unittest.TestCase):
                         self.assertLessEqual(float(node["offers"]["lowPrice"]), float(node["offers"]["highPrice"]))
         self.assertTrue({"Product", "BreadcrumbList", "ItemList", "Organization", "WebSite"} <= types, types)
 
-    def test_listings_link_only_indexable_products(self):
-        noindex = {f.parent.name for f in (self.dist / "produkt").glob("*/index.html") if 'content="noindex' in f.read_text()}
+    def test_listings_link_only_products_with_a_current_offer(self):
+        # single-shop products are noindex,follow but useful to visitors; stale ones (no current offer) are never linked
+        noindex = {f.parent.name for f in (self.dist / "produkt").glob("*/index.html")
+                   if 'content="noindex' in f.read_text() and "Žádná nabídka teď není aktuální" in f.read_text()}
         for f in self.dist.glob("*/index.html"):
             linked = set(re.findall(r'href="/produkt/([^/]+)/"', f.read_text().split('id="grid"', 1)[-1].split("</ul>", 1)[0]))
             self.assertFalse(linked & noindex, f)
+
+    def test_single_shop_products_are_noindex_and_out_of_the_sitemap(self):
+        sitemap = "".join(f.read_text() for f in self.dist.glob("sitemap-products-*.xml"))
+        checked = 0
+        for f in (self.dist / "produkt").glob("*/index.html"):
+            html = f.read_text()
+            shops = len(set(re.findall(r'data-placement="product_offer"[^>]*data-shop="([^"]+)"|data-shop="([^"]+)"[^>]*data-placement="product_offer"', html)))
+            if "Žádná nabídka teď není aktuální" in html or shops != 1:
+                continue
+            checked += 1
+            self.assertIn('content="noindex,follow"', html, f)
+            self.assertNotIn(f"/produkt/{f.parent.name}/<", sitemap)
+        self.assertTrue(checked)
+
+    def test_brand_hub_lists_the_brand_and_links_products_to_it(self):
+        hub = (self.dist / "znacky/testfixture/index.html").read_text()
+        self.assertIn("<h1>Testfixture</h1>", hub)
+        self.assertIn('content="index,follow"', hub)
+        self.assertTrue(re.findall(r'href="/produkt/testfixture-[^"]+/"', hub))
+        self.assertFalse((self.dist / "znacky/nobody").exists())
+        self.assertIn('href="/znacky/testfixture/"', (self.dist / "znacky/index.html").read_text())
+        self.assertIn("/znacky/testfixture/</loc>", (self.dist / "sitemap-listings.xml").read_text())
 
     def test_titles_fit_and_internal_links_keep_the_slash(self):
         for f in list(self.dist.rglob("index.html"))[:400]:

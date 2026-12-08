@@ -24,7 +24,7 @@ APP = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(APP / "scripts"))
 from zv import catalog as C, settings as S, taxonomy as T, units as U  # noqa: E402
 from zv import listings as L, feeds as FD, offers as OF  # noqa: E402
-from zv import shipping as SH, seo as SEO  # noqa: E402
+from zv import shipping as SH, seo as SEO, urls as URLS  # noqa: E402
 from zv.category_content import render_guide, guide_for, guide_metrics  # noqa: E402
 from zv.html import Site, esc, czk, jsonld, icon, SITE, OPERATOR  # noqa: E402
 from zv.recommendations import comparable_products, small_food_packs  # noqa: E402
@@ -49,8 +49,13 @@ class Out:
         self.bytes = 0
         self.sitemap = []
         self.sigs = {}             # path -> content fingerprint for <lastmod>
+        self.rank = {}             # product path -> sort key: the first product sitemap carries the most compared products
 
-    def write(self, rel, text):
+    def write(self, rel, text, rewrite=True):
+        """rewrite: internal listing paths become their public URLs (zv/urls.py) in the file name and the text."""
+        if rewrite:
+            rel = URLS.public(rel)
+            text = URLS.public(text) if isinstance(text, str) else text
         p = DIST / rel.lstrip("/")
         p.parent.mkdir(parents=True, exist_ok=True)
         data = text.encode() if isinstance(text, str) else text
@@ -61,8 +66,9 @@ class Out:
     def page(self, path, html, index=False, sig=None):
         self.write(path + "index.html" if path.endswith("/") else path, html)
         if index:
+            path = URLS.public(path)
             self.sitemap.append(path)
-            self.sigs[path] = sig or SEO.page_signature(html)
+            self.sigs[path] = sig or SEO.page_signature(URLS.public(html))
 
 
 def load_raw(synthetic):
@@ -228,6 +234,11 @@ def history_svg(h):
             f'<figcaption>Nejnižší cena, kterou jsme zaznamenali: {czk(lo)} · nejvyšší {czk(hi)} · {len(pts)} denních záznamů od {cz_date(h[0][0])}.</figcaption></figure>')
 
 
+def comparable(v):
+    """Indexable product: a current offer in at least two shops (the comparison is the page's reason to exist)."""
+    return bool(v.get("fresh")) and len({o["shop"] for o in v.get("offers", []) if o.get("eligible")}) >= 2
+
+
 def product_page(site, v, shops, limits, features, by_slug, built_iso, species_live=None, category_paths=None, brand_path=None):
     elig = sorted((o for o in v["offers"] if o["eligible"]), key=lambda o: (o["p"], o["shop"]))
     best = elig[0] if elig else None
@@ -301,8 +312,15 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
             f' <span class="muted">{unit_txt(x)}</span></li>' for x in sib) + '</ul></section>'
     desc = ""
     if v["desc"]:
-        desc = (f'<section class="prose"><h2>Popis</h2><p>{esc(v["desc"])}</p>'
+        desc = (f'<section class="prose"><h2>Popis</h2><details class="shop-desc"><summary>Popis výrobku od obchodu</summary><p>{esc(v["desc"])}</p></details>'
                 '<p class="muted">Složení a dávkování si ověřte na obalu nebo u výrobce; text přebíráme od obchodu.</p></section>')
+    n_elig_shops = len({o["shop"] for o in elig})
+    better = [x for x in sib if x.get("u_min") and v.get("u_min") and x["u_min"] < v["u_min"] * 0.97]
+    better_pack = (size_txt(min(better, key=lambda x: x["u_min"])["size"]), unit_txt(min(better, key=lambda x: x["u_min"])).replace("\u00a0", " ")) if better else None
+    summary = SEO.product_summary(v["title"], n_elig_shops, v["min_h"] if elig else None, max(o["p"] for o in elig) if elig else None,
+                                  shops.get(best["shop"], {}).get("name", "") if best else "",
+                                  unit_txt(v).replace("\u00a0", " ") if v.get("u_min") else "", better_pack,
+                                  [size_txt(x["size"]) for x in sib], v.get("history") or (), limits["history_min_points"])
     alternatives = ""
     if features.get("similar_products"):
         candidates = comparable_products(v, by_slug.values())
@@ -319,7 +337,7 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
         prices = [o["p"] for o in elig]
         url = f'{SITE}/produkt/{v["slug"]}/'
         ld = {"@context": "https://schema.org", "@type": "Product", "name": v["title"], "url": url,
-              "description": SEO.clip_words(SEO.plain(v["desc"]) or v["title"], 300),
+              "description": SEO.clip_words(summary, 300),
               "offers": {"@type": "AggregateOffer", "priceCurrency": "CZK", "lowPrice": f'{min(prices) / 100:.2f}',
                          "highPrice": f'{max(prices) / 100:.2f}', "offerCount": len(prices),
                          "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}
@@ -365,7 +383,7 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
     quick_html = ''.join(f'<li>{esc(value)}</li>' for value in quick_facts if value)
     body = (f'<article class="product" data-slug="{esc(v["slug"])}"><div class="p-top"><div class="p-img">{img_tag(v, 480, "pimg-l", eager=True)}</div>'
             f'<div class="p-main" data-price-at="{esc(best["at"] if best else "")}"><p class="eyebrow">Porovnání cen</p><h1>{esc(v["title"])}</h1>'
-            f'<ul class="product-tags">{quick_html}</ul>{purchase}'
+            f'<ul class="product-tags">{quick_html}</ul><p class="product-summary">{esc(summary)}</p>{purchase}'
             f'<div class="acts js-only"><button type="button" class="btn-s" data-compare="{esc(v["slug"])}">Porovnat</button>'
             f'<button type="button" class="btn-s" data-list="{esc(v["slug"])}">Přidat do seznamu</button></div>'
             f'<details class="product-more js-only"><summary>Další možnosti</summary><div class="acts">'
@@ -377,23 +395,23 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
             f'Nabídky starší než {limits["stale_after_hours"]} hodin označujeme jako zastaralé a nepočítáme je do nejnižší ceny.</p></section>'
             f'<section id="parametry" class="product-spec"><h2>Parametry produktu</h2><table class="spec">{facts_html}</table></section>'
             f'{calc}{sib_html}{hist}{alternatives}{desc}</article>{purchase_dock}')
-    n_elig_shops = len({o["shop"] for o in elig})
     title = SEO.product_title(v["title"], v["min_h"] if elig else None, n_elig_shops)
-    descr = SEO.product_description(v["title"], n_elig_shops, v["min_h"] if elig else None, max(o["p"] for o in elig) if elig else None,
-                                    unit_txt(v).replace("\u00a0", " ") if v.get("u_min") else "",
-                                    shops.get(best["shop"], {}).get("name", "") if best else "")
+    descr = SEO.fit_sentences(summary) if elig else SEO.product_description(v["title"], 0)
     image = {"src": v["img"], "alt": v["title"]} if v.get("img") else None
-    return site.layout(f'/produkt/{v["slug"]}/', title, descr, body, crumbs=crumbs, index=bool(elig), extra_head=head, page_class="pg-product", image=image)
+    # A product only one shop sells has nothing to compare: the page serves visitors and listings, not the index.
+    return site.layout(f'/produkt/{v["slug"]}/', title, descr, body, crumbs=crumbs, index=comparable(v), extra_head=head, page_class="pg-product", image=image)
 
 
 SITEMAP_CHUNK = 5000
 MAX_RETIRED = 1900           # Workers static assets: 2000 static redirects in total
 
 
-def sitemap_files(lastmods, hubs):
-    """sitemap.xml = index of sitemap-listings / -content / -products-N, so Search Console reports each type separately."""
+def sitemap_files(lastmods, hubs, rank=None):
+    """sitemap.xml = index of sitemap-listings / -content / -products-N, so Search Console reports each type separately.
+    rank: product path -> sort key, so sitemap-products-1 holds the products compared in the most shops."""
     groups = {"listings": [], "content": [], "products": []}
-    for p in sorted(lastmods):
+    rank = rank or {}
+    for p in sorted(lastmods, key=lambda p: (rank.get(p, ()), p)):
         kind = "products" if p.startswith("/produkt/") else "listings" if any(p.startswith(h) for h in hubs) else "content"
         groups[kind].append(p)
     files = {}
@@ -421,6 +439,7 @@ def product_home(v, species_live, lists):
 
 def live_target(path):
     """A remembered target can disappear later (category below minimum): fall back to its parent, then home."""
+    path = URLS.public(path)
     while path != "/" and not (DIST / path.lstrip("/") / "index.html").exists():
         path = path.rstrip("/").rsplit("/", 1)[0] + "/"
     return path
@@ -486,7 +505,7 @@ def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key, *,
         pager = pager_html(path, n, len(pages))
         page_heading = h1 if n == 1 else f"{h1}: strana {n}"
         guide_link = '<a class="catalog-skip" href="#jak-vybrat">Jak vybírat</a>' if n == 1 and 'id="jak-vybrat"' in help_html else ''
-        body = (f'<header class="catalog-header"><p class="eyebrow">Srovnání cen českých obchodů</p><h1>{esc(page_heading)}</h1><p class="lead">{esc(intro)}</p>'
+        body = (f'<header class="catalog-header"><p class="eyebrow">Srovnání cen českých obchodů</p><h1>{esc(page_heading)}</h1><p class="lead">{esc(intro if n == 1 else page_lead(n, len(pages)))}</p>'
                 f'<div class="catalog-shortcuts"><a class="catalog-skip" href="#produkty">Přejít na produkty ({len(shown)}) {icon("arrow-right")}</a>{guide_link}</div></header>'
                 f'{navigation if n == 1 else ""}'
                 f'<section aria-labelledby="produkty"><div class="section-heading catalog-products-heading"><h2 id="produkty">{esc(products_heading or "Porovnání cen a nabídek")}</h2><span class="section-hint">{len(shown)} produktů</span></div>'
@@ -506,12 +525,18 @@ def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key, *,
                                 for i, v in enumerate(chunk)]}) if chunk else ""
         out.page(p, site.layout(p, page_title, page_description, body,
                                 crumbs=crumbs if n == 1 else crumbs + [(f"Strana {n}", p)], index=True, page_class="pg-list", extra_head=item_list,
+                                image=next(({"src": v["img"], "alt": v["title"]} for v in chunk if v.get("img")), None),
                                 canonical_path=page_url(canonical_path, n) if canonical_path else None), index=n == 1 and not canonical_path,
                  sig=SEO.signature(page_heading, intro, [(v["slug"], v["min_h"]) for v in chunk]))
     out.write(f'/data/l/{list_key}.json', json.dumps([client_row(v, links=False, current_only=True) for v in items], ensure_ascii=False, separators=(",", ":")))
     for n in range(0, len(extra), EXTRA_CHUNK):
         out.write(f'/data/l/{list_key}-x{n // EXTRA_CHUNK + 1}.json',
                   json.dumps([extra_row(v) for v in extra[n:n + EXTRA_CHUNK]], ensure_ascii=False, separators=(",", ":")))
+
+
+def page_lead(n, total):
+    """Pages 2+ do not repeat page 1's lead: a short own sentence keeps them distinct."""
+    return f"Strana {n} z {total}: další produkty seřazené podle počtu obchodů s aktuální nabídkou a ceny za jednotku."
 
 
 def fit_extras(extra_for, budget):
@@ -707,10 +732,16 @@ def main():
                     if v["slug"] not in brand_paths or len(child["items"]) < brand_paths[v["slug"]][1]:
                         brand_paths[v["slug"]] = (child["path"], len(child["items"]))
 
+    hubs = L.brand_hubs(variants, *L.brand_specs())
+    for hub in hubs:
+        for v in hub["items"]:
+            brand_paths.setdefault(v["slug"], (hub["path"], len(hub["items"])))
+
     # product pages
     for v in variants:
+        out.rank[f'/produkt/{v["slug"]}/'] = (-len({o["shop"] for o in v["offers"] if o["eligible"]}), not v.get("live"), v["title"])
         out.page(f'/produkt/{v["slug"]}/', product_page(site, v, shops, limits, features, by_slug, built_iso, species_live, lists, brand_paths.get(v["slug"])),
-                 index=v["fresh"], sig=SEO.signature(v["title"], v["img"], sorted((o["shop"], o["p"]) for o in v["offers"] if o["eligible"])))
+                 index=comparable(v), sig=SEO.signature(v["title"], v["img"], sorted((o["shop"], o["p"]) for o in v["offers"] if o["eligible"])))
 
     # Capped-out products join the category and subcategory filters (not the hubs: they would repeat every row).
     extra_lists = L.primary_lists(extras, 0)
@@ -762,9 +793,26 @@ def main():
             listing_pages(site, out, child["path"], child["label"], child_lead, child["items"], shops,
                           [("Úvod", "/"), (L.HUB_H1[sp], base), (L.category_title(sp, parent), f'{base}{parent}/'), (child["label"], child["path"])],
                           f'{SPECIES_SLUG[sp]}-{parent}-{child["slug"]}', description=L.description(sp, parent, child["label"], f=L.facts(child["items"])),
-                          title=L.page_title(child["label"], L.facts(child["items"])), navigation=back,
+                          title=L.page_title(L.child_seo_name(sp, parent, child["slug"], child["label"]), L.facts(child["items"])), navigation=back,
                           help_html=render_guide(child['label'], sp, parent, child['slug'], published_paths),
                           extra=extra_for.get(f'{SPECIES_SLUG[sp]}-{parent}-{child["slug"]}', ()))
+    # Brand hubs (computed before the product pages, whose brand link falls back to the hub)
+    for hub in hubs:
+        children = [(c["path"], c["label"]) for kids in children_by_species.values() for c in kids
+                    if any(L.brand_matches(b, hub["prefixes"]) for b in c.get("brands") or [])]
+        f = L.facts(hub["items"])
+        listing_pages(site, out, hub["path"], hub["name"], L.brand_intro(hub["name"], hub["items"]), hub["items"], shops,
+                      [("Úvod", "/"), ("Značky", "/znacky/"), (hub["name"], hub["path"])], f'znacky-{hub["slug"]}',
+                      description=SEO.fit_sentences(f'{hub["name"]}: {f["fresh"]} produktů {L._shops_word(f["shops"])}'
+                                                    + (f' od {L._price_word(f["min_h"])}' if f.get("min_h") else "")
+                                                    + '. Porovnejte ceny českých obchodů a vyberte nejvýhodnější nabídku.'),
+                      title=L.page_title(hub["name"], f),
+                      products_heading=f'Produkty {hub["name"]}: srovnání cen',
+                      navigation=L.brand_navigation(hub["name"], hub["items"], children))
+    if hubs:
+        out.page('/znacky/', site.layout('/znacky/', 'Značky krmiv a chovatelských potřeb: srovnání cen | Zvířátkům.cz',
+                 'Nejhledanější značky krmiv a chovatelských potřeb: Brit, Royal Canin, Yoggies, Carnilove a další. Všechny produkty značky s cenami českých obchodů.',
+                 L.brand_directory(hubs), crumbs=[('Úvod', '/'), ('Značky', '/znacky/')], page_class='pg-category-directory'), index=True)
     directory_path = '/kategorie/'
     out.page(directory_path, site.layout(directory_path, 'Všechny kategorie chovatelských potřeb | Zvířátkům.cz',
              'Přehled kategorií pro psy, kočky, hlodavce, ptáky i další zvířata. Konkrétní typy potřeb, rady k výběru a srovnání cen obchodů.',
@@ -1032,7 +1080,7 @@ def main():
         (STATE / "indexnow.json").write_text(json.dumps(sorted(SITE + p for p, (_, d) in lastmods.items() if d == today)))
     if env == "production":
         out.write("/robots.txt", f"User-agent: *\nAllow: /\nDisallow: /hledat/\nDisallow: /data/\n\nSitemap: {SITE}/sitemap.xml\n")
-        for name, xml in sitemap_files(lastmods, {f'/{x}/' for x in SPECIES_SLUG.values()}).items():
+        for name, xml in sitemap_files(lastmods, {f'/{x}/' for x in SPECIES_SLUG.values()} | {'/znacky/'}, out.rank).items():
             out.write(f"/{name}", xml)
     else:
         out.write("/robots.txt", "User-agent: *\nDisallow: /\n")
@@ -1055,10 +1103,9 @@ def main():
     published = {v["slug"]: product_home(v, species_live, lists) for v in variants}
     retired = retire_products(prev.get("published") or {}, prev.get("retired") or {}, published, today)
     state["published"], state["retired"] = published, retired
-    redirects = L.legacy_category_redirects(lists) + "".join(
+    redirects = URLS.public(L.legacy_category_redirects(lists)) + URLS.redirect_rules(lambda path: (DIST / path.lstrip("/") / "index.html").exists()) + "".join(
         f"/produkt/{slug}/ {live_target(target)} 301\n" for slug, (target, _) in sorted(retired.items()))
-    if redirects:
-        out.write("/_redirects", redirects)
+    out.write("/_redirects", redirects, rewrite=False)     # old listing URLs must stay on the left-hand side
 
     # budgets: refuse to publish an output that breaks the file / size limits
     files = sum(1 for p in DIST.rglob("*") if p.is_file())

@@ -1,0 +1,439 @@
+{
+ "version": 1,
+ "_doc": "Brand hub pages /znacky/<slug>/: every current product whose normalised brand (listings._brand_key) starts with one of the key prefixes. Published only with enough current products (listings.BRAND_HUB_MIN). Text on the page is generated from catalogue data only. Volumes: Marketing Miner keyword_search_volume, CZ, checked 8. 12. 2026.",
+ "brands": [
+  {
+   "slug": "yoggies",
+   "name": "Yoggies",
+   "prefixes": [
+    "yoggies"
+   ],
+   "demand": {
+    "keyword": "yoggies",
+    "volume": 11000,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "brit",
+   "name": "Brit",
+   "prefixes": [
+    "brit"
+   ],
+   "demand": {
+    "keyword": "brit",
+    "volume": 6900,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "rufruf",
+   "name": "RufRuf",
+   "prefixes": [
+    "rufruf"
+   ],
+   "demand": {
+    "keyword": "rufruf",
+    "volume": 6700,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "royal-canin",
+   "name": "Royal Canin",
+   "prefixes": [
+    "royalcanin"
+   ],
+   "demand": {
+    "keyword": "royal canin",
+    "volume": 6100,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "felix",
+   "name": "Felix",
+   "prefixes": [
+    "felix",
+    "purinafelix"
+   ],
+   "demand": {
+    "keyword": "felix",
+    "volume": 5300,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "carnilove",
+   "name": "Carnilove",
+   "prefixes": [
+    "carnilove"
+   ],
+   "demand": {
+    "keyword": "carnilove",
+    "volume": 4900,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "fitmin",
+   "name": "Fitmin",
+   "prefixes": [
+    "fitmin"
+   ],
+   "demand": {
+    "keyword": "fitmin",
+    "volume": 4300,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "ontario",
+   "name": "Ontario",
+   "prefixes": [
+    "ontario"
+   ],
+   "demand": {
+    "keyword": "ontario",
+    "volume": 3200,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "brit-care",
+   "name": "Brit Care",
+   "prefixes": [
+    "britcare"
+   ],
+   "demand": {
+    "keyword": "brit care",
+    "volume": 2800,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "trixie",
+   "name": "Trixie",
+   "prefixes": [
+    "trixie"
+   ],
+   "demand": {
+    "keyword": "trixie",
+    "volume": 1900,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "hills",
+   "name": "Hill's",
+   "prefixes": [
+    "hills"
+   ],
+   "demand": {
+    "keyword": "hills",
+    "volume": 1700,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "tetra",
+   "name": "Tetra",
+   "prefixes": [
+    "tetra"
+   ],
+   "demand": {
+    "keyword": "tetra",
+    "volume": 1600,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "taste-of-the-wild",
+   "name": "Taste of the Wild",
+   "prefixes": [
+    "tasteofthewild"
+   ],
+   "demand": {
+    "keyword": "taste of the wild",
+    "volume": 1600,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "flexi",
+   "name": "Flexi",
+   "prefixes": [
+    "flexi"
+   ],
+   "demand": {
+    "keyword": "flexi",
+    "volume": 1600,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "calibra",
+   "name": "Calibra",
+   "prefixes": [
+    "calibra"
+   ],
+   "demand": {
+    "keyword": "calibra",
+    "volume": 1600,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "whiskas",
+   "name": "Whiskas",
+   "prefixes": [
+    "whiskas"
+   ],
+   "demand": {
+    "keyword": "whiskas",
+    "volume": 1300,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "happy-dog",
+   "name": "Happy Dog",
+   "prefixes": [
+    "happydog"
+   ],
+   "demand": {
+    "keyword": "happy dog",
+    "volume": 1000,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "versele-laga",
+   "name": "Versele-Laga",
+   "prefixes": [
+    "verselelaga"
+   ],
+   "demand": {
+    "keyword": "versele laga",
+    "volume": 980,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "applaws",
+   "name": "Applaws",
+   "prefixes": [
+    "applaws"
+   ],
+   "demand": {
+    "keyword": "applaws",
+    "volume": 800,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "purina-pro-plan",
+   "name": "Purina Pro Plan",
+   "prefixes": [
+    "proplan",
+    "purinaproplan"
+   ],
+   "demand": {
+    "keyword": "purina pro plan",
+    "volume": 650,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "acana",
+   "name": "Acana",
+   "prefixes": [
+    "acana"
+   ],
+   "demand": {
+    "keyword": "acana",
+    "volume": 640,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "farmina",
+   "name": "Farmina",
+   "prefixes": [
+    "farmina",
+    "=nd"
+   ],
+   "demand": {
+    "keyword": "farmina",
+    "volume": 610,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "kiwi-walker",
+   "name": "Kiwi Walker",
+   "prefixes": [
+    "kiwiwalker"
+   ],
+   "demand": {
+    "keyword": "kiwi walker",
+    "volume": 550,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "eukanuba",
+   "name": "Eukanuba",
+   "prefixes": [
+    "eukanuba"
+   ],
+   "demand": {
+    "keyword": "eukanuba",
+    "volume": 530,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "orijen",
+   "name": "Orijen",
+   "prefixes": [
+    "orijen"
+   ],
+   "demand": {
+    "keyword": "orijen",
+    "volume": 420,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "churu",
+   "name": "Churu",
+   "prefixes": [
+    "churu",
+    "inaba"
+   ],
+   "demand": {
+    "keyword": "churu",
+    "volume": 420,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "josera",
+   "name": "Josera",
+   "prefixes": [
+    "josera"
+   ],
+   "demand": {
+    "keyword": "josera",
+    "volume": 410,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "beaphar",
+   "name": "Beaphar",
+   "prefixes": [
+    "beaphar"
+   ],
+   "demand": {
+    "keyword": "beaphar",
+    "volume": 410,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "vitakraft",
+   "name": "Vitakraft",
+   "prefixes": [
+    "vitakraft"
+   ],
+   "demand": {
+    "keyword": "vitakraft",
+    "volume": 400,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "canvit",
+   "name": "Canvit",
+   "prefixes": [
+    "canvit"
+   ],
+   "demand": {
+    "keyword": "canvit",
+    "volume": 390,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "sheba",
+   "name": "Sheba",
+   "prefixes": [
+    "sheba"
+   ],
+   "demand": {
+    "keyword": "sheba",
+    "volume": 330,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "ferplast",
+   "name": "Ferplast",
+   "prefixes": [
+    "ferplast"
+   ],
+   "demand": {
+    "keyword": "ferplast",
+    "volume": 330,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  },
+  {
+   "slug": "wolfsblut",
+   "name": "Wolfsblut",
+   "prefixes": [
+    "wolfsblut"
+   ],
+   "demand": {
+    "keyword": "wolfsblut",
+    "volume": 300,
+    "source": "marketing-miner",
+    "checked": "2026-12-08"
+   }
+  }
+ ]
+}

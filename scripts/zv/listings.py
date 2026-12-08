@@ -436,6 +436,16 @@ def _price_word(h):
     return czk(h).replace("\u00a0", " ")
 
 
+SAMPLE = r"\b(?:vzor\w*|sample|tester|zkušební\w*|ochutnáv\w*)\b"
+
+
+def is_sample(v):
+    if re.search(SAMPLE, v.get("title") or "", re.I):
+        return True
+    size = v.get("size") or {}
+    return v.get("category") == "granule" and size.get("unit") == "g" and 0 < (size.get("total") or 0) < 500
+
+
 def facts(items):
     """Live catalogue facts for the page copy: counts, price range, most frequent brands. All from visible data."""
     fresh = [v for v in items if v.get("fresh") and v.get("min_h")]
@@ -445,7 +455,10 @@ def facts(items):
         if v.get("brand"):
             brands[v["brand"]] = brands.get(v["brand"], 0) + 1
     top = [b for b, _ in sorted(brands.items(), key=lambda x: (-x[1], x[0]))[:5]]
-    prices = sorted(v["min_h"] for v in fresh)
+    # "od X Kč" in titles must be a price a buyer of this category recognises: samples and trial packs of dry food
+    # (under 500 g) or anything named a sample only count when nothing else is on offer
+    regular = [v for v in fresh if not is_sample(v)]
+    prices = sorted(v["min_h"] for v in (regular or fresh))
     compared = sum(len({o["shop"] for o in v.get("offers", []) if o.get("eligible") and o.get("shop")}) > 1 for v in fresh)
     return {"count": len(items), "fresh": len(fresh), "shops": len(shops), "compared": compared, "brands": top,
             "min_h": prices[0] if prices else None, "max_h": prices[-1] if prices else None}
@@ -495,6 +508,18 @@ SEO_TITLES = {
     ("pes", "venceni"): "Obojky, postroje a vodítka pro psy",
     ("pes", "mokre-krmivo"): "Konzervy a kapsičky pro psy",
 }
+
+
+# Subcategory title links (Marketing Miner CZ, 8. 12. 2026): "kočičí záchod" 5 100 vs "toaleta pro kočky" 650,
+# "kurník" 7 100. Only the <title>; the H1 stays the label.
+CHILD_SEO_TITLES = {
+    ("kocka", "pece", "toalety"): "Kočičí záchody a toalety",
+    ("farma", "klece", "kurniky"): "Kurníky pro slepice",
+}
+
+
+def child_seo_name(sp, parent, slug, label):
+    return CHILD_SEO_TITLES.get((sp, parent, slug)) or label
 
 
 def seo_name(sp, category):
@@ -603,3 +628,74 @@ def category_directory(lists, children_by_species):
             '<p class="lead">Vyberte zvíře a konkrétní typ potřeby. Rozbalením kategorie najdete podrobnější výběry '
             's vlastními radami a cenami obchodů.</p></header>'
             f'<nav class="category-directory-jump" aria-label="Vyberte zvíře">{"".join(jump)}</nav>{"".join(sections)}</div>')
+
+
+BRAND_HUB_MIN = 12        # current products a brand hub needs; below that the brand x category pages are enough
+
+
+def brand_specs(path=None):
+    """(specs, minimum current products). ZV_BRANDS points tests at their own file."""
+    import json
+    import os
+    from pathlib import Path as _P
+    p = _P(path or os.environ.get("ZV_BRANDS") or _P(__file__).resolve().parent.parent.parent / "data/brands.json")
+    d = json.loads(p.read_text())
+    return d["brands"], d.get("minimum", BRAND_HUB_MIN)
+
+
+def brand_matches(brand, prefixes):
+    key = _brand_key(brand or "")
+    return bool(key) and any(key == x[1:] if x.startswith("=") else key.startswith(x) for x in prefixes)
+
+
+def brand_hubs(variants, specs, minimum=BRAND_HUB_MIN):
+    """[{slug, name, path, items, demand}] for brands with enough current products, most searched first."""
+    hubs = []
+    for spec in specs:
+        items = [v for v in variants if brand_matches(v.get("brand"), spec["prefixes"])]
+        if sum(bool(v.get("fresh")) for v in items) >= minimum:
+            hubs.append(dict(spec, path=f'/znacky/{spec["slug"]}/', items=items))
+    return sorted(hubs, key=lambda h: (-(h.get("demand") or {}).get("volume", 0), h["name"]))
+
+
+def brand_intro(name, items):
+    """Lead from catalogue facts only: counts, price range and the animals the products are for."""
+    f = facts(items)
+    species = []
+    for sp in SPECIES_SLUG:
+        if any(v.get("species") == sp and v.get("fresh") for v in items):
+            species.append(SP_DAT[sp])
+    text = f"Produkty značky {name}: srovnáváme {f['fresh']} produktů s aktuální nabídkou {_shops_word(f['shops'])}"
+    if f["min_h"] is not None and f["max_h"] != f["min_h"]:
+        text += f", ceny od {_price_word(f['min_h'])} do {_price_word(f['max_h'])}"
+    text += "."
+    if species:
+        text += " Pro " + (", ".join(species[:-1]) + " a " + species[-1] if len(species) > 1 else species[0]) + "."
+    return text
+
+
+def brand_navigation(name, items, child_paths):
+    """Where the brand's products sit: species x category listings (with counts) and the reviewed brand pages."""
+    counts = {}
+    for v in items:
+        if v.get("fresh") and v.get("species") in SPECIES_SLUG and v.get("category"):
+            counts[(v["species"], v["category"])] = counts.get((v["species"], v["category"]), 0) + 1
+    rows = sorted(counts.items(), key=lambda x: (-x[1], x[0]))[:16]
+    links = "".join(f'<li><a href="/{SPECIES_SLUG[sp]}/{c}/">{esc(category_title(sp, c))}</a> <span class="muted">({n})</span></li>'
+                    for (sp, c), n in rows)
+    pages = "".join(f'<li><a href="{esc(path)}">{esc(label)}</a></li>' for path, label in child_paths[:12])
+    html = ""
+    if pages:
+        html += f'<section class="brand-pages" aria-labelledby="brand-pages-h"><h2 id="brand-pages-h">{esc(name)} podle kategorie</h2><ul class="chips">{pages}</ul></section>'
+    if links:
+        html += f'<section class="brand-categories" aria-labelledby="brand-cats-h"><h2 id="brand-cats-h">Kde {esc(name)} najdete</h2><ul class="chips">{links}</ul></section>'
+    return html
+
+
+def brand_directory(hubs):
+    items = "".join(f'<li><a href="{esc(h["path"])}">{esc(h["name"])}</a> <span class="muted">({sum(bool(v.get("fresh")) for v in h["items"])} produktů)</span></li>'
+                    for h in sorted(hubs, key=lambda h: h["name"].casefold()))
+    return (f'<header class="catalog-header"><h1>Značky krmiv a chovatelských potřeb</h1><p class="lead">Nejhledanější značky, které srovnáváme '
+            f'v českých obchodech. Na stránce značky najdete všechny její produkty s aktuální cenou a odkazy do kategorií.</p></header>'
+            f'<ul class="brand-directory chips">{items}</ul>')
+
