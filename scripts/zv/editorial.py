@@ -23,7 +23,7 @@ from .listings import SPECIES_SLUG  # noqa: E402  one source of truth for specie
 COLLECTIONS = {
     "guides": ("poradna", "Blog a poradna"),
     "checklists": ("vybava", "Výbava pro nového mazlíčka"),
-    "breeds": ("plemena", "Plemena psů"),
+    "breeds": ("plemena", "Plemena psů a koček"),
 }
 GUIDE_HUBS = {
     "pes": {
@@ -44,6 +44,17 @@ BREED_NOTE = (
     "vhodnou recepturu ani zdravotní potřeby psa. Při výběru vybavení rozhodují "
     "skutečné rozměry a použití. Náklady na již zvolenou stravu můžete přepočítat "
     "v kalkulačce ze své denní dávky."
+)
+CAT_BREED_NOTE = (
+    "Plemeno není předpis krmiva. Z této stránky neodvozujeme denní dávku, "
+    "vhodnou recepturu ani zdravotní potřeby kočky. Při výběru vybavení rozhodují "
+    "skutečné rozměry a návyky vaší kočky. Náklady na již zvolenou stravu můžete "
+    "přepočítat v kalkulačce ze své denní dávky."
+)
+CAT_BREED_SELECTION_NOTE = (
+    "Níže jsou příklady vybavení pro kočky s aktuální nabídkou. Nevybíráme je podle "
+    "plemenného jména ani nepotvrzujeme správnou velikost pro vaši kočku. "
+    "V rámci dostupných kategorií řadíme od nejnižší ceny; provize pořadí neovlivňuje."
 )
 BREED_SELECTION_NOTE = (
     "Níže jsou příklady vybavení pro psy s aktuální nabídkou. Nevybíráme je podle "
@@ -392,7 +403,8 @@ def product_examples(item, variants, shops, card_fn, listing_paths, breed=False,
         candidates = [variant for variant in variants
                       if any(term in variant.get("title", "").casefold() for term in durability)]
     products = select_products(item, candidates, limit=3 if article else 6)
-    note = BREED_SELECTION_NOTE if breed else item["selection_note"]
+    note = ((CAT_BREED_SELECTION_NOTE if item["species"] == "kocka" else BREED_SELECTION_NOTE)
+            if breed else item["selection_note"])
     links = category_links(item, listing_paths)
     if not products and links and set(item["categories"]).issubset(T.FOOD_CATS):
         return ('<section class="editorial-products editorial-products-empty" aria-labelledby="examples-title">'
@@ -576,8 +588,9 @@ def build_editorial_pages(out, site, variants, shops, card_fn=None, listing_path
                    "Každý průvodce uvádí zdroje, otázky před nákupem a údaje, které zbývá ověřit. Články nepředstírají osobní testy výrobků ani individuální veterinární radu."),
         "checklists": ("Výbava pro nového mazlíčka", "Připravte domácnost pro psa nebo kočku. Začněte tím, co už máte, upravte poznámky a vyberte si konkrétní produkty až podle potřeb svého zvířete.",
                        "Checklist je praktická příprava, ne povinný nákupní balíček. Nabídky pod seznamem pocházejí ze skutečného katalogu; nic se automaticky neobjednává."),
-        "breeds": ("Plemena psů a praktický výběr výbavy", "Čtyři základní profily podle oficiálních standardů FCI. U každého oddělujeme popis plemene od údajů potřebných pro nákup konkrétního výrobku.",
-                   BREED_NOTE),
+        "breeds": ("Plemena psů a koček: velikost, srst a výbava", "Profily psích plemen podle standardů FCI a kočičích podle standardů FIFe. U každého oddělujeme popis plemene od údajů potřebných pro nákup konkrétního výrobku.",
+                   "Plemeno není předpis krmiva. Z profilů neodvozujeme denní dávku, recepturu ani zdravotní potřeby zvířete. "
+                   "Při výběru vybavení rozhodují skutečné rozměry a návyky vašeho psa nebo kočky."),
     }
     for key, (base, collection_label) in COLLECTIONS.items():
         title, lead, intro = indexes[key]
@@ -602,10 +615,17 @@ def build_editorial_pages(out, site, variants, shops, card_fn=None, listing_path
                 publish(hub_path, hub["title"], hub["summary"], blog_index(data[key], reviewed, species),
                         [("Úvod", "/"), (collection_label, f"/{base}/"), (hub["label"], hub_path)], extra_head=hub_schema)
         else:
-            cards = "".join(f'<li class="card editorial-card"><a class="card-a" href="/{base}/{item["slug"]}/">'
-                            f'<h2>{esc(item["title"])}</h2></a><p>{esc(item["summary"])}</p></li>' for item in data[key])
+            def cards_for(items, level):
+                return "".join(f'<li class="card editorial-card"><a class="card-a" href="/{base}/{item["slug"]}/">'
+                               f'<h{level}>{esc(item["title"])}</h{level}></a><p>{esc(item["summary"])}</p></li>' for item in items)
+            groups = [(label, [item for item in data[key] if item["species"] == species])
+                      for species, label in (("pes", "Psi"), ("kocka", "Kočky"))]
+            if key == "breeds" and all(items for _, items in groups):
+                cards = "".join(f'<h2>{label}</h2><ul class="grid editorial-grid">{cards_for(items, 3)}</ul>' for label, items in groups)
+            else:
+                cards = f'<ul class="grid editorial-grid">{cards_for(data[key], 2)}</ul>'
             body = (f'<h1>{esc(title)}</h1><p class="lead">{esc(lead)}</p><p class="prose">{esc(intro)}</p>'
-                    f'<ul class="grid editorial-grid">{cards}</ul><p class="hint">Podklady zkontrolovány {format_date(reviewed)}. '
+                    f'{cards}<p class="hint">Podklady zkontrolovány {format_date(reviewed)}. '
                     'Přesné odkazy a jejich význam jsou uvedeny u jednotlivých stránek.</p>')
             publish(f"/{base}/", title, lead, body, [("Úvod", "/"), (collection_label, f"/{base}/")])
         for item in data[key]:
@@ -623,15 +643,16 @@ def build_editorial_pages(out, site, variants, shops, card_fn=None, listing_path
                 intro = f'<p class="prose">{esc(item["intro"])}</p>' + render_checklist(item, listing_paths)
             elif key == "breeds":
                 facts = "".join(f'<tr><th scope="row">{esc(name)}</th><td>{esc(value)}</td></tr>' for name, value in item["facts"])
-                intro = (f'<div class="prose"><table class="spec"><caption>Základ podle standardu FCI</caption>{facts}</table>'
+                note = CAT_BREED_NOTE if item["species"] == "kocka" else BREED_NOTE
+                intro = (f'<div class="prose"><table class="spec"><caption>Základ podle standardu {esc(item.get("standard_body", "FCI"))}</caption>{facts}</table>'
                          f'<p class="hint">Zdroj: {source_links(item["sources"], sources)}.</p>'
-                         f'<p class="note">{esc(BREED_NOTE)} <a href="/kalkulacka-krmeni/">Spočítat náklady na krmení</a>.</p></div>')
+                         f'<p class="note">{esc(note)} <a href="/kalkulacka-krmeni/">Spočítat náklady na krmení</a>.</p></div>')
             body = (f'<article class="article"><header><h1>{esc(item["title"])}</h1><p class="lead">{esc(item["summary"])}</p>'
                     f'<p class="hint">Podklady zkontrolovány <time datetime="{reviewed}">{format_date(reviewed)}</time>.</p></header>'
                     + intro + render_sections(item, sources)
                     + product_examples(item, variants, shops, card_fn, listing_paths, breed=key == "breeds")
                     + related_links(item, page_map) + render_sources(item, sources, reviewed) + '</article>')
-            publish(path, item["title"], item["summary"], body,
+            publish(path, item.get("seo_title", item["title"]), item["summary"], body,
                     [("Úvod", "/"), (collection_label, f"/{base}/"), (item["title"], path)],
                     article_schema(path, item, sources, reviewed), og_type="article")
     counts = [word_count(item) for item in data["guides"]]

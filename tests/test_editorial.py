@@ -49,13 +49,13 @@ class Editorial(unittest.TestCase):
     def test_curated_pages_have_sources_and_real_crosslinks(self):
         self.assertGreaterEqual(len(self.data["guides"]), 28)
         self.assertEqual(len(self.data["checklists"]), 2)
-        self.assertEqual(len(self.data["breeds"]), 4)
+        self.assertGreaterEqual(len(self.data["breeds"]), 33)
         for key in E.COLLECTIONS:
             for item in self.data[key]:
                 self.assertTrue(E.used_sources(item), item["slug"])
                 self.assertTrue(item.get("sections") or item.get("items"), item["slug"])
         for item in self.data["breeds"]:
-            self.assertTrue(any("fci_" in source_id for source_id in item["sources"]))
+            self.assertTrue(any(source_id.startswith(("fci_", "fife_")) for source_id in item["sources"]))
             self.assertFalse(set(item["categories"]) & E.T.FOOD_CATS)
 
     def test_latest_articles_follow_publication_not_file_order_or_update_date(self):
@@ -295,6 +295,13 @@ class Editorial(unittest.TestCase):
                 self.assertIn('content="' + E.esc(item["meta_description"]) + '"', article_html)
                 self.assertNotIn('<div class="blog-story-image"></div>', article_html)
         self.assertIn("Plemeno není předpis krmiva", out.pages["/plemena/jorksirsky-terier/"])
+        cat_page = out.pages["/plemena/ragdoll/"]
+        self.assertIn("Základ podle standardu FIFe", cat_page)
+        self.assertIn("zdravotní potřeby kočky", cat_page)
+        self.assertNotIn("zdravotní potřeby psa", cat_page)
+        self.assertIn("<title>Cane corso: velikost, váha a srst podle FCI | Zvířátkům</title>", out.pages["/plemena/cane-corso/"])
+        index = out.pages["/plemena/"]
+        self.assertLess(index.index("<h2>Psi</h2>"), index.index("<h2>Kočky</h2>"))
 
     def test_food_guides_link_to_available_categories_without_claiming_no_offers(self):
         item = {"slug": "feeding", "species": "pes", "categories": ["granule"],

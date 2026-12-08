@@ -81,6 +81,151 @@
       "name": "RSPCA: Keeping cats indoors",
       "url": "https://science.rspca.org.uk/en/web/rspca/adviceandwelfare/pets/cats/environment/indoors",
       "supports": "Stabilní vysoké škrabadlo, dostatečně velká toaleta, klidné umístění a citlivost koček na výrazné vůně."
+    },
+    "fci_cane_corso": {
+      "name": "FCI: standard č. 343, Cane Corso",
+      "url": "https://www.fci.be/Nomenclature/Standards/343g02-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_husky": {
+      "name": "FCI: standard č. 270, Siberian Husky",
+      "url": "https://www.fci.be/Nomenclature/Standards/270g05-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_spitz": {
+      "name": "FCI: standard č. 97, German Spitz - Toy Spitz/Pomeranian",
+      "url": "https://www.fci.be/Nomenclature/Standards/097g05-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_frenchie": {
+      "name": "FCI: standard č. 101, French Bulldog",
+      "url": "https://www.fci.be/Nomenclature/Standards/101g09-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_aussie": {
+      "name": "FCI: standard č. 342, Australian Shepherd",
+      "url": "https://www.fci.be/Nomenclature/Standards/342g01-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_dobermann": {
+      "name": "FCI: standard č. 143, Dobermann",
+      "url": "https://www.fci.be/Nomenclature/Standards/143g02-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_akita": {
+      "name": "FCI: standard č. 255, Akita",
+      "url": "https://www.fci.be/Nomenclature/Standards/255g05-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_gsd": {
+      "name": "FCI: standard č. 166, German Shepherd Dog",
+      "url": "https://www.fci.be/Nomenclature/Standards/166g01-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_belgian": {
+      "name": "FCI: standard č. 15, Belgian Shepherd Dog",
+      "url": "https://www.fci.be/Nomenclature/Standards/015g01-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_pug": {
+      "name": "FCI: standard č. 253, Pug",
+      "url": "https://www.fci.be/Nomenclature/Standards/253g09-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_dachshund": {
+      "name": "FCI: standard č. 148, Dachshund",
+      "url": "https://www.fci.be/Nomenclature/Standards/148g04-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_corgi": {
+      "name": "FCI: standard č. 39, Welsh Corgi Pembroke",
+      "url": "https://www.fci.be/Nomenclature/Standards/039g01-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_samoyed": {
+      "name": "FCI: standard č. 212, Samoyed",
+      "url": "https://www.fci.be/Nomenclature/Standards/212g05-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_beagle": {
+      "name": "FCI: standard č. 161, Beagle",
+      "url": "https://www.fci.be/Nomenclature/Standards/161g06-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_shihtzu": {
+      "name": "FCI: standard č. 208, Shih Tzu",
+      "url": "https://www.fci.be/Nomenclature/Standards/208g09-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_maltese": {
+      "name": "FCI: standard č. 65, Maltese",
+      "url": "https://www.fci.be/Nomenclature/Standards/065g09-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_bernese": {
+      "name": "FCI: standard č. 45, Bernese Mountain Dog",
+      "url": "https://www.fci.be/Nomenclature/Standards/045g02-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_bichon": {
+      "name": "FCI: standard č. 215, Bichon Frisé",
+      "url": "https://www.fci.be/Nomenclature/Standards/215g09-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_cavalier": {
+      "name": "FCI: standard č. 136, Cavalier King Charles Spaniel",
+      "url": "https://www.fci.be/Nomenclature/Standards/136g09-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_dalmatian": {
+      "name": "FCI: standard č. 153, Dalmatian",
+      "url": "https://www.fci.be/Nomenclature/Standards/153g06-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_jrt": {
+      "name": "FCI: standard č. 345, Jack Russell Terrier",
+      "url": "https://www.fci.be/Nomenclature/Standards/345g03-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_ridgeback": {
+      "name": "FCI: standard č. 146, Rhodesian Ridgeback",
+      "url": "https://www.fci.be/Nomenclature/Standards/146g06-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fci_hovawart": {
+      "name": "FCI: standard č. 190, Hovawart",
+      "url": "https://www.fci.be/Nomenclature/Standards/190g02-en.pdf",
+      "supports": "Původ, zařazení, výška, hmotnost a popis srsti podle standardu FCI."
+    },
+    "fife_ragdoll": {
+      "name": "FIFe: standard plemene Ragdoll",
+      "url": "https://fifeweb.org/wp-content/uploads/2023/10/RAG.pdf",
+      "supports": "Kategorie, velikost a popis srsti podle standardu FIFe."
+    },
+    "fife_british": {
+      "name": "FIFe: standard plemene British Shorthair",
+      "url": "https://fifeweb.org/wp-content/uploads/2023/10/BLH-BSH.pdf",
+      "supports": "Kategorie, velikost a popis srsti podle standardu FIFe."
+    },
+    "fife_bengal": {
+      "name": "FIFe: standard plemene Bengal",
+      "url": "https://fifeweb.org/wp-content/uploads/2023/10/BEN.pdf",
+      "supports": "Kategorie, velikost a popis srsti podle standardu FIFe."
+    },
+    "fife_maine": {
+      "name": "FIFe: standard plemene Maine Coon",
+      "url": "https://fifeweb.org/wp-content/uploads/2023/10/MCO.pdf",
+      "supports": "Kategorie, velikost a popis srsti podle standardu FIFe."
+    },
+    "fife_devon": {
+      "name": "FIFe: standard plemene Devon Rex",
+      "url": "https://fifeweb.org/wp-content/uploads/2023/10/DRX.pdf",
+      "supports": "Kategorie, velikost a popis srsti podle standardu FIFe."
+    },
+    "fife_sphynx": {
+      "name": "FIFe: standard plemene Sphynx",
+      "url": "https://fifeweb.org/wp-content/uploads/2023/10/SPH.pdf",
+      "supports": "Kategorie, velikost a popis srsti podle standardu FIFe."
     }
   },
   "guides": [
@@ -950,6 +1095,2712 @@
         "poradna/jak-zmerit-psa-na-postroj",
         "poradna/odolne-hracky-pro-psa",
         "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "cane-corso",
+      "title": "Cane corso",
+      "seo_title": "Cane corso: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je cane corso podle standardu FCI č. 343 (psi 64–68 cm a 45–50 kg), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/xxl/",
+        "/psi/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 343"
+        ],
+        [
+          "Původ podle FCI",
+          "Itálie"
+        ],
+        [
+          "Zařazení",
+          "Skupina 2, sekce 2.1: molossové, typ mastif"
+        ],
+        [
+          "Výška v kohoutku",
+          "Psi 64–68 cm, feny 60–64 cm (tolerance ±2 cm)"
+        ],
+        [
+          "Hmotnost",
+          "Psi 45–50 kg, feny 40–45 kg (podle velikosti psa)"
+        ],
+        [
+          "Srst podle standardu",
+          "Krátká, lesklá a velmi hustá s lehkou podsadou"
+        ],
+        [
+          "Pracovní zkouška",
+          "Plemeno s pracovní zkouškou FCI"
+        ]
+      ],
+      "sources": [
+        "fci_cane_corso"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je cane corso podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: psi 64–68 cm, feny 60–64 cm (tolerance ±2 cm). Hmotnost: psi 45–50 kg, feny 40–45 kg (podle velikosti psa). Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U velkého psa ověřte nejen velikost postroje, ale i šířku popruhů a kvalitu přezek. U pelíšku nehledejte jen označení XL; porovnejte vnitřní lehací plochu s délkou psa vleže."
+          ],
+          "sources": [
+            "fci_cane_corso"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: krátká, lesklá a velmi hustá s lehkou podsadou.",
+            "Krátká srst bez dlouhých praporců se obvykle udržuje jednoduššími pomůckami. Při výběru kartáče nebo gumové rukavice sledujte hlavně to, co pes snese, a jak snadno se nástroj čistí."
+          ],
+          "sources": [
+            "fci_cane_corso"
+          ]
+        },
+        {
+          "heading": "Pracovní plemeno: vybavení podle činnosti",
+          "paragraphs": [
+            "FCI vede plemeno jako plemeno s pracovní zkouškou a řadí ho do skupiny „molossové, typ mastif“. Z toho ale nevyplývá, kolik pohybu nebo jaké sporty potřebuje váš pes. Vybavení vybírejte podle činnosti, kterou spolu opravdu děláte: jiný postroj se hodí na běžnou procházku a jiný na stopování nebo canicross."
+          ],
+          "sources": [
+            "fci_cane_corso",
+            "dog_enrichment"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro velké plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "sibirsky-husky",
+      "title": "Sibiřský husky",
+      "seo_title": "Sibiřský husky: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je sibiřský husky podle standardu FCI č. 270 (psi 53,5–60 cm a 20,5–28 kg), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/pratelne/",
+        "/psi/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 270"
+        ],
+        [
+          "Původ podle FCI",
+          "USA"
+        ],
+        [
+          "Zařazení",
+          "Skupina 5, sekce 1: severští saňoví psi"
+        ],
+        [
+          "Výška v kohoutku",
+          "Psi 53,5–60 cm, feny 50,5–56 cm"
+        ],
+        [
+          "Hmotnost",
+          "Psi 20,5–28 kg, feny 15,5–23 kg (v poměru k výšce)"
+        ],
+        [
+          "Srst podle standardu",
+          "Dvojitá, středně dlouhá, s měkkou hustou podsadou; zastřihávat se smí jen vousy a srst kolem tlapek"
+        ]
+      ],
+      "sources": [
+        "fci_husky"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je sibiřský husky podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: psi 53,5–60 cm, feny 50,5–56 cm. Hmotnost: psi 20,5–28 kg, feny 15,5–23 kg (v poměru k výšce). Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "Střední pes často padne na hranici dvou velikostí. Pokud jsou obě míry v rozpětí, rozhodněte se podle nastavitelnosti a toho, kde postroj sedí na hrudníku."
+          ],
+          "sources": [
+            "fci_husky"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: dvojitá, středně dlouhá, s měkkou hustou podsadou; zastřihávat se smí jen vousy a srst kolem tlapek.",
+            "U srsti s hustou podsadou se vyplatí vybírat hřeben nebo kartáč, který projde až k podsadě. Před nákupem ověřte délku zubů a šířku nástroje vůči délce srsti vašeho psa."
+          ],
+          "sources": [
+            "fci_husky"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro středně velké plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "pomeranian",
+      "title": "Pomeranian (trpasličí špic)",
+      "seo_title": "Pomeranian: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je pomeranian podle standardu FCI č. 97 (21 cm ± 3 cm v kohoutku), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/pratelne/",
+        "/psi/pece/kartace-pro-dlouhou-srst/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 97"
+        ],
+        [
+          "Původ podle FCI",
+          "Německo"
+        ],
+        [
+          "Zařazení",
+          "Skupina 5, sekce 4: evropští špicové"
+        ],
+        [
+          "Výška v kohoutku",
+          "21 cm ± 3 cm (trpasličí špic / pomeranian)"
+        ],
+        [
+          "Hmotnost",
+          "Standard neuvádí"
+        ],
+        [
+          "Srst podle standardu",
+          "Dvojitá: dlouhá, rovná, odstávající krycí srst a krátká hustá vlnitá podsada; hustá hříva na krku"
+        ]
+      ],
+      "sources": [
+        "fci_spitz"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je pomeranian podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: 21 cm ± 3 cm (trpasličí špic / pomeranian). Hmotnost v kilogramech standard neuvádí. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U malého psa rozhoduje o pohodlí postroje i pár centimetrů. Velikost S nebo XS se mezi výrobci liší, proto porovnávejte vždy obvod hrudníku z tabulky výrobce."
+          ],
+          "sources": [
+            "fci_spitz"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: dvojitá: dlouhá, rovná, odstávající krycí srst a krátká hustá vlnitá podsada; hustá hříva na krku.",
+            "Dlouhá srst potřebuje nástroj, který ji rozčeše bez trhání. Porovnávejte délku a hustotu zubů, protiskluzovou rukojeť a to, jestli jde kartáč snadno vyčistit."
+          ],
+          "sources": [
+            "fci_spitz"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro malé plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "francouzsky-buldocek",
+      "title": "Francouzský buldoček",
+      "seo_title": "Francouzský buldoček: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je francouzský buldoček podle standardu FCI č. 101 (psi 27–35 cm a 9–14 kg), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/pratelne/",
+        "/psi/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 101"
+        ],
+        [
+          "Původ podle FCI",
+          "Francie"
+        ],
+        [
+          "Zařazení",
+          "Skupina 9, sekce 11: malí molossoidní psi"
+        ],
+        [
+          "Výška v kohoutku",
+          "Psi 27–35 cm, feny 24–32 cm"
+        ],
+        [
+          "Hmotnost",
+          "Psi 9–14 kg, feny 8–13 kg"
+        ],
+        [
+          "Srst podle standardu",
+          "Hladká, přiléhavá, lesklá a jemná, bez podsady"
+        ]
+      ],
+      "sources": [
+        "fci_frenchie"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je francouzský buldoček podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: psi 27–35 cm, feny 24–32 cm. Hmotnost: psi 9–14 kg, feny 8–13 kg. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U malého psa rozhoduje o pohodlí postroje i pár centimetrů. Velikost S nebo XS se mezi výrobci liší, proto porovnávejte vždy obvod hrudníku z tabulky výrobce."
+          ],
+          "sources": [
+            "fci_frenchie"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: hladká, přiléhavá, lesklá a jemná, bez podsady.",
+            "Krátká srst bez dlouhých praporců se obvykle udržuje jednoduššími pomůckami. Při výběru kartáče nebo gumové rukavice sledujte hlavně to, co pes snese, a jak snadno se nástroj čistí."
+          ],
+          "sources": [
+            "fci_frenchie"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro malé plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "australsky-ovcak",
+      "title": "Australský ovčák",
+      "seo_title": "Australský ovčák: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je australský ovčák podle standardu FCI č. 342 (psi 51–58 cm, feny 46–53 cm), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/pratelne/",
+        "/psi/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 342"
+        ],
+        [
+          "Původ podle FCI",
+          "USA"
+        ],
+        [
+          "Zařazení",
+          "Skupina 1, sekce 1: ovčáci"
+        ],
+        [
+          "Výška v kohoutku",
+          "Preferovaně psi 51–58 cm, feny 46–53 cm"
+        ],
+        [
+          "Hmotnost",
+          "Standard neuvádí"
+        ],
+        [
+          "Srst podle standardu",
+          "Středně dlouhá, rovná až vlnitá, odolná vůči počasí; podsada podle klimatu, mírná hříva"
+        ]
+      ],
+      "sources": [
+        "fci_aussie"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je australský ovčák podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: preferovaně psi 51–58 cm, feny 46–53 cm. Hmotnost v kilogramech standard neuvádí. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "Střední pes často padne na hranici dvou velikostí. Pokud jsou obě míry v rozpětí, rozhodněte se podle nastavitelnosti a toho, kde postroj sedí na hrudníku."
+          ],
+          "sources": [
+            "fci_aussie"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: středně dlouhá, rovná až vlnitá, odolná vůči počasí; podsada podle klimatu, mírná hříva.",
+            "U srsti s hustou podsadou se vyplatí vybírat hřeben nebo kartáč, který projde až k podsadě. Před nákupem ověřte délku zubů a šířku nástroje vůči délce srsti vašeho psa."
+          ],
+          "sources": [
+            "fci_aussie"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro středně velké plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "dobrman",
+      "title": "Dobrman",
+      "seo_title": "Dobrman: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je dobrman podle standardu FCI č. 143 (psi 68–72 cm a asi 40–45 kg), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/xxl/",
+        "/psi/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 143"
+        ],
+        [
+          "Původ podle FCI",
+          "Německo"
+        ],
+        [
+          "Zařazení",
+          "Skupina 2, sekce 1: pinčové a knírači"
+        ],
+        [
+          "Výška v kohoutku",
+          "Psi 68–72 cm, feny 63–68 cm"
+        ],
+        [
+          "Hmotnost",
+          "Psi asi 40–45 kg, feny asi 32–35 kg"
+        ],
+        [
+          "Srst podle standardu",
+          "Krátká, tvrdá a hustá, přiléhavá; podsada není přípustná"
+        ],
+        [
+          "Pracovní zkouška",
+          "Plemeno s pracovní zkouškou FCI"
+        ]
+      ],
+      "sources": [
+        "fci_dobermann"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je dobrman podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: psi 68–72 cm, feny 63–68 cm. Hmotnost: psi asi 40–45 kg, feny asi 32–35 kg. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U velkého psa ověřte nejen velikost postroje, ale i šířku popruhů a kvalitu přezek. U pelíšku nehledejte jen označení XL; porovnejte vnitřní lehací plochu s délkou psa vleže."
+          ],
+          "sources": [
+            "fci_dobermann"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: krátká, tvrdá a hustá, přiléhavá; podsada není přípustná.",
+            "Krátká srst bez dlouhých praporců se obvykle udržuje jednoduššími pomůckami. Při výběru kartáče nebo gumové rukavice sledujte hlavně to, co pes snese, a jak snadno se nástroj čistí."
+          ],
+          "sources": [
+            "fci_dobermann"
+          ]
+        },
+        {
+          "heading": "Pracovní plemeno: vybavení podle činnosti",
+          "paragraphs": [
+            "FCI vede plemeno jako plemeno s pracovní zkouškou a řadí ho do skupiny „pinčové a knírači“. Z toho ale nevyplývá, kolik pohybu nebo jaké sporty potřebuje váš pes. Vybavení vybírejte podle činnosti, kterou spolu opravdu děláte: jiný postroj se hodí na běžnou procházku a jiný na stopování nebo canicross."
+          ],
+          "sources": [
+            "fci_dobermann",
+            "dog_enrichment"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro velké plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "akita-inu",
+      "title": "Akita inu",
+      "seo_title": "Akita inu: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je akita inu podle standardu FCI č. 255 (psi 67 cm, feny 61 cm), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/xxl/",
+        "/psi/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 255"
+        ],
+        [
+          "Původ podle FCI",
+          "Japonsko"
+        ],
+        [
+          "Zařazení",
+          "Skupina 5, sekce 5: asijští špicové a příbuzná plemena"
+        ],
+        [
+          "Výška v kohoutku",
+          "Psi 67 cm, feny 61 cm (tolerance ±3 cm)"
+        ],
+        [
+          "Hmotnost",
+          "Standard neuvádí"
+        ],
+        [
+          "Srst podle standardu",
+          "Tvrdá rovná krycí srst a měkká hustá podsada; na ocasu delší"
+        ]
+      ],
+      "sources": [
+        "fci_akita"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je akita inu podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: psi 67 cm, feny 61 cm (tolerance ±3 cm). Hmotnost v kilogramech standard neuvádí. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U velkého psa ověřte nejen velikost postroje, ale i šířku popruhů a kvalitu přezek. U pelíšku nehledejte jen označení XL; porovnejte vnitřní lehací plochu s délkou psa vleže."
+          ],
+          "sources": [
+            "fci_akita"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: tvrdá rovná krycí srst a měkká hustá podsada; na ocasu delší.",
+            "U srsti s hustou podsadou se vyplatí vybírat hřeben nebo kartáč, který projde až k podsadě. Před nákupem ověřte délku zubů a šířku nástroje vůči délce srsti vašeho psa."
+          ],
+          "sources": [
+            "fci_akita"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro velké plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "nemecky-ovcak",
+      "title": "Německý ovčák",
+      "seo_title": "Německý ovčák: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je německý ovčák podle standardu FCI č. 166 (psi 60–65 cm a 30–40 kg), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/xxl/",
+        "/psi/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 166"
+        ],
+        [
+          "Původ podle FCI",
+          "Německo"
+        ],
+        [
+          "Zařazení",
+          "Skupina 1, sekce 1: ovčáci"
+        ],
+        [
+          "Výška v kohoutku",
+          "Psi 60–65 cm, feny 55–60 cm"
+        ],
+        [
+          "Hmotnost",
+          "Psi 30–40 kg, feny 22–32 kg"
+        ],
+        [
+          "Srst podle standardu",
+          "Dvě variety, obě s podsadou: krátká přiléhavá a dlouhá s praporci na uších a nohou"
+        ],
+        [
+          "Pracovní zkouška",
+          "Plemeno s pracovní zkouškou FCI"
+        ]
+      ],
+      "sources": [
+        "fci_gsd"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je německý ovčák podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: psi 60–65 cm, feny 55–60 cm. Hmotnost: psi 30–40 kg, feny 22–32 kg. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U velkého psa ověřte nejen velikost postroje, ale i šířku popruhů a kvalitu přezek. U pelíšku nehledejte jen označení XL; porovnejte vnitřní lehací plochu s délkou psa vleže."
+          ],
+          "sources": [
+            "fci_gsd"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: dvě variety, obě s podsadou: krátká přiléhavá a dlouhá s praporci na uších a nohou.",
+            "U srsti s hustou podsadou se vyplatí vybírat hřeben nebo kartáč, který projde až k podsadě. Před nákupem ověřte délku zubů a šířku nástroje vůči délce srsti vašeho psa."
+          ],
+          "sources": [
+            "fci_gsd"
+          ]
+        },
+        {
+          "heading": "Pracovní plemeno: vybavení podle činnosti",
+          "paragraphs": [
+            "FCI vede plemeno jako plemeno s pracovní zkouškou a řadí ho do skupiny „ovčáci“. Z toho ale nevyplývá, kolik pohybu nebo jaké sporty potřebuje váš pes. Vybavení vybírejte podle činnosti, kterou spolu opravdu děláte: jiný postroj se hodí na běžnou procházku a jiný na stopování nebo canicross."
+          ],
+          "sources": [
+            "fci_gsd",
+            "dog_enrichment"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro velké plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "belgicky-ovcak",
+      "title": "Belgický ovčák",
+      "seo_title": "Belgický ovčák: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je belgický ovčák podle standardu FCI č. 15 (psi kolem 62 cm a 25–30 kg), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/xxl/",
+        "/psi/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 15"
+        ],
+        [
+          "Původ podle FCI",
+          "Belgie"
+        ],
+        [
+          "Zařazení",
+          "Skupina 1, sekce 1: ovčáci"
+        ],
+        [
+          "Výška v kohoutku",
+          "Ideál psi 62 cm, feny 58 cm (o 2 cm méně až o 4 cm více)"
+        ],
+        [
+          "Hmotnost",
+          "Psi asi 25–30 kg, feny asi 20–25 kg"
+        ],
+        [
+          "Srst podle standardu",
+          "Hustá s vlnitou podsadou; čtyři variety: dlouhosrstý groenendael a tervueren, krátkosrstý malinois, drsnosrstý laekenois"
+        ],
+        [
+          "Pracovní zkouška",
+          "Plemeno s pracovní zkouškou FCI"
+        ]
+      ],
+      "sources": [
+        "fci_belgian"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je belgický ovčák podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: ideál psi 62 cm, feny 58 cm (o 2 cm méně až o 4 cm více). Hmotnost: psi asi 25–30 kg, feny asi 20–25 kg. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U velkého psa ověřte nejen velikost postroje, ale i šířku popruhů a kvalitu přezek. U pelíšku nehledejte jen označení XL; porovnejte vnitřní lehací plochu s délkou psa vleže."
+          ],
+          "sources": [
+            "fci_belgian"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: hustá s vlnitou podsadou; čtyři variety: dlouhosrstý groenendael a tervueren, krátkosrstý malinois, drsnosrstý laekenois.",
+            "U srsti s hustou podsadou se vyplatí vybírat hřeben nebo kartáč, který projde až k podsadě. Před nákupem ověřte délku zubů a šířku nástroje vůči délce srsti vašeho psa."
+          ],
+          "sources": [
+            "fci_belgian"
+          ]
+        },
+        {
+          "heading": "Pracovní plemeno: vybavení podle činnosti",
+          "paragraphs": [
+            "FCI vede plemeno jako plemeno s pracovní zkouškou a řadí ho do skupiny „ovčáci“. Z toho ale nevyplývá, kolik pohybu nebo jaké sporty potřebuje váš pes. Vybavení vybírejte podle činnosti, kterou spolu opravdu děláte: jiný postroj se hodí na běžnou procházku a jiný na stopování nebo canicross."
+          ],
+          "sources": [
+            "fci_belgian",
+            "dog_enrichment"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro velké plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "mops",
+      "title": "Mops",
+      "seo_title": "Mops: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je mops podle standardu FCI č. 253 (ideálně 6,3–8,1 kg), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/pratelne/",
+        "/psi/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 253"
+        ],
+        [
+          "Původ podle FCI",
+          "Čína"
+        ],
+        [
+          "Zařazení",
+          "Skupina 9, sekce 11: malí molossoidní psi"
+        ],
+        [
+          "Výška v kohoutku",
+          "Standard neuvádí"
+        ],
+        [
+          "Hmotnost",
+          "Ideálně 6,3–8,1 kg"
+        ],
+        [
+          "Srst podle standardu",
+          "Jemná, hladká, měkká, krátká a lesklá"
+        ]
+      ],
+      "sources": [
+        "fci_pug"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je mops podle standardu",
+          "paragraphs": [
+            "Výšku v kohoutku standard neuvádí. Hmotnost: ideálně 6,3–8,1 kg. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U malého psa rozhoduje o pohodlí postroje i pár centimetrů. Velikost S nebo XS se mezi výrobci liší, proto porovnávejte vždy obvod hrudníku z tabulky výrobce."
+          ],
+          "sources": [
+            "fci_pug"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: jemná, hladká, měkká, krátká a lesklá.",
+            "Krátká srst bez dlouhých praporců se obvykle udržuje jednoduššími pomůckami. Při výběru kartáče nebo gumové rukavice sledujte hlavně to, co pes snese, a jak snadno se nástroj čistí."
+          ],
+          "sources": [
+            "fci_pug"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro malé plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "jezevcik",
+      "title": "Jezevčík",
+      "seo_title": "Jezevčík: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je jezevčík podle standardu FCI č. 148 (tři velikosti podle obvodu hrudníku), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/pratelne/",
+        "/psi/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 148"
+        ],
+        [
+          "Původ podle FCI",
+          "Německo"
+        ],
+        [
+          "Zařazení",
+          "Skupina 4: jezevčíci"
+        ],
+        [
+          "Velikost podle standardu",
+          "Podle obvodu hrudníku: standardní, trpasličí a králičí"
+        ],
+        [
+          "Srst podle standardu",
+          "Tři variety: krátkosrstá, drsnosrstá s podsadou a dlouhosrstá s praporci"
+        ],
+        [
+          "Pracovní zkouška",
+          "Plemeno s pracovní zkouškou FCI"
+        ]
+      ],
+      "sources": [
+        "fci_dachshund"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je jezevčík podle standardu",
+          "paragraphs": [
+            "FCI dělí jezevčíky na standardní, trpasličí a králičí velikost podle obvodu hrudníku, ne podle výšky. Standardní psi mají obvod přes 37 do 47 cm, feny přes 35 do 45 cm; trpasličí psi přes 32 do 37 cm, feny přes 30 do 35 cm; králičí psi 27–32 cm, feny 25–30 cm. Měří se nejdříve v 15 měsících. Váhu standard neuvádí. Obvod hrudníku je zároveň hlavní míra pro postroj, takže ho máte změřený dvakrát.",
+            "U malého psa rozhoduje o pohodlí postroje i pár centimetrů. Velikost S nebo XS se mezi výrobci liší, proto porovnávejte vždy obvod hrudníku z tabulky výrobce."
+          ],
+          "sources": [
+            "fci_dachshund"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: tři variety: krátkosrstá, drsnosrstá s podsadou a dlouhosrstá s praporci.",
+            "Tři variety srsti mají každá jiné nároky. Pomůcku vybírejte podle variety vašeho psa, ne podle názvu plemene na obalu."
+          ],
+          "sources": [
+            "fci_dachshund"
+          ]
+        },
+        {
+          "heading": "Pracovní plemeno: vybavení podle činnosti",
+          "paragraphs": [
+            "FCI vede plemeno jako plemeno s pracovní zkouškou a řadí ho do skupiny „jezevčíci“. Z toho ale nevyplývá, kolik pohybu nebo jaké sporty potřebuje váš pes. Vybavení vybírejte podle činnosti, kterou spolu opravdu děláte: jiný postroj se hodí na běžnou procházku a jiný na stopování nebo canicross."
+          ],
+          "sources": [
+            "fci_dachshund",
+            "dog_enrichment"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro malé plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "welsh-corgi-pembroke",
+      "title": "Welsh corgi pembroke",
+      "seo_title": "Welsh corgi pembroke: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je Welsh corgi pembroke podle standardu FCI č. 39 (asi 25–30 cm a 9–12 kg), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/pratelne/",
+        "/psi/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 39"
+        ],
+        [
+          "Původ podle FCI",
+          "Velká Británie"
+        ],
+        [
+          "Zařazení",
+          "Skupina 1, sekce 2: honáčtí psi"
+        ],
+        [
+          "Výška v kohoutku",
+          "Asi 25–30 cm"
+        ],
+        [
+          "Hmotnost",
+          "Psi 10–12 kg, feny 9–11 kg"
+        ],
+        [
+          "Srst podle standardu",
+          "Středně dlouhá, rovná, s hustou podsadou"
+        ]
+      ],
+      "sources": [
+        "fci_corgi"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je Welsh corgi pembroke podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: asi 25–30 cm. Hmotnost: psi 10–12 kg, feny 9–11 kg. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U malého psa rozhoduje o pohodlí postroje i pár centimetrů. Velikost S nebo XS se mezi výrobci liší, proto porovnávejte vždy obvod hrudníku z tabulky výrobce."
+          ],
+          "sources": [
+            "fci_corgi"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: středně dlouhá, rovná, s hustou podsadou.",
+            "U srsti s hustou podsadou se vyplatí vybírat hřeben nebo kartáč, který projde až k podsadě. Před nákupem ověřte délku zubů a šířku nástroje vůči délce srsti vašeho psa."
+          ],
+          "sources": [
+            "fci_corgi"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro malé plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "samojed",
+      "title": "Samojed",
+      "seo_title": "Samojed: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je samojed podle standardu FCI č. 212 (psi kolem 57 cm, feny 53 cm), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/xxl/",
+        "/psi/pece/kartace-pro-dlouhou-srst/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 212"
+        ],
+        [
+          "Původ podle FCI",
+          "Severní Rusko a Sibiř"
+        ],
+        [
+          "Zařazení",
+          "Skupina 5, sekce 1: severští saňoví psi"
+        ],
+        [
+          "Výška v kohoutku",
+          "Ideál psi 57 cm, feny 53 cm (tolerance ±3 cm)"
+        ],
+        [
+          "Hmotnost",
+          "Standard neuvádí"
+        ],
+        [
+          "Srst podle standardu",
+          "Hojná dvojitá polární srst: krátká hustá podsada a delší tvrdší rovná krycí srst, límec kolem krku"
+        ]
+      ],
+      "sources": [
+        "fci_samoyed"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je samojed podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: ideál psi 57 cm, feny 53 cm (tolerance ±3 cm). Hmotnost v kilogramech standard neuvádí. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U velkého psa ověřte nejen velikost postroje, ale i šířku popruhů a kvalitu přezek. U pelíšku nehledejte jen označení XL; porovnejte vnitřní lehací plochu s délkou psa vleže."
+          ],
+          "sources": [
+            "fci_samoyed"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: hojná dvojitá polární srst: krátká hustá podsada a delší tvrdší rovná krycí srst, límec kolem krku.",
+            "Dlouhá srst potřebuje nástroj, který ji rozčeše bez trhání. Porovnávejte délku a hustotu zubů, protiskluzovou rukojeť a to, jestli jde kartáč snadno vyčistit."
+          ],
+          "sources": [
+            "fci_samoyed"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro velké plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "bigl",
+      "title": "Bígl",
+      "seo_title": "Bígl: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je bígl podle standardu FCI č. 161 (33–40 cm v kohoutku), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/pratelne/",
+        "/psi/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 161"
+        ],
+        [
+          "Původ podle FCI",
+          "Velká Británie"
+        ],
+        [
+          "Zařazení",
+          "Skupina 6, sekce 1.3: malí honiči"
+        ],
+        [
+          "Výška v kohoutku",
+          "Žádoucí minimum 33 cm, maximum 40 cm"
+        ],
+        [
+          "Hmotnost",
+          "Standard neuvádí"
+        ],
+        [
+          "Srst podle standardu",
+          "Krátká, hustá a odolná vůči počasí"
+        ],
+        [
+          "Pracovní zkouška",
+          "Plemeno s pracovní zkouškou FCI"
+        ]
+      ],
+      "sources": [
+        "fci_beagle"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je bígl podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: žádoucí minimum 33 cm, maximum 40 cm. Hmotnost v kilogramech standard neuvádí. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "Střední pes často padne na hranici dvou velikostí. Pokud jsou obě míry v rozpětí, rozhodněte se podle nastavitelnosti a toho, kde postroj sedí na hrudníku."
+          ],
+          "sources": [
+            "fci_beagle"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: krátká, hustá a odolná vůči počasí.",
+            "Krátká srst bez dlouhých praporců se obvykle udržuje jednoduššími pomůckami. Při výběru kartáče nebo gumové rukavice sledujte hlavně to, co pes snese, a jak snadno se nástroj čistí."
+          ],
+          "sources": [
+            "fci_beagle"
+          ]
+        },
+        {
+          "heading": "Pracovní plemeno: vybavení podle činnosti",
+          "paragraphs": [
+            "FCI vede plemeno jako plemeno s pracovní zkouškou a řadí ho do skupiny „malí honiči“. Z toho ale nevyplývá, kolik pohybu nebo jaké sporty potřebuje váš pes. Vybavení vybírejte podle činnosti, kterou spolu opravdu děláte: jiný postroj se hodí na běžnou procházku a jiný na stopování nebo canicross."
+          ],
+          "sources": [
+            "fci_beagle",
+            "dog_enrichment"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro středně velké plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "shih-tzu",
+      "title": "Shih-tzu",
+      "seo_title": "Shih-tzu: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je shih-tzu podle standardu FCI č. 208 (nejvýše 27 cm a 4,5–8 kg), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/pratelne/",
+        "/psi/pece/kartace-pro-dlouhou-srst/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 208"
+        ],
+        [
+          "Původ podle FCI",
+          "Tibet (Čína)"
+        ],
+        [
+          "Zařazení",
+          "Skupina 9, sekce 5: tibetská plemena"
+        ],
+        [
+          "Výška v kohoutku",
+          "Nejvýše 27 cm"
+        ],
+        [
+          "Hmotnost",
+          "4,5–8 kg, ideálně 4,5–7,5 kg"
+        ],
+        [
+          "Srst podle standardu",
+          "Dlouhá, hustá, nekudrnatá, s mírnou podsadou; srst nesmí bránit ve výhledu, na hlavě se doporučuje vázat"
+        ]
+      ],
+      "sources": [
+        "fci_shihtzu"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je shih-tzu podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: nejvýše 27 cm. Hmotnost: 4,5–8 kg, ideálně 4,5–7,5 kg. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U malého psa rozhoduje o pohodlí postroje i pár centimetrů. Velikost S nebo XS se mezi výrobci liší, proto porovnávejte vždy obvod hrudníku z tabulky výrobce."
+          ],
+          "sources": [
+            "fci_shihtzu"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: dlouhá, hustá, nekudrnatá, s mírnou podsadou; srst nesmí bránit ve výhledu, na hlavě se doporučuje vázat.",
+            "Dlouhá srst potřebuje nástroj, který ji rozčeše bez trhání. Porovnávejte délku a hustotu zubů, protiskluzovou rukojeť a to, jestli jde kartáč snadno vyčistit."
+          ],
+          "sources": [
+            "fci_shihtzu"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro malé plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "maltezsky-psik",
+      "title": "Maltézský psík",
+      "seo_title": "Maltézský psík: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je maltézský psík podle standardu FCI č. 65 (20–25 cm a 3–4 kg), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/pratelne/",
+        "/psi/pece/kartace-pro-dlouhou-srst/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 65"
+        ],
+        [
+          "Původ podle FCI",
+          "Středomoří"
+        ],
+        [
+          "Zařazení",
+          "Skupina 9, sekce 1: bišoni a příbuzná plemena"
+        ],
+        [
+          "Výška v kohoutku",
+          "Psi 21–25 cm, feny 20–23 cm"
+        ],
+        [
+          "Hmotnost",
+          "3–4 kg"
+        ],
+        [
+          "Srst podle standardu",
+          "Hustá, lesklá, hedvábná, velmi dlouhá a rovná, bez podsady"
+        ]
+      ],
+      "sources": [
+        "fci_maltese"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je maltézský psík podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: psi 21–25 cm, feny 20–23 cm. Hmotnost: 3–4 kg. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U malého psa rozhoduje o pohodlí postroje i pár centimetrů. Velikost S nebo XS se mezi výrobci liší, proto porovnávejte vždy obvod hrudníku z tabulky výrobce."
+          ],
+          "sources": [
+            "fci_maltese"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: hustá, lesklá, hedvábná, velmi dlouhá a rovná, bez podsady.",
+            "Dlouhá srst potřebuje nástroj, který ji rozčeše bez trhání. Porovnávejte délku a hustotu zubů, protiskluzovou rukojeť a to, jestli jde kartáč snadno vyčistit."
+          ],
+          "sources": [
+            "fci_maltese"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro malé plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "bernsky-salasnicky-pes",
+      "title": "Bernský salašnický pes",
+      "seo_title": "Bernský salašnický pes: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je bernský salašnický pes podle standardu FCI č. 45 (psi 64–70 cm, feny 58–66 cm), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/xxl/",
+        "/psi/pece/kartace-pro-dlouhou-srst/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 45"
+        ],
+        [
+          "Původ podle FCI",
+          "Švýcarsko"
+        ],
+        [
+          "Zařazení",
+          "Skupina 2, sekce 3: švýcarští salašničtí psi"
+        ],
+        [
+          "Výška v kohoutku",
+          "Psi 64–70 cm (ideál 66–68), feny 58–66 cm (ideál 60–63)"
+        ],
+        [
+          "Hmotnost",
+          "Standard neuvádí"
+        ],
+        [
+          "Srst podle standardu",
+          "Dlouhá, lesklá, rovná nebo mírně vlnitá"
+        ]
+      ],
+      "sources": [
+        "fci_bernese"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je bernský salašnický pes podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: psi 64–70 cm (ideál 66–68), feny 58–66 cm (ideál 60–63). Hmotnost v kilogramech standard neuvádí. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U velkého psa ověřte nejen velikost postroje, ale i šířku popruhů a kvalitu přezek. U pelíšku nehledejte jen označení XL; porovnejte vnitřní lehací plochu s délkou psa vleže."
+          ],
+          "sources": [
+            "fci_bernese"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: dlouhá, lesklá, rovná nebo mírně vlnitá.",
+            "Dlouhá srst potřebuje nástroj, který ji rozčeše bez trhání. Porovnávejte délku a hustotu zubů, protiskluzovou rukojeť a to, jestli jde kartáč snadno vyčistit."
+          ],
+          "sources": [
+            "fci_bernese"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro velké plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "bisonek",
+      "title": "Bišonek (bichon frisé)",
+      "seo_title": "Bišonek: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je bišonek podle standardu FCI č. 215 (25–29 cm a asi 5 kg), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/pratelne/",
+        "/psi/pece/kartace-pro-dlouhou-srst/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 215"
+        ],
+        [
+          "Původ podle FCI",
+          "Belgie, Francie"
+        ],
+        [
+          "Zařazení",
+          "Skupina 9, sekce 1.1: bišoni"
+        ],
+        [
+          "Výška v kohoutku",
+          "25–29 cm"
+        ],
+        [
+          "Hmotnost",
+          "Asi 5 kg, v poměru k velikosti"
+        ],
+        [
+          "Srst podle standardu",
+          "Bohatá, volně spirálovitě kadeřavá krycí srst s měkkou hustou podsadou; nesmí být splstěná"
+        ]
+      ],
+      "sources": [
+        "fci_bichon"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je bišonek podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: 25–29 cm. Hmotnost: asi 5 kg, v poměru k velikosti. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U malého psa rozhoduje o pohodlí postroje i pár centimetrů. Velikost S nebo XS se mezi výrobci liší, proto porovnávejte vždy obvod hrudníku z tabulky výrobce."
+          ],
+          "sources": [
+            "fci_bichon"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: bohatá, volně spirálovitě kadeřavá krycí srst s měkkou hustou podsadou; nesmí být splstěná.",
+            "Dlouhá srst potřebuje nástroj, který ji rozčeše bez trhání. Porovnávejte délku a hustotu zubů, protiskluzovou rukojeť a to, jestli jde kartáč snadno vyčistit."
+          ],
+          "sources": [
+            "fci_bichon"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro malé plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "kavalir-king-charles-spanel",
+      "title": "Kavalír King Charles španěl",
+      "seo_title": "Kavalír King Charles španěl: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je kavalír King Charles španěl podle standardu FCI č. 136 (5,4–8 kg), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/pratelne/",
+        "/psi/pece/kartace-pro-dlouhou-srst/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 136"
+        ],
+        [
+          "Původ podle FCI",
+          "Velká Británie"
+        ],
+        [
+          "Zařazení",
+          "Skupina 9, sekce 7: angličtí toy španělé"
+        ],
+        [
+          "Výška v kohoutku",
+          "Standard neuvádí"
+        ],
+        [
+          "Hmotnost",
+          "5,4–8 kg"
+        ],
+        [
+          "Srst podle standardu",
+          "Dlouhá, hedvábná, bez kadeří, s bohatými praporci; nezastřihává se"
+        ]
+      ],
+      "sources": [
+        "fci_cavalier"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je kavalír King Charles španěl podle standardu",
+          "paragraphs": [
+            "Výšku v kohoutku standard neuvádí. Hmotnost: 5,4–8 kg. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U malého psa rozhoduje o pohodlí postroje i pár centimetrů. Velikost S nebo XS se mezi výrobci liší, proto porovnávejte vždy obvod hrudníku z tabulky výrobce."
+          ],
+          "sources": [
+            "fci_cavalier"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: dlouhá, hedvábná, bez kadeří, s bohatými praporci; nezastřihává se.",
+            "Dlouhá srst potřebuje nástroj, který ji rozčeše bez trhání. Porovnávejte délku a hustotu zubů, protiskluzovou rukojeť a to, jestli jde kartáč snadno vyčistit."
+          ],
+          "sources": [
+            "fci_cavalier"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro malé plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "dalmatin",
+      "title": "Dalmatin",
+      "seo_title": "Dalmatin: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je dalmatin podle standardu FCI č. 153 (psi 56–62 cm, feny 54–60 cm), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/xxl/",
+        "/psi/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 153"
+        ],
+        [
+          "Původ podle FCI",
+          "Chorvatsko"
+        ],
+        [
+          "Zařazení",
+          "Skupina 6, sekce 3: příbuzná plemena"
+        ],
+        [
+          "Výška v kohoutku",
+          "Psi 56–62 cm, feny 54–60 cm"
+        ],
+        [
+          "Hmotnost",
+          "Standard neuvádí"
+        ],
+        [
+          "Srst podle standardu",
+          "Krátká, lesklá, tvrdá a hustá"
+        ]
+      ],
+      "sources": [
+        "fci_dalmatian"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je dalmatin podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: psi 56–62 cm, feny 54–60 cm. Hmotnost v kilogramech standard neuvádí. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U velkého psa ověřte nejen velikost postroje, ale i šířku popruhů a kvalitu přezek. U pelíšku nehledejte jen označení XL; porovnejte vnitřní lehací plochu s délkou psa vleže."
+          ],
+          "sources": [
+            "fci_dalmatian"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: krátká, lesklá, tvrdá a hustá.",
+            "Krátká srst bez dlouhých praporců se obvykle udržuje jednoduššími pomůckami. Při výběru kartáče nebo gumové rukavice sledujte hlavně to, co pes snese, a jak snadno se nástroj čistí."
+          ],
+          "sources": [
+            "fci_dalmatian"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro velké plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "jack-russell-terier",
+      "title": "Jack Russell teriér",
+      "seo_title": "Jack Russell teriér: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je Jack Russell teriér podle standardu FCI č. 345 (25–30 cm a asi 5–6 kg), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/pratelne/",
+        "/psi/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 345"
+        ],
+        [
+          "Původ podle FCI",
+          "Velká Británie"
+        ],
+        [
+          "Zařazení",
+          "Skupina 3, sekce 2: malí teriéři"
+        ],
+        [
+          "Výška v kohoutku",
+          "Ideálně 25–30 cm"
+        ],
+        [
+          "Hmotnost",
+          "1 kg na 5 cm výšky (25 cm asi 5 kg, 30 cm asi 6 kg)"
+        ],
+        [
+          "Srst podle standardu",
+          "Hladká, zalomená nebo drsná, vždy odolná vůči počasí"
+        ]
+      ],
+      "sources": [
+        "fci_jrt"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je Jack Russell teriér podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: ideálně 25–30 cm. Hmotnost: 1 kg na 5 cm výšky (25 cm asi 5 kg, 30 cm asi 6 kg). Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U malého psa rozhoduje o pohodlí postroje i pár centimetrů. Velikost S nebo XS se mezi výrobci liší, proto porovnávejte vždy obvod hrudníku z tabulky výrobce."
+          ],
+          "sources": [
+            "fci_jrt"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: hladká, zalomená nebo drsná, vždy odolná vůči počasí.",
+            "Krátká srst bez dlouhých praporců se obvykle udržuje jednoduššími pomůckami. Při výběru kartáče nebo gumové rukavice sledujte hlavně to, co pes snese, a jak snadno se nástroj čistí."
+          ],
+          "sources": [
+            "fci_jrt"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro malé plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "rhodesky-ridgeback",
+      "title": "Rhodéský ridgeback",
+      "seo_title": "Rhodéský ridgeback: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je rhodéský ridgeback podle standardu FCI č. 146 (psi 63–69 cm a 36,5 kg), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/xxl/",
+        "/psi/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 146"
+        ],
+        [
+          "Původ podle FCI",
+          "Jižní Afrika"
+        ],
+        [
+          "Zařazení",
+          "Skupina 6, sekce 3: příbuzná plemena"
+        ],
+        [
+          "Výška v kohoutku",
+          "Psi 63–69 cm, feny 61–66 cm"
+        ],
+        [
+          "Hmotnost",
+          "Psi 36,5 kg, feny 32 kg"
+        ],
+        [
+          "Srst podle standardu",
+          "Krátká a hustá, hladká a lesklá"
+        ]
+      ],
+      "sources": [
+        "fci_ridgeback"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je rhodéský ridgeback podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: psi 63–69 cm, feny 61–66 cm. Hmotnost: psi 36,5 kg, feny 32 kg. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U velkého psa ověřte nejen velikost postroje, ale i šířku popruhů a kvalitu přezek. U pelíšku nehledejte jen označení XL; porovnejte vnitřní lehací plochu s délkou psa vleže."
+          ],
+          "sources": [
+            "fci_ridgeback"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: krátká a hustá, hladká a lesklá.",
+            "Krátká srst bez dlouhých praporců se obvykle udržuje jednoduššími pomůckami. Při výběru kartáče nebo gumové rukavice sledujte hlavně to, co pes snese, a jak snadno se nástroj čistí."
+          ],
+          "sources": [
+            "fci_ridgeback"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro velké plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "hovawart",
+      "title": "Hovawart",
+      "seo_title": "Hovawart: velikost, váha a srst podle FCI",
+      "summary": "Jak velký je hovawart podle standardu FCI č. 190 (psi 63–70 cm, feny 58–65 cm), jakou má srst a co z toho plyne pro postroj, pelíšek a péči.",
+      "species": "pes",
+      "standard_body": "FCI",
+      "categories": [
+        "venceni",
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/psi/venceni/postroje/",
+        "/psi/pelisky/xxl/",
+        "/psi/pece/kartace-pro-dlouhou-srst/"
+      ],
+      "facts": [
+        [
+          "FCI",
+          "Standard č. 190"
+        ],
+        [
+          "Původ podle FCI",
+          "Německo"
+        ],
+        [
+          "Zařazení",
+          "Skupina 2, sekce 2.2: molossoidní plemena horského typu"
+        ],
+        [
+          "Výška v kohoutku",
+          "Psi 63–70 cm, feny 58–65 cm"
+        ],
+        [
+          "Hmotnost",
+          "Standard neuvádí"
+        ],
+        [
+          "Srst podle standardu",
+          "Dlouhá, hustá, mírně vlnitá a přiléhavá, s nevelkou podsadou; praporce na krku, břiše a nohou"
+        ],
+        [
+          "Pracovní zkouška",
+          "Plemeno s pracovní zkouškou FCI"
+        ]
+      ],
+      "sources": [
+        "fci_hovawart"
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký je hovawart podle standardu",
+          "paragraphs": [
+            "Standard uvádí výšku v kohoutku: psi 63–70 cm, feny 58–65 cm. Hmotnost v kilogramech standard neuvádí. Jde o plemenný ideál. Konkrétní pes se od něj může lišit, proto pro nákup platí jeho vlastní míry.",
+            "U velkého psa ověřte nejen velikost postroje, ale i šířku popruhů a kvalitu přezek. U pelíšku nehledejte jen označení XL; porovnejte vnitřní lehací plochu s délkou psa vleže."
+          ],
+          "sources": [
+            "fci_hovawart"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: dlouhá, hustá, mírně vlnitá a přiléhavá, s nevelkou podsadou; praporce na krku, břiše a nohou.",
+            "Dlouhá srst potřebuje nástroj, který ji rozčeše bez trhání. Porovnávejte délku a hustotu zubů, protiskluzovou rukojeť a to, jestli jde kartáč snadno vyčistit."
+          ],
+          "sources": [
+            "fci_hovawart"
+          ]
+        },
+        {
+          "heading": "Pracovní plemeno: vybavení podle činnosti",
+          "paragraphs": [
+            "FCI vede plemeno jako plemeno s pracovní zkouškou a řadí ho do skupiny „molossoidní plemena horského typu“. Z toho ale nevyplývá, kolik pohybu nebo jaké sporty potřebuje váš pes. Vybavení vybírejte podle činnosti, kterou spolu opravdu děláte: jiný postroj se hodí na běžnou procházku a jiný na stopování nebo canicross."
+          ],
+          "sources": [
+            "fci_hovawart",
+            "dog_enrichment"
+          ]
+        },
+        {
+          "heading": "Postroj a obojek: měřte psa, ne plemeno",
+          "paragraphs": [
+            "Tabulky velikostí se mezi výrobci liší. Změřte obvod nejširší části hrudníku a podle výrobce i krk nebo délku zad, a teprve pak hledejte velikost v tabulce konkrétního postroje. Údaj „pro velké plemena“ na obalu měření nenahradí."
+          ],
+          "sources": [
+            "harness_measure"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Obvod hrudníku a obvod krku vašeho psa, ne průměr plemene.",
+            "Délku psa vleže od nosu po kořen ocasu. Podle ní vybírejte vnitřní plochu pelíšku.",
+            "Jakou pomůcku na srst pes snese a jak často ji budete používat.",
+            "U hraček způsob hry: nošení, přetahování nebo kousání. Odolnost ověřujte u výrobce."
+          ],
+          "sources": []
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-vybrat-pelisek-pro-psa",
+        "vybava/pro-psa"
+      ]
+    },
+    {
+      "slug": "ragdoll",
+      "title": "Ragdoll",
+      "seo_title": "Ragdoll: velikost a srst podle standardu FIFe",
+      "summary": "Ragdoll je podle standardu FIFe velká kočka s polodlouhou hedvábnou srstí. Co z toho plyne pro škrabadlo, toaletu a česání.",
+      "species": "kocka",
+      "standard_body": "FIFe",
+      "categories": [
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/kocky/pelisky/skrabadla-xxl/",
+        "/kocky/pece/toalety/",
+        "/kocky/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FIFe",
+          "Kategorie 1, kód RAG (uznána 1991)"
+        ],
+        [
+          "Velikost podle standardu",
+          "Velká"
+        ],
+        [
+          "Hmotnost",
+          "Standard FIFe neuvádí v kilogramech"
+        ],
+        [
+          "Srst podle standardu",
+          "Polodlouhá, hustá, měkká a hedvábná, přiléhavá; nejdelší kolem krku"
+        ]
+      ],
+      "sources": [
+        "fife_ragdoll"
+      ],
+      "sections": [
+        {
+          "heading": "Ragdoll: velikost podle standardu FIFe",
+          "paragraphs": [
+            "Standard FIFe uvádí velikost slovně: velká. Hmotnost v kilogramech neuvádí, takže pro nákup platí míry vaší kočky.",
+            "U velké kočky hlídejte stabilitu škrabadla a velikost toalety. Škrabadlo musí kočce dovolit se natáhnout a nesmí se kývat. Toaleta má být dost velká, aby se v ní kočka pohodlně otočila."
+          ],
+          "sources": [
+            "fife_ragdoll",
+            "cat_environment"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: polodlouhá, hustá, měkká a hedvábná, přiléhavá; nejdelší kolem krku.",
+            "Polodlouhá a dlouhá srst se snáz zacuchá na místech, kde se tře, například kolem krku a pod předními tlapkami. Vybírejte hřeben nebo kartáč podle délky srsti a toho, co kočka snese."
+          ],
+          "sources": [
+            "fife_ragdoll"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Délku kočky od nosu po kořen ocasu. Podle ní porovnejte vnitřní rozměry toalety.",
+            "Kde kočka škrábe: na svislé hraně, nebo na podlaze. Podle toho zvolte sloupek nebo podložku.",
+            "Rozměry základny škrabadla a délku souvislé škrábací plochy.",
+            "Stelivo, které kočka už zná. Změnu dělejte postupně."
+          ],
+          "sources": [
+            "cat_scratch",
+            "cat_litter"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/jak-vybrat-skrabadlo",
+        "poradna/jak-vybrat-stelivo",
+        "vybava/pro-kocku"
+      ]
+    },
+    {
+      "slug": "britska-kratkosrsta-kocka",
+      "title": "Britská krátkosrstá kočka",
+      "seo_title": "Britská krátkosrstá kočka: velikost a srst podle standardu FIFe",
+      "summary": "Britská krátkosrstá kočka je podle standardu FIFe velká až střední, s hustou krátkou srstí a podsadou. Co z toho plyne pro škrabadlo, toaletu a česání.",
+      "species": "kocka",
+      "standard_body": "FIFe",
+      "categories": [
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/kocky/pelisky/skrabadla/",
+        "/kocky/pece/toalety/",
+        "/kocky/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FIFe",
+          "Kategorie 3, kód BSH"
+        ],
+        [
+          "Velikost podle standardu",
+          "Velká až střední"
+        ],
+        [
+          "Hmotnost",
+          "Standard FIFe neuvádí v kilogramech"
+        ],
+        [
+          "Srst podle standardu",
+          "Krátká, hustá, neležící naplocho, s dobrou podsadou, na dotek pevná"
+        ]
+      ],
+      "sources": [
+        "fife_british"
+      ],
+      "sections": [
+        {
+          "heading": "Britská krátkosrstá kočka: velikost podle standardu FIFe",
+          "paragraphs": [
+            "Standard FIFe uvádí velikost slovně: velká až střední. Hmotnost v kilogramech neuvádí, takže pro nákup platí míry vaší kočky.",
+            "Při výběru škrabadla a toalety se řiďte délkou kočky a jejími návyky, ne názvem plemene."
+          ],
+          "sources": [
+            "fife_british",
+            "cat_environment"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: krátká, hustá, neležící naplocho, s dobrou podsadou, na dotek pevná.",
+            "Hustou podsadu pomáhá udržet hřeben nebo kartáč, který projde až ke kůži. Česání zkoušejte krátce a postupně, aby si na něj kočka zvykla."
+          ],
+          "sources": [
+            "fife_british"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Délku kočky od nosu po kořen ocasu. Podle ní porovnejte vnitřní rozměry toalety.",
+            "Kde kočka škrábe: na svislé hraně, nebo na podlaze. Podle toho zvolte sloupek nebo podložku.",
+            "Rozměry základny škrabadla a délku souvislé škrábací plochy.",
+            "Stelivo, které kočka už zná. Změnu dělejte postupně."
+          ],
+          "sources": [
+            "cat_scratch",
+            "cat_litter"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/jak-vybrat-skrabadlo",
+        "poradna/jak-vybrat-stelivo",
+        "vybava/pro-kocku"
+      ]
+    },
+    {
+      "slug": "bengalska-kocka",
+      "title": "Bengálská kočka",
+      "seo_title": "Bengálská kočka: velikost a srst podle standardu FIFe",
+      "summary": "Bengálská kočka je podle standardu FIFe střední až velká, s krátkou a neobvykle měkkou srstí. Co z toho plyne pro škrabadlo, toaletu a česání.",
+      "species": "kocka",
+      "standard_body": "FIFe",
+      "categories": [
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/kocky/pelisky/skrabadla/",
+        "/kocky/pece/toalety/",
+        "/kocky/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FIFe",
+          "Kategorie 3, kód BEN (uznána 1999)"
+        ],
+        [
+          "Velikost podle standardu",
+          "Střední až velká"
+        ],
+        [
+          "Hmotnost",
+          "Standard FIFe neuvádí v kilogramech"
+        ],
+        [
+          "Srst podle standardu",
+          "Krátká, hustá, neobvykle měkká na dotek"
+        ]
+      ],
+      "sources": [
+        "fife_bengal"
+      ],
+      "sections": [
+        {
+          "heading": "Bengálská kočka: velikost podle standardu FIFe",
+          "paragraphs": [
+            "Standard FIFe uvádí velikost slovně: střední až velká. Hmotnost v kilogramech neuvádí, takže pro nákup platí míry vaší kočky.",
+            "Při výběru škrabadla a toalety se řiďte délkou kočky a jejími návyky, ne názvem plemene."
+          ],
+          "sources": [
+            "fife_bengal",
+            "cat_environment"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: krátká, hustá, neobvykle měkká na dotek.",
+            "Krátká srst nepotřebuje složitou výbavu. Stačí jemný kartáč nebo rukavice, pokud je kočka snese."
+          ],
+          "sources": [
+            "fife_bengal"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Délku kočky od nosu po kořen ocasu. Podle ní porovnejte vnitřní rozměry toalety.",
+            "Kde kočka škrábe: na svislé hraně, nebo na podlaze. Podle toho zvolte sloupek nebo podložku.",
+            "Rozměry základny škrabadla a délku souvislé škrábací plochy.",
+            "Stelivo, které kočka už zná. Změnu dělejte postupně."
+          ],
+          "sources": [
+            "cat_scratch",
+            "cat_litter"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/jak-vybrat-skrabadlo",
+        "poradna/jak-vybrat-stelivo",
+        "vybava/pro-kocku"
+      ]
+    },
+    {
+      "slug": "mainska-myvali-kocka",
+      "title": "Mainská mývalí kočka",
+      "seo_title": "Mainská mývalí kočka: velikost a srst podle standardu FIFe",
+      "summary": "Mainská mývalí kočka je podle standardu FIFe velká, s mohutnou kostrou a hustou srstí, která se mění podle ročního období. Co z toho plyne pro škrabadlo, toaletu a česání.",
+      "species": "kocka",
+      "standard_body": "FIFe",
+      "categories": [
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/kocky/pelisky/skrabadla-xxl/",
+        "/kocky/pece/toalety/",
+        "/kocky/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FIFe",
+          "Kategorie 2, kód MCO (uznána 1982)"
+        ],
+        [
+          "Velikost podle standardu",
+          "Velká, s mohutnou kostrou"
+        ],
+        [
+          "Hmotnost",
+          "Standard FIFe neuvádí v kilogramech"
+        ],
+        [
+          "Srst podle standardu",
+          "Hustá a odolná, na hřbetě a bocích postupně delší, s límcem; délka se mění podle ročního období"
+        ]
+      ],
+      "sources": [
+        "fife_maine"
+      ],
+      "sections": [
+        {
+          "heading": "Mainská mývalí kočka: velikost podle standardu FIFe",
+          "paragraphs": [
+            "Standard FIFe uvádí velikost slovně: velká, s mohutnou kostrou. Hmotnost v kilogramech neuvádí, takže pro nákup platí míry vaší kočky.",
+            "U velké kočky hlídejte stabilitu škrabadla a velikost toalety. Škrabadlo musí kočce dovolit se natáhnout a nesmí se kývat. Toaleta má být dost velká, aby se v ní kočka pohodlně otočila."
+          ],
+          "sources": [
+            "fife_maine",
+            "cat_environment"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: hustá a odolná, na hřbetě a bocích postupně delší, s límcem; délka se mění podle ročního období.",
+            "Polodlouhá a dlouhá srst se snáz zacuchá na místech, kde se tře, například kolem krku a pod předními tlapkami. Vybírejte hřeben nebo kartáč podle délky srsti a toho, co kočka snese."
+          ],
+          "sources": [
+            "fife_maine"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Délku kočky od nosu po kořen ocasu. Podle ní porovnejte vnitřní rozměry toalety.",
+            "Kde kočka škrábe: na svislé hraně, nebo na podlaze. Podle toho zvolte sloupek nebo podložku.",
+            "Rozměry základny škrabadla a délku souvislé škrábací plochy.",
+            "Stelivo, které kočka už zná. Změnu dělejte postupně."
+          ],
+          "sources": [
+            "cat_scratch",
+            "cat_litter"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/jak-vybrat-skrabadlo",
+        "poradna/jak-vybrat-stelivo",
+        "vybava/pro-kocku"
+      ]
+    },
+    {
+      "slug": "devon-rex",
+      "title": "Devon rex",
+      "seo_title": "Devon rex: velikost a srst podle standardu FIFe",
+      "summary": "Devon rex je podle standardu FIFe středně velká kočka s velmi krátkou vlnitou srstí. Co z toho plyne pro škrabadlo, toaletu a česání.",
+      "species": "kocka",
+      "standard_body": "FIFe",
+      "categories": [
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/kocky/pelisky/skrabadla/",
+        "/kocky/pece/toalety/",
+        "/kocky/pece/kartace-a-hrebeny/"
+      ],
+      "facts": [
+        [
+          "FIFe",
+          "Kategorie 4, kód DRX (uznána 1968)"
+        ],
+        [
+          "Velikost podle standardu",
+          "Střední"
+        ],
+        [
+          "Hmotnost",
+          "Standard FIFe neuvádí v kilogramech"
+        ],
+        [
+          "Srst podle standardu",
+          "Velmi krátká a jemná, měkká, vlnitá nebo kudrnatá"
+        ]
+      ],
+      "sources": [
+        "fife_devon"
+      ],
+      "sections": [
+        {
+          "heading": "Devon rex: velikost podle standardu FIFe",
+          "paragraphs": [
+            "Standard FIFe uvádí velikost slovně: střední. Hmotnost v kilogramech neuvádí, takže pro nákup platí míry vaší kočky.",
+            "Při výběru škrabadla a toalety se řiďte délkou kočky a jejími návyky, ne názvem plemene."
+          ],
+          "sources": [
+            "fife_devon",
+            "cat_environment"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: velmi krátká a jemná, měkká, vlnitá nebo kudrnatá.",
+            "Krátká srst nepotřebuje složitou výbavu. Stačí jemný kartáč nebo rukavice, pokud je kočka snese."
+          ],
+          "sources": [
+            "fife_devon"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Délku kočky od nosu po kořen ocasu. Podle ní porovnejte vnitřní rozměry toalety.",
+            "Kde kočka škrábe: na svislé hraně, nebo na podlaze. Podle toho zvolte sloupek nebo podložku.",
+            "Rozměry základny škrabadla a délku souvislé škrábací plochy.",
+            "Stelivo, které kočka už zná. Změnu dělejte postupně."
+          ],
+          "sources": [
+            "cat_scratch",
+            "cat_litter"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/jak-vybrat-skrabadlo",
+        "poradna/jak-vybrat-stelivo",
+        "vybava/pro-kocku"
+      ]
+    },
+    {
+      "slug": "sphynx",
+      "title": "Sphynx (kanadská bezsrstá kočka)",
+      "seo_title": "Sphynx: velikost a srst podle standardu FIFe",
+      "summary": "Sphynx je podle standardu FIFe středně velká kočka, na svou velikost překvapivě těžká, a působí bezsrstě. Co z toho plyne pro škrabadlo, toaletu a česání.",
+      "species": "kocka",
+      "standard_body": "FIFe",
+      "categories": [
+        "pelisky",
+        "pece"
+      ],
+      "category_paths": [
+        "/kocky/pelisky/skrabadla/",
+        "/kocky/pece/toalety/"
+      ],
+      "facts": [
+        [
+          "FIFe",
+          "Kategorie 4, kód SPH (uznána 2002)"
+        ],
+        [
+          "Velikost podle standardu",
+          "Střední, na svou velikost překvapivě těžká"
+        ],
+        [
+          "Hmotnost",
+          "Standard FIFe neuvádí v kilogramech"
+        ],
+        [
+          "Srst podle standardu",
+          "Působí bezsrstě, může mít krátké jemné chmýří; kůže na dotek jako semiš"
+        ]
+      ],
+      "sources": [
+        "fife_sphynx"
+      ],
+      "sections": [
+        {
+          "heading": "Sphynx: velikost podle standardu FIFe",
+          "paragraphs": [
+            "Standard FIFe uvádí velikost slovně: střední, na svou velikost překvapivě těžká. Hmotnost v kilogramech neuvádí, takže pro nákup platí míry vaší kočky.",
+            "Při výběru škrabadla a toalety se řiďte délkou kočky a jejími návyky, ne názvem plemene."
+          ],
+          "sources": [
+            "fife_sphynx",
+            "cat_environment"
+          ]
+        },
+        {
+          "heading": "Srst a péče",
+          "paragraphs": [
+            "Standard popisuje srst takto: působí bezsrstě, může mít krátké jemné chmýří; kůže na dotek jako semiš.",
+            "Standard popisuje kočku bez krycí srsti. Kartáč tu roli nehraje. O péči o kůži se poraďte s chovatelem nebo veterinářem; tady ji nedoporučujeme."
+          ],
+          "sources": [
+            "fife_sphynx"
+          ]
+        },
+        {
+          "heading": "Před nákupem si zapište",
+          "bullets": [
+            "Délku kočky od nosu po kořen ocasu. Podle ní porovnejte vnitřní rozměry toalety.",
+            "Kde kočka škrábe: na svislé hraně, nebo na podlaze. Podle toho zvolte sloupek nebo podložku.",
+            "Rozměry základny škrabadla a délku souvislé škrábací plochy.",
+            "Stelivo, které kočka už zná. Změnu dělejte postupně."
+          ],
+          "sources": [
+            "cat_scratch",
+            "cat_litter"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/jak-vybrat-skrabadlo",
+        "poradna/jak-vybrat-stelivo",
+        "vybava/pro-kocku"
       ]
     }
   ]
