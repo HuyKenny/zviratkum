@@ -38,6 +38,13 @@ def public(text):
     return _CHILD.sub(lambda m: PARENT_MOVES[m.group(1)], text)
 
 
+def public_file(rel):
+    """Output file name of a page: the directory moves like its URL ("index.html" would otherwise read as a slug)."""
+    if rel.endswith("/index.html"):
+        return public(rel[:-len("index.html")]) + "index.html"
+    return public(rel)
+
+
 def redirect_rules(exists=lambda path: True):
     """_redirects lines: exact pages first (static rules win over dynamic ones), then pagination and moved children.
     exists(public path): only pages published in this build get a rule, a 301 must never end on a 404."""

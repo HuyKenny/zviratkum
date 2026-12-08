@@ -54,7 +54,7 @@ class Out:
     def write(self, rel, text, rewrite=True):
         """rewrite: internal listing paths become their public URLs (zv/urls.py) in the file name and the text."""
         if rewrite:
-            rel = URLS.public(rel)
+            rel = URLS.public_file(rel)
             text = URLS.public(text) if isinstance(text, str) else text
         p = DIST / rel.lstrip("/")
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -1103,6 +1103,9 @@ def main():
     published = {v["slug"]: product_home(v, species_live, lists) for v in variants}
     retired = retire_products(prev.get("published") or {}, prev.get("retired") or {}, published, today)
     state["published"], state["retired"] = published, retired
+    stale = [old for old in (*URLS.MOVES, *URLS.PARENT_MOVES) if (DIST / old.lstrip("/") / "index.html").exists()]
+    if stale:  # a moved listing written under its internal path would 200 while canonicals point elsewhere
+        raise SystemExit(f"moved listings still written under internal paths: {stale[:5]}")
     redirects = URLS.public(L.legacy_category_redirects(lists)) + URLS.redirect_rules(lambda path: (DIST / path.lstrip("/") / "index.html").exists()) + "".join(
         f"/produkt/{slug}/ {live_target(target)} 301\n" for slug, (target, _) in sorted(retired.items()))
     out.write("/_redirects", redirects, rewrite=False)     # old listing URLs must stay on the left-hand side
@@ -1111,7 +1114,7 @@ def main():
     files = sum(1 for p in DIST.rglob("*") if p.is_file())
     size = sum(p.stat().st_size for p in DIST.rglob("*") if p.is_file())
     report.update({"files": files, "bytes": size, "listings": len(lists), "env": env, "built": built_iso, "synthetic": synthetic,
-                   "indexable_products": sum(1 for v in variants if v["fresh"])})
+                   "indexable_products": sum(1 for v in variants if comparable(v))})
     print(json.dumps({k: report[k] for k in ("variants", "multi_shop", "indexable_products", "listings", "files", "bytes", "split_gtin_groups", "variants_capped", "extra_products", "extra_bytes")}))
     if files > limits["max_build_files"] or size > limits["max_build_bytes"]:
         sys.exit(f"build too big: {files} files / {size} bytes (limits {limits['max_build_files']} / {limits['max_build_bytes']}) - not deploying")

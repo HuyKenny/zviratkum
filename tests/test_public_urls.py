@@ -19,6 +19,14 @@ class PublicUrls(unittest.TestCase):
         self.assertEqual(U.public("/teraristika/akvaria/strana/3/"), "/teraristika/teraria-a-technika/strana/3/")
         self.assertEqual(U.public("/akvaristika/pelisky/dekorace/"), "/akvaristika/dekorace-do-akvaria/")
 
+    def test_page_files_move_with_their_url(self):
+        self.assertEqual(U.public_file("/kocky/pelisky/skrabadla/index.html"), "/kocky/skrabadla/index.html")
+        self.assertEqual(U.public_file("/kocky/pelisky/skrabadla/strana/2/index.html"), "/kocky/skrabadla/strana/2/index.html")
+        self.assertEqual(U.public_file("/kocky/pece/toalety/index.html"), "/kocky/toalety/index.html")
+        self.assertEqual(U.public_file("/teraristika/akvaria/osvetleni/index.html"), "/teraristika/teraria-a-technika/osvetleni/index.html")
+        self.assertEqual(U.public_file("/kocky/pelisky/index.html"), "/kocky/pelisky/index.html")
+        self.assertEqual(U.public_file("/feed.json"), "/feed.json")
+
     def test_unrelated_paths_stay(self):
         for path in ("/kocky/pelisky/", "/kocky/pelisky/pelisky/", "/psi/pelisky/", "/akvaristika/akvaria/",
                      "/hlodavci/pece/toalety/", "/kocky/pece/", "/produkt/kocky-pelisky-skrabadla-x/"):
