@@ -100,6 +100,10 @@ def main():
                 sys.exit("first deploy failed")
             print("first deploy done")
             return
+        # wrangler's own error lines only (no env, no headers); anything token-like is masked
+        for line in out.splitlines():
+            if re.search(r"✘|ERROR|\[error\]|[Ee]rror:|limit|exceed|redirect", line):
+                print(re.sub(r"[A-Za-z0-9_-]{32,}", "***", line)[:300])
         sys.exit(f"version upload failed (exit {r.returncode}) - the live version stays")
     version = m.group(1)
     for attempt in range(4):        # a fresh version can be "not found" for a few seconds
