@@ -1,0 +1,1409 @@
+{
+  "version": 1,
+  "sources": {
+    "wsava_selecting_food": {
+      "name": "WSAVA: Guidelines on Selecting Pet Foods",
+      "url": "https://wsava.org/wp-content/uploads/2021/04/Selecting-a-pet-food-for-your-pet-updated-2021_WSAVA-Global-Nutrition-Toolkit.pdf",
+      "supports": "Kompletní a doplňkové krmivo, krmivo pro všechna životní stadia, kontakt na výrobce a kdo krmivo vyrábí."
+    },
+    "fediaf_labels": {
+      "name": "FEDIAF: Understanding pet food labels",
+      "url": "https://europeanpetfood.org/pet-food-facts/fact-sheets/nutrition/understanding-pet-food-labels/",
+      "supports": "Složení a analytické složky na etiketě v EU, krmné dávky pro průměrné zvíře a sledování kondice."
+    },
+    "ukpetfood_labelling": {
+      "name": "UK Pet Food: Labelling code of practice",
+      "url": "https://www.ukpetfood.org/new-trade-zone/codes-of-practice/labelling.html",
+      "supports": "Povinné údaje na etiketě, pořadí složek podle hmotnosti a uvedení procenta zvýrazněné složky."
+    },
+    "wsava_treats_dog": {
+      "name": "WSAVA: Feeding treats to your dog",
+      "url": "https://wsava.org/wp-content/uploads/2024/06/Feeding-treats-to-your-dog-v2.pdf",
+      "supports": "Pamlsky do 10 % denního energetického příjmu a tabulka kalorií z pamlsků podle hmotnosti psa."
+    },
+    "wsava_bcs_dog": {
+      "name": "WSAVA: Body Condition Score (pes)",
+      "url": "https://wsava.org/wp-content/uploads/2020/01/Body-Condition-Score-Dog.pdf",
+      "supports": "Devítibodová škála tělesné kondice psa, ideál 4–5 a popis jednotlivých stupňů."
+    },
+    "pdsa_vetqa_feed": {
+      "name": "PDSA: How much should I feed my dog or cat?",
+      "url": "https://www.pdsa.org.uk/what-we-do/blog/vet-qa-how-much-should-i-feed-my-dog-or-cat",
+      "supports": "Krmná tabulka na obalu jako výchozí bod, vážení porcí a úprava podle hmotnosti a kondice."
+    },
+    "pdsa_dog_diet": {
+      "name": "PDSA: A guide to the right dog diet",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/puppies-dogs/your-dogs-diet",
+      "supports": "Kompletní krmivo, krmení na cílovou hmotnost, vážení porce a postupná změna krmiva během dvou týdnů."
+    },
+    "icc_feeding_cat": {
+      "name": "International Cat Care: Feeding your cat or kitten",
+      "url": "https://icatcare.org/articles/feeding-your-cat-or-kitten",
+      "supports": "Kompletní krmivo, krmivo pro koťata, krmení po menších dávkách, vážení granulí a oddělená krmná místa."
+    },
+    "icc_wet_dry": {
+      "name": "International Cat Care: Should I feed my cat wet or dry food?",
+      "url": "https://icatcare.org/articles/should-i-feed-my-cat-wet-or-dry-food",
+      "supports": "Energetická hustota granulí a kapsiček, vlhkost kořisti a stálý přístup k vodě."
+    },
+    "cp_diet": {
+      "name": "Cats Protection: Cat diet",
+      "url": "https://www.cats.org.uk/diet",
+      "supports": "Kompletní a doplňkové krmivo, kombinace mokrého a suchého krmiva, nižší energetická potřeba po kastraci."
+    },
+    "pdsa_rabbit_home": {
+      "name": "PDSA: Creating the ideal home for your rabbits",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/rabbits/creating-the-ideal-home-for-your-rabbits",
+      "supports": "Minimum 3 × 2 × 1 m pro pár králíků, stálý přístup do výběhu a chov ve dvojici."
+    },
+    "rspca_rabbit_env": {
+      "name": "RSPCA: Rabbit housing",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits/environment",
+      "supports": "Celkový prostor pro dva králíky, úkryt s připojeným výběhem a samotný kotec jako nedostatečné bydlení."
+    },
+    "govscot_rabbit": {
+      "name": "Scottish Government: Pet rabbit welfare guidance",
+      "url": "https://www.gov.scot/publications/pet-rabbit-welfare-guidance/pages/4/",
+      "supports": "Rozměry úkrytu 180 × 60 × 60 cm a výběhu 240 × 180 × 90 cm pro dva králíky, počet úkrytů."
+    },
+    "pdsa_hamster_home": {
+      "name": "PDSA: The ideal home for your hamster",
+      "url": "https://pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-hamster",
+      "supports": "Klec nejméně 100 × 50 cm, podestýlka 25 cm, průměr kolotoče podle druhu a samotářský chov."
+    },
+    "woodgreen_hamster": {
+      "name": "Wood Green: Caring for hamsters",
+      "url": "https://woodgreen.org.uk/pet-advice/hamster/caring-for-hamsters/",
+      "supports": "Minimální rozměry ubikace pro syrské a zakrslé křečky a průměr kolotoče."
+    },
+    "rspca_hamster_env": {
+      "name": "RSPCA: Creating the right home for your hamster",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters/environment",
+      "supports": "Plná podlaha bez drátěného roštu, hluboká podestýlka a tmavý domek."
+    },
+    "pdsa_guineapig_home": {
+      "name": "PDSA: The ideal home for your guinea pigs",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/small-pets/the-ideal-home-for-your-guinea-pig",
+      "supports": "Ubikace nejméně 1,5 × 1 m s výběhem 2 × 1 m, chov ve dvojici nebo skupině, seno a teplota."
+    },
+    "rspca_guineapig_env": {
+      "name": "RSPCA: Guinea pig housing",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs/environment",
+      "supports": "Úkrytů o jeden víc než zvířat, výška pro skákání, plná podlaha a vhodná teplota."
+    },
+    "rspca_guineapig_diet": {
+      "name": "RSPCA: Guinea pig diet",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs/diet",
+      "supports": "Seno jako většina stravy a stále k dispozici, granule pro morčata a voda kontrolovaná dvakrát denně."
+    },
+    "woodgreen_guineapig": {
+      "name": "Wood Green: How to house your guinea pigs",
+      "url": "https://woodgreen.org.uk/pet-advice/guinea-pig/how-to-house-your-guinea-pigs/",
+      "supports": "Rozměry ubikace pro pár a trojici morčat, výběh pro pár a nevýhoda patrových kotců."
+    },
+    "icc_litter_tray": {
+      "name": "International Cat Care: Choosing a litter tray for your cat",
+      "url": "https://icatcare.org/articles/choosing-a-litter-tray-for-your-cat",
+      "supports": "Délka toalety 1,5× délka kočky, 3 cm steliva, počet toalet, krytá a samočisticí toaleta, úklid."
+    },
+    "cp_toileting": {
+      "name": "Cats Protection: Cats and toileting",
+      "url": "https://www.cats.org.uk/help-and-advice/cat-behaviour/toileting",
+      "supports": "Počet a umístění toalet, krytá toaleta bez dvířek, 3 cm steliva a úklid."
+    },
+    "pdsa_heatstroke_dog": {
+      "name": "PDSA: Heatstroke in dogs",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs",
+      "supports": "Příznaky přehřátí, rizikoví psi, chladicí podložka na cestách, test dlaní na povrchu a první pomoc."
+    },
+    "rspca_summer_dogs": {
+      "name": "RSPCA: Caring for your dog in hot weather",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/seasonal/summer/dogs",
+      "supports": "Stín a voda, vlhký ručník pod psa, nikdy přes psa, pes v autě a test dlaní na chodníku."
+    },
+    "bva_heat_2026": {
+      "name": "BVA: Urgent advice for pet owners as temperatures soar",
+      "url": "https://www.bva.co.uk/news-and-blog/news-article/urgent-advice-for-pet-owners-as-temperatures-soar/",
+      "supports": "Procházky ráno a večer nebo jejich vynechání, test dlaní na asfaltu, pes v autě a příznaky přehřátí."
+    },
+    "pdsa_treat_dog": {
+      "name": "PDSA: How to treat your dog",
+      "url": "https://pdsa.org.uk/get-involved/our-campaigns/weigh-up/your-dog/your-dogs-body-shape/how-to-treat-your-dog",
+      "supports": "Pamlsky do 10 % denní dávky a odebrání desetiny granulí jako odměn."
+    },
+    "rspca_heatstroke_dog": {
+      "name": "RSPCA: Heatstroke in dogs",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/dogs/health/heatstroke",
+      "supports": "Příznaky přehřátí a zásada nejdřív chladit, pak převézt k veterináři."
+    },
+    "dogstrust_hot_weather": {
+      "name": "Dogs Trust: Caring for your dog during hot weather",
+      "url": "https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/seasonal/hot-weather",
+      "supports": "Pohyb jako hlavní spouštěč přehřátí a riziko i při nižších teplotách."
+    },
+    "bhwt_faq": {
+      "name": "British Hen Welfare Trust: Hen adoption FAQs",
+      "url": "https://www.bhwt.org.uk/adopt-hens/hen-adoption-faqs/",
+      "supports": "Bidlo 25 cm na slepici, výběh 1–2 m² na slepici a chov nejméně tří slepic."
+    },
+    "bhwt_setup": {
+      "name": "British Hen Welfare Trust: Getting set up to adopt hens",
+      "url": "https://www.bhwt.org.uk/adopt-hens/hen-setup/",
+      "supports": "Volná plocha výběhu bez prostoru pod kurníkem a počítání s nejnižším počtem slepic od výrobce."
+    },
+    "bhwt_schools": {
+      "name": "British Hen Welfare Trust: Rehoming ex-commercial hens in schools",
+      "url": "https://www.bhwt.org.uk/wp-content/uploads/2024/03/rehoming-ex-commercial-hens-in-schools.pdf",
+      "supports": "Jedno snáškové hnízdo na tři slepice, asi 30 cm bidla na slepici, tvar bidel a plocha výběhu."
+    },
+    "eu_dir_1999_74": {
+      "name": "Směrnice Rady 1999/74/ES o minimálních požadavcích na ochranu nosnic",
+      "url": "https://www.legislation.gov.uk/eudr/1999/74/article/4",
+      "supports": "Požadavky na komerční chovy nosnic (hnízda, bidla, hustota); neplatí pro chovy s méně než 350 nosnicemi."
+    },
+    "rspca_fish_env": {
+      "name": "RSPCA: Choosing an aquarium for pet fish",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/fish/environment",
+      "supports": "Větší akvárium je stabilnější, záběh bez ryb nejméně dva týdny, filtr, topení, úprava vody a osvětlení."
+    },
+    "oata_freshwater_tank": {
+      "name": "OATA: How to set up and look after a freshwater tank",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-tropical-freshwater-fish/how-to-set-up-and-look-after-a-freshwater-tank-aquarium/",
+      "supports": "Akvárium pro dospělé ryby, umístění a nosnost podkladu, odstátí 24–48 hodin, zrání filtru a postupné nasazování ryb."
+    },
+    "oata_unheated_tank": {
+      "name": "OATA: How to pick and look after fish in unheated aquariums",
+      "url": "https://ornamentalfish.org/what-we-do/advice-information/care-sheets/caresheets-coldwater-fish/how-to-pick-and-look-after-fish-in-unheated-aquariums-tanks/",
+      "supports": "Co největší akvárium, postupné přidávání ryb, týdenní testy a výměna 25 % vody."
+    }
+  },
+  "guides": [
+    {
+      "slug": "jak-vybrat-granule-pro-psa",
+      "title": "Jak vybrat granule pro psa: co si přečíst na obalu",
+      "meta_description": "Jak vybrat kvalitní granule pro psa podle etikety: kompletní krmivo, životní fáze, složení, analytické složky a kontakt na výrobce. Bez reklamních hesel.",
+      "summary": "Nejlepší granule pro psa neurčí slovo „prémiové“ na obalu. Ukážeme, které údaje na etiketě opravdu něco říkají, na co se zeptat výrobce a jak pak porovnat ceny stejného krmiva.",
+      "species": "pes",
+      "category_label": "Krmení",
+      "categories": [
+        "granule"
+      ],
+      "category_paths": [
+        "/psi/granule/pro-dospele-psy/",
+        "/psi/granule/pro-stenata/",
+        "/psi/granule/pro-seniory/"
+      ],
+      "selection_note": "Granule k porovnání cen. Výběr krmiva podle zdravotního stavu patří k veterináři; tady porovnáváme jen cenu stejného balení napříč obchody.",
+      "takeaway": [
+        "Hledejte slovo „kompletní“ a určení pro věk vašeho psa.",
+        "Složení je seřazené podle hmotnosti, zvýrazněná složka musí mít uvedené procento.",
+        "Výrobce, který neodpoví na otázky ke krmivu, je varovný signál."
+      ],
+      "sections": [
+        {
+          "heading": "Reklamní slova nechte stranou",
+          "sources": [
+            "wsava_selecting_food",
+            "fediaf_labels"
+          ],
+          "paragraphs": [
+            "Obal granulí prodává. Obrázky a výrazy jako „holistické“ nebo „prémiové“ nejsou regulované a podle výživové komise WSAVA mají pro posouzení krmiva jen malou praktickou hodnotu. Kvalitu z nich nepoznáte.",
+            "Užitečnější je zadní strana obalu. V EU se krmiva pro zvířata řídí předpisy o krmivech, takže etiketa má pevnou strukturu: složení, analytické složky, doplňkové látky a krmná dávka. FEDIAF upozorňuje, že část terminologie je psaná spíš pro zemědělce než pro majitele psů, proto ji projdeme bod po bodu."
+          ]
+        },
+        {
+          "heading": "Kompletní, nebo doplňkové krmivo",
+          "sources": [
+            "wsava_selecting_food"
+          ],
+          "paragraphs": [
+            "Jako hlavní krmivo vybírejte granule označené jako kompletní. Takové krmivo má obsahovat všechny potřebné živiny. Krmivo pro krátkodobé, občasné nebo doplňkové krmení má podle WSAVA tvořit jen malou část stravy, nejvýše 10 %, pokud ho nepředepsal veterinář.",
+            "Druhý údaj je životní fáze. FEDIAF stanovuje doporučené hodnoty živin zvlášť pro růst, dospělost a reprodukci. Granule „pro všechna životní stadia“ jsou podle WSAVA formulované pro růst a reprodukci, tedy pro nejnáročnější fázi. Pro štěně hledejte krmivo určené pro růst; dospělému psovi stačí krmivo pro dospělé."
+          ]
+        },
+        {
+          "heading": "Jak číst složení a analytické složky",
+          "sources": [
+            "ukpetfood_labelling",
+            "fediaf_labels"
+          ],
+          "paragraphs": [
+            "Složky jsou na etiketě seřazené podle hmotnosti od největšího podílu. Výrobce je může uvést jednotlivě, nebo po kategoriích, ale oba způsoby nesmí míchat. Pokud obal zvýrazňuje konkrétní složku, třeba jehněčí, musí uvést i její procento.",
+            "V analytických složkách najdete procento hrubých bílkovin, tuku, vlákniny a popela. Vlhkost musí být uvedena, pokud přesahuje 14 %. Při porovnání dvou granulí srovnávejte tyto hodnoty, ne marketingový název řady."
+          ]
+        },
+        {
+          "heading": "Na co se zeptat výrobce",
+          "sources": [
+            "wsava_selecting_food"
+          ],
+          "paragraphs": [
+            "WSAVA doporučuje ověřit, kdo krmivo skutečně vyrábí. Výrobce může granule vyrábět sám („vyrobeno“), nebo je nechat vyrobit jinde („vyrobeno pro“, „distribuuje“). Na obalu má být kontakt, na který se dá napsat nebo zavolat.",
+            "Výrobce by měl umět poslat průměrný rozbor všech základních živin a říct, kdo receptury sestavuje a jak kontroluje kvalitu surovin i hotového krmiva. Pokud tyto informace nedodá, WSAVA doporučuje být s takovou značkou opatrný."
+          ],
+          "bullets": [
+            "Kdo sestavuje receptury a má k tomu odbornou kvalifikaci?",
+            "Jakou kontrolou prochází suroviny a hotové granule?",
+            "Můžete poslat typický rozbor živin a energetickou hodnotu?"
+          ]
+        },
+        {
+          "heading": "Až máte vybráno: porovnejte cenu za kilogram",
+          "sources": [
+            "pdsa_dog_diet"
+          ],
+          "paragraphs": [
+            "Stejné granule se mezi obchody liší cenou i velikostí balení. Pro srovnání použijte cenu za kilogram, ne cenu za pytel. Větší balení bývá na kilogram levnější, ale vyplatí se jen tehdy, když ho pes spotřebuje dřív, než krmivo po otevření ztratí kvalitu.",
+            "Změnu krmiva dělejte postupně, zhruba během dvou týdnů. PDSA doporučuje začít malým množstvím nového krmiva a podíl postupně zvyšovat."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Jsou granule bez obilovin lepší?",
+          "answer": "Samotné označení „bez obilovin“ o kvalitě nevypovídá. Rozhoduje, jestli je krmivo kompletní, pro správnou životní fázi a jestli výrobce doloží složení a kontrolu kvality. Při zdravotních potížích se poraďte s veterinářem.",
+          "sources": [
+            "wsava_selecting_food"
+          ]
+        },
+        {
+          "question": "Proč na obalu chybí kalorie?",
+          "answer": "Energetickou hodnotu musí na etiketě uvádět jen v USA. V Evropě ji často najdete na webu výrobce, nebo ji výrobce sdělí na požádání.",
+          "sources": [
+            "wsava_selecting_food"
+          ]
+        },
+        {
+          "question": "Co znamená „pro všechna životní stadia“?",
+          "answer": "Podle WSAVA je takové krmivo formulované pro růst a reprodukci, tedy i pro štěňata. Dospělému psovi stačí krmivo určené pro dospělé.",
+          "sources": [
+            "wsava_selecting_food"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/kolik-granuli-denne-pro-psa",
+        "poradna/jak-casto-krmit-stene"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "reviewed": "2026-12-08",
+      "image": {
+        "src": "/img/editorial/jak-vybrat-granule-pro-psa.webp",
+        "thumbnail": "/img/editorial/jak-vybrat-granule-pro-psa-600.webp",
+        "alt": "Hnědý pes jí granule z bílé misky na podlaze.",
+        "credit": "Foto: cottonbro studio / Pexels",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "slug": "kolik-granuli-denne-pro-psa",
+      "title": "Kolik granulí denně pro psa: dávka z obalu a kondice psa",
+      "meta_description": "Kolik granulí denně dát psovi: krmná tabulka jako výchozí bod, vážení porce, kondice psa na škále 1–9 a pamlsky do 10 % denní energie.",
+      "summary": "Denní dávka granulí začíná u tabulky na obalu, ale končí u vašeho psa. Jak porci odvážit, podle čeho ji upravit a kolik zbývá na pamlsky.",
+      "species": "pes",
+      "category_label": "Krmení",
+      "categories": [
+        "granule",
+        "misky"
+      ],
+      "category_paths": [
+        "/psi/granule/pro-dospele-psy/",
+        "/psi/granule/pro-kastrovane-psy/",
+        "/psi/misky/zpomalovaci-misky/"
+      ],
+      "selection_note": "Granule a misky k porovnání. Dávku krmiva určuje tabulka konkrétního výrobce a kondice vašeho psa, ne tato nabídka.",
+      "takeaway": [
+        "Tabulka na obalu je výchozí bod pro průměrného psa, ne konečné číslo.",
+        "Porci važte, odměrka a hrnek se snadno spletou.",
+        "Pamlsky mají tvořit méně než 10 % denní energie a o stejný díl snižte granule."
+      ],
+      "sections": [
+        {
+          "heading": "Začněte tabulkou na obalu",
+          "sources": [
+            "pdsa_vetqa_feed",
+            "fediaf_labels"
+          ],
+          "paragraphs": [
+            "Každé krmivo má krmnou tabulku na obalu nebo na webu výrobce. PDSA ji doporučuje brát jako výchozí bod: tabulka říká, kolik právě tohoto krmiva potřebuje pes určité hmotnosti. Dávky se mezi značkami liší, protože granule mají různou energetickou hodnotu. Číslo z jednoho pytle proto nepřenášejte na jiný.",
+            "FEDIAF připomíná, že tabulka platí pro průměrné zvíře. Váš pes může být aktivnější nebo klidnější, starší nebo mladší. Proto po prvních týdnech sledujte hmotnost a kondici a dávku upravte."
+          ]
+        },
+        {
+          "heading": "Krmte podle cílové hmotnosti",
+          "sources": [
+            "pdsa_dog_diet"
+          ],
+          "paragraphs": [
+            "Pokud pes potřebuje zhubnout nebo přibrat, PDSA radí počítat dávku pro cílovou hmotnost, ne pro tu současnou. U psa s nadváhou byste jinak krmili právě tu váhu, které se chcete zbavit.",
+            "Krmení „do zásoby“, kdy miska stojí plná celý den, PDSA u většiny psů nedoporučuje. Denní dávku rozdělte do jídel a co pes nesní, odneste."
+          ]
+        },
+        {
+          "heading": "Porci važte, neodhadujte",
+          "sources": [
+            "pdsa_dog_diet",
+            "pdsa_vetqa_feed"
+          ],
+          "paragraphs": [
+            "PDSA doporučuje denní porci vážit, aby pes dostal přesně to, co má. Kuchyňská váha stojí pár set korun a ušetří chyby: hrnek nebo odměrka se snadno přesype a granule různé velikosti mají v hrnku různou hmotnost.",
+            "Praktický postup: ráno odvažte celou denní dávku do jedné nádoby a z ní krmte i odměňujte. Večer uvidíte, kolik zbylo."
+          ]
+        },
+        {
+          "heading": "Jak poznat správnou kondici",
+          "sources": [
+            "wsava_bcs_dog"
+          ],
+          "paragraphs": [
+            "WSAVA používá devítibodovou škálu tělesné kondice. Ideál jsou stupně 4 a 5: žebra nahmatáte bez přebytečného tuku, při pohledu shora je vidět pas za žebry a při pohledu z boku je břicho vtažené.",
+            "U stupně 6 nahmatáte žebra pod mírnou vrstvou tuku a pas je patrný jen slabě. U stupně 7 se žebra nahmatávají obtížně a pas skoro chybí. Opačně u stupně 3 jsou žebra snadno hmatatelná, mohou být vidět a vystupují pánevní kosti. Pokud je pes mimo ideál, upravte dávku a výsledek konzultujte s veterinářem."
+          ]
+        },
+        {
+          "heading": "Pamlsky se počítají do dávky",
+          "sources": [
+            "wsava_treats_dog",
+            "pdsa_treat_dog"
+          ],
+          "paragraphs": [
+            "Pamlsky mají podle WSAVA tvořit méně než 10 % denního energetického příjmu psa a nikdy nesmí nahradit jídlo. Mezi pamlsky patří i žvýkací kosti, kousky ze stolu a jídlo, do kterého schováváte lék.",
+            "Pro orientaci WSAVA uvádí, kolik kalorií z pamlsků denně je maximum pro dospělého psa v ideální kondici: 47 kcal u psa s hmotností 10 kg, 79 kcal u 20 kg a 108 kcal u 30 kg. PDSA nabízí jednoduchý trik: odeberte z denní porce granulí desetinu a použijte ji jako odměny."
+          ],
+          "bullets": [
+            "Sušené prasečí ucho (56 g) má podle WSAVA 242 kcal.",
+            "Lžíce arašídového másla má 81 kcal.",
+            "28 g čedaru má 120 kcal."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Kolik granulí denně pro psa s hmotností 20 kg?",
+          "answer": "Přesné číslo závisí na energetické hodnotě konkrétních granulí, proto ho najdete jen v tabulce výrobce. Začněte dávkou z tabulky pro 20 kg, porci važte a po několika týdnech ji upravte podle kondice psa. Náklady na zvolenou dávku spočítá naše kalkulačka krmení.",
+          "sources": [
+            "pdsa_vetqa_feed"
+          ]
+        },
+        {
+          "question": "Mám po kastraci snížit dávku?",
+          "answer": "Zdroje, ze kterých vycházíme, doporučují hlídat hmotnost a kondici a dávku upravit, když pes přibírá. Konkrétní snížení konzultujte s veterinářem.",
+          "sources": [
+            "pdsa_vetqa_feed"
+          ]
+        },
+        {
+          "question": "Můžu nechat granule v misce celý den?",
+          "answer": "PDSA volné krmení u většiny psů nedoporučuje. Denní dávku rozdělte do jídel a nesnědené granule odneste.",
+          "sources": [
+            "pdsa_dog_diet"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/jak-vybrat-granule-pro-psa",
+        "poradna/jak-casto-krmit-stene"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "reviewed": "2026-12-08",
+      "image": {
+        "src": "/img/editorial/kolik-granuli-denne-pro-psa.webp",
+        "thumbnail": "/img/editorial/kolik-granuli-denne-pro-psa-600.webp",
+        "alt": "Ruka sype granule do bílé psí misky.",
+        "credit": "Foto: MART PRODUCTION / Pexels",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "slug": "jak-vybrat-granule-pro-kocku",
+      "title": "Jak vybrat granule pro kočku a kolik jich dávat",
+      "meta_description": "Granule pro kočky: kompletní krmivo, krmivo pro koťata a po kastraci, kombinace s kapsičkami, voda a krmení po malých dávkách podle iCatCare.",
+      "summary": "Granule jsou pro kočku pohodlné a levné, ale mají vysokou energetickou hodnotu a málo vody. Jak vybrat kompletní krmivo, kolik ho dávat a proč na kastraci a pití myslet hned při nákupu.",
+      "species": "kocka",
+      "category_label": "Krmení",
+      "categories": [
+        "granule",
+        "misky"
+      ],
+      "category_paths": [
+        "/kocky/granule/pro-dospele-kocky/",
+        "/kocky/granule/pro-kastrovane-kocky/",
+        "/kocky/granule/pro-kotata/",
+        "/kocky/misky/fontany/"
+      ],
+      "selection_note": "Granule a fontány k porovnání. Volbu krmiva při zdravotních potížích nechte na veterináři.",
+      "takeaway": [
+        "Hlavní krmivo musí být označené jako kompletní, kotě potřebuje krmivo pro koťata.",
+        "Granule mají 3–4 kcal na gram, kapsičky asi 1 kcal; dávku proto važte.",
+        "Kočka krmená granulemi musí mít stále čerstvou vodu."
+      ],
+      "sections": [
+        {
+          "heading": "Kompletní krmivo a správná životní fáze",
+          "sources": [
+            "cp_diet",
+            "icc_feeding_cat"
+          ],
+          "paragraphs": [
+            "Jako hlavní stravu vybírejte krmivo, které je na obalu označené jako kompletní. Doplňkové krmivo, třeba pamlsky, se podle Cats Protection musí kombinovat s jiným jídlem a samo kočce nestačí.",
+            "Koťata mají podle International Cat Care dostávat krmivo určené pro svou životní fázi, ne krmivo pro dospělé. Rostoucí kotě spotřebuje hodně energie, dospělá kočka méně. Starší kočky potřebují podle Cats Protection lépe stravitelné bílkoviny než mladé."
+          ]
+        },
+        {
+          "heading": "Granule, kapsičky, nebo obojí",
+          "sources": [
+            "icc_wet_dry",
+            "cp_diet"
+          ],
+          "paragraphs": [
+            "Hlavní výhodou granulí je podle iCatCare pohodlí a cena. Mají ale vysokou energetickou hustotu: běžné suché krmivo má víc než 3–4 kcal na gram, mokré krmivo 0,8–1,5 kcal na gram. Voda kalorie nemá, takže kapsička je vždy méně kalorická než stejná hmotnost granulí.",
+            "Kočky se vyvinuly z lovců, jejichž kořist má přes 60 % vody. Mokré krmivo pomáhá vytvářet zředěnější moč. iCatCare proto obecně doporučuje zdravým kočkám kombinovat mokré a suché krmivo. Cats Protection pro dospělé kočky uvádí mokré krmivo aspoň dvakrát denně a suché aspoň jednou denně."
+          ]
+        },
+        {
+          "heading": "Kolik granulí dávat a jak",
+          "sources": [
+            "icc_feeding_cat"
+          ],
+          "paragraphs": [
+            "Začněte dávkou z obalu a podle kočky ji upravte. iCatCare doporučuje granule vážit: zabere to necelé dvě minuty a protože je suché krmivo tak výživné, i malá chyba v odhadu se rychle projeví na váze. Obezita je podle iCatCare u koček celosvětově rostoucí problém.",
+            "Kočky jedí přirozeně málo a často. iCatCare radí rozdělit denní dávku aspoň do pěti porcí během celého dne. Pomůže časované krmítko nebo hlavolam na granule, když jste přes den pryč."
+          ]
+        },
+        {
+          "heading": "Po kastraci myslete na energii",
+          "sources": [
+            "cp_diet"
+          ],
+          "paragraphs": [
+            "Kastrovaná kočka má podle Cats Protection obvykle nižší energetickou potřebu. Po kastraci proto zvažte snížení denní dávky, aby nepřibírala, a kočku pravidelně važte.",
+            "Granule označené pro kastrované kočky jsou jedna z možností. Vždy ale porovnejte krmnou tabulku: rozhoduje, kolik gramů denně podle výrobce potřebuje kočka vaší hmotnosti, ne název na obalu."
+          ]
+        },
+        {
+          "heading": "Voda a místo na jídlo",
+          "sources": [
+            "icc_wet_dry",
+            "cp_diet",
+            "icc_feeding_cat"
+          ],
+          "paragraphs": [
+            "Kočka krmená granulemi musí mít podle iCatCare stále k dispozici čerstvou čistou vodu. Cats Protection doporučuje vodu měnit aspoň jednou denně.",
+            "Ve vícekočičí domácnosti krmte každou kočku zvlášť. Kočky podle iCatCare nerady sdílejí misku a nechtějí, aby je při jídle jiná kočka viděla. Misky dejte dál od toalet, vchodů a rušných míst."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Jsou nejlepší granule pro kočky ty nejdražší?",
+          "answer": "Cena o vhodnosti nerozhoduje. Kontrolujte označení kompletní krmivo, životní fázi a krmnou dávku. U stejných granulí pak porovnejte cenu za kilogram mezi obchody.",
+          "sources": [
+            "cp_diet"
+          ]
+        },
+        {
+          "question": "Stačí kočce jen granule?",
+          "answer": "Kompletní granule obsahují potřebné živiny. iCatCare ale zdravým kočkám obecně doporučuje kombinaci mokrého a suchého krmiva a u granulí stálý přístup k vodě. Co je nejlepší pro vaši kočku, probírejte s veterinářem.",
+          "sources": [
+            "icc_wet_dry"
+          ]
+        },
+        {
+          "question": "Kolikrát denně krmit kočku granulemi?",
+          "answer": "iCatCare doporučuje rozdělit denní dávku aspoň do pěti porcí během 24 hodin. Cats Protection pro dospělé kočky uvádí suché krmivo aspoň jednou denně v kombinaci s mokrým.",
+          "sources": [
+            "icc_feeding_cat",
+            "cp_diet"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/jak-casto-krmit-kocku",
+        "poradna/fontana-pro-kocky"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "reviewed": "2026-12-08",
+      "image": {
+        "src": "/img/editorial/jak-vybrat-granule-pro-kocku.webp",
+        "thumbnail": "/img/editorial/jak-vybrat-granule-pro-kocku-600.webp",
+        "alt": "Mourovatá kočka jí z růžové misky.",
+        "credit": "Foto: Romina BM / Pexels",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "slug": "jak-velka-klec-pro-kralika",
+      "title": "Jak velká klec pro králíka: rozměry úkrytu a výběhu",
+      "meta_description": "Klec pro králíka: pro pár králíků nejméně 3 × 2 m celkového prostoru a 1 m výšky, úkryt 180 × 60 × 60 cm a výběh s trvalým přístupem. Co z toho plyne pro nákup.",
+      "summary": "Většina klecí pro králíky v obchodech je menší, než doporučují organizace na ochranu zvířat. Jaké rozměry uvádí PDSA a RSPCA, proč králík nemá žít sám a jak klec doplnit výběhem.",
+      "species": "hlodavci",
+      "category_label": "Králíci",
+      "categories": [
+        "klece",
+        "pelisky"
+      ],
+      "category_paths": [
+        "/hlodavci/klece/pro-kraliky/",
+        "/hlodavci/klece/vybehy-a-ohradky/",
+        "/hlodavci/pelisky/pro-kraliky/"
+      ],
+      "selection_note": "Klece, výběhy a domky k porovnání. Před nákupem ověřte vnitřní rozměry a výšku; samotná klec většinou doporučený prostor nesplní.",
+      "takeaway": [
+        "Pro pár králíků doporučuje PDSA a RSPCA nejméně 3 × 2 m celkového prostoru a výšku kolem 1 m.",
+        "Klec nebo kotec je jen úkryt, k němu patří trvale přístupný výběh.",
+        "Králík potřebuje společnost dalšího králíka."
+      ],
+      "sections": [
+        {
+          "heading": "Kolik místa králíci potřebují",
+          "sources": [
+            "pdsa_rabbit_home",
+            "rspca_rabbit_env",
+            "govscot_rabbit"
+          ],
+          "paragraphs": [
+            "PDSA uvádí pro pár králíků absolutní minimum 3 × 2 × 1 m (v britských jednotkách 10 × 6 × 3 stopy) a doporučuje dát víc. RSPCA počítá pro dva středně velké králíky celkový prostor úkrytu i výběhu nejméně 3 × 2 m a výšku kolem 1 m. Skotská vláda ve svém doporučení uvádí 3 m × 180 cm × 90 cm.",
+            "Prostor musí králíkům dovolit běhat, skákat, natáhnout se vleže a postavit se na zadní, aniž by se ušima dotkli stropu. Jde o celkovou plochu, kterou mají k dispozici, ne o rozměr jediné klece."
+          ]
+        },
+        {
+          "heading": "Úkryt a výběh: dvě části jednoho bydlení",
+          "sources": [
+            "govscot_rabbit",
+            "pdsa_rabbit_home"
+          ],
+          "paragraphs": [
+            "Skotské doporučení dělí bydlení na úkryt a výběh. Úkryt pro dva malé nebo středně velké králíky má mít nejméně 180 × 60 × 60 cm, u středně velkých plemen spíš výšku aspoň 75 cm, a nejméně dvě oddělení. Z jednoho konce na druhý mají králíci udělat aspoň tři velké skoky.",
+            "Výběh pro dva králíky má mít podle stejného zdroje nejméně 240 × 180 cm a výšku 90 cm. Ideálně je připojený k úkrytu, aby do něj králíci mohli kdykoli. PDSA připomíná, že králíci jsou nejaktivnější za svítání a soumraku, tedy často ve chvílích, kdy je majitel nevypouští."
+          ]
+        },
+        {
+          "heading": "Proč samotná klec nestačí",
+          "sources": [
+            "rspca_rabbit_env"
+          ],
+          "paragraphs": [
+            "RSPCA výslovně uvádí, že tradiční malý kotec nemá být jediným domovem králíka. Klec z obchodu proto berte jako úkryt a místo na spaní. Ověřte, jestli je aspoň 180 cm dlouhá; k doporučenému prostoru vždy chybí výběh.",
+            "Při nákupu proto počítejte rovnou se dvěma položkami: klecí nebo kotcem jako úkrytem a ohrádkou nebo výběhem, který k nim jde připojit. U venkovního chovu ověřte, že výběh je zabezpečený i shora."
+          ]
+        },
+        {
+          "heading": "Králík nemá žít sám",
+          "sources": [
+            "pdsa_rabbit_home",
+            "rspca_rabbit_env",
+            "govscot_rabbit"
+          ],
+          "paragraphs": [
+            "PDSA i RSPCA doporučují chovat králíky nejméně ve dvojici. PDSA uvádí jako ideál kastrovaný pár samce a samice. RSPCA připomíná, že králíci potřebují prostor být spolu i odděleně.",
+            "Počet úkrytů má podle skotského doporučení odpovídat aspoň počtu králíků a každý úkryt má mít dva vchody. Králík, kterého druhý zažene, tak má kam utéct."
+          ]
+        },
+        {
+          "heading": "Co zkontrolovat před objednáním",
+          "sources": [
+            "rspca_rabbit_env"
+          ],
+          "bullets": [
+            "Vnitřní rozměry klece, ne vnější rozměr se střechou a nožičkami.",
+            "Výšku: králík se musí postavit na zadní bez dotyku ušima.",
+            "Plnou, neklouzavou podlahu; RSPCA doporučuje i místo na toaletu a úkryty.",
+            "Umístění mimo průvan a přímé slunce, v teplotě zhruba 10–20 °C."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Jak velká klec pro zakrslého králíka?",
+          "answer": "Zdroje, ze kterých vycházíme, nerozlišují zakrslé králíky zvlášť. Minimální celkový prostor 3 × 2 m platí pro pár středně velkých králíků; i zakrslí králíci potřebují místo na běh a skoky.",
+          "sources": [
+            "pdsa_rabbit_home",
+            "rspca_rabbit_env"
+          ]
+        },
+        {
+          "question": "Stačí klec 120 cm, když králíka denně pouštím?",
+          "answer": "RSPCA doporučuje výběh, do kterého mají králíci přístup kdykoli. Klec 120 cm může sloužit jako úkryt, ale skotské doporučení počítá s úkrytem nejméně 180 cm dlouhým a s připojeným výběhem.",
+          "sources": [
+            "rspca_rabbit_env",
+            "govscot_rabbit"
+          ]
+        },
+        {
+          "question": "Může králík žít sám?",
+          "answer": "PDSA i RSPCA doporučují chovat králíky nejméně ve dvojici, ideálně kastrovaný pár samce a samice.",
+          "sources": [
+            "pdsa_rabbit_home",
+            "rspca_rabbit_env"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/klec-pro-morce",
+        "poradna/jak-velka-klec-pro-krecka"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "reviewed": "2026-12-08",
+      "image": {
+        "src": "/img/editorial/jak-velka-klec-pro-kralika.webp",
+        "thumbnail": "/img/editorial/jak-velka-klec-pro-kralika-600.webp",
+        "alt": "Králík sedí na trávě uvnitř venkovní ohrádky.",
+        "credit": "Foto: Martin Schneider / Pexels",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "slug": "jak-velka-klec-pro-krecka",
+      "title": "Jak velká klec pro křečka: 100 × 50 cm a hluboká podestýlka",
+      "meta_description": "Klec pro křečka syrského i džungarského: nejméně 100 × 50 cm, 25 cm podestýlky, kolotoč 30 cm pro syrského a 20 cm pro zakrslé křečky. Jak vybrat a co nekupovat.",
+      "summary": "Malá patrová klečka z obchodu křečkovi nestačí. Jaké rozměry doporučují PDSA a Wood Green, proč potřebuje hlubokou podestýlku a jak velký má být kolotoč.",
+      "species": "hlodavci",
+      "category_label": "Křečci",
+      "categories": [
+        "klece",
+        "hracky",
+        "stelivo"
+      ],
+      "category_paths": [
+        "/hlodavci/klece/pro-krecky/",
+        "/hlodavci/hracky/kolotoce/"
+      ],
+      "selection_note": "Klece a kolotoče k porovnání. Ověřte vnitřní plochu dna, výšku vaničky a průměr kolotoče; údaj „pro křečky“ sám nestačí.",
+      "takeaway": [
+        "Dno klece nejméně 100 × 50 cm, větší je lepší.",
+        "Podestýlka do hloubky kolem 25 cm, aby křeček mohl hrabat.",
+        "Kolotoč s plnou plochou: 30 cm pro syrského, 20 cm pro zakrslého křečka."
+      ],
+      "sections": [
+        {
+          "heading": "Minimální rozměry klece",
+          "sources": [
+            "pdsa_hamster_home",
+            "woodgreen_hamster"
+          ],
+          "paragraphs": [
+            "PDSA uvádí jako minimální velikost klece 100 × 50 cm a dodává, že větší je lepší. Charita Wood Green rozlišuje druhy: syrský a čínský křeček potřebují nejméně 100 cm na šířku, 50 cm do hloubky a 50 cm na výšku; zakrslí křečci a roborovští stejnou plochu a výšku aspoň 40 cm. Samice syrského křečka mohou potřebovat víc.",
+            "Řada klecí prodávaných pro křečky je menší. Při porovnání nabídek proto koukejte na vnitřní rozměry dna, ne na výšku nebo počet pater."
+          ]
+        },
+        {
+          "heading": "Patra nejsou náhrada plochy",
+          "sources": [
+            "pdsa_hamster_home",
+            "rspca_hamster_env"
+          ],
+          "paragraphs": [
+            "PDSA doporučuje jednopatrové větší klece místo vysokých vícepatrových. Křečci špatně vidí a z výšky snadno spadnou. Patro navíc dno nezvětší, jen přidá schody.",
+            "Dno má být plné. RSPCA radí vyhnout se drátěné podlaze, protože může způsobit potíže s tlapkami."
+          ]
+        },
+        {
+          "heading": "Hluboká podestýlka",
+          "sources": [
+            "pdsa_hamster_home",
+            "woodgreen_hamster",
+            "rspca_hamster_env"
+          ],
+          "paragraphs": [
+            "Křečci hrabou a staví si nory. PDSA doporučuje podestýlku hlubokou nejméně 25 cm. Wood Green uvádí aspoň 15 cm ve většině ubikace a hlubší místo na hrabání 25–30 cm. Nevhodné jsou podle Wood Green hobliny a piliny.",
+            "Z toho plyne praktický požadavek na klec: vysoká plastová vana nebo spodní část, která podestýlku udrží. Mřížová klec s nízkou vaničkou ji rozhrabe po pokoji. RSPCA doplňuje tmavý domek dost velký na to, aby si v něm křeček udělal spíž."
+          ]
+        },
+        {
+          "heading": "Jak velký kolotoč",
+          "sources": [
+            "pdsa_hamster_home"
+          ],
+          "paragraphs": [
+            "PDSA doporučuje kolotoč o průměru aspoň 30 cm pro syrské křečky a aspoň 20 cm pro zakrslé. Na malém kolotoči běží křeček s prohnutými zády, což mu může dlouhodobě způsobit bolest.",
+            "Plocha kolotoče má být plná, bez příček a mřížek, do kterých by se mohla zachytit nožka. Před nákupem si ověřte vnitřní průměr; pevné kolotoče v balení klecí bývají menší."
+          ]
+        },
+        {
+          "heading": "Křeček žije sám",
+          "sources": [
+            "pdsa_hamster_home",
+            "woodgreen_hamster"
+          ],
+          "paragraphs": [
+            "Většina druhů křečků jsou podle PDSA samotáři. Syrští a čínští křečci mají podle Wood Green žít vždy sami a i u zakrslých je samostatný chov bezpečnější, protože rvačky mohou skončit vážným zraněním. Jedna velká klec tedy patří jednomu křečkovi.",
+            "Umístěte ji do klidné místnosti mimo hlučné spotřebiče, průvan a přímé slunce. PDSA uvádí stálou teplotu 18–21 °C."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Jak velkou klec pro křečka syrského?",
+          "answer": "Podle Wood Green nejméně 100 × 50 cm a výšku 50 cm, samice mohou potřebovat víc. Kolotoč aspoň 30 cm.",
+          "sources": [
+            "woodgreen_hamster",
+            "pdsa_hamster_home"
+          ]
+        },
+        {
+          "question": "Jak velkou klec pro křečka džungarského?",
+          "answer": "Zakrslí křečci podle Wood Green potřebují stejnou plochu 100 × 50 cm a výšku aspoň 40 cm. Kolotoč stačí s průměrem 20 cm.",
+          "sources": [
+            "woodgreen_hamster",
+            "pdsa_hamster_home"
+          ]
+        },
+        {
+          "question": "Můžou žít dva křečci spolu?",
+          "answer": "Syrští a čínští křečci podle Wood Green žijí vždy sami. I u zakrslých je samostatný chov bezpečnější, protože rvačky mohou skončit vážným zraněním.",
+          "sources": [
+            "woodgreen_hamster",
+            "pdsa_hamster_home"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/klec-pro-morce",
+        "poradna/jak-velka-klec-pro-kralika"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "reviewed": "2026-12-08",
+      "image": {
+        "src": "/img/editorial/jak-velka-klec-pro-krecka.webp",
+        "thumbnail": "/img/editorial/jak-velka-klec-pro-krecka-600.webp",
+        "alt": "Křeček vykukuje z dřevěného domku v hluboké podestýlce.",
+        "credit": "Foto: Ellie Burgin / Pexels",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "slug": "klec-pro-morce",
+      "title": "Klec pro morče: jak velká pro pár a co do ní patří",
+      "meta_description": "Jak velká klec pro morče: pro pár nejméně 153 × 61 cm, PDSA uvádí 1,5 × 1 m plus výběh 2 × 1 m. Úkryty, seno, plná podlaha a proč morče nemá žít samo.",
+      "summary": "Morčata žijí ve dvojicích nebo skupinách a potřebují víc místa, než nabízí běžná klec. Rozměry podle PDSA a Wood Green, vybavení a na co si dát pozor u patrových kotců.",
+      "species": "hlodavci",
+      "category_label": "Morčata",
+      "categories": [
+        "klece",
+        "pelisky",
+        "krmivo"
+      ],
+      "category_paths": [
+        "/hlodavci/klece/pro-morcata/",
+        "/hlodavci/klece/vybehy-a-ohradky/",
+        "/hlodavci/pelisky/pro-morcata/"
+      ],
+      "selection_note": "Klece, výběhy a domky pro morčata k porovnání. Ověřte vnitřní délku a hloubku dna; výška a patra plochu nenahradí.",
+      "takeaway": [
+        "Pár morčat potřebuje dno nejméně 153 × 61 cm, dva samci 182 × 61 cm.",
+        "K ubikaci patří výběh, PDSA uvádí aspoň 2 × 1 m.",
+        "Úkrytů o jeden víc než morčat a seno pořád k dispozici."
+      ],
+      "sections": [
+        {
+          "heading": "Rozměry pro pár morčat",
+          "sources": [
+            "woodgreen_guineapig",
+            "pdsa_guineapig_home"
+          ],
+          "paragraphs": [
+            "Charita Wood Green uvádí pro pár samic nebo kastrovaný pár samce a samice jednopatrovou ubikaci nejméně 153 × 61 cm. Pro dva samce a pro trojici doporučuje 182 × 61 cm. Skupiny čtyř a více morčat potřebují ještě větší prostor.",
+            "PDSA jde dál: ubikace má mít aspoň 1,5 × 1 m a k ní připojený výběh nejméně 2 × 1 m. Obě organizace se shodují, že větší je lepší. Klec s dnem kolem 100 cm proto pro pár morčat nestačí."
+          ]
+        },
+        {
+          "heading": "Výběh a patrové kotce",
+          "sources": [
+            "woodgreen_guineapig",
+            "rspca_guineapig_env"
+          ],
+          "paragraphs": [
+            "Výběh pro pár morčat má mít podle Wood Green 182 × 122 cm a výšku 46 cm. Morčata se podle stejného zdroje častěji perou, když jsou dlouho zavřená v malém prostoru.",
+            "Dvoupatrové kotce Wood Green pro morčata nepovažuje za ideální. Morčata nejsou lezci a druhé patro přidá hlavně schůdky. RSPCA uvádí, že mladá morčata při hře vyskakují, takže potřebují výšku kolem 30 cm."
+          ]
+        },
+        {
+          "heading": "Morče nemá žít samo",
+          "sources": [
+            "pdsa_guineapig_home",
+            "rspca_guineapig_env"
+          ],
+          "paragraphs": [
+            "Morčata jsou podle PDSA velmi společenská a dávají přednost životu ve dvojicích nebo malých skupinách. RSPCA doporučuje chovat je nejméně s jedním dalším přátelským morčetem, pokud veterinář nebo etolog neradí jinak.",
+            "Při nákupu klece proto počítejte rovnou s rozměrem pro dvě zvířata."
+          ]
+        },
+        {
+          "heading": "Co do klece patří",
+          "sources": [
+            "rspca_guineapig_env",
+            "rspca_guineapig_diet",
+            "woodgreen_guineapig"
+          ],
+          "bullets": [
+            "Úkryty: podle RSPCA o jeden víc, než je morčat. Wood Green doporučuje víc úkrytů a tunelů po celém výběhu.",
+            "Plná podlaha s dostatečnou vrstvou podestýlky, ne mřížový rošt.",
+            "Seno, které má tvořit většinu stravy a být k dispozici pořád. Pomůže seník nebo jesličky.",
+            "Čerstvá voda, kterou RSPCA doporučuje kontrolovat dvakrát denně."
+          ]
+        },
+        {
+          "heading": "Kam klec postavit",
+          "sources": [
+            "rspca_guineapig_env",
+            "pdsa_guineapig_home"
+          ],
+          "paragraphs": [
+            "RSPCA uvádí jako ideální teplotu 17–20 °C. Nad 26 °C hrozí morčatům přehřátí, pod 15 °C prochladnutí. PDSA upozorňuje, že nad 24 °C už může být morčatům nepříjemně.",
+            "Venkovní kotec má být podle PDSA odolný proti počasí a zvednutý od země. Uvnitř ho dejte mimo topení, okno s přímým sluncem a průvan."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Stačí klec 120 cm pro dvě morčata?",
+          "answer": "Wood Green uvádí pro pár morčat nejméně 153 × 61 cm, PDSA dokonce 1,5 × 1 m s výběhem. Klec 120 cm je pod oběma doporučeními; můžete ji doplnit trvale připojeným výběhem.",
+          "sources": [
+            "woodgreen_guineapig",
+            "pdsa_guineapig_home"
+          ]
+        },
+        {
+          "question": "Je dvoupatrová klec pro morčata vhodná?",
+          "answer": "Wood Green dvoupatrové kotce pro morčata nepovažuje za ideální. Rozhoduje plocha dna, ne počet pater.",
+          "sources": [
+            "woodgreen_guineapig"
+          ]
+        },
+        {
+          "question": "Kolik úkrytů dát morčatům?",
+          "answer": "RSPCA doporučuje o jeden úkryt víc, než je morčat. Pro pár tedy tři.",
+          "sources": [
+            "rspca_guineapig_env"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/jak-velka-klec-pro-kralika",
+        "poradna/jak-velka-klec-pro-krecka"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "reviewed": "2026-12-08",
+      "image": {
+        "src": "/img/editorial/klec-pro-morce.webp",
+        "thumbnail": "/img/editorial/klec-pro-morce-600.webp",
+        "alt": "Dvě morčata ve výběhu s hoblinami a hračkami.",
+        "credit": "Foto: Vladimir Srajber / Pexels",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "slug": "jak-vybrat-kocici-zachod",
+      "title": "Jak vybrat kočičí záchod: velikost, počet a krytý, nebo otevřený",
+      "meta_description": "Kočičí záchod podle iCatCare: délka 1,5× délka kočky, toalet o jednu víc než koček, 3 cm steliva. Krytá, samočisticí a velká toaleta pro velké kočky.",
+      "summary": "Kočka, která přestane chodit na toaletu, často jen nemá vhodnou. Jak velký kočičí záchod vybrat, kolik jich mít, kdy se hodí krytý a co říkají odborníci na samočisticí toalety.",
+      "species": "kocka",
+      "category_label": "Toaleta",
+      "categories": [
+        "pece",
+        "stelivo"
+      ],
+      "category_paths": [
+        "/kocky/pece/toalety/",
+        "/kocky/pece/kryte-toalety/",
+        "/kocky/pece/predlozky-pred-toalety/",
+        "/kocky/stelivo/hrudkujici/"
+      ],
+      "selection_note": "Toalety a stelivo k porovnání. Před nákupem ověřte vnitřní délku vany a výšku vstupu; „XXL“ se mezi výrobci liší.",
+      "product_terms": [
+        "toalet",
+        "záchod",
+        "zachod",
+        "wc",
+        "stelivo",
+        "předložk",
+        "predlozk"
+      ],
+      "takeaway": [
+        "Toaleta má být dlouhá jedenapůlkrát tolik, co kočka od nosu po kořen ocasu.",
+        "Toalet o jednu víc, než máte koček, a ne vedle sebe.",
+        "Asi 3 cm jemného neparfémovaného steliva."
+      ],
+      "sections": [
+        {
+          "heading": "Jak velký kočičí záchod",
+          "sources": [
+            "icc_litter_tray",
+            "cp_toileting",
+            "cat_environment"
+          ],
+          "paragraphs": [
+            "International Cat Care uvádí ideální délku toalety jedenapůlkrát delší, než je kočka od nosu po kořen ocasu. Kočka měřící 45 cm tak potřebuje vanu dlouhou kolem 68 cm, což je víc, než má většina běžných toalet. Cats Protection obecně doporučuje plnou velikost, ve které se kočka pohodlně otočí.",
+            "Velké kočky, třeba mainské mývalí nebo ragdoll, podle iCatCare špatně snášejí malé kryté toalety. U nich hledejte velkou otevřenou vanu nebo toaletu označenou pro velké kočky a ověřte vnitřní rozměry. RSPCA řadí dostatečně velkou toaletu na klidném místě mezi základy chovu koček v bytě."
+          ]
+        },
+        {
+          "heading": "Kolik toalet a kam s nimi",
+          "sources": [
+            "icc_litter_tray",
+            "cp_toileting"
+          ],
+          "paragraphs": [
+            "Obě organizace se shodují: jedna toaleta na kočku a jedna navíc. Dvě kočky tedy potřebují tři toalety. Cats Protection upozorňuje, že toalety postavené vedle sebe kočka bere jako jednu. Ve vícepatrovém bytě nebo domě dejte toaletu do každého podlaží.",
+            "Toaletu postavte na klidné místo, dál od misek s jídlem a vodou, od pračky, dveří, chodeb a kočičích dvířek. iCatCare nedoporučuje ani místa u prosklených oken až k zemi."
+          ]
+        },
+        {
+          "heading": "Krytý, nebo otevřený kočičí záchod",
+          "sources": [
+            "icc_litter_tray",
+            "cp_toileting"
+          ],
+          "paragraphs": [
+            "Krytá toaleta drží stelivo uvnitř a lidem víc vyhovuje. Některé kočky se ale podle iCatCare cítí zranitelně v malém prostoru s jediným východem. Obě organizace doporučují odstranit dvířka, která kočky odrazují.",
+            "Krytá toaleta navíc drží pach uvnitř. Cats Protection proto radí ji udržovat velmi čistou, někdy s kompletním vyčištěním i párkrát týdně. Pokud kočka krytou toaletu nepoužívá, zkuste nejdřív odklopit víko, než koupíte novou."
+          ]
+        },
+        {
+          "heading": "Samočisticí toaleta",
+          "sources": [
+            "icc_litter_tray"
+          ],
+          "paragraphs": [
+            "Samočisticí a automatické toalety jsou pohodlné pro majitele. iCatCare k nim ale radí opatrnost: často vydávají nečekané pohyby a zvuky, které mohou kočku vyděsit a narušit její toaletní návyky. Mnohé jsou navíc malé.",
+            "Pokud o automatické toaletě uvažujete, porovnejte vnitřní rozměry s délkou vaší kočky a nechte jí původní toaletu, dokud novou nezačne spolehlivě používat."
+          ]
+        },
+        {
+          "heading": "Stelivo a úklid",
+          "sources": [
+            "icc_litter_tray",
+            "cp_toileting"
+          ],
+          "paragraphs": [
+            "Kočky podle výzkumu, který cituje iCatCare, preferují vrstvu steliva kolem 3 cm. Cats Protection doporučuje jemné, těžší stelivo podobné písku a bez parfému. Igelitové vložky mohou kočkám vadit, protože se do nich zachytávají drápy.",
+            "Výkaly odstraňujte aspoň dvakrát denně. S hrudkujícím stelivem stačí celou toaletu umýt každé 2–4 týdny, s nehrudkujícím jednou týdně. Starší kočky a kočky s omezenou pohyblivostí ocení toaletu s nízkým okrajem."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Jaký kočičí záchod pro velké kočky?",
+          "answer": "Dlouhý aspoň 1,5× délky kočky od nosu po kořen ocasu. Pro velká plemena iCatCare upozorňuje, že malé kryté toalety mohou být nepohodlné, proto je vhodnější velká otevřená vana.",
+          "sources": [
+            "icc_litter_tray"
+          ]
+        },
+        {
+          "question": "Proč kočka přestala chodit na záchod?",
+          "answer": "Častou příčinou je velikost, umístění, víko nebo změna steliva. Zkontrolujte tyto body. Pokud chování trvá nebo kočka močí často či s obtížemi, kontaktujte veterináře.",
+          "sources": [
+            "cp_toileting"
+          ]
+        },
+        {
+          "question": "Kolik kočičích záchodů pro dvě kočky?",
+          "answer": "Tři. iCatCare i Cats Protection doporučují jednu toaletu na kočku a jednu navíc, rozmístěné na různých místech.",
+          "sources": [
+            "icc_litter_tray",
+            "cp_toileting"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/jak-vybrat-stelivo",
+        "poradna/jak-naucit-kocku-na-zachod"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "reviewed": "2026-12-08",
+      "image": {
+        "src": "/img/editorial/jak-vybrat-kocici-zachod.webp",
+        "thumbnail": "/img/editorial/jak-vybrat-kocici-zachod-600.webp",
+        "alt": "Bílo-zrzavá kočka vystupuje z otevřené kočičí toalety.",
+        "credit": "Foto: Nadiye Odabaşı / Pexels",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "slug": "pes-v-horku-chladici-podlozka",
+      "title": "Pes v horku: chladicí podložka, stín a příznaky přehřátí",
+      "meta_description": "Jak pomoci psovi v horku: stín a voda, chladicí podložka nebo vlhký ručník pod psa, procházky ráno a večer, test dlaní na chodníku a příznaky úpalu.",
+      "summary": "Chladicí podložka je užitečná pomůcka, ale psa před přehřátím neochrání sama. Co doporučují PDSA, RSPCA a britští veterináři, kterým psům hrozí úpal nejvíc a podle čeho poznáte, že je zle.",
+      "species": "pes",
+      "category_label": "Léto",
+      "categories": [
+        "pelisky",
+        "misky"
+      ],
+      "category_paths": [
+        "/psi/pelisky/chladici-podlozky/",
+        "/psi/misky/skladaci/"
+      ],
+      "selection_note": "Chladicí podložky a cestovní misky k porovnání. Podložka nenahrazuje stín, vodu a vynechání námahy v horku.",
+      "takeaway": [
+        "Stín a čerstvá voda pořád, procházky jen ráno a večer.",
+        "Chladicí podložka nebo vlhký ručník pod psa, nikdy mokrý ručník přes psa.",
+        "Psa nenechávejte v autě ani na pár minut."
+      ],
+      "sections": [
+        {
+          "heading": "Hlavní je pohyb, ne jen teplota",
+          "sources": [
+            "dogstrust_hot_weather",
+            "rspca_summer_dogs",
+            "bva_heat_2026"
+          ],
+          "paragraphs": [
+            "Podle Dogs Trust způsobuje téměř tři čtvrtiny případů přehřátí psů ve Velké Británii námaha. V jedné studii se úpal objevil i při teplotě 16,9 °C. Nejdůležitější opatření je proto omezit pohyb, ne jen hlídat teploměr.",
+            "RSPCA doporučuje venčit brzy ráno nebo pozdě večer a v horku se psem neběhat ani nejezdit na kole. Britská veterinární asociace BVA dodává, že za velmi horkého dne může být nejbezpečnější procházku vynechat."
+          ]
+        },
+        {
+          "heading": "Kterým psům hrozí přehřátí nejvíc",
+          "sources": [
+            "pdsa_heatstroke_dog"
+          ],
+          "paragraphs": [
+            "PDSA uvádí jako rizikové psy s plochým obličejem, psy s nadváhou, obří plemena, psy s hustou nebo dlouhou srstí, štěňata a staré psy. Britští buldoci mají podle PDSA čtrnáctkrát vyšší riziko úpalu než labradoři, mopsové šestkrát.",
+            "U těchto psů je chladicí podložka a stín doma rozumná výbava. Rozhodující ale zůstává omezení námahy v horku."
+          ]
+        },
+        {
+          "heading": "Chladicí podložka a vlhký ručník",
+          "sources": [
+            "pdsa_heatstroke_dog",
+            "rspca_summer_dogs"
+          ],
+          "paragraphs": [
+            "PDSA píše, že chladicí podložky mohou být užitečné na cestách za teplých dnů. RSPCA navrhuje dát psovi vlhký ručník, na který si lehne, nebo sáček s ledem zabalený do ručníku. Pomohou i kostky ledu v misce, zmrazená hračka s pamlskem nebo bazének, pokud pes vodu má rád.",
+            "Pozor na jedno: vlhký ručník patří pod psa, nikdy přes něj. RSPCA upozorňuje, že ručník položený na psa zadržuje teplo. Při výběru podložky ověřte rozměr podle délky psa vleže a návod k použití od výrobce."
+          ]
+        },
+        {
+          "heading": "Auto a horký chodník",
+          "sources": [
+            "rspca_summer_dogs",
+            "pdsa_heatstroke_dog",
+            "bva_heat_2026"
+          ],
+          "paragraphs": [
+            "Psa nikdy nenechávejte v autě, karavanu ani zimní zahradě, ani na pár minut a ani s pootevřeným oknem. RSPCA uvádí, že při 22 °C venku může teplota v uzavřeném autě vystoupat na 47 °C.",
+            "Před procházkou položte dlaň na chodník nebo asfalt. Když ji tam neudržíte pět sekund, je povrch moc horký i pro tlapky (BVA a RSPCA uvádějí pět sekund, PDSA sedm)."
+          ]
+        },
+        {
+          "heading": "Příznaky přehřátí a co dělat",
+          "sources": [
+            "pdsa_heatstroke_dog",
+            "dogstrust_hot_weather",
+            "rspca_heatstroke_dog"
+          ],
+          "paragraphs": [
+            "Mezi první příznaky patří podle PDSA silné zrychlené dýchání a únava. Vážnější jsou slinění, zvracení, průjem, jasně červené nebo velmi bledé dásně, třes, slabost a kolaps. Dogs Trust uvádí jako nejčastější změnu dýchání a ospalost.",
+            "RSPCA shrnuje první pomoc slovy „nejdřív chladit, pak převézt“: odveďte psa do stínu, polévejte ho chladnou vodou mimo hlavu, ovívejte ho a nabídněte vodu, ale nenuťte ho pít. Okamžitě volejte veterináře. Úpal je akutní stav, domácí péče veterináře nenahrazuje."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Funguje chladicí podložka pro psa?",
+          "answer": "PDSA ji zmiňuje jako užitečnou pomůcku na cestách za teplých dnů. Je to doplněk ke stínu, vodě a omezení námahy, ne ochrana před úpalem.",
+          "sources": [
+            "pdsa_heatstroke_dog"
+          ]
+        },
+        {
+          "question": "Můžu psa v horku zabalit do mokrého ručníku?",
+          "answer": "Ne. RSPCA i PDSA upozorňují, že mokrý ručník přes psa zadržuje teplo. Vlhký ručník dejte psovi pod tělo.",
+          "sources": [
+            "rspca_summer_dogs",
+            "pdsa_heatstroke_dog"
+          ]
+        },
+        {
+          "question": "Od jaké teploty je pro psa horko?",
+          "answer": "Pevná hranice neexistuje. Dogs Trust uvádí studii, kde se úpal objevil už při 16,9 °C, protože hlavním spouštěčem je námaha. Rizikoví psi jsou ohrožení víc.",
+          "sources": [
+            "dogstrust_hot_weather",
+            "pdsa_heatstroke_dog"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/cestovani-se-psem-v-aute",
+        "poradna/jak-vybrat-pelisek-pro-psa"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "reviewed": "2026-12-08",
+      "image": {
+        "src": "/img/editorial/pes-v-horku-chladici-podlozka.webp",
+        "thumbnail": "/img/editorial/pes-v-horku-chladici-podlozka-600.webp",
+        "alt": "Pes leží na vyschlé trávě za horkého letního dne.",
+        "credit": "Foto: Franco Monsalvo / Pexels",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "slug": "kurnik-pro-slepice-kolik-mista",
+      "title": "Kurník pro slepice: kolik místa pro 5 nebo 10 slepic",
+      "meta_description": "Kurník pro 5 a 10 slepic: bidlo 25–30 cm na slepici, jedno snáškové hnízdo na tři slepice, výběh 1–2 m² na slepici. Proč brát nejnižší počet slepic od výrobce.",
+      "summary": "Výrobci kurníků uvádějí počet slepic velkoryse. Jak spočítat skutečnou kapacitu podle bidla, hnízd a výběhu, s čísly od britské charity pro slepice a s vysvětlením, proč na domácí chov neplatí norma pro velkochovy.",
+      "species": "farma",
+      "category_label": "Drůbež",
+      "categories": [
+        "klece",
+        "dvirka"
+      ],
+      "category_paths": [
+        "/drubez-a-hospodarska-zvirata/klece/kurniky/",
+        "/drubez-a-hospodarska-zvirata/klece/snaskova-hnizda/",
+        "/drubez-a-hospodarska-zvirata/klece/vybehy/",
+        "/drubez-a-hospodarska-zvirata/dvirka/automaticka/"
+      ],
+      "selection_note": "Kurníky, hnízda a výběhy k porovnání. Kapacitu počítejte podle délky bidla a počtu hnízd, ne podle čísla v názvu.",
+      "takeaway": [
+        "Bidlo 25–30 cm na každou slepici.",
+        "Jedno snáškové hnízdo na tři slepice.",
+        "Výběh aspoň 1 m² na slepici, která se pase venku; jinak víc."
+      ],
+      "sections": [
+        {
+          "heading": "Číslo na krabici berte s rezervou",
+          "sources": [
+            "bhwt_setup",
+            "bhwt_schools",
+            "bhwt_faq"
+          ],
+          "paragraphs": [
+            "British Hen Welfare Trust (BHWT), charita, která umisťuje slepice z velkochovů do domácích chovů, radí vždy počítat s nejnižším počtem slepic, který výrobce uvádí. Kurník „pro 3–5 slepic“ tedy berte jako kurník pro tři. Ve školní příručce BHWT cituje i radu zkušené chovatelky: počet slepic od výrobce vydělte dvěma.",
+            "Charita zároveň doporučuje koupit kurník pro víc slepic, než jich chcete mít. Slepice jsou společenské a BHWT jich do nového domova dává nejméně tři."
+          ]
+        },
+        {
+          "heading": "Kapacitu spočítejte podle bidla a hnízd",
+          "sources": [
+            "bhwt_faq",
+            "bhwt_schools"
+          ],
+          "paragraphs": [
+            "Na noc potřebuje každá slepice místo na bidle. BHWT uvádí minimum 25 cm na slepici, ve školní příručce doporučuje kolem 30 cm. Bidla mají mít čtvercový průřez s hladkými zaoblenými hranami a vyjímatelná se lépe čistí.",
+            "Snáškových hnízd stačí podle BHWT jedno na tři slepice. Pro pět slepic tedy hledejte kurník s aspoň 125–150 cm bidla a dvěma hnízdy, pro deset slepic 250–300 cm bidla a čtyři hnízda. Délku bidel výrobci často neuvádějí, proto se na ni zeptejte."
+          ]
+        },
+        {
+          "heading": "Výběh",
+          "sources": [
+            "bhwt_setup",
+            "bhwt_faq",
+            "bhwt_schools"
+          ],
+          "paragraphs": [
+            "Slepice z klecových chovů potřebují podle BHWT nejméně 1 m² volné plochy výběhu na slepici, ostatní slepice aspoň 2 m². Do plochy se nepočítá prostor pod kurníkem ani místo pod krmítky a napáječkami.",
+            "Pokud slepice tráví většinu času zavřené ve výběhu, doporučuje BHWT ve školní příručce aspoň 4 m² na slepici. Pro deset slepic to znamená 20–40 m² podle toho, kolik času mají na volné ploše."
+          ]
+        },
+        {
+          "heading": "Norma pro velkochovy na domácí chov neplatí",
+          "sources": [
+            "eu_dir_1999_74",
+            "bhwt_faq"
+          ],
+          "paragraphs": [
+            "Při hledání narazíte na čísla ze směrnice EU o ochraně nosnic: jedno hnízdo na sedm slepic, 15 cm bidla na slepici a nejvýš devět slepic na metr čtvereční. Tato pravidla jsou minimum pro komerční chovy a podle článku 1 směrnice se nevztahují na chovy s méně než 350 nosnicemi.",
+            "Pro domácí kurník proto používejte doporučení pro chovatele, ne zákonné minimum pro velkochovy. Rozdíl je velký: na slepici počítá BHWT s dvojnásobnou délkou bidla a dvakrát víc hnízd."
+          ]
+        },
+        {
+          "heading": "Co si u kurníku ověřit",
+          "sources": [
+            "bhwt_setup",
+            "bhwt_schools"
+          ],
+          "bullets": [
+            "Délku všech bidel dohromady a jejich průřez.",
+            "Počet a velikost snáškových hnízd.",
+            "Snadné čištění: vyjímatelná bidla a podlážka.",
+            "Výrobcem uvedený nejnižší počet slepic, ne nejvyšší."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Jak velký kurník pro 10 slepic?",
+          "answer": "Podle doporučení BHWT potřebuje deset slepic 250–300 cm bidla, čtyři snášková hnízda a výběh 10–20 m² volné plochy, při trvale zavřených slepicích víc. Kurník „pro 10–15 slepic“ berte jako kurník pro deset.",
+          "sources": [
+            "bhwt_faq",
+            "bhwt_schools",
+            "bhwt_setup"
+          ]
+        },
+        {
+          "question": "Kolik hnízd do kurníku pro 5 slepic?",
+          "answer": "Dvě. BHWT doporučuje jedno snáškové hnízdo na tři slepice.",
+          "sources": [
+            "bhwt_schools"
+          ]
+        },
+        {
+          "question": "Kolik bidla potřebuje jedna slepice?",
+          "answer": "British Hen Welfare Trust uvádí minimum 25 cm, ve školní příručce doporučuje kolem 30 cm na slepici.",
+          "sources": [
+            "bhwt_faq",
+            "bhwt_schools"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/prvni-akvarium"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "reviewed": "2026-12-08",
+      "image": {
+        "src": "/img/editorial/kurnik-pro-slepice-kolik-mista.webp",
+        "thumbnail": "/img/editorial/kurnik-pro-slepice-kolik-mista-600.webp",
+        "alt": "Slepice různých barev uvnitř dřevěného kurníku.",
+        "credit": "Foto: Ivan Babydov / Pexels",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "slug": "prvni-akvarium",
+      "title": "První akvárium: jak velké, co k němu koupit a jak začít",
+      "meta_description": "Akvárium pro začátečníky: větší je stabilnější (nad 40 l), filtr, topení pro tropické ryby, úprava vody a záběh bez ryb aspoň dva týdny. Co koupit a jak začít.",
+      "summary": "Malé akvárium vypadá jako snadný začátek, ale opak je pravdou. Jak velké akvárium vybrat, co k němu patří a proč ryby přidávat až po záběhu filtru.",
+      "species": "ryby",
+      "category_label": "Akvaristika",
+      "categories": [
+        "akvaria",
+        "pece"
+      ],
+      "category_paths": [
+        "/akvaristika/akvaria/akvaria-a-sety/",
+        "/akvaristika/akvaria/vnitrni-filtry/",
+        "/akvaristika/akvaria/topeni/",
+        "/akvaristika/pece/testy-vody/"
+      ],
+      "selection_note": "Akvária, filtry, topení a testy vody k porovnání. U setu ověřte objem, typ filtru a jestli obsahuje topení.",
+      "takeaway": [
+        "Větší akvárium je stabilnější. RSPCA doporučuje víc než 45 × 30 × 30 cm, asi 40 litrů.",
+        "Filtr je nutnost, topení podle druhu ryb.",
+        "Nejdřív záběh bez ryb, aspoň dva týdny, pak ryby postupně."
+      ],
+      "sections": [
+        {
+          "heading": "Větší je jednodušší",
+          "sources": [
+            "rspca_fish_env",
+            "oata_unheated_tank",
+            "oata_freshwater_tank"
+          ],
+          "paragraphs": [
+            "RSPCA i obchodní asociace akvaristů OATA radí koupit tak velké akvárium, jaké si rozumně můžete dovolit. Ve větším objemu se pomaleji mění teplota i kvalita vody, takže chyby začátečníka nemají tak rychlé následky. RSPCA doporučuje akvárium větší než 45 × 30 × 30 cm, tedy přes 40 litrů.",
+            "Malé akvárium o pár litrech proto není dobrý start, i když je levnější. Při porovnání setů sledujte objem v litrech a rozměry, ne jen cenu.",
+            "OATA dodává, že akvárium by mělo pojmout zvolené ryby, až dorostou. Jinak počítejte s tím, že později budete kupovat větší. Postavte ho mimo přímé slunce, topení a průvan, na rovný stolek, který plné akvárium trvale unese, a dál od hluku a otřesů."
+          ]
+        },
+        {
+          "heading": "Co k akváriu patří",
+          "sources": [
+            "rspca_fish_env",
+            "oata_unheated_tank"
+          ],
+          "paragraphs": [
+            "Bez filtru se podle RSPCA ryby chovat nemají. Filtr čistí vodu mechanicky a hlavně biologicky: žijí v něm bakterie, které rozkládají jedovatý amoniak a dusitany. OATA připomíná, že bakterií musí přibývat spolu s rybami a krmením.",
+            "Topení záleží na rybách. Závojnatky a další studenovodní ryby snesou podle RSPCA 10–21 °C bez topení. Tropické ryby potřebují topení nastavené na rozsah svého druhu, třeba živorodky 22–28 °C. Teplotu kontrolujte denně teploměrem. Osvětlení RSPCA doporučuje na 8–10 hodin denně a v noci vypnout."
+          ],
+          "bullets": [
+            "Akvárium a pevný podklad, který unese jeho váhu.",
+            "Filtr odpovídající objemu.",
+            "Topení a teploměr podle druhu ryb.",
+            "Úpravce vody, který odstraní chlór z vody z vodovodu.",
+            "Testy vody na amoniak, dusitany a dusičnany."
+          ]
+        },
+        {
+          "heading": "Záběh: nejdřív bakterie, pak ryby",
+          "sources": [
+            "rspca_fish_env",
+            "oata_freshwater_tank"
+          ],
+          "paragraphs": [
+            "RSPCA začátečníkům důrazně doporučuje záběh bez ryb. Filtr běží v akváriu před nasazením ryb a do vody se přidá přípravek s bakteriemi nebo vyzrálá filtrační náplň. Záběh nemá přesnou délku, ale podle RSPCA trvá nejméně dva týdny. Ryby přidávejte, až amoniak a dusitany vystoupají a znovu klesnou na nulu.",
+            "Po napuštění a úpravě vody nechte podle OATA akvárium 24–48 hodin ustálit, aby se ohřála voda a ověřili jste, že technika funguje. Během záběhu testujte vodu obden. Bez testů nepoznáte, kdy je akvárium připravené."
+          ]
+        },
+        {
+          "heading": "Ryby přidávejte postupně",
+          "sources": [
+            "oata_unheated_tank"
+          ],
+          "paragraphs": [
+            "Příliš rychlé nasazení ryb způsobí podle OATA takzvaný syndrom nového akvária: bakterií je málo a amoniak s dusitany vystoupají na škodlivou úroveň. Přidávejte proto ryby po menších skupinách.",
+            "Při vypouštění nechte uzavřený sáček podle OATA 10 minut plavat na hladině a pak do něj postupně až 20 minut přilévejte vodu z akvária. Teprve potom ryby vypusťte."
+          ]
+        },
+        {
+          "heading": "Pravidelná údržba",
+          "sources": [
+            "oata_unheated_tank"
+          ],
+          "paragraphs": [
+            "OATA doporučuje každý týden vyměnit 25 % vody a novou vodu ošetřit úpravcem proti chlóru. Testujte amoniak, dusitany, dusičnany, pH a tvrdost aspoň jednou týdně.",
+            "Filtrační náplň neoplachujte pod kohoutkem, chlór by zničil užitečné bakterie. Propláchněte ji lehce ve vodě odebrané z akvária při výměně."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Jaké akvárium pro začátečníka?",
+          "answer": "Co největší, jaké si můžete dovolit a unesete. RSPCA doporučuje přes 45 × 30 × 30 cm (asi 40 l). Set s filtrem a topením ušetří kombinování dílů, ale ověřte, že filtr odpovídá objemu.",
+          "sources": [
+            "rspca_fish_env",
+            "oata_unheated_tank"
+          ]
+        },
+        {
+          "question": "Kdy můžu dát ryby do nového akvária?",
+          "answer": "Po záběhu filtru, nejdřív za dva týdny. Až testy ukážou, že amoniak a dusitany vystoupaly a klesly na nulu.",
+          "sources": [
+            "rspca_fish_env"
+          ]
+        },
+        {
+          "question": "Jak často měnit vodu v akváriu?",
+          "answer": "OATA doporučuje vyměnit 25 % vody aspoň jednou týdně a novou vodu ošetřit úpravcem proti chlóru.",
+          "sources": [
+            "oata_unheated_tank"
+          ]
+        }
+      ],
+      "related": [
+        "poradna/kurnik-pro-slepice-kolik-mista"
+      ],
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "reviewed": "2026-12-08",
+      "image": {
+        "src": "/img/editorial/prvni-akvarium.webp",
+        "thumbnail": "/img/editorial/prvni-akvarium-600.webp",
+        "alt": "Domácí akvárium s rostlinami a barevnými rybami.",
+        "credit": "Foto: Pham Huynh Tuan Vy / Pexels",
+        "width": 1200,
+        "height": 800
+      }
+    }
+  ]
+}

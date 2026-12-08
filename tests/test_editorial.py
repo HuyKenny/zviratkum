@@ -77,7 +77,8 @@ class Editorial(unittest.TestCase):
                 image = item["image"]
                 self.assertEqual((image["width"], image["height"]), (1200, 800))
                 self.assertTrue(image["alt"].strip())
-                self.assertIn("AI", image["credit"])
+                # AI illustrations say so; stock photos name the photographer and the library (Pexels licence).
+                self.assertRegex(image["credit"], r"AI|^Foto: .+ / (Pexels|Pixabay)$")
                 for field in ("src", "thumbnail"):
                     content = (APP / "static" / image[field].lstrip("/")).read_bytes()
                     self.assertEqual(content[:4], b"RIFF")
@@ -273,7 +274,8 @@ class Editorial(unittest.TestCase):
         index = out.pages["/poradna/"]
         self.assertIn('href="/poradna/psi/"', index)
         self.assertIn('href="/poradna/kocky/"', index)
-        self.assertLessEqual(index.count('class="blog-story-link"'), 12)
+        self.assertLessEqual(index.count('class="blog-story-link"'), 6 * len(E.GUIDE_HUBS))
+        self.assertIn('href="/poradna/dalsi-zvirata/"', index)
         self.assertEqual(index.count('class="blog-story-image"'), index.count('class="blog-story-link"'))
         for species, hub in E.GUIDE_HUBS.items():
             path = f'/poradna/{hub["slug"]}/'
@@ -281,7 +283,7 @@ class Editorial(unittest.TestCase):
             hub_html = out.pages[path]
             for item in self.data["guides"]:
                 self.assertEqual(f'class="blog-story-link" href="/poradna/{item["slug"]}/"' in hub_html,
-                                 item["species"] == species)
+                                 E.hub_of(item["species"]) == species)
         for item in self.data["guides"]:
             article_html = out.pages[f'/poradna/{item["slug"]}/']
             self.assertIn('class="blog-article-cover"', article_html)

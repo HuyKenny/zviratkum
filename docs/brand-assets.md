@@ -42,3 +42,23 @@ Scene prompts:
 2. An adult striped domestic short-haired tabby cat stretching upward with front paws on a tall sturdy vertical sisal scratching post anchored on a broad stable wooden base. In a bright calm apartment with sage green accents and natural oak. The cat's body and the full post fit in frame. A quiet relaxed natural moment, candid editorial pet magazine photography.
 3. A healthy adult grey and white domestic cat standing curiously beside a spacious clean uncovered cat litter tray in a calm bright home laundry alcove, fine unscented pale beige litter in the tray. The large tray is comfortably longer than the cat, simple ivory sides, no lid. No toilet use or mess. Low eye-level candid pet magazine composition with daylight, natural wood and muted sage green accents.
 4. Final image edit: preserve the same dog, woman, room, natural lighting, colors and landscape framing. Replace the measuring scene with an ordinary dog harness fitting scene: remove the white measuring ribbon entirely, put a realistic well-fitting dark sage green padded Y-front walking harness on the dog, with broad normal fabric straps that rest across the chest and behind the front legs, correctly attached buckles and a metal lead ring on the back. The woman gently rests a hand on the dog's upper back while checking the harness. No tape or measuring ribbons anywhere. This is a natural lifestyle illustration for an article about choosing the right dog harness, not an instruction diagram. No text, numbers, logos or watermarks. Realistic anatomy and fur.
+
+## Stock photos (8 December 2026)
+
+The ten buying guides in `data/editorial/buying.json` use photos from Pexels (free licence, no attribution required; we credit the
+photographer anyway as `Foto: <name> / Pexels`). Cropped to 1200 x 800 and 600 x 400 WebP, quality 82 (the guinea pig photo 60,
+lightly softened to stay under the 180 kB cover budget). Pick photos by looking at them; no product or brand may be recognisable.
+
+| File in `static/img/editorial/` | Photographer | Source |
+| --- | --- | --- |
+| `jak-velka-klec-pro-kralika.webp` | Martin Schneider | https://www.pexels.com/photo/brown-rabbit-on-green-grass-11614838/ |
+| `jak-velka-klec-pro-krecka.webp` | Ellie Burgin | https://www.pexels.com/photo/macro-photography-of-mouse-near-brown-wooden-cage-3362697/ |
+| `jak-vybrat-granule-pro-kocku.webp` | Romina BM | https://www.pexels.com/photo/close-up-shot-of-a-cat-5822458/ |
+| `jak-vybrat-granule-pro-psa.webp` | cottonbro studio | https://www.pexels.com/photo/close-up-shot-of-a-dog-eating-6568950/ |
+| `jak-vybrat-kocici-zachod.webp` | Nadiye Odabaşı | https://www.pexels.com/photo/white-and-orange-cat-walking-out-of-a-litter-box-13705497/ |
+| `klec-pro-morce.webp` | Vladimir Srajber | https://www.pexels.com/photo/a-close-up-shot-of-guinea-pigs-14070138/ |
+| `kolik-granuli-denne-pro-psa.webp` | MART PRODUCTION | https://www.pexels.com/photo/hand-putting-dog-treats-on-bowl-8434637/ |
+| `kurnik-pro-slepice-kolik-mista.webp` | Ivan Babydov | https://www.pexels.com/photo/free-range-chickens-inside-a-rustic-barn-40913269/ |
+| `pes-v-horku-chladici-podlozka.webp` | Franco Monsalvo | https://www.pexels.com/photo/dog-lying-on-a-field-17837994/ |
+| `prvni-akvarium.webp` | Pham Huynh Tuan Vy | https://www.pexels.com/photo/colorful-fish-in-lush-aquarium-with-greenery-33593382/ |
+

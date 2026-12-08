@@ -38,7 +38,19 @@ GUIDE_HUBS = {
         "featured": ("prvni-dny-kotete-doma", "jak-naucit-kocku-na-zachod", "jak-seznamit-kocky",
                      "jak-krmit-kote", "jak-zabavit-kocku", "cestovani-s-kockou"),
     },
+    # Every other species shares one hub until it has enough articles of its own.
+    "dalsi": {
+        "slug": "dalsi-zvirata", "label": "Hlodavci, drůbež a ryby", "title": "Rady pro chov hlodavců, drůbeže a ryb",
+        "summary": "Kolik místa potřebuje králík, morče nebo křeček, jak velký kurník pro slepice a jak začít s akváriem. Rozměry podle organizací na ochranu zvířat.",
+        "featured": ("jak-velka-klec-pro-kralika", "klec-pro-morce", "jak-velka-klec-pro-krecka",
+                     "kurnik-pro-slepice-kolik-mista", "prvni-akvarium"),
+    },
 }
+
+
+def hub_of(species):
+    """Guide hub key of a species: dogs and cats have their own, the rest share "dalsi"."""
+    return species if species in GUIDE_HUBS else "dalsi"
 BREED_NOTE = (
     "Plemeno není předpis krmiva. Z této stránky neodvozujeme denní dávku, "
     "vhodnou recepturu ani zdravotní potřeby psa. Při výběru vybavení rozhodují "
@@ -494,7 +506,7 @@ def blog_card(item, reviewed, featured=False, heading_level=2):
 def guide_navigation(guides, active=None):
     links = [('/poradna/', "Všechna témata", active is None)]
     for species, hub in GUIDE_HUBS.items():
-        count = sum(item["species"] == species for item in guides)
+        count = sum(hub_of(item["species"]) == species for item in guides)
         if count:
             links.append((f'/poradna/{hub["slug"]}/', f'{hub["label"]} ({count})', active == species))
     return ('<nav class="blog-topic-nav" aria-label="Články podle mazlíčka"><ul>'
@@ -505,7 +517,7 @@ def guide_navigation(guides, active=None):
 def ordered_guides(guides, species):
     """Keep practical entry points first without changing existing article data."""
     preferred = GUIDE_HUBS[species]["featured"]
-    return sorted((item for item in guides if item["species"] == species),
+    return sorted((item for item in guides if hub_of(item["species"]) == species),
                   key=lambda item: (preferred.index(item["slug"]) if item["slug"] in preferred else len(preferred),
                                     item["title"].casefold()))
 
@@ -632,7 +644,7 @@ def build_editorial_pages(out, site, variants, shops, card_fn=None, listing_path
             path = f'/{base}/{item["slug"]}/'
             if key == "guides":
                 body = blog_article(item, data, variants, shops, card_fn, listing_paths, page_map)
-                hub = GUIDE_HUBS.get(item["species"])
+                hub = GUIDE_HUBS[hub_of(item["species"])]
                 parent = [(hub["label"], f'/poradna/{hub["slug"]}/')] if hub else []
                 publish(path, item["title"], item.get("meta_description", item["summary"]), body,
                         [("Úvod", "/"), (collection_label, f"/{base}/"), *parent, (item["title"], path)],
@@ -647,11 +659,12 @@ def build_editorial_pages(out, site, variants, shops, card_fn=None, listing_path
                 intro = (f'<div class="prose"><table class="spec"><caption>Základ podle standardu {esc(item.get("standard_body", "FCI"))}</caption>{facts}</table>'
                          f'<p class="hint">Zdroj: {source_links(item["sources"], sources)}.</p>'
                          f'<p class="note">{esc(note)} <a href="/kalkulacka-krmeni/">Spočítat náklady na krmení</a>.</p></div>')
+            item_reviewed = item.get("reviewed", reviewed)
             body = (f'<article class="article"><header><h1>{esc(item["title"])}</h1><p class="lead">{esc(item["summary"])}</p>'
-                    f'<p class="hint">Podklady zkontrolovány <time datetime="{reviewed}">{format_date(reviewed)}</time>.</p></header>'
+                    f'<p class="hint">Podklady zkontrolovány <time datetime="{item_reviewed}">{format_date(item_reviewed)}</time>.</p></header>'
                     + intro + render_sections(item, sources)
                     + product_examples(item, variants, shops, card_fn, listing_paths, breed=key == "breeds")
-                    + related_links(item, page_map) + render_sources(item, sources, reviewed) + '</article>')
+                    + related_links(item, page_map) + render_sources(item, sources, item_reviewed) + '</article>')
             publish(path, item.get("seo_title", item["title"]), item["summary"], body,
                     [("Úvod", "/"), (collection_label, f"/{base}/"), (item["title"], path)],
                     article_schema(path, item, sources, reviewed), og_type="article")
