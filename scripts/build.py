@@ -1108,7 +1108,7 @@ def main():
         raise SystemExit(f"moved listings still written under internal paths: {stale[:5]}")
     redirects = URLS.public(L.legacy_category_redirects(lists)) + URLS.redirect_rules(lambda path: (DIST / path.lstrip("/") / "index.html").exists()) + "".join(
         f"/produkt/{slug}/ {live_target(target)} 301\n" for slug, (target, _) in sorted(retired.items()))
-    out.write("/_redirects", redirects, rewrite=False)     # old listing URLs must stay on the left-hand side
+    out.write("/_redirects", URLS.order_redirects(redirects), rewrite=False)     # old listing URLs must stay on the left-hand side
 
     # budgets: refuse to publish an output that breaks the file / size limits
     files = sum(1 for p in DIST.rglob("*") if p.is_file())

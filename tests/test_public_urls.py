@@ -27,6 +27,15 @@ class PublicUrls(unittest.TestCase):
         self.assertEqual(U.public_file("/kocky/pelisky/index.html"), "/kocky/pelisky/index.html")
         self.assertEqual(U.public_file("/feed.json"), "/feed.json")
 
+    def test_dynamic_redirects_come_after_every_static_rule(self):
+        text = U.redirect_rules() + "/produkt/a/ /psi/ 301\n/produkt/b/ /kocky/ 301\n"
+        lines = U.order_redirects(text).splitlines()
+        first_dynamic = next(i for i, line in enumerate(lines) if "*" in line)
+        self.assertTrue(all("*" in line for line in lines[first_dynamic:]))
+        self.assertIn("/produkt/b/ /kocky/ 301", lines[:first_dynamic])
+        self.assertEqual(sorted(lines), sorted(line for line in text.splitlines() if line))
+        self.assertLessEqual(len(lines) - first_dynamic, 100)
+
     def test_unrelated_paths_stay(self):
         for path in ("/kocky/pelisky/", "/kocky/pelisky/pelisky/", "/psi/pelisky/", "/akvaristika/akvaria/",
                      "/hlodavci/pece/toalety/", "/kocky/pece/", "/produkt/kocky-pelisky-skrabadla-x/"):

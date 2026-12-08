@@ -45,6 +45,15 @@ def public_file(rel):
     return public(rel)
 
 
+def order_redirects(text):
+    """Cloudflare counts every rule after the first dynamic one (* or :placeholder) as dynamic, limit 100:
+    static rules first (file order kept), dynamic rules last."""
+    lines = [line for line in text.splitlines() if line.strip()]
+    dynamic = [line for line in lines if "*" in line.split()[0] or ":" in line.split()[0]]
+    static = [line for line in lines if line not in dynamic]
+    return "".join(line + "\n" for line in static + dynamic)
+
+
 def redirect_rules(exists=lambda path: True):
     """_redirects lines: exact pages first (static rules win over dynamic ones), then pagination and moved children.
     exists(public path): only pages published in this build get a rule, a 301 must never end on a 404."""
