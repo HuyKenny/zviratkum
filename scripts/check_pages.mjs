@@ -837,8 +837,12 @@ try {
         /^[0-9a-f]{8}$/.test(url.searchParams.get("a_bid") || "") && /^https:\/\//.test(url.searchParams.get("desturl") || "");
       const apOk = url.hostname === "tracking.affiliateport.eu" && url.pathname === "/click" && url.searchParams.get("a") === "5453" &&
         /^[0-9]{2,6}$/.test(url.searchParams.get("o") || "") && /^https:\/\//.test(url.searchParams.get("deep_link") || "");
-      check(url.protocol === "https:" && (cjOk || ehubOk || apOk) && !url.username && !url.password && !url.port,
-        "Primary action is not our HTTPS partner link (CJ PID 101951839, eHub publisher 052443b7 or AffiliatePort partner 5453)");
+      const dognetOk = url.hostname === "go.dognet.com" && url.pathname === "/" && url.searchParams.get("chid") === "FJnvipXS" &&
+        /^https:\/\//.test(url.searchParams.get("url") || "");
+      const tdOk = url.hostname === "pdt.tradedoubler.com" && url.pathname === "/click" &&
+        /^\?a\(3038439\)p\(\d+\)product\([\w.-]+\)ttid\(\d+\)epi\(zviratkum\)url\(https%3A%2F%2F[^()\s]+\)$/.test(url.search);
+      check(url.protocol === "https:" && (cjOk || ehubOk || apOk || dognetOk || tdOk) && !url.username && !url.password && !url.port,
+        "Primary action is not our HTTPS partner link (CJ PID 101951839, eHub 052443b7, AffiliatePort 5453, Dognet FJnvipXS or Tradedoubler 3038439)");
       check(["sponsored", "nofollow", "noopener"].every((rel) => offer.rel.includes(rel)) && offer.target === "_blank",
         "Partner action lost its sponsored relationship or safe new-window attributes");
       check(Number.isFinite(ageHours) && ageHours >= 0 && ageHours <= catalogueMeta.stale_after_hours,

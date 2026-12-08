@@ -77,7 +77,31 @@ export function apUrl(value) {
     return dest.protocol === "https:" && !dest.username && !dest.password ? u.href : null;
   } catch { return null; }
 }
-export const partnerUrl = (value) => cjUrl(value) || ehubUrl(value) || apUrl(value);
+// Dognet: our channel's deep link with an https destination (Dognet picks the campaign by its domain).
+export const DOGNET_CHID = "FJnvipXS";
+export function dognetUrl(value) {
+  try {
+    const u = new URL(value);
+    if (u.protocol !== "https:" || u.username || u.password || u.port || u.hostname !== "go.dognet.com" || u.pathname !== "/") return null;
+    if (u.searchParams.get("chid") !== DOGNET_CHID) return null;
+    const dest = new URL(u.searchParams.get("url") || "");
+    return dest.protocol === "https:" && !dest.username && !dest.password ? u.href : null;
+  } catch { return null; }
+}
+// Tradedoubler: our site id, a numeric program, our epi tag and an https destination.
+export const TD_SITE = "3038439";
+const TD_CLICK = /^\?a\((\d+)\)p\(\d+\)product\([\w.-]+\)ttid\(\d+\)epi\(zviratkum\)url\(([^()\s]+)\)$/;
+export function tdUrl(value) {
+  try {
+    const u = new URL(value);
+    if (u.protocol !== "https:" || u.username || u.password || u.port || u.hostname !== "pdt.tradedoubler.com" || u.pathname !== "/click") return null;
+    const m = TD_CLICK.exec(u.search);
+    if (!m || m[1] !== TD_SITE) return null;
+    const dest = new URL(decodeURIComponent(m[2]));
+    return dest.protocol === "https:" && !dest.username && !dest.password ? u.href : null;
+  } catch { return null; }
+}
+export const partnerUrl = (value) => cjUrl(value) || ehubUrl(value) || apUrl(value) || dognetUrl(value) || tdUrl(value);
 export function offerFor(product, shop = null, now = Date.now(), hours = STALE_HOURS_DEFAULT) {
   return (product?.o || []).filter((o) => (!shop || o.s === shop) && o.a === "in_stock"
     && Number.isSafeInteger(o.p) && o.p > 0 && !isStale(o, now, hours)).sort((a, b) => a.p - b.p)[0] || null;

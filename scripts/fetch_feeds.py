@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Import offers from the shops' own XML feeds (eHub campaigns, AffiliatePort offers) into data/raw/<shop>.json.gz.
+"""Import offers from the shops' own feeds (eHub campaigns, AffiliatePort offers, Dognet shops, Tradedoubler product
+feeds) into data/raw/<shop>.json.gz.
 
     python3 scripts/fetch_feeds.py --dry-run     # plan, no network
-    python3 scripts/fetch_feeds.py               # every enabled shop with network "ehub" in data/shops.json
+    python3 scripts/fetch_feeds.py               # every enabled feed shop (settings.FEED_NETWORKS) in data/shops.json
     python3 scripts/fetch_feeds.py krmeni baron  # only these shop ids
 
-Env: FEEDS_JSON = {"<feed_key>": "<url>"} (GitHub secret; locally ~/ai/credentials/.zviratkum-feeds.json).
+Env: FEEDS_JSON = {"<feed_key>": "<url>"} (GitHub secret; locally ~/ai/credentials/.zviratkum-feeds.json). A Tradedoubler
+key holds the products API URL "https://api.tradedoubler.com/1.0/products.json;fid=<fid>?token=<token>"; the API answers at
+most offset + pageSize <= 1000 per query, so the feed is read in price bands of <= 1000 products.
 Feed URLs carry tokens and this repo and its Actions logs are PUBLIC: every URL is masked first, logs show shop ids,
 counts and exception class names only. Safety (docs/operations.md): one instance (lock), per-feed byte cap and timeout,
 global time budget, a shop file is replaced only after its whole feed parsed and the result did not shrink below
@@ -111,9 +114,68 @@ def add_eans(offers, eans):
     return added
 
 
-def parse_shop(shop, fileobj, cap, now_iso):
+TD_WINDOW = 1000
+
+
+def td_query(base, page, size, lo, hi, max_bytes):
+    """One products API call; the token stays inside the URL and never reaches a log line."""
+    if ";fid=" not in base or not base.startswith("https://api.tradedoubler.com/"):
+        raise ValueError("Tradedoubler feed URL must be the products.json;fid=... API URL")
+    url = base.replace(";fid=", f";page={page};pageSize={size};minPrice={lo};maxPrice={hi};fid=", 1)
+    last = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                body = r.read(max_bytes + 1)
+            if len(body) > max_bytes:
+                raise OverflowError("Tradedoubler page larger than max_feed_bytes")
+            return json.loads(body)
+        except OverflowError:
+            raise
+        except Exception as e:                 # noqa: BLE001 - retried, then re-raised (class name only is logged)
+            last = e
+            time.sleep(3 * (attempt + 1))
+    raise last
+
+
+def td_items(base, limits, deadline, stats):
+    """Every product of a Tradedoubler feed as ("td", fields): split the price range until each band holds <= TD_WINDOW
+    products; a 1 CZK band with more keeps its first window (counted in stats["td_window_cut"])."""
+    def bands(lo, hi):
+        if time.time() > deadline:
+            raise TimeoutError("feed download took longer than max_feed_seconds")
+        total = (td_query(base, 1, 1, lo, hi, limits["max_feed_bytes"]).get("productHeader") or {}).get("totalHits", 0)
+        if not total:
+            return
+        if total <= TD_WINDOW or hi - lo <= 1:
+            if total > TD_WINDOW:
+                stats["td_window_cut"] = stats.get("td_window_cut", 0) + total - TD_WINDOW
+            yield lo, hi
+            return
+        mid = (lo + hi) // 2
+        yield from bands(lo, mid)
+        yield from bands(mid + 1, hi)
+
+    size = 500
+    for lo, hi in bands(0, 1_000_000):
+        for page in range(1, TD_WINDOW // size + 1):
+            if time.time() > deadline:
+                raise TimeoutError("feed download took longer than max_feed_seconds")
+            prods = td_query(base, page, size, lo, hi, limits["max_feed_bytes"]).get("products") or []
+            for p in prods:
+                if isinstance(p, dict):
+                    yield "td", F.td_fields(p)
+            if len(prods) < size:
+                break
+
+
+def parse_shop(shop, items, cap, now_iso):
+    """items: (kind, fields) pairs - F.iter_items(<xml file>) or td_items(...)."""
     offers, rejected = {}, {}
-    for kind, d in F.iter_items(fileobj):
+    if hasattr(items, "read"):
+        items = F.iter_items(items)
+    for kind, d in items:
         o, why = F.normalize_feed(kind, d, shop, now_iso)
         if not o:
             rejected[why] = rejected.get(why, 0) + 1
@@ -150,14 +212,14 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     limits = settings.limits()
-    shops = settings.shops(a.shops, network=("ehub", "affiliateport"))
+    shops = settings.shops(a.shops, network=settings.FEED_NETWORKS)
     if len(shops) > limits["max_feed_shops"]:
         sys.exit(f"{len(shops)} feed shops > max_feed_shops {limits['max_feed_shops']}")
     log(f"plan: {len(shops)} feed shops, <= {limits['max_offers_per_feed_shop']} offers/shop, <= {limits['max_feed_bytes'] // 1_000_000} MB/feed, "
         f"<= {limits['max_feed_seconds']} s in total")
     if a.dry_run:
         for s in shops:
-            log(f"  would read {s['id']} ({s['feed_key']}, {s['network']} {s.get('a_bid') or s.get('offer')})")
+            log(f"  would read {s['id']} ({s['feed_key']}, {s['network']} {s.get('a_bid') or s.get('offer') or s.get('program') or ''})")
         return 0
     feeds = feed_map()
     RAW.mkdir(parents=True, exist_ok=True)
@@ -185,6 +247,15 @@ def run(shops, feeds, limits):
         t0 = time.time()
         if time.time() - started > limits["max_feed_seconds"]:
             return shop, None, None, "time_budget", 0
+        if shop["network"] == "tradedoubler":
+            stats = {}
+            try:
+                items = list(td_items(feeds[shop["feed_key"]], limits, started + limits["max_feed_seconds"], stats))
+                got, rejected = parse_shop(shop, items, limits["max_offers_per_feed_shop"], now_iso)
+            except Exception as e:             # class name only: messages can contain the URL
+                return shop, None, None, type(e).__name__ + (f" {e.code}" if hasattr(e, "code") else ""), time.time() - t0
+            rejected.update(stats)
+            return shop, got, rejected, None, time.time() - t0
         try:
             f = download(feeds[shop["feed_key"]], limits["max_feed_bytes"], limits["max_feed_seconds"])
         except Exception as e:                 # class name only: messages can contain the URL

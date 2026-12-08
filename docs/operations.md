@@ -136,3 +136,22 @@ only with our partner id and this offer (`feeds.ap_link`), the destination must 
 - BENU is a pharmacy: only its `Veterinární potřeby | Potřeby pro …` branch, without medicines, supplements, vet
   preparations or drops (`include`, `exclude`, `title_exclude`).
 - Check an offer's status before adding it: `GET /api/v2/affiliate/offers/<id>?api-key=…` must return `status: 1`.
+
+## Dognet shop feeds
+
+Všepropejska.cz and CricksyDog (`network: "dognet"`, feed key `dn_<name>`) publish Google Merchant feeds; their URLs are
+in `FEEDS_JSON`. Buy links are our channel's deep link `https://go.dognet.com/?chid=FJnvipXS&url=<product URL>`: Dognet picks
+the campaign by the destination domain (checked 8. 12. 2026: both redirect to the shop with Dognet's `utm_campaign`). The
+feed's own `utm_*` tags are dropped (`feeds.strip_utm`), Dognet adds its own. `feeds.dognet_click_ok` re-checks channel and
+domain. Dognet answers bots with 403: test a link with a browser User-Agent and without following the redirect.
+`FJnvipXS` belongs to zviratkum.cz; sporteka.cz has its own channel.
+
+## Tradedoubler product feeds
+
+Fera24.cz (program 364981, product feed 110262, `network: "tradedoubler"`, `program`, `fid`, feed key `td_<fid>`). The
+`FEEDS_JSON` value is the products API URL `https://api.tradedoubler.com/1.0/products.json;fid=110262?token=<token>`; the token
+is shared with sporteka.cz (same Tradedoubler site 3038439). The API answers at most offset + pageSize <= 1000 per query, so
+`fetch_feeds.td_items` splits the price range into bands of <= 1000 products (about 60 calls, ~1 min). The whole-feed
+`productsUnlimited.xml` endpoint answers 429 "Request Quota exceeded" once the feed was downloaded since its last update,
+so it is not used. Click links from the feed must carry our site, this program and feed (`feeds.td_link`); they are rebuilt
+with `epi(zviratkum)` so Tradedoubler reports tell zviratkum.cz clicks from sporteka.cz.

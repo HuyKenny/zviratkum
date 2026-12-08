@@ -102,12 +102,20 @@ def approved_shops(shops, synthetic=False, env="local", now=None):
     if pid.get("ok") is not True or str(pid.get("id")) != S.EXPECTED_PID:
         raise SystemExit("CJ website identity is not verified: refusing to publish")
     advertisers = report.get("advertisers") or {}
-    # eHub shops: the campaign id was resolved from our eHub publisher account; every link is re-checked in C.build
+    # Feed shops: ids validated by S.check_shop (eHub campaign resolved from our publisher account, AffiliatePort offer,
+    # Dognet channel, Tradedoubler program); every link is re-checked against FD.click_ok before the catalogue is built
     return {sid: shop for sid, shop in enabled.items()
-            if shop.get("network") == "ehub" and re.fullmatch(r"[0-9a-f]{8}", shop.get("a_bid") or "")
-            or shop.get("network") == "affiliateport" and re.fullmatch(r"\d{2,6}", str(shop.get("offer") or ""))
+            if shop.get("network") in S.FEED_NETWORKS and _feed_shop_ok(shop)
             or advertisers.get(str(shop.get("advertiser")), {}).get("joined") is True
             and advertisers.get(str(shop.get("advertiser")), {}).get("active") is True}
+
+
+def _feed_shop_ok(shop):
+    try:
+        S.check_shop(shop)
+        return True
+    except SystemExit:
+        return False
 
 
 def local_time(iso):
@@ -618,7 +626,7 @@ def main():
     raw = {sid: data for sid, data in load_raw(synthetic).items() if sid in shops}
     for sid, data in raw.items():        # second line of defence: only OUR tracking links of THIS shop are published
         shop = shops[sid]
-        ok = (lambda o: FD.click_ok(o.get("go") or "", shop)) if shop.get("network") in ("ehub", "affiliateport") else \
+        ok = (lambda o: FD.click_ok(o.get("go") or "", shop)) if shop.get("network") in S.FEED_NETWORKS else \
              (lambda o: synthetic or OF.cj_click_ok(o.get("go") or "", S.EXPECTED_PID))
         data["offers"] = [o for o in data.get("offers") or [] if ok(o)]
     if not raw:

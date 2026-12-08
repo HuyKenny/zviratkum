@@ -1,8 +1,10 @@
-"""Shop XML feeds (Heureka SHOPITEM, Google Merchant RSS/Atom) -> the same slim, sanitised offers as zv.offers.normalize_cj.
+"""Shop feeds (Heureka SHOPITEM, Google Merchant RSS/Atom, Tradedoubler products API JSON) -> the same slim, sanitised
+offers as zv.offers.normalize_cj.
 
 Feeds are untrusted input. Text becomes plain text, the product URL must be https on the shop's own domain, the image
-https on the shop's domain or a listed image host, and the buy link is built here as an eHub click link with the
-shop's public campaign id (a_bid). Nothing else from the feed is kept; the raw XML is never stored.
+https on the shop's domain or a listed image host, and the buy link is built here: an eHub click link with the shop's
+public campaign id (a_bid), an AffiliatePort link, a Dognet deep link of our channel, or a Tradedoubler click link of our
+site and the shop's program. Nothing else from the feed is kept; the raw feed is never stored.
 """
 import html
 import re
@@ -17,6 +19,12 @@ EHUB_CLICK = "https://ehub.cz/system/scripts/click.php?a_aid={aid}&a_bid={bid}&d
 _BID = re.compile(r"[0-9a-f]{8}")
 AP_PARTNER = "5453"            # public: our AffiliatePort partner id, part of every tracking link
 AP_CLICK = "https://tracking.affiliateport.eu/click?o={offer}&a={partner}&deep_link="
+DOGNET_CHID = "FJnvipXS"       # public: our Dognet channel for zviratkum.cz, part of every Dognet deep link
+DOGNET_CLICK = f"https://go.dognet.com/?chid={DOGNET_CHID}&url="
+TD_SITE = "3038439"            # public: our Tradedoubler site id, in every click link the products API returns for our token
+TD_EPI = "zviratkum"           # Tradedoubler shares the site with sporteka.cz: epi() tells the two apart in reports
+_TD_CLICK = re.compile(r"https://pdt\.tradedoubler\.com/click\?a\((\d+)\)p\((\d+)\)product\(([\w.-]+)\)ttid\((\d+)\)"
+                       r"(?:epi\(([a-z0-9]+)\))?url\(([^()\s]+)\)")
 
 
 def local(tag):
@@ -78,8 +86,77 @@ def ap_click_ok(go, shop):
     return go.startswith(pre) and bool(https_host(unquote(go[len(pre):]), dest_hosts(shop)))
 
 
+def strip_utm(url):
+    """Drop the feed's own utm_* tags: Dognet adds its own, two utm_source values would split the shop's reports."""
+    u = urlparse(url)
+    q = [kv for kv in u.query.split("&") if kv and not kv.lower().startswith("utm_")]
+    return u._replace(query="&".join(q)).geturl()
+
+
+def dognet_link(url):
+    return DOGNET_CLICK + quote(url, safe="")
+
+
+def dognet_click_ok(go, shop):
+    """True only for OUR Dognet deep link landing on the shop's own https domain (Dognet picks the campaign by domain)."""
+    return go.startswith(DOGNET_CLICK) and bool(https_host(unquote(go[len(DOGNET_CLICK):]), dest_hosts(shop)))
+
+
+def _td_parts(go):
+    m = _TD_CLICK.fullmatch(go or "")
+    return m.groups() if m else None
+
+
+def td_link(shop, track):
+    """Tradedoubler: the feed's click link must be OUR site and THIS shop's program and product feed; it is rebuilt with
+    our epi() tag around the shop's own https product URL. -> (destination, buy link) or (None, None)."""
+    if not re.fullmatch(r"\d{3,8}", str(shop.get("program") or "")) or not re.fullmatch(r"\d{3,8}", str(shop.get("fid") or "")):
+        raise ValueError(f"shop {shop.get('id')}: program and fid must be the numeric Tradedoubler ids")
+    g = _td_parts(track)
+    if not g:
+        return None, None
+    site, program, product, ttid, _, dest = g
+    url = unquote(dest)
+    if site != TD_SITE or program != str(shop["program"]) or not product.startswith(f"{shop['fid']}-") \
+            or not https_host(url, dest_hosts(shop)):
+        return None, None
+    return url, (f"https://pdt.tradedoubler.com/click?a({TD_SITE})p({program})product({product})ttid({ttid})"
+                 f"epi({TD_EPI})url({quote(url, safe='')})")
+
+
+def td_click_ok(go, shop):
+    g = _td_parts(go)
+    if not g:
+        return False
+    site, program, product, _, epi, dest = g
+    return (site == TD_SITE and program == str(shop.get("program")) and epi == TD_EPI
+            and product.startswith(f"{shop.get('fid')}-") and bool(https_host(unquote(dest), dest_hosts(shop))))
+
+
 def click_ok(go, shop):
-    return ap_click_ok(go, shop) if shop.get("network") == "affiliateport" else ehub_click_ok(go, shop)
+    return {"affiliateport": ap_click_ok, "dognet": dognet_click_ok, "tradedoubler": td_click_ok}.get(
+        shop.get("network"), ehub_click_ok)(go, shop)
+
+
+def td_fields(p):
+    """One product of the Tradedoubler products API (JSON) -> Google-Merchant-like fields for normalize_feed("td", ...)."""
+    o = (p.get("offers") or [{}])[0] or {}
+    price = ((o.get("priceHistory") or [{}])[0] or {}).get("price") or {}
+    extra = {f.get("name"): str(f.get("value") or "") for f in p.get("fields") or [] if isinstance(f, dict)}
+    return {
+        "id": str(o.get("sourceProductId") or o.get("id") or ""),
+        "title": p.get("name"),
+        "track": o.get("productUrl") or "",
+        "price": f'{price.get("value") or ""} {price.get("currency") or ""}',
+        "gtin": extra.get("ean"),
+        "mpn": extra.get("sku"),
+        "brand": p.get("brand"),
+        "product_type": ((p.get("categories") or [{}])[0] or {}).get("name") or "",
+        "description": p.get("description"),
+        "availability": o.get("availability") or "",
+        "condition": o.get("condition") or "new",
+        "image_link": (p.get("productImage") or {}).get("url") or "",
+    }
 
 
 def ehub_click_ok(go, shop):
@@ -137,10 +214,19 @@ def normalize_feed(kind, d, shop, fetched_at):
         url = unquote(url)                  # AffiliatePort exports put the URL percent-encoded
     if url.startswith("http://"):
         url = "https://" + url[7:]          # every feed shop serves https; the link must never downgrade
-    if shop.get("network") == "affiliateport":
+    if kind == "td":
+        url, go = td_link(shop, d.get("track"))
+        if not url:
+            return None, "url_host"
+    elif shop.get("network") == "affiliateport":
         url, go = ap_link(shop, url)
         if not url:
             return None, "url_host"
+    elif shop.get("network") == "dognet":
+        if not https_host(url, {shop["domain"]}):
+            return None, "url_host"
+        url = strip_utm(url)
+        go = dognet_link(url)
     else:
         if not https_host(url, {shop["domain"]}):
             return None, "url_host"

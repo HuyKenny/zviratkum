@@ -489,3 +489,19 @@ test("AffiliatePort links: only our partner id, a numeric offer and an https dee
     "https://tracking.affiliateport.eu.evil.example/click?o=869&a=5453&deep_link=https%3A%2F%2Fa.cz%2F",
   ]) assert.equal(L.partnerUrl(bad), null);
 });
+
+test("Dognet and Tradedoubler links: only our channel / site, our epi tag and an https destination", () => {
+  const dn = "https://go.dognet.com/?chid=FJnvipXS&url=" + encodeURIComponent("https://cricksydog.cz/produkt/ted/");
+  const td = "https://pdt.tradedoubler.com/click?a(3038439)p(364981)product(110262-88168)ttid(19)epi(zviratkum)url(https%3A%2F%2Ffera24.cz%2Fx.html)";
+  assert.equal(L.partnerUrl(dn), dn);
+  assert.equal(L.partnerUrl(td), td);
+  for (const bad of [
+    dn.replace("FJnvipXS", "tVN4fc0R"),
+    "https://go.dognet.com/?chid=FJnvipXS&url=javascript%3Aalert(1)",
+    "https://go.dognet.com.evil.example/?chid=FJnvipXS&url=https%3A%2F%2Fa.cz%2F",
+    td.replace("a(3038439)", "a(1111111)"),
+    td.replace("epi(zviratkum)", ""),
+    td.replace("https%3A", "http%3A"),
+    td.replace("pdt.tradedoubler.com", "pdt.tradedoubler.com.evil.example"),
+  ]) assert.equal(L.partnerUrl(bad), null);
+});

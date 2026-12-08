@@ -32,7 +32,7 @@ nejnižším číslem za obchod.
 Poštovné nemá bez znalosti skutečného košíku měnit pořadí podle konečné zaplacené ceny. Orientační sazba se nepřičítá
 k ceně zboží jako potvrzený celkový náklad a není podkladem pro označení „nejlevnější nákup včetně dopravy“.
 
-## Přehled všech 26 obchodů
+## Přehled všech 29 obchodů
 
 Částky jsou v Kč. „Nezjištěno“ u limitu neznamená neomezenou hmotnost. Uvedené hranice zdarma platí jen pro uvedené
 služby a jejich další podmínky. Cenu pro zvláštní nebo rozdělenou zásilku vždy určuje obchod.
@@ -65,6 +65,9 @@ služby a jejich další podmínky. Cenu pro zvláštní nebo rozdělenou zásil
 | [Fionshop](https://www.fionshop.cz/policies/shipping-policy) | 0 | Doručení na adresu v ČR, dopravce vybírá obchod. | Výslovně zdarma na veškeré zboží při platbě předem. Dobírka není dostupná; číselný hmotnostní limit není uveden. |
 | [Zoohit.cz](https://www.zoohit.cz/info/about/shippingcosts) | 49; 39 od nákupu 599 | Balíkovna výdej / box do 15 kg. Minimální objednávka 299. | Od 799 zdarma podle obchodních podmínek u vybraných služeb. Výslovná volba PPL na adresu zůstává placená. Další balíky mohou mít příplatek. |
 | [BENU.cz](https://www.benu.cz/doprava-a-platba) | 49 | Zásilkovna výdejní místo; limit nezjištěn. | Zásilkovna výdej a Balíkovna na adresu nad 999 zdarma; Balíkovna má limit 5 kg. Limit se posuzuje po slevách, ostatní služby zůstávají placené. |
+| [Všepropejska.cz](https://www.vsepropejska.cz/doprava-a-platba/) | 75 | Zásilkovna výdejní místo; limit nezjištěn. Balíkovna výdej 89, adresa 109–119. Ověřeno 8. 12. 2026. | Hranice zdarma není zveřejněná (obchod ji nemá zapnutou). Dobírka +49. |
+| [CricksyDog](https://cricksydog.cz/platebni-a-dodaci-podminky/) | 99 | Výdejní místa, boxy i adresa za stejnou cenu (GLS, DPD, Zásilkovna); limit nezjištěn. Ověřeno 8. 12. 2026. | Zdarma 1 100: stránka dopravy píše „od“, patička „nad“ → použita přísnější „nad“. |
+| [Fera24.cz](https://fera24.cz/cena-dopravy.html) | 65 až 105 podle hodnoty | Kurýr One by Allegro na adresu; do 298 Kč 105, 299–598 Kč 89, 599–848 Kč 65. Ověřeno 8. 12. 2026. | Nad 849 zdarma do 31 kg; těžší nákup ve více balících s příplatkem. Dobírka +40. |
 
 ## Rozpory a rozhodnutí o použití zdroje
 

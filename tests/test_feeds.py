@@ -231,3 +231,83 @@ class AwinEans(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+DN_SHOP = {"id": "cricksydog", "domain": "cricksydog.cz", "network": "dognet", "feed_key": "dn_cricksydog", "img_hosts": [],
+           "include": None, "exclude": None}
+TD_SHOP = {"id": "fera24", "domain": "fera24.cz", "network": "tradedoubler", "program": "364981", "fid": "110262",
+           "feed_key": "td_110262", "img_hosts": [], "include": None, "exclude": None}
+
+
+def td_product(track, price="1676.0", currency="CZK", ean="8595602510207"):
+    return {"name": "HILL'S Puppy Large Breed Chicken 14,5 kg", "brand": "HILL'S", "description": "Suché krmivo",
+            "fields": [{"name": "ean", "value": ean}, {"name": "sku", "value": "20013027"}],
+            "categories": [{"name": "Psi > Krmivo a pamlsky pro psy > Granule pro psy"}],
+            "productImage": {"url": "https://fera24.cz/images/detailed/264/52742026084.jpg"},
+            "offers": [{"feedId": 110262, "productUrl": track, "sourceProductId": "88168", "availability": "in stock",
+                        "condition": "New", "priceHistory": [{"price": {"value": price, "currency": currency}}]}]}
+
+
+TD_TRACK = ("https://pdt.tradedoubler.com/click?a(3038439)p(364981)product(110262-88168)ttid(19)"
+            "url(https%3A%2F%2Ffera24.cz%2Fhills-puppy.html)")
+
+
+class Dognet(unittest.TestCase):
+    def test_deep_link_of_our_channel_without_the_feeds_utm_tags(self):
+        blob = ("<rss xmlns:g='http://base.google.com/ns/1.0'><channel><item><g:id>1549</g:id><g:title>Ted krmivo 3 kg</g:title>"
+                "<g:link>https://cricksydog.cz/produkt/ted/?attribute_pa_size=3-kg&amp;utm_source=Woo&amp;utm_term=GM7</g:link>"
+                "<g:price>499 CZK</g:price><g:availability>in stock</g:availability></item>"
+                "<item><g:id>2</g:id><g:title>Cizí</g:title><g:link>https://evil.example/x</g:link><g:price>9 CZK</g:price></item>"
+                "</channel></rss>").encode()
+        (o,), why = offers_of(blob, DN_SHOP)
+        self.assertEqual(why, ["url_host"])
+        self.assertEqual(o["go"], "https://go.dognet.com/?chid=FJnvipXS&url=https%3A%2F%2Fcricksydog.cz%2Fprodukt%2Fted%2F%3Fattribute_pa_size%3D3-kg")
+        self.assertTrue(F.click_ok(o["go"], DN_SHOP))
+        self.assertFalse(F.click_ok(o["go"], dict(DN_SHOP, domain="vsepropejska.cz")))
+        self.assertFalse(F.click_ok(o["go"].replace("FJnvipXS", "tVN4fc0R"), DN_SHOP))
+        S.check_shop(DN_SHOP)
+        with self.assertRaises(SystemExit):
+            S.check_shop(dict(DN_SHOP, feed_key="eh_x"))
+
+
+class Tradedoubler(unittest.TestCase):
+    def norm(self, p, shop=TD_SHOP):
+        return F.normalize_feed("td", F.td_fields(p), shop, NOW)
+
+    def test_click_link_is_rebuilt_with_our_epi_tag(self):
+        o, why = self.norm(td_product(TD_TRACK))
+        self.assertIsNone(why)
+        self.assertEqual(o["go"], "https://pdt.tradedoubler.com/click?a(3038439)p(364981)product(110262-88168)ttid(19)"
+                                  "epi(zviratkum)url(https%3A%2F%2Ffera24.cz%2Fhills-puppy.html)")
+        self.assertEqual((o["p"], o["gtin"], o["b"], o["av"], o["oid"]), (167600, "08595602510207", "HILL'S", "in_stock", "88168"))
+        self.assertEqual(o["cat"], "Psi | Krmivo a pamlsky pro psy | Granule pro psy")
+        self.assertTrue(F.click_ok(o["go"], TD_SHOP))
+        self.assertFalse(F.click_ok(TD_TRACK, TD_SHOP))                              # without our epi tag
+        self.assertFalse(F.click_ok(o["go"], dict(TD_SHOP, program="1")))
+
+    def test_foreign_site_program_feed_or_destination_is_dropped(self):
+        for bad in (TD_TRACK.replace("a(3038439)", "a(1111111)"), TD_TRACK.replace("p(364981)", "p(999999)"),
+                    TD_TRACK.replace("product(110262-", "product(36451-"), TD_TRACK.replace("fera24.cz", "evil.example"),
+                    TD_TRACK.replace("https%3A", "http%3A"), "https://evil.example/click?a(3038439)"):
+            self.assertEqual(self.norm(td_product(bad)), (None, "url_host"), bad)
+        self.assertEqual(self.norm(td_product(TD_TRACK, currency="PLN"))[1], "currency")
+
+    def test_price_bands_split_until_each_fits_the_api_window(self):
+        totals = {}
+
+        def fake(base, page, size, lo, hi, max_bytes):
+            n = sum(1 for p in range(0, 3000) if lo <= p <= hi)            # 3000 products priced 0..2999 CZK
+            if size == 1:
+                return {"productHeader": {"totalHits": n}}
+            totals[(lo, hi, page)] = n
+            start = (page - 1) * size
+            return {"products": [td_product(TD_TRACK) for _ in range(max(0, min(size, n - start)))]}
+
+        with mock.patch.object(fetch_feeds, "td_query", fake):
+            items = list(fetch_feeds.td_items("https://api.tradedoubler.com/1.0/products.json;fid=1?token=x",
+                                              {"max_feed_bytes": 10 ** 6}, 10 ** 12, {}))
+        self.assertEqual(len(items), 3000)
+        self.assertTrue(all(n <= 1000 for n in totals.values()))
+        S.check_shop(TD_SHOP)
+        with self.assertRaises(SystemExit):
+            S.check_shop(dict(TD_SHOP, feed_key="td_1"))

@@ -1,5 +1,5 @@
 {
- "_doc": "Allowlist of shops. Only shops listed AND enabled are imported. CJ: advertiser = CJ advertiser CID (not our PID), checked by partners.py. eHub: a_bid = public campaign id resolved from our eHub publisher account (6. 12. 2026, never guessed), feed_key = key of the feed URL in the FEEDS_JSON secret (URLs carry tokens, never in this repo). include/exclude = regex over the shop's own category path; img_hosts = image CDNs besides the shop domain. shipping: only facts we verified; unknown = null (the site then says 'dopravu ověřte v obchodě'). Shipping methods are indicative public Czech postage in halere, checked against official sources. They exclude own-store pickup, membership and COD; null limits mean unknown, not unlimited. minGoodsH/maxGoodsH are inclusive tariff bands; freeAbove means a strict free-shipping threshold. See docs/shipping-sources.md.",
+ "_doc": "Allowlist of shops. Only shops listed AND enabled are imported. CJ: advertiser = CJ advertiser CID (not our PID), checked by partners.py. eHub: a_bid = public campaign id resolved from our eHub publisher account (6. 12. 2026, never guessed), Dognet: links use our channel deep link, Dognet picks the campaign by domain (verified by redirect 8. 12. 2026). Tradedoubler: program + fid from the products API for our token (8. 12. 2026). feed_key = key of the feed URL in the FEEDS_JSON secret (URLs carry tokens, never in this repo). include/exclude = regex over the shop's own category path; img_hosts = image CDNs besides the shop domain. shipping: only facts we verified; unknown = null (the site then says 'dopravu ověřte v obchodě'). Shipping methods are indicative public Czech postage in halere, checked against official sources. They exclude own-store pickup, membership and COD; null limits mean unknown, not unlimited. minGoodsH/maxGoodsH are inclusive tariff bands; freeAbove means a strict free-shipping threshold. See docs/shipping-sources.md.",
  "shops": [
   {
    "id": "superzoo",
@@ -1645,6 +1645,129 @@
    "lw": 360,
    "lh": 115,
    "logo_src": 22571
+  },
+  {
+   "id": "vsepropejska",
+   "name": "Všepropejska.cz",
+   "domain": "vsepropejska.cz",
+   "network": "dognet",
+   "feed_key": "dn_vsepropejska",
+   "enabled": true,
+   "include": null,
+   "exclude": "(?i)^dekorace|veterin|léčiv|antiparazit",
+   "img_hosts": [
+    "cdn.myshoptet.com"
+   ],
+   "shipping": {
+    "verified": "2026-12-08",
+    "sourceUrl": "https://www.vsepropejska.cz/doprava-a-platba/",
+    "note": "Obchod nezveřejňuje hranici dopravy zdarma ani hmotnostní limity. Příplatek 49 Kč za dobírku není započítán.",
+    "methods": [
+     {
+      "label": "Zásilkovna výdejní místo",
+      "priceH": 7500
+     },
+     {
+      "label": "Balíkovna výdejní místo",
+      "priceH": 8900
+     },
+     {
+      "label": "Zásilkovna na adresu",
+      "priceH": 10900
+     },
+     {
+      "label": "Balíkovna na adresu",
+      "priceH": 11900
+     }
+    ]
+   },
+   "color": "#2b6cb0",
+   "logo": "/img/shops/vsepropejska.webp",
+   "lw": 352,
+   "lh": 120,
+   "logo_src": 23150
+  },
+  {
+   "id": "cricksydog",
+   "name": "CricksyDog",
+   "domain": "cricksydog.cz",
+   "network": "dognet",
+   "feed_key": "dn_cricksydog",
+   "enabled": true,
+   "include": null,
+   "exclude": "(?i)veterin|léčiv|antiparazit",
+   "img_hosts": [],
+   "shipping": {
+    "verified": "2026-12-08",
+    "sourceUrl": "https://cricksydog.cz/platebni-a-dodaci-podminky/",
+    "note": "Stejná cena domů i na výdejní místo (GLS, DPD, Zásilkovna). Hranici 1 100 Kč obchod uvádí jednou jako „od“, jinde jako „nad“; počítáme přísněji „nad“. Hmotnostní limity nejsou zveřejněné.",
+    "methods": [
+     {
+      "label": "Výdejní místa a boxy",
+      "priceH": 9900,
+      "freeFromH": 110000,
+      "freeAbove": true
+     },
+     {
+      "label": "Doručení domů",
+      "priceH": 9900,
+      "freeFromH": 110000,
+      "freeAbove": true
+     }
+    ],
+    "sourceUrls": [
+     "https://cricksydog.cz/platebni-a-dodaci-podminky/",
+     "https://cricksydog.cz/podminky-sluzby/"
+    ]
+   },
+   "color": "#e4572e",
+   "logo": "/img/shops/cricksydog.webp",
+   "lw": 360,
+   "lh": 81,
+   "logo_src": 22634
+  },
+  {
+   "id": "fera24",
+   "name": "Fera24",
+   "domain": "fera24.cz",
+   "network": "tradedoubler",
+   "program": "364981",
+   "fid": "110262",
+   "feed_key": "td_110262",
+   "enabled": true,
+   "include": null,
+   "exclude": "(?i)^(dům a zahrada|zdarma|odměny|archiwum)|veterin|léčiv|antiparazit",
+   "img_hosts": [],
+   "shipping": {
+    "verified": "2026-12-08",
+    "sourceUrl": "https://fera24.cz/cena-dopravy.html",
+    "note": "Kurýr One by Allegro na adresu; cena podle hodnoty objednávky, zdarma nad 849 Kč u zásilek do 31 kg. Těžší nákup jde ve více balících s příplatkem. Dobírka +40 Kč není započítána.",
+    "methods": [
+     {
+      "label": "Kurýr One na adresu (objednávka do 298 Kč)",
+      "priceH": 10500,
+      "maxGoodsH": 29800
+     },
+     {
+      "label": "Kurýr One na adresu (299–598 Kč)",
+      "priceH": 8900,
+      "minGoodsH": 29900,
+      "maxGoodsH": 59800
+     },
+     {
+      "label": "Kurýr One na adresu (od 599 Kč)",
+      "priceH": 6500,
+      "minGoodsH": 59900,
+      "freeFromH": 84900,
+      "freeAbove": true
+     }
+    ]
+   },
+   "color": "#1f8a4c",
+   "logo": "/img/shops/fera24.webp",
+   "lw": 360,
+   "lh": 103,
+   "logo_src": 22727
   }
  ]
 }
