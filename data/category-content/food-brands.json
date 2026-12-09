@@ -755,9 +755,7 @@
           "answer": "Ověřte stejné určení obou pytlů, sečtěte jejich čistou hmotnost a přidejte dopravu. Sada dvou rozdílných receptur není dvojnásobkem jedné vybrané varianty."
         }
       ],
-      "sources": [
-        "food_ontario_sterilised_current"
-      ],
+      "sources": [],
       "links": [
         {
           "path": "/kocky/granule/",
@@ -1994,7 +1992,6 @@
         }
       ],
       "sources": [
-        "food_ontario_dog",
         "food_label_guide"
       ],
       "links": [
@@ -3396,8 +3393,6 @@
         }
       ],
       "sources": [
-        "food_ontario_pouches",
-        "food_ontario_herb",
         "food_label_guide"
       ],
       "links": [

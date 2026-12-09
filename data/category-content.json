@@ -302,18 +302,6 @@
       "name": "Carnilove: Paté Turkey & Reindeer pro psy",
       "url": "https://carnilove.com/cz/produkty/pate-can-food-made-with-turkey-a-reindeer-for-dogs-400-g"
     },
-    "food_ontario_dog": {
-      "name": "Ontario: Adult Medium Chicken & Potatoes & Herbs",
-      "url": "https://ontario-pet.cz/ontario-dog-adult-medium-chicken-potatoes-herbs-12kg"
-    },
-    "food_ontario_pouches": {
-      "name": "Ontario: doplňkové kapsičky Cat Herb",
-      "url": "https://ontario-pet.cz/kapsicky-pro-kocky"
-    },
-    "food_ontario_herb": {
-      "name": "Ontario: Cat Herb Chicken with Mackerel a pokyny pro podávání",
-      "url": "https://ontario-pet.cz/kapsicka-ontario-cat-herb-chicken-with-mackerel-rice-and-rosemary-80g"
-    },
     "food_rufruf": {
       "name": "RufRuf: hovězí receptury Fresh & Tasty, Pure & Tasty a Natural & Tasty",
       "url": "https://www.rufruf.cz/produkty/granule/hovezi"
@@ -717,10 +705,6 @@
     "food_carnilove_cat": {
       "name": "Carnilove: True Fresh pro kočky",
       "url": "https://carnilove.com/cz/kolekce/true-fresh-pro-kocky"
-    },
-    "food_ontario_sterilised_current": {
-      "name": "Ontario: varianty Sterilised a Sterilised 7+",
-      "url": "https://ontario-pet.cz/Tag-Sterilised"
     },
     "food_rc_cat": {
       "name": "Royal Canin: Sterilised a kombinované krmení",
