@@ -515,6 +515,11 @@ SEO_TITLES = {
 CHILD_SEO_TITLES = {
     ("kocka", "pece", "toalety"): "Kočičí záchody a toalety",
     ("farma", "klece", "kurniky"): "Kurníky pro slepice",
+    # Marketing Miner CZ, 13. 12. 2026: "napáječka pro slepice" 2 000, "klec pro morče" 2 700, "hnízdo pro slepice" 380;
+    # Search Console shows all three on pages 1-2 already (pos. 10-14, 46)
+    ("farma", "misky", "napajecky"): "Napáječky pro slepice a drůbež",
+    ("hlodavci", "klece", "pro-morcata"): "Klec pro morče: klece pro morčata",
+    ("farma", "klece", "snaskova-hnizda"): "Hnízda pro slepice: snášková hnízda",
 }
 
 
