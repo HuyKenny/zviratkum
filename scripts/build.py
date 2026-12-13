@@ -25,7 +25,7 @@ sys.path.insert(0, str(APP / "scripts"))
 from zv import catalog as C, settings as S, taxonomy as T, units as U  # noqa: E402
 from zv import listings as L, feeds as FD, offers as OF  # noqa: E402
 from zv import shipping as SH, seo as SEO, urls as URLS  # noqa: E402
-from zv.category_content import render_guide, guide_for, guide_metrics  # noqa: E402
+from zv.category_content import render_guide, guide_for, guide_metrics, buying_guide_links  # noqa: E402
 from zv.html import Site, esc, czk, jsonld, icon, SITE, OPERATOR  # noqa: E402
 from zv.recommendations import comparable_products, small_food_packs  # noqa: E402
 from zv.editorial import build_editorial_pages, load_editorial, home_latest_articles  # noqa: E402
@@ -784,7 +784,7 @@ def main():
             listing_pages(site, out, path, h1, intro, items, shops,
                           [("Úvod", "/"), (L.HUB_H1[sp], base), (h1, path)], f'{SPECIES_SLUG[sp]}-{c}',
                           description=L.description(sp, c, f=f), title=L.page_title(L.seo_name(sp, c), f), navigation=subnav,
-                          help_html=L.category_help(sp, c, items, children, published_paths), canonical_path=L.canonical_parent(sp, c, lists),
+                          help_html=L.category_help(sp, c, items, children, published_paths) + buying_guide_links(sp, c, None, published_paths), canonical_path=L.canonical_parent(sp, c, lists),
                           extra=extra_for.get(f'{SPECIES_SLUG[sp]}-{c}', ()))
         for child in children:
             parent = child["parent"]
@@ -794,7 +794,7 @@ def main():
                           [("Úvod", "/"), (L.HUB_H1[sp], base), (L.category_title(sp, parent), f'{base}{parent}/'), (child["label"], child["path"])],
                           f'{SPECIES_SLUG[sp]}-{parent}-{child["slug"]}', description=L.description(sp, parent, child["label"], f=L.facts(child["items"])),
                           title=L.page_title(L.child_seo_name(sp, parent, child["slug"], child["label"]), L.facts(child["items"])), navigation=back,
-                          help_html=render_guide(child['label'], sp, parent, child['slug'], published_paths),
+                          help_html=render_guide(child['label'], sp, parent, child['slug'], published_paths) + buying_guide_links(sp, parent, child['slug'], published_paths),
                           extra=extra_for.get(f'{SPECIES_SLUG[sp]}-{parent}-{child["slug"]}', ()))
     # Brand hubs (computed before the product pages, whose brand link falls back to the hub)
     for hub in hubs:
@@ -1051,7 +1051,7 @@ def main():
 <h1>Kontakt</h1><p>Zvířátkům je srovnávač cen. Nic neprodáváme; objednávky, dopravu i reklamace vyřizuje obchod, u kterého nakoupíte.</p>
 <h2>Provozovatel</h2><table class="spec"><tr><th>Jméno</th><td>{esc(o["name"])}</td></tr><tr><th>Sídlo</th><td>{esc(o["address"])}</td></tr><tr><th>IČO</th><td>{esc(o["ico"])}</td></tr>
 <tr><th>DPH</th><td>{esc(o["vat"].capitalize())}</td></tr><tr><th>Datová schránka</th><td>{esc(o["ds"])}</td></tr><tr><th>E‑mail</th><td><a href="mailto:{esc(o["email"])}">{esc(o["email"])}</a></td></tr></table>
-<h2>Co nám napsat</h2><p>Chybnou cenu, velikost balení, zařazení nebo nefunkční odkaz. Pošlete prosím odkaz na stránku.</p>''', "Kontakt"))
+<h2>Co nám napsat</h2><p>Chybnou cenu, velikost balení, zařazení nebo nefunkční odkaz. Pošlete prosím odkaz na stránku.</p>''', "Kontakt"), index=True)
     ga_txt = ('<h2>Měření návštěvnosti</h2><p>Google Tag Manager a Google Analytics 4 (Google Ireland Ltd.) načteme teprve po vašem souhlasu. Po souhlasu měříme zobrazení stránek a použití základních funkcí. Údaje z profilů mazlíčků, obsah seznamu, deníku, výdajů ani poznámek do měření neposíláme. Souhlas můžete odmítnout nebo odvolat tlačítkem „Nastavení cookies“ v patičce.</p>'
               if site.ga4 else '<h2>Měření návštěvnosti</h2><p>Měření návštěvnosti teď nepoužíváme.</p>')
     out.page("/ochrana-osobnich-udaju/", text_page(site, "/ochrana-osobnich-udaju/", "Ochrana osobních údajů", "Jak Zvířátkům zachází s osobními údaji, lokálním úložištěm a cookies.", f'''

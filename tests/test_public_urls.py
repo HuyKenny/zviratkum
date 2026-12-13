@@ -110,3 +110,15 @@ class ProductSummary(unittest.TestCase):
         d = SEO.fit_sentences(s)
         self.assertLessEqual(len(d), 155)
         self.assertTrue(d.endswith("."))
+
+
+class BuyingGuideLinks(unittest.TestCase):
+    def test_links_only_to_published_guides(self):
+        from zv.category_content import buying_guide_links, BUYING_GUIDES
+        published = {"/poradna/jak-vybrat-granule-pro-psa/"}
+        html = buying_guide_links("pes", "granule", None, published)
+        self.assertIn('href="/poradna/jak-vybrat-granule-pro-psa/"', html)
+        self.assertNotIn("kolik-granuli", html)
+        self.assertEqual(buying_guide_links("pes", "granule", None, set()), "")
+        labels = [label for rows in BUYING_GUIDES.values() for _, label in rows]
+        self.assertEqual(len(labels), len(set(labels)))

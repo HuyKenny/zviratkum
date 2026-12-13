@@ -209,3 +209,28 @@ def render_guide(name, sp, category, child_slug=None, published_paths=None):
             f'<div class="category-criteria">{criteria}</div>{comparison}<div class="category-editorial">{sections}</div>'
             f'<div class="category-questions"><h3>Časté otázky při výběru</h3>'
             f'{questions}</div>{more}{provenance}</section>')
+
+
+# Buying guides (poradna) that answer the question a listing's visitor has; shown under the listing's own guide text.
+# Key: (species, category, child slug or None) as in guide_for; every anchor differs (13. 12. 2026).
+BUYING_GUIDES = {
+    ("pes", "granule", None): [("jak-vybrat-granule-pro-psa", "Jak vybrat granule pro psa"),
+                               ("kolik-granuli-denne-pro-psa", "Kolik granulí denně dát psovi")],
+    ("kocka", "granule", None): [("jak-vybrat-granule-pro-kocku", "Jak poznat dobré granule pro kočku")],
+    ("kocka", "pece", "toalety"): [("jak-vybrat-kocici-zachod", "Jaký kočičí záchod vybrat")],
+    ("hlodavci", "klece", "pro-kraliky"): [("jak-velka-klec-pro-kralika", "Jak velká má být klec pro králíka")],
+    ("hlodavci", "klece", "pro-krecky"): [("jak-velka-klec-pro-krecka", "Jak velká má být klec pro křečka")],
+    ("hlodavci", "klece", "pro-morcata"): [("klec-pro-morce", "Klec pro morče: rozměry a vybavení")],
+    ("farma", "klece", "kurniky"): [("kurnik-pro-slepice-kolik-mista", "Kolik místa potřebují slepice v kurníku")],
+    ("ryby", "akvaria", None): [("prvni-akvarium", "První akvárium: velikost a vybavení")],
+}
+
+
+def buying_guide_links(sp, category, child_slug=None, published_paths=None):
+    """Crawlable links to the matching poradna articles; only to published pages."""
+    published = set(published_paths or ())
+    rows = [(slug, label) for slug, label in BUYING_GUIDES.get((sp, category, child_slug), ()) if f"/poradna/{slug}/" in published]
+    if not rows:
+        return ""
+    return ('<nav class="category-related" aria-label="Poradna k tomuto výběru"><h2>Poradna k tomuto výběru</h2><ul>'
+            + "".join(f'<li><a href="/poradna/{esc(slug)}/">{esc(label)}</a></li>' for slug, label in rows) + '</ul></nav>')
