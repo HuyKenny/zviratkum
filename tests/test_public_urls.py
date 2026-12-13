@@ -37,7 +37,7 @@ class PublicUrls(unittest.TestCase):
         self.assertLessEqual(len(lines) - first_dynamic, 100)
 
     def test_unrelated_paths_stay(self):
-        for path in ("/kocky/pelisky/", "/kocky/pelisky/pelisky/", "/psi/pelisky/", "/akvaristika/akvaria/",
+        for path in ("/kocky/pelisky/", "/psi/pelisky/", "/akvaristika/akvaria/",
                      "/hlodavci/pece/toalety/", "/kocky/pece/", "/produkt/kocky-pelisky-skrabadla-x/"):
             self.assertEqual(U.public(path), path)
 
@@ -55,6 +55,18 @@ class PublicUrls(unittest.TestCase):
         only = U.redirect_rules(lambda path: path == "/kocky/skrabadla/")
         self.assertEqual(only, "/kocky/pelisky/skrabadla/ /kocky/skrabadla/ 301\n"
                                "/kocky/pelisky/skrabadla/strana/* /kocky/skrabadla/strana/:splat 301\n")
+
+
+class DoubledSlugs(unittest.TestCase):
+    def test_child_slug_no_longer_repeats_parent(self):
+        for old, new in U.MOVES.items():
+            parts = old.strip("/").split("/")
+            if len(parts) == 3 and parts[1] == parts[2]:
+                self.assertNotEqual(new.strip("/").split("/")[-1], parts[2])
+        self.assertEqual(U.public("/psi/klece/klece/"), "/psi/klece/klece-pro-psy/")
+        self.assertEqual(U.public("/psi/klece/"), "/psi/klece/")
+        self.assertEqual(U.public("/psi/klece/ohradky/"), "/psi/klece/ohradky/")
+        self.assertEqual(U.public_file("/psi/klece/klece/index.html"), "/psi/klece/klece-pro-psy/index.html")
 
 
 class WetFoodAndSamples(unittest.TestCase):

@@ -22,6 +22,13 @@ MOVES = {
     "/teraristika/akvaria/": "/teraristika/teraria-a-technika/",
     "/teraristika/akvaria/teraria/": "/teraristika/teraria/",
     "/teraristika/pelisky/": "/teraristika/ukryty-a-dekorace/",
+    # a child that repeated its parent's slug (13. 12. 2026): the slug now names the product
+    "/psi/klece/klece/": "/psi/klece/klece-pro-psy/",               # "klec pro psa" 4 200 / month
+    "/hlodavci/klece/klece/": "/hlodavci/klece/klece-pro-drobne-savce/",
+    "/kocky/dvirka/dvirka/": "/kocky/dvirka/dvirka-pro-kocky/",
+    "/psi/dvirka/dvirka/": "/psi/dvirka/dvirka-pro-psy/",
+    "/kocky/pelisky/pelisky/": "/kocky/pelisky/pelisky-pro-kocky/",
+    "/drubez-a-hospodarska-zvirata/lihne/lihne/": "/drubez-a-hospodarska-zvirata/lihne/lihne-na-vejce/",
 }
 # a moved parent also moves children that have no exact entry (a child can appear later with new stock)
 PARENT_MOVES = {old: new for old, new in MOVES.items() if old.count("/") == 3}
