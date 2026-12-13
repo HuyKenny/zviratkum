@@ -507,6 +507,11 @@ SEO_TITLES = {
     ("kocka", "misky"): "Misky a fontány pro kočky",
     ("pes", "venceni"): "Obojky, postroje a vodítka pro psy",
     ("pes", "mokre-krmivo"): "Konzervy a kapsičky pro psy",
+    # the H1 names poultry and livestock; the title link is cut by Google at ~60 characters (audit 13. 12. 2026)
+    ("farma", "doplnky"): "Vitamíny a doplňky stravy pro drůbež",
+    ("farma", "klece"): "Klece, voliéry a výběhy pro drůbež",
+    ("farma", "lihne"): "Líhně a odchovny pro drůbež",
+    ("farma", "misky"): "Krmítka a napáječky pro drůbež",
 }
 
 
@@ -518,8 +523,8 @@ CHILD_SEO_TITLES = {
     # Marketing Miner CZ, 13. 12. 2026: "napáječka pro slepice" 2 000, "klec pro morče" 2 700, "hnízdo pro slepice" 380;
     # Search Console shows all three on pages 1-2 already (pos. 10-14, 46)
     ("farma", "misky", "napajecky"): "Napáječky pro slepice a drůbež",
-    ("hlodavci", "klece", "pro-morcata"): "Klec pro morče: klece pro morčata",
-    ("farma", "klece", "snaskova-hnizda"): "Hnízda pro slepice: snášková hnízda",
+    ("hlodavci", "klece", "pro-morcata"): "Klec pro morče a klece pro morčata",
+    ("farma", "klece", "snaskova-hnizda"): "Hnízda pro slepice a snášková hnízda",
 }
 
 
