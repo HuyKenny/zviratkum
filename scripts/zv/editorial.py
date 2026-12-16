@@ -25,6 +25,32 @@ COLLECTIONS = {
     "checklists": ("vybava", "Výbava pro nového mazlíčka"),
     "breeds": ("plemena", "Plemena psů a koček"),
 }
+# Editorial copy may carry a few in-text links written as [anchor](target): our own editorial pages
+# (/poradna/..., /vybava/..., /plemena/...) or a page on an allow-listed sister site. They render
+# as plain followed links; anything else stops the build, everything around them stays escaped.
+INLINE_LINK = re.compile(r"\[([^\[\]]+)\]\(([^()\s]+)\)")
+INLINE_LINK_HOSTS = {"pranicky.cz"}
+
+
+def inline_targets(text):
+    return [m.group(2) for m in INLINE_LINK.finditer(text)]
+
+
+def inline_html(text):
+    """Escape editorial text and turn [anchor](target) into a link (targets are validated in load_editorial)."""
+    out, pos = [], 0
+    for m in INLINE_LINK.finditer(text):
+        out.append(esc(text[pos:m.start()]))
+        out.append(f'<a href="{esc(m.group(2))}">{esc(m.group(1))}</a>')
+        pos = m.end()
+    out.append(esc(text[pos:]))
+    return "".join(out)
+
+
+def plain_text(text):
+    return INLINE_LINK.sub(r"\1", text)
+
+
 GUIDE_HUBS = {
     "pes": {
         "slug": "psi", "label": "Psi a štěňata", "title": "Rady pro psy a štěňata",
@@ -156,11 +182,35 @@ def load_editorial(path=None):
             ids = [row["id"] for row in item.get("items", [])]
             if len(set(ids)) != len(ids) or any(not re.fullmatch(r"[a-z0-9-]+", i) for i in ids):
                 raise ValueError("invalid checklist item id")
+    # Only editorial pages: a category listing can disappear with its offers, an article cannot.
+    internal = {f"/{path}/" for path in known_paths} | {f"/poradna/{hub['slug']}/" for hub in GUIDE_HUBS.values()}
     for key in COLLECTIONS:
         for item in data[key]:
             if any(path not in known_paths for path in item.get("related", [])):
                 raise ValueError("unknown editorial crosslink")
+            for target in inline_link_targets(item):
+                if target.startswith("/"):
+                    if target not in internal:
+                        raise ValueError("unknown editorial in-text link")
+                    continue
+                parsed = urlsplit(target)
+                if (parsed.scheme != "https" or parsed.hostname not in INLINE_LINK_HOSTS or parsed.username
+                        or parsed.password or parsed.port):
+                    raise ValueError("editorial in-text link must point to an allow-listed HTTPS site")
     return data
+
+
+def inline_link_targets(item):
+    other = [item.get("title", ""), item.get("summary", ""), item.get("intro", ""), *item.get("takeaway", []),
+             *(text for row in item.get("faq", []) for text in (row.get("question", ""), row.get("answer", "")))]
+    if any(INLINE_LINK.search(str(text)) for text in other):
+        raise ValueError("in-text links belong only in section paragraphs and bullets")
+    texts = []
+    for section in item.get("sections", []):
+        for block in (section, *section.get("subsections", [])):
+            texts.extend(block.get("paragraphs", []))
+            texts.extend(block.get("bullets", []))
+    return [target for text in texts for target in inline_targets(text)]
 
 
 def used_sources(item):
@@ -188,7 +238,7 @@ def word_count(item):
         texts.extend(cell for row in table.get("rows", []) for cell in row)
     for faq in item.get("faq", []):
         texts.extend((faq["question"], faq["answer"]))
-    return len(re.findall(r"\S+", " ".join(str(text) for text in texts)))
+    return len(re.findall(r"\S+", plain_text(" ".join(str(text) for text in texts))))
 
 
 def reading_minutes(item):
@@ -309,10 +359,10 @@ def source_links(source_ids, sources):
 
 def render_sections(item, sources):
     def content(block):
-        paragraphs = "".join(f"<p>{esc(text)}</p>" for text in block.get("paragraphs", []))
+        paragraphs = "".join(f"<p>{inline_html(text)}</p>" for text in block.get("paragraphs", []))
         bullets = ""
         if block.get("bullets"):
-            bullets = "<ul>" + "".join(f"<li>{esc(text)}</li>" for text in block["bullets"]) + "</ul>"
+            bullets = "<ul>" + "".join(f"<li>{inline_html(text)}</li>" for text in block["bullets"]) + "</ul>"
         refs = ('<p class="hint article-references">Podklad: ' + source_links(block["sources"], sources) + ".</p>") if block.get("sources") else ""
         return paragraphs + bullets + refs
 

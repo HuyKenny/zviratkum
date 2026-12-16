@@ -1,0 +1,236 @@
+{
+ "version": 1,
+ "sources": {
+  "rspca_christmas_dangers": {
+   "name": "RSPCA: Christmas dangers for pets",
+   "url": "https://www.rspca.org.uk/adviceandwelfare/seasonal/christmas",
+   "supports": "Nebezpečné vánoční potraviny (čokoláda, hrozny a rozinky, cibule a česnek, kosti, xylitol, tučná jídla, alkohol), lilie a další rostliny, ozdoby, lameta, stromeček, balicí papír, baterie a silikagel."
+  },
+  "pdsa_chocolate_poisoning": {
+   "name": "PDSA: Chocolate poisoning in dogs",
+   "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/chocolate-poisoning-in-cats-and-dogs",
+   "supports": "Čím tmavší čokoláda, tím víc theobrominu; kakao je zvlášť nebezpečné; příznaky a jejich nástup; volat veterináře bez čekání na příznaky."
+  },
+  "pdsa_grape_poisoning": {
+   "name": "PDSA: Grape, raisin, currant and sultana poisoning in dogs",
+   "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/grape-raisin-currant-and-sultana-poisoning-in-dogs",
+   "supports": "Toxická dávka hroznů a rozinek se liší a může být velmi malá; selhání ledvin během jednoho až tří dnů; okamžitý kontakt s veterinářem."
+  },
+  "dogstrust_fireworks": {
+   "name": "Dogs Trust: Helping your dog cope with fireworks",
+   "url": "https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/seasonal/fireworks",
+   "supports": "Venčení před setměním, bezpečný úkryt, zatažená okna, hudba nebo televize, klid majitele, žádné tresty, zabezpečení domu a čipu, včasná konzultace s veterinářem."
+  },
+  "cp_cats_fireworks": {
+   "name": "Cats Protection: Cats and fireworks",
+   "url": "https://www.cats.org.uk/help-and-advice/home-and-environment/fireworks",
+   "supports": "Kočka po setmění doma, toaleta, voda a krmení uvnitř, úkryt, zatažené závěsy, zvuk v pozadí, nevytahovat kočku z úkrytu, aktuální údaje u čipu, veterinář."
+  }
+ },
+ "guides": [
+  {
+   "slug": "pes-a-kocka-o-vanocich",
+   "title": "Pes a kočka o Vánocích: jídlo, stromek a ohňostroj",
+   "meta_description": "Co ze sváteční tabule psovi a kočce nedávat, jak zabezpečit stromeček, jak zvládnout silvestrovský ohňostroj a jaký dárek mazlíčkovi vybrat.",
+   "summary": "Čokoláda z kolekce, rozinky z vánočky, lameta na stromečku a petardy na Silvestra. Co o svátcích nejčastěji ohrožuje psy a kočky, co dělat, když něco snědí, a jak je připravit na ohňostroj podle RSPCA, PDSA, Dogs Trust a Cats Protection.",
+   "species": "pes",
+   "category_label": "Vánoce a Silvestr",
+   "categories": [
+    "hracky",
+    "pelisky"
+   ],
+   "category_paths": [
+    "/psi/hracky/na-pamlsky/",
+    "/psi/hracky/cmuchaci-koberecky/",
+    "/psi/pelisky/deky/"
+   ],
+   "selection_note": "Hračky na pamlsky, čmuchací koberečky a deky k porovnání. Na Silvestra se hodí věci, které psa zabaví doma a pomůžou mu vytvořit si klidný úkryt.",
+   "published": "2026-12-16",
+   "updated": "2026-12-16",
+   "reviewed": "2026-12-16",
+   "takeaway": [
+    "Čokoládu, rozinky, cibuli a kosti držte mimo dosah, i na stromečku a pod ním.",
+    "Když pes nebo kočka něco takového sní, volejte veterináře hned, nečekejte na příznaky.",
+    "Na Silvestra venčete před setměním, připravte úkryt a léky na strach řešte s veterinářem už teď."
+   ],
+   "sections": [
+    {
+     "heading": "Co ze sváteční tabule psovi ani kočce nedávat",
+     "paragraphs": [
+      "Největší riziko na Vánoce nejsou exotické potraviny, ale běžné jídlo, které leží na stole nebo na konferenčním stolku. RSPCA řadí čokoládu mezi nejčastější příčiny otrav domácích zvířat. Látka theobromin škodí psům i kočkám a podle PDSA platí, že čím tmavší čokoláda, tím je nebezpečnější. Kakao je na tom ještě hůř, takže pozor i na kakaové cukroví.",
+      "Hrozny, rozinky a sultánky mohou psovi poškodit ledviny. PDSA upozorňuje, že toxická dávka se mezi psy liší a někdy stačí velmi malé množství. Nemá proto smysl odhadovat, kolik rozinek z vánočky nebo štoly je ještě v pořádku. Těžká otrava se může rozvinout do selhání ledvin během jednoho až tří dnů."
+     ],
+     "table": {
+      "headers": [
+       "Potravina",
+       "Proč vadí",
+       "Kde ji o svátcích najdete"
+      ],
+      "rows": [
+       [
+        "Čokoláda a kakao",
+        "theobromin, u psů i koček",
+        "kolekce na stromečku, cukroví, bonboniéry pod stromkem"
+       ],
+       [
+        "Hrozny, rozinky",
+        "riziko selhání ledvin",
+        "vánočka, štola, cukroví s rozinkami"
+       ],
+       [
+        "Cibule, česnek, pórek",
+        "chudokrevnost, i po uvaření",
+        "bramborový salát, omáčky, nádivky"
+       ],
+       [
+        "Kosti od masa",
+        "dušení a ucpání střev",
+        "zbytky pečeně a kuřete, odpadkový koš"
+       ],
+       [
+        "Xylitol",
+        "u psů velmi toxický",
+        "žvýkačky a sladkosti bez cukru"
+       ]
+      ]
+     },
+     "sources": [
+      "rspca_christmas_dangers",
+      "pdsa_chocolate_poisoning",
+      "pdsa_grape_poisoning"
+     ]
+    },
+    {
+     "heading": "Tučné zbytky, alkohol a ořechy",
+     "paragraphs": [
+      "RSPCA dál varuje před tučnými jídly, která mohou vyvolat zánět slinivky, před alkoholem, makadamovými a vlašskými ořechy a plísňovými sýry. Na seznamu jsou i zbytky omáček a plesnivé jídlo, tedy přesně to, co po svátcích leží v lednici nebo v koši.",
+      "Prakticky to znamená tři věci. Zbytky z talířů seškrábejte rovnou do koše s víkem, ne do misky. Hostům, hlavně dětem, řekněte předem, že pes nedostane nic ze stolu, ani kůrku. A podnosy s cukrovím nenechávejte na nízkém stolku, kam pes dosáhne, když na chvíli odejdete do kuchyně."
+     ],
+     "sources": [
+      "rspca_christmas_dangers"
+     ]
+    },
+    {
+     "heading": "Když něco sní: volejte hned, nečekejte na příznaky",
+     "paragraphs": [
+      "PDSA u čokolády i u rozinek radí stejně: kontaktujte veterináře, jakmile zjistíte, že zvíře něco takového snědlo, a nečekejte, až se objeví příznaky. U čokolády se podle PDSA obvykle projeví do dvou až čtyř hodin, někdy až po dvanácti. Patří k nim zvracení, průjem, neklid, zrychlený tep a v těžkých případech křeče.",
+      "Do telefonu se vám bude hodit: co zvíře snědlo, kolik a kdy, ideálně obal s údajem o obsahu kakaa, a přibližná váha psa nebo kočky. Nic nepodávejte na vlastní pěst, další postup určí veterinář. Už teď si zjistěte, která veterinární pohotovost ve vašem okolí má otevřeno o Štědrém dni a na Silvestra, ať ji nehledáte ve chvíli, kdy spěcháte."
+     ],
+     "sources": [
+      "pdsa_chocolate_poisoning",
+      "pdsa_grape_poisoning"
+     ]
+    },
+    {
+     "heading": "Stromeček, lameta a vánoční květiny",
+     "paragraphs": [
+      "Kočky stromeček lákají ke šplhání a lesklé ozdoby k hraní. RSPCA doporučuje těžký stojan a stromek ukotvit ke zdi, aby ho kočka nepřevrhla. Spadané jehličí pravidelně zameťte, může se zapíchnout do tlapek. Voda ve stojanu u živého stromku se kazí, zvíře by ji nemělo pít.",
+      "Lameta a stuhy jsou pro kočky zrádné. RSPCA uvádí, že mohou způsobit život ohrožující ucpání střev. Skleněné i plastové koule hrozí udušením nebo neprůchodností, kabely od světýlek lákají ke kousání. Pokud máte kotě nebo mladou kočku, lameta letos vynechte úplně a ozdoby zavěste výš, než kočka dosáhne z podlahy.",
+      "Pozor na kytice. Lilie jsou pro kočky podle RSPCA vysoce toxické a nebezpečný je i jejich pyl, který si kočka olíže ze srsti. Vánoční hvězda, cesmína a břečťan jsou na seznamu rizikových rostlin také. Čokoládové figurky patří na stromeček jen tam, kde není pes, který dosáhne na spodní větve."
+     ],
+     "sources": [
+      "rspca_christmas_dangers"
+     ]
+    },
+    {
+     "heading": "Silvestr: jak psovi a kočce ulehčit ohňostroj",
+     "paragraphs": [
+      "Petardy se v Česku často ozývají už dny před Silvestrem a dlouho po půlnoci. Připravte se proto dřív než 31. prosince."
+     ],
+     "subsections": [
+      {
+       "heading": "Pes",
+       "bullets": [
+        "Venčete před setměním a v době ohňostroje psa ven nenuťte. Dogs Trust radí po setmění raději nevycházet.",
+        "Připravte klidný úkryt, třeba pelíšek s dekou v místnosti bez oken do ulice. Když se pes schová jinam, nechte ho tam.",
+        "Zatáhněte závěsy, rozsviťte a pusťte hudbu nebo televizi, která zvuky ztlumí.",
+        "Zůstaňte v klidu a psa za strach ani za nehodu netrestejte. Podle Dogs Trust by to strach jen zhoršilo.",
+        "Zkontrolujte branku, plot a okna a ověřte, že údaje u čipu jsou aktuální. Vyděšený pes dokáže utéct i z dobře známé zahrady."
+       ],
+       "sources": [
+        "dogstrust_fireworks"
+       ]
+      },
+      {
+       "heading": "Kočka",
+       "bullets": [
+        "Venkovní kočku nechte po setmění doma a zavřete okna, dveře i kočičí dvířka.",
+        "Uvnitř musí mít toaletu, vodu a krmení. Cats Protection doporučuje i úkryt, třeba krabici s dekou nebo místo vysoko na skříni.",
+        "Zatáhněte závěsy a nechte běžet rádio nebo televizi, ale bez pořadů s náhlými hlasitými zvuky.",
+        "Kočku z úkrytu nevytahujte a nechovejte ji násilím. Přijde sama, až bude připravená.",
+        "Zkontrolujte, že má aktuální údaje u čipu."
+       ],
+       "sources": [
+        "cp_cats_fireworks"
+       ]
+      },
+      {
+       "heading": "Léky na zklidnění jen přes veterináře",
+       "paragraphs": [
+        "Pokud se váš pes nebo kočka ohňostroje bojí hodně, objednejte se k veterináři hned, ne až 30. prosince. Dogs Trust upozorňuje, že veterinář nejdřív vyloučí zdravotní příčinu a některé předepsané léky je potřeba podat ještě před začátkem ohňostroje. Dávkování nikdy neodvozujte od jiného zvířete ani z internetu. Dlouhodobě pomáhá zvuková terapie, se kterou je ale potřeba začít s velkým předstihem."
+       ],
+       "sources": [
+        "dogstrust_fireworks",
+        "cp_cats_fireworks"
+       ]
+      }
+     ]
+    },
+    {
+     "heading": "Dárek pro psa nebo kočku",
+     "paragraphs": [
+      "Dárek pod stromečkem pro mazlíčka nemusí být drahý. Nejvíc se osvědčují věci, které zvíře zaměstnají doma, protože o svátcích bývá méně procházek a víc návštěv. Pro psa se hodí hračka na pamlsky nebo čmuchací koberec, které se dají použít i na Silvestra jako rozptýlení. Další nápady najdete v článku [jak zabavit psa doma](/poradna/jak-zabavit-psa-doma/). Kočce udělá radost udice nebo škádlítko, u kterého si s ní pohrajete, a RSPCA právě takové zabavení doporučuje jako náhradu za šplhání po stromku. Tipy na hry jsou v článku [jak zabavit kočku](/poradna/jak-zabavit-kocku/).",
+      "Pokud hledáte nápady pro kamaráda, který má psa nebo kočku, projděte si [tipy na dárky pro mazlíčky](https://pranicky.cz/tipy-na-darky/pro-mazlicky) na Přáničkách. Dají se filtrovat podle ceny, třeba do 300 nebo do 500 Kč, a vybraný dárek si může majitel zvířete přidat na svůj seznam přání.",
+      "Při rozbalování myslete na obal. RSPCA upozorňuje, že balicí papír, stuhy a jmenovky hrozí udušením, sáčky se silikagelem ucpáním žaludku a baterie z hraček mohou po prokousnutí způsobit poleptání. Jedlé dárky pes pod stromečkem vyčmuchá, proto pamlsky nebalte předem a nenechávejte je ležet pod stromkem. Papír po rozbalení rovnou sbírejte do pytle."
+     ],
+     "sources": [
+      "rspca_christmas_dangers"
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "question": "Kolik čokolády je pro psa nebezpečné?",
+     "answer": "Bezpečné množství nehledejte. Záleží na druhu čokolády i velikosti psa; tmavá čokoláda a kakao jsou nejnebezpečnější. Když pes čokoládu sní, volejte veterináře hned a řekněte mu druh, množství a čas.",
+     "sources": [
+      "pdsa_chocolate_poisoning"
+     ]
+    },
+    {
+     "question": "Může pes sníst kousek vánočky?",
+     "answer": "Vánočka s rozinkami do psí misky nepatří. Toxická dávka rozinek se u psů liší a podle PDSA může být velmi malá. Riziko je selhání ledvin.",
+     "sources": [
+      "pdsa_grape_poisoning"
+     ]
+    },
+    {
+     "question": "Je vánoční stromeček pro kočku jedovatý?",
+     "answer": "Samotný stromek má podle RSPCA nízkou toxicitu, kousání jehličí ale může bolet v tlamě a podráždit žaludek. Větší riziko jsou lameta, ozdoby, kabely a převržení stromku.",
+     "sources": [
+      "rspca_christmas_dangers"
+     ]
+    },
+    {
+     "question": "Co dělat se psem, který se bojí ohňostroje?",
+     "answer": "Venčit před setměním, připravit úkryt, zatáhnout závěsy, pustit hudbu a zůstat v klidu. Při silném strachu se objednejte k veterináři s předstihem, některé léky se podávají před začátkem ohňostroje.",
+     "sources": [
+      "dogstrust_fireworks"
+     ]
+    }
+   ],
+   "related": [
+    "poradna/jak-zabavit-psa-doma",
+    "poradna/jak-zabavit-kocku",
+    "poradna/odolne-hracky-pro-psa"
+   ],
+   "image": {
+    "src": "/img/editorial/pes-a-kocka-o-vanocich.webp",
+    "thumbnail": "/img/editorial/pes-a-kocka-o-vanocich-600.webp",
+    "alt": "Černý pes leží pod ozdobeným vánočním stromkem vedle dárků a světýlek.",
+    "credit": "Foto: Helena Lopes / Pexels",
+    "width": 1200,
+    "height": 800
+   }
+  }
+ ]
+}

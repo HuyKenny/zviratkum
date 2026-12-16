@@ -128,6 +128,26 @@ class Editorial(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     E.load_editorial(path)
 
+    def test_in_text_links_are_allow_listed_and_escaped(self):
+        html = E.inline_html('A <b> [dárky](https://pranicky.cz/x) a [rada](/poradna/jak-zabavit-kocku/).')
+        self.assertIn('<a href="https://pranicky.cz/x">dárky</a>', html)
+        self.assertIn('<a href="/poradna/jak-zabavit-kocku/">rada</a>', html)
+        self.assertIn("&lt;b&gt;", html)
+        self.assertEqual(E.plain_text("[dárky](https://pranicky.cz/x)"), "dárky")
+        for target, field in (("https://example.com/", "paragraphs"), ("http://pranicky.cz/", "paragraphs"),
+                              ("/poradna/neexistuje/", "paragraphs"), ("https://pranicky.cz/", "takeaway")):
+            with self.subTest(target=target, field=field), tempfile.TemporaryDirectory() as tmp:
+                data = copy.deepcopy(self.data)
+                guide = data["guides"][0]
+                if field == "takeaway":
+                    guide["takeaway"] = [f"[odkaz]({target})"]
+                else:
+                    guide["sections"][0]["paragraphs"] = [f"Text [odkaz]({target})."]
+                path = Path(tmp) / "editorial.json"
+                path.write_text(json.dumps(data), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    E.load_editorial(path)
+
     def test_batch_merge_refuses_replaced_sources_and_duplicate_routes(self):
         base = json.loads(E.DATA.read_text(encoding="utf-8"))
         guide = copy.deepcopy(base["guides"][0])
