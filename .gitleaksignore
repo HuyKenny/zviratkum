@@ -1,0 +1,4 @@
+# False positives: two editorial source ids side by side matched generic-api-key in this commit;
+# the id was renamed in the next one. No secret involved.
+75bf671a4bd5af1aaab434e625d7f2e811cacd2e:data/editorial/ahrefs-2026-12.json:generic-api-key:259
+75bf671a4bd5af1aaab434e625d7f2e811cacd2e:data/editorial/ahrefs-2026-12.json:generic-api-key:312

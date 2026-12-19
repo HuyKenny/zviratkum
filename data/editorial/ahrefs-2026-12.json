@@ -32,7 +32,7 @@
       "url": "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets",
       "supports": "Hroznové víno a rozinky, cibule, česnek a pažitka, makadamové a jiné ořechy, mléko, citrusy a xylitol."
     },
-    "a12_rspca_guineapig": {
+    "a12_rspca_cavy": {
       "name": "RSPCA: Guinea pigs",
       "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs",
       "supports": "Morčata obvykle žijí 5–6 let, nemají žít sama a potřebují stravu bohatou na vlákninu s vitaminem C."
@@ -240,7 +240,7 @@
       "sections": [
         {
           "heading": "Přehled: obvyklá délka života",
-          "sources": ["a12_rspca_guineapig", "a12_rspca_rabbit", "a12_rspca_hamster", "a12_rspca_cat", "a12_pdsa_choosing"],
+          "sources": ["a12_rspca_cavy", "a12_rspca_rabbit", "a12_rspca_hamster", "a12_rspca_cat", "a12_pdsa_choosing"],
           "paragraphs": [
             "Čísla níže jsou průměry, které uvádějí britské organizace RSPCA a PDSA. Jednotlivá zvířata mohou žít kratší i delší dobu."
           ],
@@ -256,7 +256,7 @@
         },
         {
           "heading": "Jak dlouho žije morče",
-          "sources": ["a12_rspca_guineapig", "a12_pdsa_choosing"],
+          "sources": ["a12_rspca_cavy", "a12_pdsa_choosing"],
           "paragraphs": [
             "RSPCA uvádí, že morčata obvykle žijí 5–6 let a některá i déle. PDSA počítá s průměrem kolem 4 let a dodává, že morče se může dožít až 8 let. Rozdíl mezi zdroji ukazuje, jak moc záleží na chovu a zdraví konkrétního zvířete.",
             "Morčata se podle RSPCA cítí osamělá a nemají žít sama. Potřebují stravu bohatou na vlákninu a vitamin C. Pokud teprve plánujete pořízení, počítejte rovnou s párem a s dostatečně velkou ubikací, viz [klec pro morče](/poradna/klec-pro-morce/)."
@@ -309,7 +309,7 @@
         {
           "question": "Kolik let se dožívá morče?",
           "answer": "Obvykle 5–6 let podle RSPCA. PDSA uvádí průměr kolem 4 let a horní hranici 8 let.",
-          "sources": ["a12_rspca_guineapig", "a12_pdsa_choosing"]
+          "sources": ["a12_rspca_cavy", "a12_pdsa_choosing"]
         },
         {
           "question": "Jak dlouho žije kočka?",
@@ -474,7 +474,7 @@
       "sections": [
         {
           "heading": "Co všechno zaplatíte",
-          "sources": ["a12_pdsa_choosing", "a12_rspca_guineapig"],
+          "sources": ["a12_pdsa_choosing", "a12_rspca_cavy"],
           "paragraphs": [
             "Cena samotného zvířete se liší podle chovatele, útulku i druhu a ověřený přehled pro Česko nemáme, proto ji neuvádíme. Z celkových výdajů je to ale jen jedna položka. Dál zaplatíte jednorázovou výbavu (klec, domek, misky, napáječku, kolotoč) a průběžně krmivo, seno a podestýlku.",
             "Morčata podle RSPCA nemají žít sama, takže od začátku počítejte se dvěma zvířaty a s výbavou i krmením pro pár. Ceny níže pocházejí ze srovnání Zvířátkům k 20. 12. 2026. Jde o nejnižší cenu každého produktu napříč obchody, rozpětí ukazuje nejlevnější a nejdražší produkt v kategorii."
@@ -554,7 +554,7 @@
         {
           "question": "Proč počítat se dvěma morčaty?",
           "answer": "Morčata podle RSPCA nemají žít sama. Pár potřebuje větší ubikaci a víc sena i krmiva.",
-          "sources": ["a12_rspca_guineapig"]
+          "sources": ["a12_rspca_cavy"]
         }
       ],
       "related": [
