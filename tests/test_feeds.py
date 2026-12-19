@@ -340,6 +340,10 @@ class AlzaFeed(unittest.TestCase):
                     o["go"].replace("https://", "http://"), "https://www.alza.cz.evil.example/x.htm?idp=9648&banner_id=145719"):
             self.assertFalse(F.click_ok(bad, ALZA), bad)
 
+    def test_double_slash_in_the_feed_path_is_collapsed(self):
+        self.assertEqual(F.alza_link("https://www.alza.cz//brit-premium-d5619124.htm?idp=2729&banner_id=22435"),
+                         "https://www.alza.cz/brit-premium-d5619124.htm?idp=9648&banner_id=145719")
+
     def test_only_pet_supplies_are_imported(self):
         self.assertTrue(S.path_ok(ALZA, "Chovatelské potřeby | Pro kočky | Krmivo"))
         for path in ("Knihy, hudba, filmy a poukazy | Knihy | Hobby", "Chytrá domácnost | Smart Pet | Výcvikové obojky",

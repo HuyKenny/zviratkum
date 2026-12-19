@@ -111,7 +111,7 @@ def alza_link(url):
     if not https_host(url, {"alza.cz"}):
         return None
     u = urlparse(url)
-    return u._replace(query="", fragment="").geturl() + ALZA_SUFFIX
+    return u._replace(path=re.sub(r"/{2,}", "/", u.path), query="", fragment="").geturl() + ALZA_SUFFIX   # some feed URLs have "//"
 
 
 def alza_click_ok(go, shop):
