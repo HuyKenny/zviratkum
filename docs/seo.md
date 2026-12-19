@@ -66,3 +66,8 @@
   and fish share the `/poradna/dalsi-zvirata/` hub (`editorial.hub_of`).
 - Measurement: `scripts/zviratkum/index-vzorek.py` in the workspace (URL Inspection sample, report in
   `reports/zviratkum/`). Checks around 21 December and 4 January.
+
+## Alza.cz (19 December 2026)
+- Pet supplies from the Alza affiliate feed (`network: alza`, feed key `alza_32754`). The feed's own idp is dropped; every
+  link is the alza.cz product URL + `?idp=9648&banner_id=145719` (zviratkum.cz banner), checked in `feeds.click_ok`,
+  `lib.js alzaUrl` and `check_pages.mjs`. Products match by EAN; shipping is unverified (alza.cz blocks our IP).
