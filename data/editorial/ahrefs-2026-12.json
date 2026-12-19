@@ -1,0 +1,694 @@
+{
+  "version": 1,
+  "_doc": "Five guides picked from Ahrefs Keywords Explorer (CZ, question phrases, KD 0-1) on 20 Dec 2026: what dogs may eat, small pet lifespans, deworming frequency, hamster and guinea pig costs, choosing a dog harness. Prices in the cost guide are the live comparison data of 20 Dec 2026.",
+  "sources": {
+    "a12_akc_fruit": {
+      "name": "AKC: Fruits and Vegetables Dogs Can and Can't Eat",
+      "url": "https://www.akc.org/expert-advice/nutrition/fruits-vegetables-dogs-can-and-cant-eat/",
+      "supports": "Které ovoce a zelenina jsou pro psy bezpečné, jak je připravit (pecky, slupky, semínka) a které jsou toxické."
+    },
+    "a12_akc_potatoes": {
+      "name": "AKC: Can Dogs Eat Potatoes?",
+      "url": "https://www.akc.org/expert-advice/nutrition/can-dogs-eat-potatoes/",
+      "supports": "Vařené brambory s mírou a bez ochucení, syrové a zelené brambory nebezpečné."
+    },
+    "a12_akc_rice": {
+      "name": "AKC: Can Dogs Eat Rice?",
+      "url": "https://www.akc.org/expert-advice/nutrition/can-dogs-eat-rice/",
+      "supports": "Rýže vařená ve vodě bez koření, opatrnost u nadváhy a cukrovky."
+    },
+    "a12_akc_honey": {
+      "name": "AKC: Can Dogs Eat Honey?",
+      "url": "https://www.akc.org/expert-advice/nutrition/can-dogs-eat-honey/",
+      "supports": "Med v malém množství, ne syrový štěňatům a psům se sníženou imunitou, ne psům s cukrovkou."
+    },
+    "a12_akc_peppers": {
+      "name": "AKC: Can Dogs Eat Bell Peppers?",
+      "url": "https://www.akc.org/expert-advice/nutrition/can-dogs-eat-bell-peppers/",
+      "supports": "Sladká paprika bez semínek a stopek, množství podle velikosti psa, nikdy pálivé papriky."
+    },
+    "a12_aspca_foods": {
+      "name": "ASPCA: People Foods to Avoid Feeding Your Pets",
+      "url": "https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets",
+      "supports": "Hroznové víno a rozinky, cibule, česnek a pažitka, makadamové a jiné ořechy, mléko, citrusy a xylitol."
+    },
+    "a12_rspca_guineapig": {
+      "name": "RSPCA: Guinea pigs",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/guineapigs",
+      "supports": "Morčata obvykle žijí 5–6 let, nemají žít sama a potřebují stravu bohatou na vlákninu s vitaminem C."
+    },
+    "a12_rspca_rabbit": {
+      "name": "RSPCA: Rabbits",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rabbits",
+      "supports": "Králík obvykle žije 8–12 let, faktory délky života a věk, kdy se z králíka stává senior."
+    },
+    "a12_rspca_hamster": {
+      "name": "RSPCA: Hamsters",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/rodents/hamsters",
+      "supports": "Křečci obvykle žijí do dvou let a jsou samotáři."
+    },
+    "a12_rspca_cat": {
+      "name": "RSPCA: Cats",
+      "url": "https://www.rspca.org.uk/adviceandwelfare/pets/cats",
+      "supports": "Kočky žijí v průměru 11–12 let, životní fáze kočky a vliv kastrace a okolí na délku života."
+    },
+    "a12_pdsa_choosing": {
+      "name": "PDSA: Choosing a pet",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/choosing-a-pet",
+      "supports": "Odhad celoživotních nákladů na křečka a morčata v Británii a průměrná délka života křečka a morčete."
+    },
+    "a12_pdsa_worms_dog": {
+      "name": "PDSA: Worms in dogs",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/worms-in-dogs",
+      "supports": "Odčervení štěňat a dospělých psů, příznaky škrkavek a tasemnic, riziko pro děti."
+    },
+    "a12_pdsa_worms_cat": {
+      "name": "PDSA: Worms in cats",
+      "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/worms-in-cats",
+      "supports": "Odčervení koťat a dospělých koček, formy přípravků, příznaky a riziko pro lidi."
+    },
+    "a12_esccap_dogs": {
+      "name": "ESCCAP: Deworming dogs",
+      "url": "https://www.esccap.org/deworming-dogs/",
+      "supports": "Riziko parazitů trvá po celý život a odčervení má vycházet z rady veterináře."
+    },
+    "a12_esccap_cats": {
+      "name": "ESCCAP: Deworming cats",
+      "url": "https://www.esccap.org/deworming-cats/",
+      "supports": "Odčervení koček po celý život podle rady veterináře."
+    },
+    "a12_dogstrust_harness": {
+      "name": "Dogs Trust: Harness training",
+      "url": "https://www.dogstrust.org.uk/dog-advice/training/outdoors/harness-training",
+      "supports": "Postroj vs. obojek, střih Y a příčný pás přes ramena, dva body pro vodítko, usazení a známka na obojku."
+    },
+    "a12_lafuente_2019": {
+      "name": "Lafuente, Provis, Schmalz: Effects of restrictive and non-restrictive harnesses on shoulder extension in dogs (Vet Record 2019)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30455191/",
+      "supports": "Studie na devíti psech porovnávala vliv dvou typů postrojů na natažení ramene v chůzi a klusu."
+    }
+  },
+  "guides": [
+    {
+      "slug": "co-muze-pes-jist-ovoce-zelenina",
+      "title": "Co může pes jíst z ovoce a zeleniny: banán, jablko, meloun",
+      "meta_description": "Může pes banán, jablko, meloun, jahody, brambory nebo hroznové víno? Přehled ovoce a zeleniny pro psy podle AKC a ASPCA a jak je podávat.",
+      "summary": "Banán, jablko i meloun pes sníst může, hroznové víno, cibuli ani avokádo ne. Projdeme ovoce a zeleninu jednu po druhé: co je v pořádku, co jen s mírou a co do psí misky nepatří.",
+      "species": "pes",
+      "category_label": "Krmení",
+      "categories": ["pamlsky"],
+      "category_paths": ["/psi/pamlsky/susene-maso/", "/psi/pamlsky/dentalni/"],
+      "selection_note": "Hotové pamlsky pro psy k porovnání cen. I u nich platí, že všechny pamlsky dohromady mají tvořit nejvýš asi desetinu denní energie.",
+      "takeaway": [
+        "Ovoce a zelenina jsou pamlsek, ne náhrada kompletního krmiva.",
+        "Pecky, jádřince, slupky a semínka vždy odstraňte.",
+        "Hroznové víno, rozinky, cibule, česnek a avokádo pes nesmí."
+      ],
+      "sections": [
+        {
+          "heading": "Ovoce a zelenina jsou pamlsek, ne základ jídelníčku",
+          "sources": ["a12_akc_fruit", "wsava_treats_dog"],
+          "paragraphs": [
+            "Pes ovoce ani zeleninu ke zdravé stravě nepotřebuje. Americký kynologický klub AKC píše, že psí ovoce nebo zelenina jako pamlsek je v pořádku, ale má jen doplnit vyvážené kompletní krmivo, ne ho nahradit.",
+            "Pro množství platí stejné pravidlo jako pro ostatní pamlsky. Výživová komise WSAVA doporučuje, aby pamlsky dohromady tvořily nejvýš 10 % denního energetického příjmu. Jak spočítat denní dávku, najdete v článku [kolik granulí denně dát psovi](/poradna/kolik-granuli-denne-pro-psa/)."
+          ]
+        },
+        {
+          "heading": "Ovoce, které pes smí",
+          "sources": ["a12_akc_fruit", "a12_aspca_foods"],
+          "paragraphs": [
+            "Většina běžného ovoce psovi neublíží, když ho dostane očištěné a v malém množství. Kvůli přirozenému cukru ho AKC doporučuje dávat jen příležitostně."
+          ],
+          "table": {
+            "headers": ["Ovoce", "Smí pes?", "Jak podávat"],
+            "rows": [
+              ["Banán", "Ano, s mírou", "Jako pamlsek, ne součást hlavní stravy. Obsahuje hodně cukru."],
+              ["Meloun (vodní)", "Ano", "Jen dužinu. Kůra a semínka mohou ucpat střevo."],
+              ["Jablko", "Ano", "Bez jádřince a semínek."],
+              ["Hruška", "Ano", "Na kousky, bez jádřince a semínek. Semínka obsahují stopy kyanidu."],
+              ["Jahody", "Ano, s mírou", "Obsahují přirozený cukr, dávejte jich málo."],
+              ["Borůvky", "Ano", "AKC je řadí mezi bezpečné ovocné pamlsky."],
+              ["Maliny", "Ano, s mírou", "Obsahují malé množství přirozeného xylitolu. AKC uvádí nejvýš 8 uncí (asi 230 g)."],
+              ["Pomeranč, mandarinka", "Malé množství", "Jen dužinu. Slupka a semínka mohou dráždit, ASPCA uvádí nanejvýš lehké podráždění žaludku po malém množství ovoce."],
+              ["Ananas", "Ano", "Bez slupky a koruny. Ne kompot ve slazeném nálevu."],
+              ["Mango", "Občas", "Bez pecky, ta obsahuje malé množství kyanidu a pes se jí může udusit. Hodně cukru."],
+              ["Broskev", "Malé množství", "Na kousky a bez pecky. Kompotované broskve v sirupu vynechte."],
+              ["Třešně", "Raději ne", "Kromě dužiny obsahuje rostlina kyanid. AKC je řadí mezi toxické."],
+              ["Hroznové víno, rozinky", "Ne", "Vysoce toxické pro psy každého věku a plemene."],
+              ["Avokádo", "Ne", "Pecka, slupka a listy obsahují persin."]
+            ]
+          }
+        },
+        {
+          "heading": "Zelenina, brambory a rýže",
+          "sources": ["a12_akc_fruit", "a12_akc_potatoes", "a12_akc_rice", "a12_akc_peppers"],
+          "paragraphs": [
+            "Mrkev nebo okurka patří k nejjednodušším pamlskům, protože mají málo kalorií. U brambor a rýže záleží na přípravě: vždy uvařené a bez soli, másla a koření."
+          ],
+          "table": {
+            "headers": ["Potravina", "Smí pes?", "Jak podávat"],
+            "rows": [
+              ["Mrkev", "Ano", "Nízkokalorický pamlsek s vlákninou a betakarotenem."],
+              ["Okurka", "Ano", "Nakrájejte na kousky přiměřené velikosti psa."],
+              ["Sladká paprika", "Ano", "Bez semínek a stopky. Malý pes méně než čtvrtinu papriky najednou, velký méně než polovinu."],
+              ["Brokolice", "Malé množství", "Raději vařenou. Tuhé stonky mohou uvíznout v jícnu."],
+              ["Hrášek", "Ano, občas", "Ne konzervovaný s přidanou solí."],
+              ["Rajče", "Raději ne", "Zralá dužina je obecně bezpečná, zelené části rostliny obsahují solanin."],
+              ["Brambory", "Jen vařené, s mírou", "Bez másla, mléka, soli a koření. Syrové a zelené brambory jsou nebezpečné."],
+              ["Rýže", "Ano", "Uvařenou ve vodě, bez koření."],
+              ["Houby", "Lesní ne", "Lesní houby mohou být toxické, omyté houby z obchodu jsou obvykle v pořádku."]
+            ]
+          }
+        },
+        {
+          "heading": "Co pes jíst nesmí",
+          "sources": ["a12_aspca_foods", "a12_akc_fruit"],
+          "paragraphs": [
+            "Některé potraviny jsou pro psy nebezpečné už v malém množství. Tyhle do misky ani z ruky nedávejte:"
+          ],
+          "bullets": [
+            "Hroznové víno a rozinky: mohou poškodit ledviny a AKC uvádí i náhlé selhání ledvin.",
+            "Cibule, česnek, pórek a pažitka: ASPCA uvádí podráždění trávicího traktu a poškození červených krvinek, které může vést k chudokrevnosti.",
+            "Makadamové ořechy: podle ASPCA způsobují slabost, nekoordinovaný pohyb, zvracení, třes a přehřátí.",
+            "Vlašské a další ořechy: obsahují hodně tuku, který může vyvolat zvracení, průjem a u některých zvířat zánět slinivky.",
+            "Xylitol (sladidlo v bonbonech a žvýkačkách): může způsobit nízkou hladinu cukru v krvi a poškodit játra.",
+            "Mléko a mléčné výrobky: psi mají málo enzymu laktázy, takže mohou dostat průjem."
+          ]
+        },
+        {
+          "heading": "Jak ovoce a zeleninu podávat",
+          "sources": ["a12_akc_fruit", "a12_akc_peppers", "a12_akc_honey", "pdsa_treat_dog"],
+          "paragraphs": [
+            "Novou potravinu zkoušejte postupně a v malém kousku. Odstraňte pecky, jádřince, slupky, semínka i tuhé stonky a krájejte na kousky, které pes nespolkne vcelku. Nikdy nedávejte zeleninu smíchanou s cibulí nebo česnekem a nic osoleného nebo okořeněného.",
+            "Kompoty a ovoce v sirupu vynechte, mají zbytečně moc cukru. Med dávejte jen výjimečně a málo, nikdy syrový štěňatům a psům se sníženou imunitou a vůbec ne psům s cukrovkou. Když pes dostává ovoce nebo zeleninu pravidelně, ubírejte přiměřeně z denní dávky granulí, jak radí PDSA u všech pamlsků. Pokud po nové potravině zvrací, má průjem nebo snědl něco z nebezpečného seznamu, volejte veterináře."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Může pes banán?",
+          "answer": "Ano, v malém množství jako pamlsek. Banán má hodně cukru, takže nemá být součástí hlavní stravy.",
+          "sources": ["a12_akc_fruit"]
+        },
+        {
+          "question": "Může pes meloun?",
+          "answer": "Ano, ale jen dužinu. Kůru a semínka odstraňte, mohou způsobit ucpání střeva.",
+          "sources": ["a12_akc_fruit"]
+        },
+        {
+          "question": "Může pes brambory?",
+          "answer": "Jen vařené, bez másla, mléka, soli a koření, a jen jako malý doplněk stravy. Syrové a zelené brambory jsou pro psa nebezpečné.",
+          "sources": ["a12_akc_potatoes"]
+        },
+        {
+          "question": "Může pes hroznové víno?",
+          "answer": "Ne. Hroznové víno i rozinky jsou pro psy toxické a mohou poškodit ledviny. Když je pes sní, kontaktujte veterináře.",
+          "sources": ["a12_akc_fruit", "a12_aspca_foods"]
+        }
+      ],
+      "related": [
+        "poradna/kolik-granuli-denne-pro-psa",
+        "poradna/jak-vybrat-granule-pro-psa"
+      ],
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "reviewed": "2026-12-20",
+      "image": {
+        "src": "/img/editorial/co-muze-pes-jist-ovoce-zelenina.webp",
+        "thumbnail": "/img/editorial/co-muze-pes-jist-ovoce-zelenina-600.webp",
+        "alt": "Hnědý jezevčík leží v trávě a žvýká mrkev.",
+        "credit": "Foto: Julius Weidenauer / Pexels",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "slug": "jak-dlouho-zije-morce-kralik-krecek",
+      "title": "Jak dlouho žije morče, králík, křeček a kočka",
+      "meta_description": "Jak dlouho žije morče, králík, křeček a kočka: obvyklý věk podle RSPCA a PDSA a co délku života ovlivňuje. Králík 8–12 let, křeček do 2 let.",
+      "summary": "Křeček s vámi bude asi dva roky, králík klidně dvanáct. Obvyklá délka života morčete, králíka, křečka a kočky podle britských organizací na ochranu zvířat a co ji ovlivňuje.",
+      "species": "hlodavci",
+      "category_label": "Chov",
+      "categories": ["klece", "krmivo"],
+      "category_paths": ["/hlodavci/klece/pro-morcata/", "/hlodavci/klece/pro-kraliky/", "/hlodavci/klece/pro-krecky/"],
+      "selection_note": "Klece pro morčata, králíky a křečky k porovnání cen. Rozměry ověřte podle našich článků o velikosti klece.",
+      "takeaway": [
+        "Morče obvykle 5–6 let, králík 8–12 let, křeček do 2 let.",
+        "Kočka žije v průměru 11–12 let, některé až do pozdních „náctých“ let.",
+        "Délku života ovlivňuje strava, bydlení, péče veterináře i společnost."
+      ],
+      "sections": [
+        {
+          "heading": "Přehled: obvyklá délka života",
+          "sources": ["a12_rspca_guineapig", "a12_rspca_rabbit", "a12_rspca_hamster", "a12_rspca_cat", "a12_pdsa_choosing"],
+          "paragraphs": [
+            "Čísla níže jsou průměry, které uvádějí britské organizace RSPCA a PDSA. Jednotlivá zvířata mohou žít kratší i delší dobu."
+          ],
+          "table": {
+            "headers": ["Zvíře", "Obvyklý věk", "Poznámka"],
+            "rows": [
+              ["Morče", "5–6 let", "PDSA uvádí průměr kolem 4 let, některá morčata se dožijí 8 let."],
+              ["Králík", "8–12 let", "Při bezpečném a podnětném prostředí, dobré stravě, prohlídkách a společnosti."],
+              ["Křeček", "do 2 let", "Někteří křečci žijí déle."],
+              ["Kočka", "11–12 let", "Některé kočky se dožijí pozdních „náctých“ let."]
+            ]
+          }
+        },
+        {
+          "heading": "Jak dlouho žije morče",
+          "sources": ["a12_rspca_guineapig", "a12_pdsa_choosing"],
+          "paragraphs": [
+            "RSPCA uvádí, že morčata obvykle žijí 5–6 let a některá i déle. PDSA počítá s průměrem kolem 4 let a dodává, že morče se může dožít až 8 let. Rozdíl mezi zdroji ukazuje, jak moc záleží na chovu a zdraví konkrétního zvířete.",
+            "Morčata se podle RSPCA cítí osamělá a nemají žít sama. Potřebují stravu bohatou na vlákninu a vitamin C. Pokud teprve plánujete pořízení, počítejte rovnou s párem a s dostatečně velkou ubikací, viz [klec pro morče](/poradna/klec-pro-morce/)."
+          ]
+        },
+        {
+          "heading": "Jak dlouho žije králík a zakrslý králík",
+          "sources": ["a12_rspca_rabbit"],
+          "paragraphs": [
+            "Králík se podle RSPCA dožívá obvykle 8–12 let a někteří i více, pokud žijí v bezpečném a podnětném prostředí, mají výživnou stravu, pravidelné prohlídky a vhodného společníka. Délku života podle RSPCA ovlivňuje genetika, strava, veterinární péče, bydlení a společnost.",
+            "Zakrslé králíky RSPCA zvlášť neuvádí, rozpětí 8–12 let platí pro králíky obecně. Seniorem se králík stává mezi 5. a 8. rokem. Kolik místa králík potřebuje, popisujeme v článku [jak velká klec pro králíka](/poradna/jak-velka-klec-pro-kralika/)."
+          ]
+        },
+        {
+          "heading": "Jak dlouho žije křeček",
+          "sources": ["a12_rspca_hamster", "a12_pdsa_choosing"],
+          "paragraphs": [
+            "Křečci žijí podle RSPCA obvykle do dvou let, někteří o něco déle. PDSA uvádí průměrnou délku života kolem dvou let. Ani jeden zdroj neuvádí zvlášť syrského a zakrslého (například džungarského) křečka.",
+            "Křečci jsou obvykle samotáři a k jiným křečkům mohou být agresivní. Syrské a čínské křečky RSPCA radí nechovat spolu. Pro jednoho křečka ale potřebujete velkou klec s hlubokou podestýlkou, viz [jak velká klec pro křečka](/poradna/jak-velka-klec-pro-krecka/)."
+          ]
+        },
+        {
+          "heading": "Jak dlouho žije kočka",
+          "sources": ["a12_rspca_cat"],
+          "paragraphs": [
+            "Kočky žijí podle RSPCA v průměru 11–12 let a některé se dožijí pozdních „náctých“ let. Délka života závisí na genetice, stravě, péči, domácím prostředí i vnějších vlivech, jako jsou nehody na silnici.",
+            "Za seniorku RSPCA považuje kočku ve věku 11–14 let, od 15 let mluví o geriatrickém věku. Kastrace podle RSPCA pomáhá předcházet některým nemocem a může délku života prodloužit."
+          ]
+        },
+        {
+          "heading": "Co z toho plyne před pořízením",
+          "sources": ["a12_pdsa_choosing", "a12_rspca_rabbit"],
+          "paragraphs": [
+            "U křečka je závazek krátký, u králíka nebo kočky na víc než deset let. Při výběru zvířete pro dítě počítejte s tím, že králík ho může provázet celým dospíváním.",
+            "Spočítejte si i náklady na celý život zvířete. Výbavu a průběžné výdaje pro hlodavce rozebíráme v článku [kolik stojí křeček a morče](/poradna/kolik-stoji-krecek-a-morce/)."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Jak dlouho žije zakrslý králík?",
+          "answer": "RSPCA uvádí pro králíky obecně 8–12 let a zakrslá plemena zvlášť nerozlišuje. Délku života ovlivňuje hlavně strava, bydlení, péče a společnost.",
+          "sources": ["a12_rspca_rabbit"]
+        },
+        {
+          "question": "Jak dlouho žije džungarský křeček?",
+          "answer": "Zdroje uvádějí pro křečky obecně do dvou let, PDSA průměr kolem dvou let. Zvlášť pro džungarského křečka údaj neuvádějí.",
+          "sources": ["a12_rspca_hamster", "a12_pdsa_choosing"]
+        },
+        {
+          "question": "Kolik let se dožívá morče?",
+          "answer": "Obvykle 5–6 let podle RSPCA. PDSA uvádí průměr kolem 4 let a horní hranici 8 let.",
+          "sources": ["a12_rspca_guineapig", "a12_pdsa_choosing"]
+        },
+        {
+          "question": "Jak dlouho žije kočka?",
+          "answer": "V průměru 11–12 let, některé kočky i do pozdních „náctých“ let. Seniorkou je kočka mezi 11. a 14. rokem.",
+          "sources": ["a12_rspca_cat"]
+        }
+      ],
+      "related": [
+        "poradna/kolik-stoji-krecek-a-morce",
+        "poradna/klec-pro-morce",
+        "poradna/jak-velka-klec-pro-kralika"
+      ],
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "reviewed": "2026-12-20",
+      "image": {
+        "src": "/img/editorial/jak-dlouho-zije-morce-kralik-krecek.webp",
+        "thumbnail": "/img/editorial/jak-dlouho-zije-morce-kralik-krecek-600.webp",
+        "alt": "Dvě morčata venku na trávě jedí zelené listy.",
+        "credit": "Foto: Pixabay / Pexels",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "slug": "jak-casto-odcervovat-psa-a-kocku",
+      "title": "Jak často odčervovat psa a kočku: štěňata, koťata, dospělí",
+      "meta_description": "Jak často odčervovat psa a kočku: štěňata a koťata od 3 týdnů, dospělý pes každé 1–3 měsíce, kočka každé 3–6 měsíců. Podle PDSA a ESCCAP.",
+      "summary": "Štěňata a koťata se odčervují od tří týdnů věku po dvou až třech týdnech, dospělí psi a kočky v delších intervalech. Přehled podle veterinární charity PDSA a evropské organizace ESCCAP.",
+      "species": "pes",
+      "category_label": "Péče a zdraví",
+      "categories": ["pece"],
+      "category_paths": ["/psi/pece/sacky-na-exkrementy/"],
+      "selection_note": "Sáčky na exkrementy k porovnání cen. Odčervovací přípravky neporovnáváme: přípravek i dávku má určit veterinář podle věku a hmotnosti zvířete.",
+      "takeaway": [
+        "Štěňata a koťata od 3 týdnů, pak každé 2–3 týdny do 16 týdnů.",
+        "Dospělý pes obvykle každé 1–3 měsíce, dospělá kočka každé 3–6 měsíců.",
+        "Lovci a psi, kteří sbírají potravu venku, potřebují častěji."
+      ],
+      "sections": [
+        {
+          "heading": "Přehled: jak často odčervovat",
+          "sources": ["a12_pdsa_worms_dog", "a12_pdsa_worms_cat"],
+          "paragraphs": [
+            "Intervaly v tabulce uvádí veterinární charita PDSA jako obvyklé. Konkrétní plán vždy upravte podle přípravku a rady veterináře."
+          ],
+          "table": {
+            "headers": ["Kdo", "Jak často", "Poznámka"],
+            "rows": [
+              ["Štěně", "Od 3 týdnů, pak každé 2–3 týdny do 16 týdnů", "Každý přípravek má vlastní pokyny k četnosti."],
+              ["Dospělý pes", "Každé 1–3 měsíce", "Častěji, když hodně sbírá potravu venku nebo loví."],
+              ["Kotě", "Od 3 týdnů, pak každé 2 týdny do 16 týdnů", "Potom každé 3–6 měsíců nebo podle veterináře."],
+              ["Dospělá kočka", "Každé 3–6 měsíců", "O něco častěji, když hodně loví."]
+            ]
+          }
+        },
+        {
+          "heading": "Štěňata a koťata",
+          "sources": ["a12_pdsa_worms_dog", "a12_pdsa_worms_cat"],
+          "paragraphs": [
+            "Mláďata se odčervují nejčastěji. PDSA doporučuje první ošetření štěněte zhruba ve třech týdnech a pak opakovat každé dva až tři týdny až do 16 týdnů věku. U koťat je první dávka ve třech týdnech a další každé dva týdny do 16 týdnů. Pak se kotě přesouvá na interval tři až šest měsíců.",
+            "Přípravky se liší, proto PDSA radí ověřit si četnost s veterinářem. Když si štěně nebo kotě berete od chovatele, zeptejte se, kdy a čím bylo naposledy odčerveno. Jak nastavit krmení v prvních měsících, popisujeme v článcích [jak často krmit štěně](/poradna/jak-casto-krmit-stene/) a [jak krmit kotě](/poradna/jak-krmit-kote/)."
+          ]
+        },
+        {
+          "heading": "Dospělý pes",
+          "sources": ["a12_pdsa_worms_dog"],
+          "paragraphs": [
+            "Dospělému psovi podle PDSA obvykle stačí odčervení každé jeden až tři měsíce. Častěji je potřeba u psa, který hodně sbírá potravu venku nebo loví.",
+            "Dávka přípravku závisí na věku a hmotnosti psa, proto psa před odčervením zvažte. PDSA uvádí, že přípravky na předpis od veterináře jsou mnohem spolehlivější než volně prodejné."
+          ]
+        },
+        {
+          "heading": "Dospělá kočka",
+          "sources": ["a12_pdsa_worms_cat"],
+          "paragraphs": [
+            "Dospělé kočce podle PDSA obvykle stačí odčervení každé tři až šest měsíců, kočce, která hodně loví, o něco častěji. Odčervovací přípravky pro kočky existují jako tablety, tekutiny, pasty i kapky na kůži (spot-on).",
+            "Když kočka tabletu odmítá, PDSA doporučuje zvolit spot-on, tekutinu nebo pastu. O vhodné formě se poraďte s veterinářem."
+          ]
+        },
+        {
+          "heading": "Proč na tom záleží i lidem",
+          "sources": ["a12_pdsa_worms_dog", "a12_pdsa_worms_cat"],
+          "paragraphs": [
+            "Některými červy od psa se může nakazit i člověk. PDSA uvádí, že nejvíc ohrožené jsou malé děti, hlavně v rodinách, kde pes není pravidelně odčervovaný. Od kočky se člověk nakazí velmi vzácně, ale stává se to. I proto PDSA zdůrazňuje pravidelné odčervení kočky v domácnosti s malými dětmi."
+          ]
+        },
+        {
+          "heading": "Podle čeho poznáte červy",
+          "sources": ["a12_pdsa_worms_dog", "a12_pdsa_worms_cat"],
+          "paragraphs": [
+            "Odčervuje se preventivně, protože příznaky nemusí být vidět hned. Když si jich všimnete, objednejte se k veterináři:"
+          ],
+          "bullets": [
+            "Škrkavky u psa: hubnutí, průjem, zvracení, špatný růst štěňat a nafouklé bříško (hlavně u štěňat).",
+            "Tasemnice u psa: „sáňkování“ po zadku nebo časté olizování řitě, hubnutí, svědění kůže.",
+            "Kočka: hubnutí, zvýšená chuť k jídlu, průjem, svědění kolem řitě a nafouklé bříško u koťat se silnou nákazou."
+          ]
+        },
+        {
+          "heading": "Plán odčervení určí veterinář",
+          "sources": ["a12_esccap_dogs", "a12_esccap_cats"],
+          "paragraphs": [
+            "Evropská organizace ESCCAP upozorňuje, že jen málo parazitárních nákaz je vázaných na věk. Riziko trvá po celý život psa i kočky, a proto má každé zvíře mít vhodnou ochranu po celý život. Odčervení má podle ESCCAP vždy vycházet z rady veterináře.",
+            "Veterinář zohlední, jestli zvíře loví, chodí ven, žije s dětmi nebo cestuje, a podle toho upraví interval i přípravek."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Jak často odčervovat psa?",
+          "answer": "Dospělého psa obvykle každé jeden až tři měsíce, psa, který hodně sbírá potravu venku nebo loví, častěji. Štěňata od tří týdnů každé dva až tři týdny do 16 týdnů.",
+          "sources": ["a12_pdsa_worms_dog"]
+        },
+        {
+          "question": "Jak často odčervovat kočku?",
+          "answer": "Dospělou kočku obvykle každé tři až šest měsíců, kočku, která hodně loví, o něco častěji. U kočky, která nechodí ven, se interval poraďte s veterinářem.",
+          "sources": ["a12_pdsa_worms_cat"]
+        },
+        {
+          "question": "Jak odčervit kočku, která nechce tabletu?",
+          "answer": "Použijte jinou formu přípravku: kapky na kůži (spot-on), tekutinu nebo pastu. Vhodný přípravek vybere veterinář.",
+          "sources": ["a12_pdsa_worms_cat"]
+        },
+        {
+          "question": "Od kolika týdnů se odčervuje štěně?",
+          "answer": "PDSA uvádí první ošetření kolem tří týdnů věku a opakování každé dva až tři týdny do 16 týdnů.",
+          "sources": ["a12_pdsa_worms_dog"]
+        }
+      ],
+      "related": [
+        "poradna/jak-casto-krmit-stene",
+        "poradna/prvni-dny-kotete-doma"
+      ],
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "reviewed": "2026-12-20",
+      "image": {
+        "src": "/img/editorial/jak-casto-odcervovat-psa-a-kocku.webp",
+        "thumbnail": "/img/editorial/jak-casto-odcervovat-psa-a-kocku-600.webp",
+        "alt": "Veterinář vyšetřuje fonendoskopem malého pomeranianského špice na stole.",
+        "credit": "Foto: Tima Miroshnichenko / Pexels",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "slug": "kolik-stoji-krecek-a-morce",
+      "title": "Kolik stojí křeček a morče: výbava a měsíční náklady",
+      "meta_description": "Kolik stojí křeček a morče: ceny klecí, krmiva, sena a steliva ve srovnání Zvířátkům a odhad celoživotních nákladů podle PDSA.",
+      "summary": "Samotné zvíře je jen jedna položka. Ukážeme, kolik dnes stojí klec, krmivo, seno a stelivo pro křečka a morčata podle aktuálních cen v našem srovnání, a co uvádí PDSA k nákladům za celý život.",
+      "species": "hlodavci",
+      "category_label": "Chov",
+      "categories": ["klece", "krmivo"],
+      "category_paths": ["/hlodavci/klece/pro-krecky/", "/hlodavci/klece/pro-morcata/", "/hlodavci/krmivo/seno/"],
+      "selection_note": "Klece a krmivo pro křečky a morčata s aktuálními cenami. U klecí ověřte vnitřní rozměry dna podle doporučení v článku.",
+      "takeaway": [
+        "Největší jednorázová položka je klec, levné klece bývají malé.",
+        "Morčata žijí v páru, takže krmivo, seno i místo počítejte pro dvě.",
+        "Veterinář do běžných odhadů nákladů nepatří, počítejte s rezervou."
+      ],
+      "sections": [
+        {
+          "heading": "Co všechno zaplatíte",
+          "sources": ["a12_pdsa_choosing", "a12_rspca_guineapig"],
+          "paragraphs": [
+            "Cena samotného zvířete se liší podle chovatele, útulku i druhu a ověřený přehled pro Česko nemáme, proto ji neuvádíme. Z celkových výdajů je to ale jen jedna položka. Dál zaplatíte jednorázovou výbavu (klec, domek, misky, napáječku, kolotoč) a průběžně krmivo, seno a podestýlku.",
+            "Morčata podle RSPCA nemají žít sama, takže od začátku počítejte se dvěma zvířaty a s výbavou i krmením pro pár. Ceny níže pocházejí ze srovnání Zvířátkům k 20. 12. 2026. Jde o nejnižší cenu každého produktu napříč obchody, rozpětí ukazuje nejlevnější a nejdražší produkt v kategorii."
+          ]
+        },
+        {
+          "heading": "Výbava pro křečka",
+          "sources": ["pdsa_hamster_home"],
+          "paragraphs": [
+            "Ceny jsou za kus nebo za balení, ne za měsíc. Balení krmiva a steliva mají různou velikost, proto porovnávejte i cenu za kilogram nebo litr přímo v kategorii."
+          ],
+          "table": {
+            "headers": ["Položka", "Cena v našem srovnání", "Na co dát pozor"],
+            "rows": [
+              ["Klec", "604–2 220 Kč, polovina do 819 Kč", "PDSA doporučuje dno nejméně 100 × 50 cm. Tak velkou klec pro křečky jsme ve srovnání nenašli."],
+              ["Krmivo pro křečky", "27–309 Kč za balení, střed 105 Kč", "Krmivo určené pro váš druh křečka."],
+              ["Stelivo a podestýlka", "30–739 Kč za balení, střed 122 Kč", "PDSA radí podestýlku hlubokou aspoň 25 cm, spotřeba je velká."],
+              ["Kolotoč", "91–263 Kč", "Průměr kolotoče podle druhu křečka."],
+              ["Napáječka", "36–939 Kč, střed 106 Kč", "Vodu kontrolujte denně."]
+            ]
+          }
+        },
+        {
+          "heading": "Výbava pro morčata",
+          "sources": ["rspca_guineapig_diet", "woodgreen_guineapig"],
+          "paragraphs": [
+            "Seno má podle RSPCA tvořit většinu stravy morčat a být k dispozici pořád. To je proto průběžně největší spotřeba."
+          ],
+          "table": {
+            "headers": ["Položka", "Cena v našem srovnání", "Na co dát pozor"],
+            "rows": [
+              ["Klec nebo ubikace", "749–4 989 Kč, polovina do 1 419 Kč", "Wood Green uvádí pro pár nejméně 153 × 61 cm. Nejbližší je klec 150 × 50 cm za 4 989 Kč."],
+              ["Seno", "29–345 Kč za balení, střed 86 Kč", "Stále k dispozici, většina stravy."],
+              ["Krmivo pro morčata", "30–1 499 Kč za balení, střed 169 Kč", "Granule pro morčata jako doplněk sena."],
+              ["Stelivo a podestýlka", "30–739 Kč za balení, střed 122 Kč", "Pro dvě morčata ho spotřebujete víc."],
+              ["Seník", "39–329 Kč, střed 79 Kč", "Udrží seno čisté a mimo podestýlku."],
+              ["Napáječka", "36–939 Kč, střed 106 Kč", "RSPCA radí kontrolovat vodu dvakrát denně."]
+            ]
+          }
+        },
+        {
+          "heading": "Klec je největší položka a levné bývají malé",
+          "sources": ["pdsa_hamster_home", "woodgreen_guineapig"],
+          "paragraphs": [
+            "Většina klecí pro křečky v našem srovnání měří 46–60 cm na délku. Největší klec pro křečky v našem srovnání (78 × 48 cm, 1 687 Kč) je pořád menší než 100 × 50 cm, které PDSA uvádí jako minimum. Když chcete splnit doporučení, hledejte větší terárium nebo výběh a kontrolujte plochu dna, ne počet pater. Podrobně v článku [jak velká klec pro křečka](/poradna/jak-velka-klec-pro-krecka/).",
+            "U morčat je rozdíl ještě větší. Charita Wood Green uvádí pro pár ubikaci nejméně 153 × 61 cm a k ní výběh. Klece kolem 80 cm za tisícovku jsou pro dvě morčata malé. Rozměry a vybavení rozebíráme v článku [klec pro morče](/poradna/klec-pro-morce/)."
+          ]
+        },
+        {
+          "heading": "Kolik to stojí za celý život podle PDSA",
+          "sources": ["a12_pdsa_choosing"],
+          "paragraphs": [
+            "Britská veterinární charita PDSA odhaduje, že křeček za svůj život stojí kolem 1 000 liber. Morčata podle PDSA mohou za celý život stát až 7 000 liber, tedy kolem 70 liber měsíčně, a to bez veterinární péče. Pořízení morčat i se vším potřebným vybavením PDSA odhaduje zhruba na 400 liber.",
+            "Britské ceny nelze jednoduše přepočítat na koruny, ukazují ale poměr: průběžná péče stojí mnohem víc než samotné pořízení. Na veterináře si nechte rezervu, PDSA upozorňuje, že nemoc nebo zranění náklady výrazně zvýší."
+          ]
+        },
+        {
+          "heading": "Jak ušetřit, aniž by to odnesl mazlíček",
+          "sources": ["rspca_guineapig_diet", "pdsa_hamster_home"],
+          "paragraphs": [
+            "Šetřete na ceně stejného produktu, ne na velikosti klece nebo kvalitě sena. Seno, krmivo a stelivo kupujte ve větších baleních a porovnávejte cenu za kilogram. U klece se vyplatí koupit rovnou dostatečně velkou, protože malou budete stejně měnit.",
+            "Ceny stejného zboží se mezi obchody liší. Na Zvířátkům je vidíte vedle sebe včetně dopravy, pokud ji obchod uvádí."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Kolik stojí klec pro křečka?",
+          "answer": "V našem srovnání k 20. 12. 2026 stojí klece pro křečky 604–2 220 Kč. Žádná ale nedosahuje 100 × 50 cm, které PDSA doporučuje jako minimum, proto zvažte i větší terárium nebo výběh.",
+          "sources": ["pdsa_hamster_home"]
+        },
+        {
+          "question": "Kolik stojí morče měsíčně?",
+          "answer": "PDSA pro Británii odhaduje kolem 70 liber měsíčně za morčata bez veterináře. V Česku tvoří průběžné náklady hlavně seno, granule a podestýlka, jejichž ceny vidíte v tabulce výše.",
+          "sources": ["a12_pdsa_choosing"]
+        },
+        {
+          "question": "Proč počítat se dvěma morčaty?",
+          "answer": "Morčata podle RSPCA nemají žít sama. Pár potřebuje větší ubikaci a víc sena i krmiva.",
+          "sources": ["a12_rspca_guineapig"]
+        }
+      ],
+      "related": [
+        "poradna/jak-dlouho-zije-morce-kralik-krecek",
+        "poradna/jak-velka-klec-pro-krecka",
+        "poradna/klec-pro-morce"
+      ],
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "reviewed": "2026-12-20",
+      "image": {
+        "src": "/img/editorial/kolik-stoji-krecek-a-morce.webp",
+        "thumbnail": "/img/editorial/kolik-stoji-krecek-a-morce-600.webp",
+        "alt": "Zlatý syrský křeček zblízka se dívá do objektivu.",
+        "credit": "Foto: Wisodo Hadi / Pexels",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "slug": "jak-vybrat-postroj-pro-psa",
+      "title": "Jak vybrat postroj pro psa: střih, typy a usazení",
+      "meta_description": "Jak vybrat postroj pro psa: střih Y nechá ramena volná, postroje proti tahání se mohou utahovat. Typy, usazení a proč nechat obojek se známkou.",
+      "summary": "Dobrý postroj nechá psovi volná ramena a nikde ho neškrtí. Ukážeme, jak poznat vhodný střih, kdy pomůže druhé oko na hrudi, jak má postroj sedět a proč nevyhazovat obojek se známkou.",
+      "species": "pes",
+      "category_label": "Venčení se psem",
+      "categories": ["venceni"],
+      "category_paths": ["/psi/venceni/postroje/", "/psi/venceni/voditka/", "/psi/venceni/znamky/"],
+      "selection_note": "Postroje, vodítka a známky k porovnání cen. Střih a velikost ověřte podle fotek a tabulky konkrétního modelu, vhodnost pro vašeho psa bez vyzkoušení nepotvrzujeme.",
+      "takeaway": [
+        "Vyberte pevný postroj se střihem Y, který nechá ramena volná.",
+        "Vyhněte se pásu přes ramena a postrojům, které se utahují.",
+        "Pod popruh má jít vsunout prst a pes se z postroje nesmí vyvléknout."
+      ],
+      "sections": [
+        {
+          "heading": "Postroj, nebo obojek",
+          "sources": ["a12_dogstrust_harness", "dogs_leash_pdsa"],
+          "paragraphs": [
+            "Charita Dogs Trust uvádí, že pro většinu psů je pevný postroj na procházky bezpečnější a pohodlnější než vodítko připnuté k obojku, protože snižuje riziko poranění citlivých tkání na krku. Dlouhou stopovačku podle Dogs Trust vždy připínejte k postroji, nikdy k obojku.",
+            "PDSA doporučuje postroj hlavně u psů, kteří tahají, aby si neublížili na krku. Zároveň varuje před vším, co psa bolí nebo omezuje v pohybu, například před stahovacím obojkem."
+          ]
+        },
+        {
+          "heading": "Střih: Y na hrudi místo pásu přes ramena",
+          "sources": ["a12_dogstrust_harness"],
+          "paragraphs": [
+            "Nejdůležitější je, kudy vedou popruhy na hrudi. Dogs Trust rozlišuje dva základní střihy:"
+          ],
+          "table": {
+            "headers": ["Typ", "Jak vypadá", "Hodnocení podle Dogs Trust"],
+            "rows": [
+              ["Střih Y", "Popruhy tvoří na hrudi písmeno Y, ramenní klouby zůstávají volné.", "Vhodný."],
+              ["Příčný pás přes hruď", "Popruh vede vodorovně přes přední stranu ramen.", "Může bránit přirozenému pohybu, vyhnout se."],
+              ["Postroje „proti tahání“", "Slibují, že tahání vyřeší, často se kolem psa utahují.", "Mohou způsobit bolest a zmatek, vyhnout se."],
+              ["Se dvěma oky (vpředu a vzadu)", "Kroužek na hrudi i na zádech pro vodítko se dvěma karabinami.", "Dává víc opory a jistoty."]
+            ]
+          }
+        },
+        {
+          "heading": "Co říká výzkum o pohybu ramene",
+          "sources": ["a12_lafuente_2019"],
+          "paragraphs": [
+            "Studie Lafuente a kol. v časopise Veterinary Record (2019) porovnávala na devíti psech, jak „omezující“ a „neomezující“ postroje mění natažení ramene v chůzi a klusu. Vzorek je malý a výsledky nelze převést na konkrétní značky. Ukazuje ale, že i střih postroje mění pohyb přední nohy, takže při výběru má smysl sledovat, kudy vedou popruhy kolem ramen."
+          ]
+        },
+        {
+          "heading": "Jak má postroj sedět",
+          "sources": ["a12_dogstrust_harness", "harness_measure"],
+          "paragraphs": [
+            "Podle Dogs Trust má jít mezi popruh a tělo psa pohodlně vsunout jeden prst. Postroj se nemá při pohybu posouvat a pes se z něj nesmí vyvléknout. U obojku se uvádí pravidlo dvou prstů položených naplocho.",
+            "Velikost postroje určuje obvod hrudníku, ne hmotnost psa. Postup měření najdete v článku [jak změřit psa na postroj](/poradna/jak-zmerit-psa-na-postroj/). Usazení kontrolujte po celý život psa, štěně roste a dospělý pes může přibrat nebo zhubnout."
+          ]
+        },
+        {
+          "heading": "Oblékání přes hlavu, nebo se sponou na krku",
+          "sources": ["a12_dogstrust_harness"],
+          "paragraphs": [
+            "Většina postrojů se obléká přes hlavu. Dogs Trust upozorňuje, že existují i modely, které se zapínají kolem krku a těla. Ty se hodí psům, kterým nevadí postroj, ale nemají rádi, když jim někdo sahá na hlavu."
+          ]
+        },
+        {
+          "heading": "Postroj nenahrazuje obojek se známkou",
+          "sources": ["a12_dogstrust_harness"],
+          "paragraphs": [
+            "Dogs Trust připomíná, že ve Velké Británii musí pes na veřejnosti nosit obojek se známkou se jménem a adresou majitele, i když chodí v postroji. Pravidla se v jednotlivých zemích liší, známka s kontaktem na obojku ale pomůže v každé situaci, kdy se pes zaběhne."
+          ]
+        },
+        {
+          "heading": "Štěně a pes, který tahá",
+          "sources": ["a12_dogstrust_harness", "dogs_leash_rspca", "dogs_leash_pdsa"],
+          "paragraphs": [
+            "Štěně seznamujte s postrojem, obojkem i vodítkem pomalu a s odměnami. Dogs Trust doporučuje lehké vodítko pevné délky a začít s chůzí na volném vodítku co nejdřív, aby se štěně tahat vůbec nenaučilo.",
+            "Postroj sám tahání nevyřeší. RSPCA radí odměňovat psa vždy, když jde na volném vodítku, aby zjistil, že netahat je nejrychlejší cesta k cíli. PDSA dodává, že psa za tahání nikdy netrestejte ani jím necukejte. Dogs Trust navrhuje jeden postroj nosit, když na trénink není čas a pes smí tahat, a na tréninky používat jiný postroj nebo obojek."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Je lepší postroj, nebo obojek?",
+          "answer": "Na procházky je pro většinu psů podle Dogs Trust bezpečnější a pohodlnější pevný postroj, protože nezatěžuje krk. Obojek se známkou s kontaktem nechte psovi i tak.",
+          "sources": ["a12_dogstrust_harness"]
+        },
+        {
+          "question": "Jaký postroj pro psa, který tahá?",
+          "answer": "Pevný postroj se střihem Y, případně s druhým okem na hrudi a vodítkem se dvěma karabinami. Postrojům, které slibují vyléčit tahání a utahují se, se Dogs Trust radí vyhnout. Tahání se řeší tréninkem.",
+          "sources": ["a12_dogstrust_harness", "dogs_leash_pdsa"]
+        },
+        {
+          "question": "Jak poznám, že postroj dobře sedí?",
+          "answer": "Pod popruh vsunete pohodlně jeden prst, postroj se při pohybu neposouvá a pes se z něj nevyvlékne. Popruhy nemají vést přes ramenní klouby.",
+          "sources": ["a12_dogstrust_harness"]
+        },
+        {
+          "question": "Může štěně nosit postroj?",
+          "answer": "Ano. Zvykejte ho na postroj postupně s odměnami a velikost kontrolujte, jak roste. Dogs Trust doporučuje k tomu lehké vodítko pevné délky.",
+          "sources": ["a12_dogstrust_harness"]
+        }
+      ],
+      "related": [
+        "poradna/jak-zmerit-psa-na-postroj",
+        "poradna/jak-naucit-psa-na-voditku"
+      ],
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "reviewed": "2026-12-20",
+      "image": {
+        "src": "/img/editorial/jak-vybrat-postroj-pro-psa.webp",
+        "thumbnail": "/img/editorial/jak-vybrat-postroj-pro-psa-600.webp",
+        "alt": "Anglický buldok v tyrkysovém postroji na vodítku stojí ve sněhu.",
+        "credit": "Foto: freestocks.org / Pexels",
+        "width": 1200,
+        "height": 800
+      }
+    }
+  ]
+}

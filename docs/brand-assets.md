@@ -62,3 +62,13 @@ lightly softened to stay under the 180 kB cover budget). Pick photos by looking 
 | `pes-v-horku-chladici-podlozka.webp` | Franco Monsalvo | https://www.pexels.com/photo/dog-lying-on-a-field-17837994/ |
 | `prvni-akvarium.webp` | Pham Huynh Tuan Vy | https://www.pexels.com/photo/colorful-fish-in-lush-aquarium-with-greenery-33593382/ |
 
+The five guides in `data/editorial/ahrefs-2026-12.json` (20 December 2026) follow the same rules, quality 82:
+
+| File in `static/img/editorial/` | Photographer | Source |
+| --- | --- | --- |
+| `co-muze-pes-jist-ovoce-zelenina.webp` | Julius Weidenauer | https://www.pexels.com/photo/adorable-dachshund-chewing-carrot-outdoors-35472276/ |
+| `jak-dlouho-zije-morce-kralik-krecek.webp` | Pixabay | https://www.pexels.com/photo/brown-hamster-eating-a-green-leaf-50572/ |
+| `jak-casto-odcervovat-psa-a-kocku.webp` | Tima Miroshnichenko | https://www.pexels.com/photo/a-dog-at-the-clinic-6235650/ |
+| `kolik-stoji-krecek-a-morce.webp` | Wisodo Hadi | https://www.pexels.com/photo/adorable-golden-syrian-hamster-portrait-close-up-33914110/ |
+| `jak-vybrat-postroj-pro-psa.webp` | freestocks.org | https://www.pexels.com/photo/brown-dog-on-snow-covered-ground-6679995/ |
+
