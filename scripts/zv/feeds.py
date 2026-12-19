@@ -3,8 +3,8 @@ offers as zv.offers.normalize_cj.
 
 Feeds are untrusted input. Text becomes plain text, the product URL must be https on the shop's own domain, the image
 https on the shop's domain or a listed image host, and the buy link is built here: an eHub click link with the shop's
-public campaign id (a_bid), an AffiliatePort link, a Dognet deep link of our channel, or a Tradedoubler click link of our
-site and the shop's program. Nothing else from the feed is kept; the raw feed is never stored.
+public campaign id (a_bid), an AffiliatePort link, a Dognet deep link of our channel, a Tradedoubler click link of our
+site and the shop's program, or an Alza product URL with our idp and banner. Nothing else from the feed is kept; the raw feed is never stored.
 """
 import html
 import re
@@ -23,6 +23,9 @@ DOGNET_CHID = "FJnvipXS"       # public: our Dognet channel for zviratkum.cz, pa
 DOGNET_CLICK = f"https://go.dognet.com/?chid={DOGNET_CHID}&url="
 TD_SITE = "3038439"            # public: our Tradedoubler site id, in every click link the products API returns for our token
 TD_EPI = "zviratkum"           # Tradedoubler shares the site with sporteka.cz: epi() tells the two apart in reports
+ALZA_IDP = "9648"              # public: our Alza affiliate id, part of every Alza link
+ALZA_BANNER = "145719"         # public: the zviratkum.cz banner of that account (other sites have their own banners)
+ALZA_SUFFIX = f"?idp={ALZA_IDP}&banner_id={ALZA_BANNER}"
 _TD_CLICK = re.compile(r"https://pdt\.tradedoubler\.com/click\?a\((\d+)\)p\((\d+)\)product\(([\w.-]+)\)ttid\((\d+)\)"
                        r"(?:epi\(([a-z0-9]+)\))?url\(([^()\s]+)\)")
 
@@ -102,6 +105,21 @@ def dognet_click_ok(go, shop):
     return go.startswith(DOGNET_CLICK) and bool(https_host(unquote(go[len(DOGNET_CLICK):]), dest_hosts(shop)))
 
 
+def alza_link(url):
+    """Alza: the feed's product URLs carry the feed owner's idp/banner_id. Keep only the https product URL on alza.cz and
+    append OUR idp and banner (Alza's deep link = product URL + these two parameters). -> buy link or None."""
+    if not https_host(url, {"alza.cz"}):
+        return None
+    u = urlparse(url)
+    return u._replace(query="", fragment="").geturl() + ALZA_SUFFIX
+
+
+def alza_click_ok(go, shop):
+    """True only for an alza.cz https product link whose ONLY query is our idp + banner."""
+    u = urlparse(go or "")
+    return bool(https_host(go, {"alza.cz"})) and u.query == ALZA_SUFFIX[1:] and not u.fragment
+
+
 def _td_parts(go):
     m = _TD_CLICK.fullmatch(go or "")
     return m.groups() if m else None
@@ -134,7 +152,7 @@ def td_click_ok(go, shop):
 
 
 def click_ok(go, shop):
-    return {"affiliateport": ap_click_ok, "dognet": dognet_click_ok, "tradedoubler": td_click_ok}.get(
+    return {"affiliateport": ap_click_ok, "dognet": dognet_click_ok, "tradedoubler": td_click_ok, "alza": alza_click_ok}.get(
         shop.get("network"), ehub_click_ok)(go, shop)
 
 
@@ -222,6 +240,11 @@ def normalize_feed(kind, d, shop, fetched_at):
         url, go = ap_link(shop, url)
         if not url:
             return None, "url_host"
+    elif shop.get("network") == "alza":
+        go = alza_link(url)
+        if not go:
+            return None, "url_host"
+        url = go[:-len(ALZA_SUFFIX)]
     elif shop.get("network") == "dognet":
         if not https_host(url, {shop["domain"]}):
             return None, "url_host"

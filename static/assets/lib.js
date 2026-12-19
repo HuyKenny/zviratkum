@@ -101,7 +101,17 @@ export function tdUrl(value) {
     return dest.protocol === "https:" && !dest.username && !dest.password ? u.href : null;
   } catch { return null; }
 }
-export const partnerUrl = (value) => cjUrl(value) || ehubUrl(value) || apUrl(value) || dognetUrl(value) || tdUrl(value);
+// Alza: an https product URL on alza.cz whose only query is our affiliate id and the zviratkum.cz banner.
+export const ALZA_QUERY = "?idp=9648&banner_id=145719";
+export function alzaUrl(value) {
+  try {
+    const u = new URL(value);
+    if (u.protocol !== "https:" || u.username || u.password || u.port || u.hash) return null;
+    if (u.hostname !== "alza.cz" && !u.hostname.endsWith(".alza.cz")) return null;
+    return u.search === ALZA_QUERY ? u.href : null;
+  } catch { return null; }
+}
+export const partnerUrl = (value) => cjUrl(value) || ehubUrl(value) || apUrl(value) || dognetUrl(value) || tdUrl(value) || alzaUrl(value);
 export function offerFor(product, shop = null, now = Date.now(), hours = STALE_HOURS_DEFAULT) {
   return (product?.o || []).filter((o) => (!shop || o.s === shop) && o.a === "in_stock"
     && Number.isSafeInteger(o.p) && o.p > 0 && !isStale(o, now, hours)).sort((a, b) => a.p - b.p)[0] || null;

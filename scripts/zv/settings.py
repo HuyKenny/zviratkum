@@ -6,7 +6,7 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parent.parent.parent
 EXPECTED_PID = "101951839"      # CJ promotional property "Zviratkum.cz" (verified 6. 12. 2026, docs/cj-integration.md)
-FEED_NETWORKS = ("ehub", "affiliateport", "dognet", "tradedoubler")   # imported by fetch_feeds.py, not the CJ API
+FEED_NETWORKS = ("ehub", "affiliateport", "dognet", "tradedoubler", "alza")   # imported by fetch_feeds.py, not the CJ API
 REQUIRED_LIMITS = ("max_partners", "max_products", "max_offers", "max_offers_per_partner", "max_api_calls", "max_gtin_queries", "max_import_seconds",
                    "max_partner_seconds", "max_response_bytes", "max_retries", "max_build_files", "max_build_bytes",
                    "stale_after_hours", "drop_after_days", "shrink_guard", "history_days", "history_min_points", "max_db_operations",
@@ -38,7 +38,8 @@ def check_shop(s):
     partner API before adding) + feed key ap_<offer>. eHub: 8-hex public campaign id (a_bid, resolved from the eHub
     publisher API, never guessed) + the key of its feed URL in FEEDS_JSON. Dognet: our channel deep link (Dognet picks the
     campaign by the shop domain) + feed key dn_<name>. Tradedoubler: numeric program id and product feed id (from the
-    products API for our token) + feed key td_<fid>."""
+    products API for our token) + feed key td_<fid>. Alza: own affiliate links (idp + zviratkum banner in
+    zv/feeds.py) + feed key alza_<feed id>."""
     if s.get("network") == "cj":
         ok = str(s.get("advertiser", "")).isdigit()
     elif s.get("network") == "ehub":
@@ -50,6 +51,8 @@ def check_shop(s):
     elif s.get("network") == "tradedoubler":
         ok = bool(re.fullmatch(r"\d{3,8}", str(s.get("program") or ""))) and bool(re.fullmatch(r"\d{3,8}", str(s.get("fid") or ""))) \
             and s.get("feed_key") == f"td_{s.get('fid')}"
+    elif s.get("network") == "alza":
+        ok = bool(re.fullmatch(r"alza_\d+", s.get("feed_key") or "")) and s.get("domain") == "alza.cz"
     else:
         ok = False
     if not ok or not re.fullmatch(r"[a-z0-9-]{2,32}", s.get("id") or "") or not s.get("domain"):

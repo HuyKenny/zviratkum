@@ -43,6 +43,8 @@ class ShippingData(unittest.TestCase):
         for sid, shop in shops.items():
             with self.subTest(shop=sid):
                 tariff = shop["shipping"]
+                if tariff is None:          # unverified (data/shops.json _doc): the site says "dopravu ověřte v obchodě"
+                    continue
                 self.assertRegex(tariff["verified"], r"^\d{4}-\d{2}-\d{2}$")
                 self.assertEqual(date.fromisoformat(tariff["verified"]).isoformat(), tariff["verified"])
                 for source in [tariff["sourceUrl"], *tariff.get("sourceUrls", [])]:

@@ -1,5 +1,5 @@
 {
- "_doc": "Allowlist of shops. Only shops listed AND enabled are imported. CJ: advertiser = CJ advertiser CID (not our PID), checked by partners.py. eHub: a_bid = public campaign id resolved from our eHub publisher account (6. 12. 2026, never guessed), Dognet: links use our channel deep link, Dognet picks the campaign by domain (verified by redirect 8. 12. 2026). Tradedoubler: program + fid from the products API for our token (8. 12. 2026). feed_key = key of the feed URL in the FEEDS_JSON secret (URLs carry tokens, never in this repo). include/exclude = regex over the shop's own category path; img_hosts = image CDNs besides the shop domain. shipping: only facts we verified; unknown = null (the site then says 'dopravu ověřte v obchodě'). Shipping methods are indicative public Czech postage in halere, checked against official sources. They exclude own-store pickup, membership and COD; null limits mean unknown, not unlimited. minGoodsH/maxGoodsH are inclusive tariff bands; freeAbove means a strict free-shipping threshold. See docs/shipping-sources.md.",
+ "_doc": "Allowlist of shops. Only shops listed AND enabled are imported. CJ: advertiser = CJ advertiser CID (not our PID), checked by partners.py. eHub: a_bid = public campaign id resolved from our eHub publisher account (6. 12. 2026, never guessed), Dognet: links use our channel deep link, Dognet picks the campaign by domain (verified by redirect 8. 12. 2026). Tradedoubler: program + fid from the products API for our token (8. 12. 2026). Alza: own affiliate links (idp + the zviratkum.cz banner, zv/feeds.py), feed key alza_<feed id>. feed_key = key of the feed URL in the FEEDS_JSON secret (URLs carry tokens, never in this repo). include/exclude = regex over the shop's own category path; img_hosts = image CDNs besides the shop domain. shipping: only facts we verified; unknown = null (the site then says 'dopravu ověřte v obchodě'). Shipping methods are indicative public Czech postage in halere, checked against official sources. They exclude own-store pickup, membership and COD; null limits mean unknown, not unlimited. minGoodsH/maxGoodsH are inclusive tariff bands; freeAbove means a strict free-shipping threshold. See docs/shipping-sources.md.",
  "shops": [
   {
    "id": "superzoo",
@@ -1768,6 +1768,25 @@
    "lw": 360,
    "lh": 103,
    "logo_src": 22727
+  },
+  {
+   "id": "alza",
+   "name": "Alza.cz",
+   "domain": "alza.cz",
+   "network": "alza",
+   "feed_key": "alza_32754",
+   "enabled": true,
+   "include": "^Chovatelské potřeby",
+   "exclude": "(?i)veterin|léčiv|antiparazit",
+   "img_hosts": [
+    "image.alza.cz"
+   ],
+   "shipping": null,
+   "color": "#0087CD",
+   "_note": "19. 12. 2026: Alza affiliate feed 32754 (Google format, pet supplies). Feed links carry the feed's own idp; zv/feeds.py rebuilds every link as product URL + our idp=9648&banner_id=145719 (zviratkum banner). Shipping null: alza.cz answers 403 to our IP, conditions not verified.",
+   "logo": "/img/shops/alza.webp",
+   "lw": 316,
+   "lh": 98
   }
  ]
 }

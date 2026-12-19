@@ -311,3 +311,43 @@ class Tradedoubler(unittest.TestCase):
         S.check_shop(TD_SHOP)
         with self.assertRaises(SystemExit):
             S.check_shop(dict(TD_SHOP, feed_key="td_1"))
+
+
+ALZA = {"id": "alza", "domain": "alza.cz", "network": "alza", "feed_key": "alza_32754", "include": "^Chovatelské potřeby",
+        "exclude": "(?i)veterin|léčiv|antiparazit", "img_hosts": ["image.alza.cz"], "enabled": True}
+ALZA_FEED = """<?xml version="1.0" encoding="utf-8"?><rss xmlns:g="http://base.google.com/ns/1.0" version="2.0"><channel>
+<item><title>Beco Plush Toy - Teddy Medium</title><g:id>CHPrk5828</g:id><g:condition>New</g:condition>
+<link>https://www.alza.cz/beco-plush-toy-teddy-medium-d6100829.htm?idp=2729&amp;banner_id=22435</link>
+<g:image_link>https://image.alza.cz/products/CHPrk5828/CHPrk5828.jpg</g:image_link><g:brand>BeCo</g:brand>
+<g:gtin>5060189752157</g:gtin><g:availability>in stock</g:availability><g:price>385.00</g:price>
+<g:product_type>Chovatelské potřeby|Pro psy|Hračky</g:product_type></item>
+<item><title>Podvrh</title><g:id>X1</g:id><link>https://alza.cz.evil.example/x-d1.htm</link><g:price>10.00</g:price>
+<g:product_type>Chovatelské potřeby|Pro psy</g:product_type></item>
+</channel></rss>""".encode()
+
+
+class AlzaFeed(unittest.TestCase):
+    def test_every_link_carries_our_idp_and_zviratkum_banner_only(self):
+        offers, why = offers_of(ALZA_FEED, ALZA)
+        self.assertEqual(len(offers), 1)
+        o = offers[0]
+        self.assertEqual(o["go"], "https://www.alza.cz/beco-plush-toy-teddy-medium-d6100829.htm?idp=9648&banner_id=145719")
+        self.assertEqual((o["p"], o["gtin"], o["img"]), (38500, "05060189752157", "https://image.alza.cz/products/CHPrk5828/CHPrk5828.jpg"))
+        self.assertEqual(o["cat"], "Chovatelské potřeby | Pro psy | Hračky")
+        self.assertIn("url_host", why)
+        self.assertTrue(F.click_ok(o["go"], ALZA))
+        for bad in (o["go"].replace("145719", "145717"), o["go"].replace("idp=9648", "idp=2729"), o["go"] + "&utm_source=x",
+                    o["go"].replace("https://", "http://"), "https://www.alza.cz.evil.example/x.htm?idp=9648&banner_id=145719"):
+            self.assertFalse(F.click_ok(bad, ALZA), bad)
+
+    def test_only_pet_supplies_are_imported(self):
+        self.assertTrue(S.path_ok(ALZA, "Chovatelské potřeby | Pro kočky | Krmivo"))
+        for path in ("Knihy, hudba, filmy a poukazy | Knihy | Hobby", "Chytrá domácnost | Smart Pet | Výcvikové obojky",
+                     "Chovatelské potřeby | Veterinární péče a krmiva | Antiparazitika | Pro psy"):
+            self.assertFalse(S.path_ok(ALZA, path), path)
+
+    def test_shop_config(self):
+        alza = [s for s in S.shops(network="alza")]
+        self.assertEqual([s["id"] for s in alza], ["alza"])
+        self.assertIsNone(alza[0]["shipping"])
+        self.assertNotIn("http", alza[0]["feed_key"])

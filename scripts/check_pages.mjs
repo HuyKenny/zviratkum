@@ -841,8 +841,9 @@ try {
         /^https:\/\//.test(url.searchParams.get("url") || "");
       const tdOk = url.hostname === "pdt.tradedoubler.com" && url.pathname === "/click" &&
         /^\?a\(3038439\)p\(\d+\)product\([\w.-]+\)ttid\(\d+\)epi\(zviratkum\)url\(https%3A%2F%2F[^()\s]+\)$/.test(url.search);
-      check(url.protocol === "https:" && (cjOk || ehubOk || apOk || dognetOk || tdOk) && !url.username && !url.password && !url.port,
-        "Primary action is not our HTTPS partner link (CJ PID 101951839, eHub 052443b7, AffiliatePort 5453, Dognet FJnvipXS or Tradedoubler 3038439)");
+      const alzaOk = (url.hostname === "alza.cz" || url.hostname.endsWith(".alza.cz")) && url.search === "?idp=9648&banner_id=145719" && !url.hash;
+      check(url.protocol === "https:" && (cjOk || ehubOk || apOk || dognetOk || tdOk || alzaOk) && !url.username && !url.password && !url.port,
+        "Primary action is not our HTTPS partner link (CJ PID 101951839, eHub 052443b7, AffiliatePort 5453, Dognet FJnvipXS, Tradedoubler 3038439 or Alza idp 9648 banner 145719)");
       check(["sponsored", "nofollow", "noopener"].every((rel) => offer.rel.includes(rel)) && offer.target === "_blank",
         "Partner action lost its sponsored relationship or safe new-window attributes");
       check(Number.isFinite(ageHours) && ageHours >= 0 && ageHours <= catalogueMeta.stale_after_hours,

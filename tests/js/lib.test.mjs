@@ -505,3 +505,16 @@ test("Dognet and Tradedoubler links: only our channel / site, our epi tag and an
     td.replace("pdt.tradedoubler.com", "pdt.tradedoubler.com.evil.example"),
   ]) assert.equal(L.partnerUrl(bad), null);
 });
+
+test("Alza links: an https alza.cz product URL with only our idp and the zviratkum.cz banner", () => {
+  const ok = "https://www.alza.cz/beco-plush-toy-teddy-medium-d6100829.htm?idp=9648&banner_id=145719";
+  assert.equal(L.partnerUrl(ok), ok);
+  for (const bad of [
+    "https://www.alza.cz/beco-plush-toy-teddy-medium-d6100829.htm?idp=2729&banner_id=22435",
+    "https://www.alza.cz/x-d1.htm?idp=9648&banner_id=145717",
+    "https://www.alza.cz/x-d1.htm?idp=9648&banner_id=145719&utm_source=x",
+    "http://www.alza.cz/x-d1.htm?idp=9648&banner_id=145719",
+    "https://www.alza.cz.evil.example/x-d1.htm?idp=9648&banner_id=145719",
+    "https://evilalza.cz/x-d1.htm?idp=9648&banner_id=145719",
+  ]) assert.equal(L.partnerUrl(bad), null);
+});
