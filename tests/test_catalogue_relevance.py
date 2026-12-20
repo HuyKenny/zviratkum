@@ -7,7 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import build as B
-from zv import listings as L, taxonomy as T
+from zv import catalog as C, listings as L, taxonomy as T
+from test_core import LIMITS, NOW, SHOPS, offer, raw
 from zv.category_content import guide_for, render_guide
 
 
@@ -23,6 +24,48 @@ class CatalogueRelevance(unittest.TestCase):
         ):
             self.assertEqual(T.classify("Kočky | Klece", title)["category"], expected, title)
         self.assertEqual(T.classify("Kočky | Klece", "Komponenty Rody 3-toaleta bílá Zolux")["species"], "hlodavci")
+
+    def test_merged_bowl_does_not_inherit_the_wrong_shops_cage_branch(self):
+        title = "Miska, keramická, 0,2 l/průměr 12 cm, zelená/béžová"
+        a = offer("a", "1", title, 15900, "08595602581887", cat="Chovatelství | Klece a výběhy")
+        b = offer("b", "2", title + " pro kočky", 16900, "08595602581887", cat="Kočky | Misky")
+        for price in (15900, 17500):
+            a["p"] = price
+            products, _, _ = C.build(raw(a, b), {}, LIMITS, SHOPS, NOW)
+            self.assertEqual(len(products), 1)
+            item = products[0]
+            self.assertEqual((item["species"], item["category"]), ("kocka", "misky"))
+            self.assertTrue(B.comparable(item))
+        self.assertEqual(T.enclosure_category("kocka", "klece", "Voliéra pro kočky + miska"), "klece")
+        self.assertEqual(T.enclosure_category("ptaci", "klece", "Koupací miska"), "klece")
+
+    def test_only_a_previously_bound_in_stock_variant_can_take_a_reserve_slot(self):
+        stock = [offer("a", str(i), f"Granule pro psy typ {i}", 10000) for i in range(4)]
+        target = offer("b", "2", "Zachovat model", 20000, "08595602581887", cat="Psi | Výcvik")
+        slug = "zachovat-model"
+        prior = {"slugs": {"g:08595602581887": slug}}
+        limits = dict(LIMITS, max_products=1)
+
+        def selected(previous):
+            products, _, _ = C.build(raw(*stock, target), previous, limits, SHOPS, NOW, preserved={slug})
+            self.assertEqual(len(products), 1)
+            self.assertFalse(B.comparable(products[0]))
+            return products[0]["slug"]
+
+        self.assertNotEqual(selected({}), slug)
+        self.assertEqual(selected(prior), slug)
+        target["av"] = "out_of_stock"
+        self.assertNotEqual(selected(prior), slug)
+
+    def test_preservation_does_not_displace_a_protected_comparison(self):
+        inputs = [offer("a", "1", "Granule pro psy typ A", 10000, "08595602581887"),
+                  offer("b", "1", "Granule pro psy typ A", 20000, "08595602581887"),
+                  offer("b", "2", "Zachovat model", 10000, "08595602581894")]
+        prior = {"slugs": {"g:08595602581894": "zachovat-model"}}
+        products, _, _ = C.build(raw(*inputs), prior, dict(LIMITS, max_products=1), SHOPS,
+                                 NOW, preserved={"zachovat-model"})
+        self.assertEqual(len(products), 1)
+        self.assertTrue(B.comparable(products[0]))
 
     def test_horse_rugs_and_masks_are_separate(self):
         rule = next(row for row in L.selections("kone") if row["slug"] == "masky-proti-hmyzu")

@@ -15,6 +15,10 @@
 ## Stable product URLs
 - The 17,000-product cap prefers products that were published in the previous build (`live` in `catalog._rank`,
   right after the number of shops), so the indexed set does not churn daily.
+- `data/preserved-products.json` lists public product slugs worth retaining when a
+  catalogue limit would otherwise hide the detail. Only known variant keys with
+  current in-stock offers qualify, after the multi-shop allocation and category
+  minimums, within the same cap. This does not bypass the two-shop indexing rule.
 - Only an unambiguous exact GTIN, pack, brand, species and category match to a live product can
   receive a permanent redirect. No generic redirect is inferred from old category-only records.
   From the first build with snapshots, previously compared products can retain a dated reference

@@ -250,6 +250,22 @@ def _specific_equipment_category(species, title):
     return None
 
 
+def enclosure_category(species, category, title):
+    """Check both shop offers and the final displayed name after multi-shop voting."""
+    if category == "klece" and (species in {"pes", "kocka", "hlodavci"} or intended_species(title) == ("pes", "kocka")):
+        # A product sold for a cage is not necessarily a cage. Restrict overrides
+        # to explicit product names, not accessories bundled with an enclosure.
+        if re.search(r"\bautosedačk\w*\b", title, re.I):
+            category = "cestovani"
+        elif re.search(r"\b(?:sada\s+hraček|hračka)\b", title, re.I):
+            category = "hracky"
+        elif re.search(r"\btoalet\w*\b", title, re.I) and not re.search(r"\bklec\s+s\b", title, re.I):
+            category = "pece"
+        elif re.search(r"\bmiska\b", title, re.I) and not re.search(r"\b(?:klec|voliéra|ohrádka|výběh)\b", title, re.I):
+            category = "misky"
+    return category
+
+
 def classify(path, title, desc="", title_first=False):
     """-> dict with species, category, food_type, life_stage, dog_size, vet_diet; each value or None (= unknown).
     Explicit species intended use wins; otherwise the deepest unambiguous path
@@ -273,17 +289,7 @@ def classify(path, title, desc="", title_first=False):
         if category:
             break
     category = _specific_equipment_category(species, title) or category
-    if category == "klece" and (species in {"pes", "kocka", "hlodavci"} or intended_species(title) == ("pes", "kocka")):
-        # A product sold for a cage is not necessarily a cage. Restrict overrides
-        # to explicit product names, not accessories bundled with an enclosure.
-        if re.search(r"\bautosedačk\w*\b", title, re.I):
-            category = "cestovani"
-        elif re.search(r"\b(?:sada\s+hraček|hračka)\b", title, re.I):
-            category = "hracky"
-        elif re.search(r"\btoalet\w*\b", title, re.I) and not re.search(r"\bklec\s+s\b", title, re.I):
-            category = "pece"
-        elif re.search(r"\bmiska\b", title, re.I) and not re.search(r"\b(?:klec|voliéra|ohrádka|výběh)\b", title, re.I):
-            category = "misky"
+    category = enclosure_category(species, category, title)
     if species == "ryby" and category == "pamlsky" and re.search(
             r"\b(?:JBL\s+ProNovo\s+(?:(?:Bel|Guppy)\s+Grano|Insect\s+Stick)|sera\s+Cichlids?\s+Sticks?)\b", title, re.I):
         # The trade name or shape "sticks" alone does not mean a treat.
