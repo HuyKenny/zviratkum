@@ -99,7 +99,7 @@ def _shop_queue(variants, indexes):
     return result
 
 
-def select(variants, cap, reserve=0.15):
+def select(variants, cap, reserve=0.15, *, preserved=frozenset()):
     """Protect comparable products first, then use the existing reserve for breadth.
 
     Main categories and reviewed child types with six fresh variants receive
@@ -187,6 +187,17 @@ def select(variants, cap, reserve=0.15):
                 break
         active = remaining
 
+    # Previously linked exact variants can return from the capped-out catalogue.
+    # Preserve category minima and the protected multi-shop share before using
+    # a free reserve slot. Never promote an expired or out-of-stock price.
+    if preserved:
+        for index in fresh:
+            if len(picked) >= cap:
+                break
+            if index not in selected and eligible[index] and variants[index]["slug"] in preserved:
+                selected.add(index)
+                picked.append(index)
+
     queues = [_shop_queue(variants, indexes) for key, indexes in sorted(
         buckets.items(), key=lambda item: (not all(item[0]), item[0]))]
     while queues and len(picked) < cap:
@@ -214,7 +225,7 @@ def select(variants, cap, reserve=0.15):
     return [variants[i] for i in picked]
 
 
-def build(raw_by_shop, prev_state, limits, shops, now=None, extras=None):
+def build(raw_by_shop, prev_state, limits, shops, now=None, extras=None, *, preserved=frozenset()):
     """raw_by_shop: {shop_id: {"fetched_at": iso, "offers": [...]}}; prev_state: dict from the last run (or {}).
     Returns (variants, state, report). extras (a list) receives the capped-out variants that still have a current
     offer, best first: they get no page of their own, only a card in listing data (see docs/catalog-extras.md)."""
@@ -255,6 +266,9 @@ def build(raw_by_shop, prev_state, limits, shops, now=None, extras=None):
             final[key] = offs
 
     slugs = dict(prev_state.get("slugs") or {})
+    # Only existing key-to-slug bindings count. Never give a new same-name
+    # product priority on the basis of its title alone.
+    preserved = preserved.intersection(slugs.values()) if preserved else frozenset()
     live = set(prev_state.get("published") or {})
     used = set(slugs.values())
     first_seen = dict(prev_state.get("first_seen") or {})
@@ -276,6 +290,10 @@ def build(raw_by_shop, prev_state, limits, shops, now=None, extras=None):
         for f in ("species", "category", "food_type", "life_stage", "dog_size"):
             vals = [o["cls"][f] for o in offs if o["cls"][f]]
             cls[f] = Counter(vals).most_common(1)[0][0] if vals else None
+        # A shop may vote for a cage without specifying the animal. Another shop
+        # can supply the species, so reconcile the resulting pair with the clean name.
+        if cls["category"] == "klece":
+            cls["category"] = T.enclosure_category(cls["species"], cls["category"], title)
         cls["vet_diet"] = any(o["cls"]["vet_diet"] for o in offs)
         # Same exact variant, known matching classification, product names only.
         # Longer shop names may document a type omitted from the shortest title.
@@ -325,10 +343,13 @@ def build(raw_by_shop, prev_state, limits, shops, now=None, extras=None):
             "offers": out_offers, "min_h": min_h, "n_shops": len(out_offers), "fresh": bool(elig),
             "history": h, "first_seen": first_seen[key], "line": line_key(brand, title), "live": slugs[key] in live,
         })
+    if preserved:
+        active = {v["slug"] for v in variants if v["slug"] in preserved and v["fresh"]}
+        report["preserved_active"] = len(active)
     # cap: products with more shops, a known size and fresh offers first (never by commission - we do not know it)
     if len(variants) > limits["max_products"]:
         report["variants_capped"] = len(variants) - limits["max_products"]
-        chosen = select(variants, limits["max_products"])
+        chosen = select(variants, limits["max_products"], preserved=preserved)
         if extras is not None:
             picked = {v["key"] for v in chosen}
             extras.extend(sorted((v for v in variants if v["key"] not in picked and v["fresh"]), key=_rank))

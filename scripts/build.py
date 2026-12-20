@@ -711,7 +711,11 @@ def main():
         sys.exit("no offers in data/raw - nothing to build (the last deployed version stays live)")
     prev = {} if synthetic else load_state()
     extras = []
-    variants, state, report = C.build(raw, prev, limits, shops, extras=extras)
+    preserved = frozenset(json.loads((APP / "data/preserved-products.json").read_text()))
+    variants, state, report = C.build(raw, prev, limits, shops, extras=extras, preserved=preserved)
+    if not synthetic:
+        restored = sum(v["slug"] in preserved and v["fresh"] for v in variants)
+        print(f'Product continuity: {len(preserved)} reviewed, {report.get("preserved_active", 0)} with a fresh offer, {restored} published')
     extras = extras[:limits["max_extra_products"]]
     report["extra_products"] = len(extras)
     if not any(v["fresh"] for v in variants):
