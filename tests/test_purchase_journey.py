@@ -62,6 +62,7 @@ class PurchaseJourney(unittest.TestCase):
         self.assertIn('hidden aria-label="Nabídka produktu"', html)
         self.assertIn("Cena bez dopravy.", html)
         self.assertIn("Všechny nabídky (4)", html)
+        self.assertEqual(sorted(map(int, re.findall(r'data-price-h="(\d+)"', html))), [cheapest["p"], dearer["p"]])
         self.assertEqual(len(self.links(html, "product_offer")), 4)
 
     def test_no_eligible_offer_keeps_comparison_without_a_primary_purchase_claim(self):

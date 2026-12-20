@@ -88,3 +88,6 @@
   veterinary review. The rodent article separates model purchases from equipment and veterinary care.
 - For Google, inspect `/sitemap.xml` and sample a listing, its pagination, an article and a multi-shop
   product in Search Console. IndexNow and local HTML checks do not confirm Google indexing.
+- Product JSON-LD follows the eligible offers in the visible price table. When a tab stays open
+  across the freshness limit, expired rows leave the aggregate. Expiry of the last row removes
+  the Product node, while the independent BreadcrumbList remains.

@@ -273,7 +273,9 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
         ship = shipping_html(sh, o["p"], weight_g, v["title"])
         u = f'{czk(o["u"])}/{v["ulabel"]}' if o.get("u") and v.get("ulabel") else "–"
         was = f' <s>{czk(o["was"])}</s>' if o.get("was") else ""
-        rows.append(f'<tr class="{"stale" if o["stale"] else ""}" data-offer-at="{esc(o["at"])}"><th scope="row"><span class="offer-shop">{shop_logo(sh)}<span>{esc(sh.get("name", o["shop"]))}</span></span></th>'
+        # Expose only eligible prices (integer haléře) for the time-based JSON-LD update.
+        amount = f' data-price-h="{o["p"]}"' if o["eligible"] else ""
+        rows.append(f'<tr class="{"stale" if o["stale"] else ""}" data-offer-at="{esc(o["at"])}"{amount}><th scope="row"><span class="offer-shop">{shop_logo(sh)}<span>{esc(sh.get("name", o["shop"]))}</span></span></th>'
                     f'<td class="num" data-l="Cena"><b>{czk(o["p"])}</b>{was}</td><td class="num" data-l="Za jednotku">{u}</td><td data-l="Dostupnost">{esc(status)}</td><td data-l="Doprava">{ship}</td>'
                     f'<td data-l="Aktualizováno"><time datetime="{esc(o["at"])}">{local_time(o["at"])}</time></td>'
                     f'<td class="go-c"><a class="btn go" href="{esc(o["go"])}" rel="sponsored nofollow noopener" target="_blank" data-shop="{esc(o["shop"])}" data-placement="product_offer" aria-label="Do obchodu {esc(sh.get("name", o["shop"]))}, otevře se v novém okně">Do obchodu {icon("arrow-right")}</a></td></tr>')
