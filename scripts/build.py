@@ -49,7 +49,7 @@ class Out:
         self.bytes = 0
         self.sitemap = []
         self.pages = set()
-        self.destinations = set()
+        self.links = {}
         self.sigs = {}             # path -> content fingerprint for <lastmod>
         self.rank = {}             # product path -> sort key: the first product sitemap carries the most compared products
 
@@ -72,7 +72,7 @@ class Out:
         self.pages.add(path)
         # Only same-site HTML routes, excluding assets, query strings and fragment identifiers.
         links = re.findall(r'<a [^>]*?href="(/(?:[a-z0-9-]+/)*)(?=["?#])', html)
-        self.destinations.update(set(links) - {path})
+        self.links[path] = set(links) - {path}
         self.write(path + "index.html" if path.endswith("/") else path, html, rewrite=False)
         if index:
             if f'<link rel="canonical" href="{SITE}{path}">' not in html:
@@ -83,13 +83,22 @@ class Out:
             self.sigs[path] = sig or SEO.page_signature(html)
 
     def report_links(self):
-        missing = self.destinations - self.pages
-        orphans = set(self.sitemap) - self.destinations - {"/"}
+        # A pair of pages that link only to each other is still unreachable.
+        reached, pending = set(), ["/"]
+        while pending:
+            path = pending.pop()
+            if path not in reached:
+                reached.add(path)
+                pending.extend(self.links.get(path, ()))
+        missing = {target for paths in self.links.values() for target in paths if target not in self.pages}
+        orphans = set(self.sitemap) - reached
         print(f"SEO: {len(self.sitemap)} canonical sitemap URLs, {len(missing)} missing link targets, "
-              f"{len(orphans)} sitemap pages without incoming links")
+              f"{len(orphans)} sitemap pages unreachable from home")
         for label, paths in (("missing", missing), ("unlinked", orphans)):
             if paths:
                 print(f"SEO {label} (sample): {sorted(paths)[:5]}")
+        if missing or orphans:
+            raise ValueError("unresolved internal links or unreachable sitemap pages")
 
 
 def load_raw(synthetic):
@@ -260,7 +269,7 @@ def comparable(v):
     return bool(v.get("fresh")) and len({o["shop"] for o in v.get("offers", []) if o.get("eligible")}) >= 2
 
 
-def product_page(site, v, shops, limits, features, by_slug, built_iso, species_live=None, category_paths=None, brand_path=None):
+def product_page(site, v, shops, limits, features, by_slug, built_iso, species_live=None, category_paths=None, brand_path=None, *, listed=True):
     elig = sorted((o for o in v["offers"] if o["eligible"]), key=lambda o: (o["p"], o["shop"]))
     best = elig[0] if elig else None
     rows = []
@@ -422,7 +431,7 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
     descr = SEO.fit_sentences(summary) if elig else SEO.product_description(v["title"], 0)
     image = {"src": v["img"], "alt": v["title"]} if v.get("img") else None
     # A product only one shop sells has nothing to compare: the page serves visitors and listings, not the index.
-    return site.layout(f'/produkt/{v["slug"]}/', title, descr, body, crumbs=crumbs, index=comparable(v), extra_head=head, page_class="pg-product", image=image)
+    return site.layout(f'/produkt/{v["slug"]}/', title, descr, body, crumbs=crumbs, index=listed and comparable(v), extra_head=head, page_class="pg-product", image=image)
 
 
 SITEMAP_CHUNK = 5000
@@ -486,6 +495,57 @@ def pager_html(path, n, total):
 
 
 EXTRA_CHUNK = 2000
+
+
+def retained_guides(lists, children_by_species):
+    """Existing search destinations with standalone editorial value when a full listing is unavailable."""
+    guides = {}
+    for sp, parent, child, title in (
+        ("kocka", "klece", None, "Voliéry pro kočky, výběhy a ohrádky"),
+        ("kone", "jezdectvi", "masky-proti-hmyzu", "Masky proti mouchám pro koně"),
+    ):
+        if sp not in children_by_species:
+            continue
+        base = f"/{SPECIES_SLUG[sp]}/"
+        path = base + parent + "/" + (child + "/" if child else "")
+        if child:
+            if (sp, parent) not in lists or any(c["path"] == path for c in children_by_species[sp]):
+                continue
+            spec = next(c for c in L.selections(sp) if c["slug"] == child and c["parent"] == parent)
+            items = [v for v in lists[(sp, parent)] if L.matches_selection(v, spec)]
+        else:
+            if (sp, parent) in lists:
+                continue
+            items = [v for v in lists[(sp, None)] if v.get("category") == parent]
+        current = [v for v in items if v.get("fresh")]
+        if len(current) < MIN_LIST:
+            guides[path] = (sp, parent, child, title, current)
+    return guides
+
+
+def guide_navigation(guides, sp, parent=None):
+    links = [f'<a href="{path}">{esc(title)}: jak vybrat</a>'
+             for path, (animal, category, child, title, _) in guides.items()
+             if animal == sp and (category if child else None) == parent]
+    return ''.join(f'<p class="category-directory-link">{link}</p>' for link in links)
+
+
+def render_retained_guides(site, out, guides, shops, published_paths):
+    for path, (sp, parent, child, title, current) in guides.items():
+        guide = guide_for(sp, parent, child)
+        base = f"/{SPECIES_SLUG[sp]}/"
+        crumbs = [("Úvod", "/"), (L.HUB_H1[sp], base)]
+        if child:
+            crumbs.append((L.category_title(sp, parent), base + parent + "/"))
+        examples = ""
+        if current:
+            examples = ('<section aria-labelledby="priklady"><h2 id="priklady">Aktuální nabídky</h2>'
+                        '<ul class="grid">' + "".join(card(v, shops, i) for i, v in enumerate(current)) + '</ul></section>')
+        body = (f'<header class="catalog-header"><p class="eyebrow">Průvodce výběrem</p><h1>{esc(title)}</h1>'
+                f'<p class="lead">{esc(guide["lead"])}</p></header>{examples}'
+                + render_guide(title, sp, parent, child, published_paths))
+        out.page(path, site.layout(path, f"{title}: jak vybrat | Zvířátkům.cz", SEO.fit_sentences(guide["lead"]),
+                                   body, crumbs=crumbs + [(title, path)], page_class="pg-list"), index=True)
 
 
 def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key, *, description="", navigation="", help_html="", title=None, products_heading=None, canonical_path=None, extra=()):
@@ -674,12 +734,17 @@ def main():
             children_by_species[sp] = children
     published_paths = {f'/{SPECIES_SLUG[sp]}/' + (f'{category}/' if category else '') for sp, category in lists}
     published_paths.update(child['path'] for children in children_by_species.values() for child in children)
+    guides = retained_guides(lists, children_by_species)
+    published_paths.update(guides)
     published_paths.update({'/redakce/', '/kategorie/', '/pruvodce/', '/kalkulacka-krmeni/', '/seznam/', '/porovnat/', '/obchody/'})
     for collection, route in (('guides', 'poradna'), ('checklists', 'vybava'), ('breeds', 'plemena')):
         published_paths.add(f'/{route}/')
         published_paths.update(f'/{route}/{item["slug"]}/' for item in load_editorial()[collection])
     # Incomplete guides must not silently turn an otherwise valid page into thin content.
     category_texts = []
+    for path, (sp, parent, child, title, _) in guides.items():
+        category_texts.append({'path': path, 'canonical': path, 'species': T.SPECIES_LABEL[sp],
+                               'level': 'Průvodce', 'title': title, **guide_metrics(guide_for(sp, parent, child))})
     for sp, category in lists:
         guide = guide_for(sp, category)
         if not guide:
@@ -733,12 +798,16 @@ def main():
     # Preserve the last known date across the signature upgrade on unchanged products.
     previous_mods = prev.get("lastmod", {})
     migrated = {}
+    # A comparison needs a discoverable home. Keep unassigned variants usable by
+    # search and barcode, without claiming an animal or indexing a disconnected island.
+    listed_slugs = {v["slug"] for sp in species_live for v in lists[(sp, None)]}
+    listed_slugs.update(brand_paths)
     # product pages
     for v in variants:
         out.rank[f'/produkt/{v["slug"]}/'] = (-len({o["shop"] for o in v["offers"] if o["eligible"]}), not v.get("live"), v["title"])
         path = f'/produkt/{v["slug"]}/'
         brand = brand_paths.get(v["slug"])
-        index = comparable(v)
+        index = comparable(v) and v["slug"] in listed_slugs
         sig = None
         if index:
             offers = sorted((o["shop"], o["p"]) for o in v["offers"] if o["eligible"])
@@ -748,7 +817,8 @@ def main():
             old = previous_mods.get(path)
             if old and old[0] == SEO.signature(v["title"], v["img"], offers):
                 migrated[path] = [sig, old[1]]
-        out.page(path, product_page(site, v, shops, limits, features, by_slug, built_iso, species_live, lists, brand),
+        out.page(path, product_page(site, v, shops, limits, features, by_slug, built_iso, species_live, lists, brand,
+                                    listed=v["slug"] in listed_slugs),
                  index=index, sig=sig)
 
     # Capped-out products join the category and subcategory filters (not the hubs: they would repeat every row).
@@ -765,6 +835,8 @@ def main():
     report["extra_bytes"] = sum(len(json.dumps(extra_row(v), ensure_ascii=False, separators=(",", ":")).encode()) + 1
                                 for rows in extra_for.values() for v in rows)
 
+    render_retained_guides(site, out, guides, shops, published_paths)
+    print("Buying guides in place of low-stock listings:", sorted(guides))
     # Species hubs, stable parent URLs and finite useful subcategories.
     category_report = {}
     for sp in species_live:
@@ -777,6 +849,7 @@ def main():
                       description=L.description(sp, f=L.facts(lists[(sp, None)])), title=L.hub_title(sp, L.facts(lists[(sp, None)])),
                       products_heading=f'Srovnání cen potřeb pro {SP_DAT[sp]}',
                       navigation=L.category_navigation(entries, f'Kategorie potřeb pro {SP_DAT[sp]}')
+                                 + guide_navigation(guides, sp)
                                  + '<p class="category-directory-link"><a href="/kategorie/">Prohlédnout všechny kategorie</a></p>',
                       help_html=L.hub_help(sp, lists, published_paths))
         category_report[sp] = {"products": len(lists[(sp, None)]), "tiles": len(entries),
@@ -791,7 +864,7 @@ def main():
             subnav = L.category_navigation(L.category_entries(sp, lists, children, c), f'{h1}: podkategorie', f'sub-{c}-h', max_visible=8)
             listing_pages(site, out, path, h1, intro, items, shops,
                           [("Úvod", "/"), (L.HUB_H1[sp], base), (h1, path)], f'{SPECIES_SLUG[sp]}-{c}',
-                          description=L.description(sp, c, f=f), title=L.page_title(L.seo_name(sp, c), f), navigation=subnav,
+                          description=L.description(sp, c, f=f), title=L.page_title(L.seo_name(sp, c), f), navigation=subnav + guide_navigation(guides, sp, c),
                           help_html=L.category_help(sp, c, items, children, published_paths) + buying_guide_links(sp, c, None, published_paths), canonical_path=L.canonical_parent(sp, c, lists),
                           extra=extra_for.get(f'{SPECIES_SLUG[sp]}-{c}', ()))
         for child in children:
@@ -816,7 +889,7 @@ def main():
                                                     + '. Porovnejte ceny českých obchodů a vyberte nejvýhodnější nabídku.'),
                       title=L.page_title(hub["name"], f),
                       products_heading=f'Produkty {hub["name"]}: srovnání cen',
-                      navigation=L.brand_navigation(hub["name"], hub["items"], children))
+                      navigation=L.brand_navigation(hub["name"], hub["items"], children, published_paths))
     if hubs:
         out.page('/znacky/', site.layout('/znacky/', 'Značky krmiv a chovatelských potřeb: srovnání cen | Zvířátkům.cz',
                  'Nejhledanější značky krmiv a chovatelských potřeb: Brit, Royal Canin, Yoggies, Carnilove a další. Všechny produkty značky s cenami českých obchodů.',
@@ -1121,7 +1194,10 @@ def main():
     stale = [old for old in (*URLS.MOVES, *URLS.PARENT_MOVES) if (DIST / old.lstrip("/") / "index.html").exists()]
     if stale:  # a moved listing written under its internal path would 200 while canonicals point elsewhere
         raise SystemExit(f"moved listings still written under internal paths: {stale[:5]}")
+    # The former horse cage listing only contained turnout rugs. Preserve old bookmarks
+    # only while the intended destination exists and there is no real enclosure page.
     redirects = (URLS.public(L.legacy_category_redirects(lists))
+                 + L.reclassified_redirects(published_paths)
                  + URLS.redirect_rules(lambda path: (DIST / path.lstrip("/") / "index.html").exists())
                  + product_rules)
     out.write("/_redirects", URLS.order_redirects(redirects), rewrite=False)     # old listing URLs must stay on the left-hand side
@@ -1143,8 +1219,9 @@ def main():
         kept += 1
     report.update({"temporary_details": kept, "product_redirects": product_rules.count(" 301"),
                    "files": files, "bytes": size, "listings": len(lists), "env": env, "built": built_iso, "synthetic": synthetic,
-                   "indexable_products": sum(1 for v in variants if comparable(v))})
-    print(json.dumps({k: report[k] for k in ("variants", "multi_shop", "indexable_products", "temporary_details", "product_redirects", "listings", "files", "bytes", "split_gtin_groups", "variants_capped", "extra_products", "extra_bytes")}))
+                   "indexable_products": sum(path.startswith("/produkt/") for path in out.sitemap),
+                   "unlisted_comparisons": sum(comparable(v) and v["slug"] not in listed_slugs for v in variants)})
+    print(json.dumps({k: report[k] for k in ("variants", "multi_shop", "indexable_products", "unlisted_comparisons", "temporary_details", "product_redirects", "listings", "files", "bytes", "split_gtin_groups", "variants_capped", "extra_products", "extra_bytes")}))
     if files > limits["max_build_files"] or size > limits["max_build_bytes"]:
         sys.exit(f"build too big: {files} files / {size} bytes (limits {limits['max_build_files']} / {limits['max_build_bytes']}) - not deploying")
     if not synthetic:

@@ -1,0 +1,541 @@
+{
+  "version": 2,
+  "reviewed": "2026-12-20",
+  "sources": {
+    "dog_crate_trust": {
+      "name": "Dogs Trust: výběr klece a postupné zvykání psa",
+      "url": "https://www.dogstrust.org.uk/dog-advice/training/home/crate-training"
+    },
+    "poultry_umn": {
+      "name": "University of Minnesota Extension: chov nosnic a vybavení kurníku",
+      "url": "https://extension.umn.edu/agriculture/animals-and-livestock/poultry/raising-chickens-for-eggs"
+    },
+    "cat_body_kruuse": {
+      "name": "KRUUSE: střihy a tabulky velikostí ochranných oblečků BUSTER",
+      "url": "https://kruuse.com/Files/Files/Downloads/INT_MASTER/BUSTER%20Body%20Suit%20for%20Dogs%20%26%20Cats_Leaflet.pdf"
+    },
+    "cat_body_cp": {
+      "name": "Cats Protection: kdy má oblečení pro kočku smysl",
+      "url": "https://www.cats.org.uk/cats-blog/is-it-ok-to-dress-up-your-cat"
+    },
+    "bhs_bedding": {
+      "name": "British Horse Society: druhy podestýlek a jejich vlastnosti",
+      "url": "https://www.bhs.org.uk/horse-care-and-welfare/health-care-management/stable-management-and-bedding/bedding-types/"
+    },
+    "stable_play": {
+      "name": "HorseWorld: podněty a vybavení pro koně ve stáji",
+      "url": "https://www.horseworld.org.uk/welfare/horse-welfare-advice/enriching-the-environment-for-stabled-horses/"
+    },
+    "likit_size": {
+      "name": "Likit: provedení náplně Little Likit a kompatibilní držáky",
+      "url": "https://www.likit.co.uk/product/little-likit-250g/"
+    }
+  },
+  "profiles": {
+    "buy_kocka_klece": {
+      "lead": "Voliéra pro kočky může navazovat na okno nebo stát samostatně na zahradě. U skládací ohrádky zkontrolujte i horní díl. Porovnejte rozměry po sestavení, způsob zavírání a cenu celé sady.",
+      "intro": "Začněte cestou z bytu ven. Pokud kočka projde z obýváku dvířky rovnou do voliéry, může se vrátit, když ji něco vyplaší. U samostatného výběhu je potřeba předem vymyslet, jak do něj kočku přenesete a jak otevřete dveře při úklidu. Lehkou ohrádku se zipem posuzujte zvlášť.",
+      "criteria": [
+        {
+          "label": "Napojení na dům",
+          "why": "U okna může překážet parapet, klika nebo síť proti hmyzu.",
+          "check": "Výšku vstupu od země, směr otevírání okna a rozměry spojovacího dílu."
+        },
+        {
+          "label": "Uzavření shora i u země",
+          "why": "Na fotografii zepředu často není vidět, kde končí pletivo a co tvoří dno.",
+          "check": "Střechu, mezery u prahu a způsob upevnění spodního okraje na vašem podkladu."
+        },
+        {
+          "label": "Vstup pro člověka",
+          "why": "Dvířky pro kočku nemusí projít přepravka ani největší police.",
+          "check": "Světlou šířku dveří, polohu západky a místo pro otevření dveří ven."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Jak velká bude voliéra po sestavení",
+          "paragraphs": [
+            "Půdorys si vyznačte páskou. U výběhu 160 × 160 cm zabere čtverec na zemi 2,56 m². Výška 162 cm přidá místo pro vyvýšená odpočívadla, ale dospělý člověk se při úklidu nejspíš bude muset sklonit. Do vyznačeného prostoru zkuste umístit úkryt a nechte volnou cestu od vstupu.",
+            "Zkontrolujte také půdorys včetně přesahu střechy. U zdi bývá překážkou okap, na balkoně otevírání dveří. Ověřte, zda výrobce počítá s montáží na dlažbu, do země nebo ke stěně. Jedna sada kotev nemusí vyhovovat všem třem způsobům."
+          ]
+        },
+        {
+          "heading": "Kam dát police, úkryt a škrabadlo",
+          "paragraphs": [
+            "Z místa u okna by kočka měla mít na výběr, jestli bude pozorovat okolí, nebo se schová. Cats Protection doporučuje myslet na přístup zpět domů a možnosti lezení i úkrytu. Zkontrolujte stín v různých částech dne. Odpoledne může být u prosklených dveří úplně jiné prostředí než ráno.",
+            "U více koček si do plánku zakreslete cestu z horní police dolů. Pokud vede jediným průchodem, může ho druhá kočka snadno obsadit. Před nákupem dalších pater se podívejte, kam se dají připevnit a jakou zátěž výrobce dovoluje."
+          ]
+        },
+        {
+          "heading": "Kolik stojí hotový výběh",
+          "paragraphs": [
+            "Sečtěte rám, pletivo, střešní díl, kotvení a případný spojovací tunel. Připočtěte dopravu velkých balíků. U levnější nabídky otevřete seznam dílů a zkontrolujte, jestli kupujete celou sestavu, nebo jen rozšíření pro konkrétní základní model."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "question": "Co znamená označení catio?",
+          "answer": "Jde o uzavřený venkovní prostor pro kočku. Může mít podobu menší konstrukce u okna i velké zahradní voliéry spojené s domem."
+        },
+        {
+          "question": "Stačí na balkon skládací ohrádka?",
+          "answer": "Ohrádka sama neřeší zabezpečení balkonu. Ověřte určení výrobku, uzavření horního dílu a všechny mezery včetně prostoru pod zábradlím."
+        },
+        {
+          "question": "Jak srovnat dvě stejně velké voliéry?",
+          "answer": "Vedle vnitřních rozměrů porovnejte počet dveří, způsob kotvení, přístup při čištění a obsah balení. Zvlášť oceňte díly, které budete dokupovat."
+        }
+      ],
+      "links": [
+        {
+          "path": "/kocky/dvirka/",
+          "label": "Dvířka a zábrany pro kočky"
+        },
+        {
+          "path": "/kocky/pelisky/skrabadla/",
+          "label": "Škrabadla pro kočky"
+        },
+        {
+          "path": "/kocky/cestovani/prepravky/",
+          "label": "Přepravky pro kočky"
+        }
+      ],
+      "sources": [
+        "eq_catio"
+      ],
+      "comparison": {
+        "title": "Tři možnosti podle umístění",
+        "columns": [
+          "Provedení",
+          "Kdy o něm uvažovat",
+          "Co přeměřit"
+        ],
+        "rows": [
+          [
+            "Voliéra u domu",
+            "Přímá cesta oknem nebo dvířky.",
+            "Napojení na fasádu a výšku prahu."
+          ],
+          [
+            "Samostatný výběh",
+            "Na zahradě je místo pro celou uzavřenou sestavu.",
+            "Půdorys, přesah střechy a prostor před vstupem."
+          ],
+          [
+            "Skládací ohrádka",
+            "Krátkodobé použití pod dohledem podle návodu.",
+            "Průměr po rozložení, horní kryt a rozměr při přepravě."
+          ]
+        ]
+      }
+    },
+    "buy_pes_klece": {
+      "lead": "Klec pro psa do bytu vybírejte podle vnitřních rozměrů, ohrádku podle plochy po sestavení. Klece určené do auta najdete v kategorii cestování.",
+      "intro": "Domácí klec může psovi nabídnout klidné místo s otevřenými dvířky. Ohrádka z více dílů umožní oddělit část pokoje a nechat vedle pelíšku prostor na vodu a pohyb. Při výběru si proto nejdřív ujasněte, co potřebujete od vybavení každý den.",
+      "criteria": [
+        {
+          "label": "Vnitřní rozměry",
+          "why": "Výška skládací klece včetně madla není její vnitřní výška.",
+          "check": "Místo uvnitř po vložení matrace a vysouvací vany."
+        },
+        {
+          "label": "Umístění dveří",
+          "why": "Vstup na krátké straně může po přisunutí ke stěně překážet v průchodu.",
+          "check": "Umístění dvířek a prostor pro otevření až k bočnici."
+        },
+        {
+          "label": "Délka panelů",
+          "why": "Stejný počet dílů lze sestavit do různých tvarů.",
+          "check": "Rozměry jednoho dílu, počet spojek a způsob zajištění na podlaze."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Jak změřit psa před objednáním",
+          "paragraphs": [
+            "Změřte stojícího psa od podlahy k nejvyššímu bodu hlavy a poté délku těla. Podívejte se také, kolik místa zabere, když se natáhne na oblíbeném pelíšku. Podle Dogs Trust se pes potřebuje uvnitř volně postavit, otočit, sednout si a natáhnout se. Do plánku zakreslete i misku na vodu.",
+            "U štěněte se zeptejte na přepážku, pokud chcete využívat větší model i v dospělosti. Zkontrolujte, že se dá přemístit a neblokuje druhá dvířka."
+          ]
+        },
+        {
+          "heading": "Příklad sestavení ohrádky z osmi panelů",
+          "paragraphs": [
+            "Osm stejně dlouhých dílů po 60 cm vytvoří čtverec o straně přibližně 120 cm. Přeskupením na obdélník se třemi panely na delší straně získáte přibližně 180 × 60 cm. Obvod zůstává stejný, využitelná plocha se zmenší z 1,44 na 1,08 m². Jde o výpočet půdorysu, vhodnou velikost posuzujte podle svého psa."
+          ]
+        },
+        {
+          "heading": "První dny doma",
+          "paragraphs": [
+            "Dvířka zajistěte v otevřené poloze, dovnitř dejte známou deku a dopřejte psovi čas na prozkoumání. Nenutit psa dovnitř je důležitější než rychlost nácviku. Pokud pes zůstává neklidný, vraťte se k jednoduššímu kroku. Klec nepoužívejte k trestání."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "question": "Můžu dát domácí klec do auta?",
+          "answer": "Použití při přepravě musí výrobce výslovně uvádět. Prověřte možnosti upevnění i rozměr otvoru kufru."
+        },
+        {
+          "question": "Kdy využiju dvoje dvířka?",
+          "answer": "Když potřebujete klec občas otočit nebo ji přesouváte mezi místnostmi s odlišným uspořádáním."
+        },
+        {
+          "question": "Co je součástí základní ceny?",
+          "answer": "U každé velikosti zvlášť ověřte vanu, přepážku, podložku a spojovací díly. Fotografie mohou zobrazovat volitelné příslušenství."
+        }
+      ],
+      "links": [
+        {
+          "path": "/psi/klece/klece/",
+          "label": "Klece pro psy do domácnosti"
+        },
+        {
+          "path": "/psi/klece/ohradky/",
+          "label": "Ohrádky pro psy"
+        },
+        {
+          "path": "/psi/cestovani/klece-do-auta/",
+          "label": "Klece pro psa do auta"
+        }
+      ],
+      "sources": [
+        "dog_crate_trust"
+      ]
+    },
+    "buy_farma_klece": {
+      "lead": "Kurník, výběh nebo samostatné snáškové hnízdo? U kurníku porovnejte vnitřní půdorys a přístup k hřadům. U výběhu ověřte rozměry panelů a způsob napojení na kurník.",
+      "intro": "Údaj o počtu slepic na krabici berte jako výchozí. Dvě sestavy pro stejný počet nosnic mohou mít podobnou celkovou délku, ale různě velkou uzavřenou část. Zjistěte, jak je rozdělen prostor na noc, kde jsou snášková hnízda a jak se dostanete dovnitř při výměně podestýlky.",
+      "criteria": [
+        {
+          "label": "Půdorys kurníku",
+          "why": "Celkový rozměr může zahrnovat výběh i boční hnízdo.",
+          "check": "Vnitřní rozměry uzavřené části a polohu hřadů."
+        },
+        {
+          "label": "Přístup pro úklid",
+          "why": "Malým otvorem pro drůbež těžko vyndáte velkou zásuvku.",
+          "check": "Kam se vyklápí střecha a kolik místa potřebuje výsuvné dno."
+        },
+        {
+          "label": "Spojení s výběhem",
+          "why": "Hotový výběh nemusí navazovat na otvor ve stěně kurníku.",
+          "check": "Výšku průchodu, šířku rampy a obsah montážní sady."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Jak číst výkres sestavy",
+          "paragraphs": [
+            "Na výkresu si označte zvlášť uzavřenou část, výběh a přístupové cesty. Například celek dlouhý tři metry může mít jen metr dlouhý kurník. Pokud výrobce jednotlivé části nekótuje, vyžádejte si rozměry předem. U nabídky bez půdorysu se snadno zamění plocha výběhu za prostor pro nocování."
+          ]
+        },
+        {
+          "heading": "Kde budou vejce a kudy projdete s podestýlkou",
+          "paragraphs": [
+            "Naplánujte trasu od branky až k hnízdům. Pro sběr vajec zvenku potřebujete volný prostor u bočního víka. Pro důkladné čištění zase oceníte vyjímatelné hřady a otvor, kterým projde nádoba s podestýlkou. Zvažte, zda půjdou jednotlivé díly vyměnit bez rozebrání celé stavby.",
+            "Na místě ověřte odvod vody, větrací otvory a možnost uzavření výběhu. Vybavení pro nosnice vybírejte podle velikosti chovaného plemene. Rozměry pro slepice nepřenášejte automaticky na jiné druhy drůbeže."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je snáškové hnízdo celý kurník?",
+          "answer": "Je to jen místo ke snášení vajec. Samostatnou nabídku hnízda porovnávejte s hnízdem stejného provedení."
+        },
+        {
+          "question": "Co zjistit u výběhu bez střechy?",
+          "answer": "Ověřte, jak lze uzavřít horní část a zda se krycí panely dokupují. Započítejte jejich cenu do celé sestavy."
+        },
+        {
+          "question": "Co zkontrolovat u montovaného kurníku?",
+          "answer": "Projděte seznam dílů, požadavky na základ, přístup pro montáž a dopravu všech balíků."
+        }
+      ],
+      "links": [
+        {
+          "path": "/drubez-a-hospodarska-zvirata/klece/kurniky/",
+          "label": "Kurníky pro slepice"
+        },
+        {
+          "path": "/drubez-a-hospodarska-zvirata/klece/snaskova-hnizda/",
+          "label": "Snášková hnízda"
+        },
+        {
+          "path": "/poradna/kurnik-pro-slepice-kolik-mista/",
+          "label": "Kolik místa potřebují slepice v kurníku"
+        }
+      ],
+      "sources": [
+        "poultry_umn"
+      ]
+    },
+    "buy_kocka_obleceni": {
+      "lead": "U ochranného body pro kočku rozhoduje místo, které má zakrýt, a rozměry konkrétního střihu. Porovnejte tabulku výrobce, polohu zapínání a přístup na toaletu.",
+      "intro": "Ochranné oblečky pro kočky se často prodávají pod společným názvem v několika délkách. U každé nabídky ověřte, že jde o kočičí střih. Pokud má body chránit ránu po zákroku, nechte si od veterináře potvrdit vhodné provedení, dobu nošení i způsob kontroly rány.",
+      "criteria": [
+        {
+          "label": "Délka trupu",
+          "why": "Obchody mohou uvést délku kočky nebo samotného oblečku.",
+          "check": "Mezi kterými body výrobce délku měří."
+        },
+        {
+          "label": "Obvod hrudníku",
+          "why": "Dvě kočky stejné délky mohou mít jiný obvod.",
+          "check": "Tabulku pro konkrétní řadu a umístění měřicí pásky."
+        },
+        {
+          "label": "Otvory a zapínání",
+          "why": "Střih určuje, které místo na těle zůstane volné.",
+          "check": "Pohled na břišní díl, švy, zapínání a výřez u ocasu."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Jak číst velikost v názvu",
+          "paragraphs": [
+            "U nabídky s údajem 33 cm a velikostí XXS si poznamenejte oba údaje i název výrobce. Potom najděte tabulku ke stejné modelové řadě. Například KRUUSE u řady BUSTER pracuje s délkou těla i obvody. Písmeno z obalu jiné značky vám samo o sobě vhodný rozměr neurčí.",
+            "Pokud některá míra vychází do jiné velikosti než zbývající dvě, ověřte střih s prodejcem nebo veterinářem. Příliš volný i těsný obleček může být pro konkrétní účel nevhodný."
+          ]
+        },
+        {
+          "heading": "Co si připravit před návratem z ordinace",
+          "paragraphs": [
+            "Prohlédněte si návod k oblékání a sundávání. U některých provedení potřebujete přístup k zapínání na hřbetě, u dalších v zadní části těla. Zjistěte, jak se postupuje při použití toalety a jestli lze kryté místo kontrolovat bez úplného svlečení.",
+            "Přečtěte si pokyny k praní a sušení. Pokud podle veterináře musí mít kočka ochranu i během praní, zahrňte do ceny náhradní kus nebo jinou doporučenou pomůcku."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "question": "Můžu použít tabulku pro malého psa?",
+          "answer": "Zvolte tabulku ke kočičí variantě. Poloha otvorů a proporce se mohou lišit i při stejné délce zad."
+        },
+        {
+          "question": "Je body vhodné místo límce?",
+          "answer": "Záleží na umístění rány a doporučení veterináře. Body některé části těla vůbec nezakrývá."
+        },
+        {
+          "question": "Jak porovnat nabídky se stejnou fotografií?",
+          "answer": "Hledejte kód výrobku, verzi střihu a rozměry. Pro několik velikostí se často používá jedna fotografie."
+        }
+      ],
+      "links": [
+        {
+          "path": "/kocky/pece/",
+          "label": "Péče a hygiena pro kočky"
+        },
+        {
+          "path": "/kocky/cestovani/prepravky/",
+          "label": "Přepravky pro kočky"
+        }
+      ],
+      "sources": [
+        "cat_body_kruuse",
+        "cat_body_cp"
+      ]
+    },
+    "buy_kone_stelivo": {
+      "lead": "Hobliny, slámu a další podestýlky pro koně porovnávejte podle spotřeby na jeden box. Zjistěte, zda výrobce uvádí objem slisovaného balíku, nebo objem po rozbalení.",
+      "intro": "Kolik stojí měsíc podestýlání, zjistíte ze dvou údajů. Prvním je počet balíků na založení čistého boxu, druhým množství na průběžné doplňování. Obě hodnoty si zapisujte zvlášť, protože při běžné údržbě nemusíte měnit celou vrstvu.",
+      "criteria": [
+        {
+          "label": "Objem a hmotnost",
+          "why": "Litr popisuje prostor, kilogram hmotnost. Různé materiály se při přepravě lisují odlišně.",
+          "check": "Jednotku na obalu a údaj o objemu po rozvolnění."
+        },
+        {
+          "label": "Každodenní práce",
+          "why": "Velikost hoblin ovlivní, jakým nářadím se s nimi bude pracovat.",
+          "check": "Doporučený způsob vybírání a pokyny pro založení vrstvy."
+        },
+        {
+          "label": "Skladování",
+          "why": "Cena palety dává smysl jen tehdy, když ji máte kam uložit.",
+          "check": "Půdorys palety, místo pro složení a možnosti suchého skladování."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Výpočet ceny na jeden box",
+          "paragraphs": [
+            "Modelový příklad počítá se čtyřmi balíky při založení a s jedním dalším každý týden. Za první čtyři týdny tak spotřebujete osm balíků. Při ceně 240 Kč za kus vychází materiál na 1 920 Kč. V dalších čtyřech týdnech bez kompletní výměny by stejným tempem stačily čtyři balíky za 960 Kč. Čísla ilustrují výpočet, skutečnou spotřebu zjistíte ve své stáji."
+          ]
+        },
+        {
+          "heading": "Co ověřit před nákupem celé palety",
+          "paragraphs": [
+            "U slámy a hoblin se kromě objemu liší také prašnost, způsob zpracování a nároky na uskladnění. British Horse Society shrnuje rozdíly jednotlivých materiálů. Zvažte, jaký způsob údržby používá vaše stáj a jak nakládá s použitou podestýlkou.",
+            "Při zkušebním nákupu si poznamenejte dobu práce, množství odpadu i počet balíků. Náklady na dopravu rozpočítejte na skutečně dodané množství."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je 500 litrů vždy méně než 675 litrů podestýlky?",
+          "answer": "Pokud jeden údaj označuje lisované balení a druhý rozvolněný materiál, samotná čísla nestačí. Porovnávejte stejný stav."
+        },
+        {
+          "question": "Lze přepočítat kilogramy na litry?",
+          "answer": "Pro konkrétní materiál potřebujete doloženou objemovou hmotnost ve stejném stavu. Univerzální přepočet neexistuje."
+        },
+        {
+          "question": "Patří přípravek na ošetření podlahy do ceny podestýlky?",
+          "answer": "Veďte ho samostatně jako provozní výdaj. Jeho balení neposkytuje stejný objem jako balík podestýlky."
+        }
+      ],
+      "links": [
+        {
+          "path": "/kone/pece/",
+          "label": "Péče o koně"
+        },
+        {
+          "path": "/kone/",
+          "label": "Vybavení pro koně"
+        }
+      ],
+      "sources": [
+        "bhs_bedding"
+      ]
+    },
+    "buy_kone_hracky": {
+      "lead": "Hračky pro koně zahrnují závěsné modely do boxu, držáky, podložky i samostatné náplně. Před porovnáním cen zjistěte, co přesně je součástí balení.",
+      "intro": "Samostatná náplň vypadá na fotografii často stejně jako součást kompletního setu. Pokud vybíráte první hračku do boxu, poznamenejte si název držáku a přesnou řadu náplně. U dalšího nákupu už můžete porovnávat jen cenu shodné náplně.",
+      "criteria": [
+        {
+          "label": "Obsah sady",
+          "why": "Pod jedním obchodním názvem se prodává samotný držák i startovací sada.",
+          "check": "Položky v balení včetně závěsu a první náplně."
+        },
+        {
+          "label": "Kompatibilita",
+          "why": "Stejná značka vyrábí různé formáty náplní.",
+          "check": "Seznam podporovaných modelů, průměr a hmotnost."
+        },
+        {
+          "label": "Umístění",
+          "why": "Závěsný model a podložka vyžadují rozdílný prostor.",
+          "check": "Návod, způsob upevnění a přístup při čištění."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Držák už máte, jak najít vhodnou náplň?",
+          "paragraphs": [
+            "Začněte označením na držáku nebo původním obalu. Například Little Likit má vlastní řadu náplní. Stejná příchuť ve větším balení ještě nezaručuje stejný způsob uchycení. Pokud prodejce uvede jen značku, porovnejte kód výrobce s návodem k držáku."
+          ]
+        },
+        {
+          "heading": "Cena při prvním nákupu a po doplnění",
+          "paragraphs": [
+            "Spočítejte si cenu sady a dvou dalších kompatibilních náplní. Vedle ní si napište cenu samostatného držáku a tří náplní, pokud sada obsahuje jednu. Teprve teď srovnáváte stejný obsah. U jedlých náplní respektujte pokyny výrobce a celkový krmný režim koně.",
+            "Před umístěním do boxu ověřte, že zvolený způsob zavěšení výrobce připouští. Zjistěte, zda lze opotřebované součásti vyměnit. HorseWorld popisuje další způsoby, jak koni během pobytu ve stáji nabídnout různé podněty."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "question": "Je v balení náplně také držák?",
+          "answer": "Rozhoduje seznam dílů. Pokud je uvedena jen náhradní náplň, s držákem v ceně nepočítejte."
+        },
+        {
+          "question": "Proč se liší cena dvou stejných příchutí?",
+          "answer": "Zkontrolujte formát, hmotnost a počet kusů. U multipacku rozpočítejte cenu na jednu kompatibilní náplň."
+        },
+        {
+          "question": "Musí každá hračka obsahovat krmivo?",
+          "answer": "Existují také samostatné hračky bez jedlé náplně. U konkrétního provedení ověřte místo použití a způsob údržby."
+        }
+      ],
+      "links": [
+        {
+          "path": "/kone/pamlsky/",
+          "label": "Pamlsky pro koně"
+        },
+        {
+          "path": "/kone/krmivo/",
+          "label": "Krmiva pro koně"
+        }
+      ],
+      "sources": [
+        "stable_play",
+        "likit_size"
+      ]
+    },
+    "buy_kone_vycvik": {
+      "lead": "Vybavení pro výcvik koní vybírejte podle konkrétního cviku a pokynů trenéra. U řemenů a lan porovnejte délku, zakončení a rozsah nastavení. U pamlskovníků sledujte způsob uchycení.",
+      "intro": "Při objednávce si nejdřív oddělte pomůcky, které nosí člověk, od součástí výstroje koně. Uzavíratelný pamlskovník vybíráte podle toho, jak se vám s ním pracuje. U výstroje potřebujete znát konkrétní provedení, které vám trenér ukázal, a návaznost na ostatní vybavení.",
+      "criteria": [
+        {
+          "label": "Délka řemenu",
+          "why": "Celková délka včetně koncovek se může lišit od délky po zapnutí.",
+          "check": "Nejkratší i nejdelší nastavitelné zapnutí."
+        },
+        {
+          "label": "Způsob zakončení",
+          "why": "Na fotografii nemusí být všechna poutka a karabiny vidět.",
+          "check": "Detail obou konců a počet kusů v ceně."
+        },
+        {
+          "label": "Přístup k odměnám",
+          "why": "Pamlskovník může mít klip, opasek nebo jen průvlek.",
+          "check": "Šířku opasku, uzávěr a možnost vyčistit vnitřek."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Jak porovnat dvě nabídky stejného řemenu",
+          "paragraphs": [
+            "Požádejte o délku měřenou ve stejných bodech. U pružných částí se zeptejte, jestli prodejce měřil materiál bez zatížení. Pokud jedna nabídka uvádí délku celé pomůcky a druhá jen středního dílu, z údajů nelze určit, která má větší rozsah."
+          ]
+        },
+        {
+          "heading": "Při výběru rozlišujte účel",
+          "paragraphs": [
+            "Nákrční řemen, lonž a vyvazovací pomůcka se liší konstrukcí i použitím. Při nákupu podle doporučení si vezměte fotografii označení nebo kód konkrétního modelu. Nastavení a vhodnost pro koně proberte s trenérem, který zná koně i zamýšlený cvik.",
+            "Pamlskovník si naopak zkuste představit při běžném nošení s bundou nebo v rukavicích. Zjistěte, zda se dá otevřít jednou rukou a po použití vyprázdnit bez zbytků v rozích."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "question": "Znamená jeden kus vždy kompletní pár?",
+          "answer": "U párových pomůcek musí nabídka výslovně uvádět oba díly. Ověřte cenu za kompletní sestavu."
+        },
+        {
+          "question": "Stačí u lana znát délku?",
+          "answer": "Porovnejte také materiál, průměr, zakončení a určení výrobce."
+        },
+        {
+          "question": "Co si poznamenat před výměnou výstroje?",
+          "answer": "Uložte si název řady, velikost, fotografii koncovek a rozměry původního výrobku."
+        }
+      ],
+      "links": [
+        {
+          "path": "/kone/jezdectvi/lonzovani/",
+          "label": "Pomůcky na lonžování"
+        },
+        {
+          "path": "/kone/jezdectvi/ohlavky-a-voditka/",
+          "label": "Ohlávky a vodítka"
+        },
+        {
+          "path": "/kone/pamlsky/",
+          "label": "Pamlsky pro koně"
+        }
+      ],
+      "sources": []
+    }
+  },
+  "categories": {
+    "kocka/klece": "buy_kocka_klece",
+    "pes/klece": "buy_pes_klece",
+    "farma/klece": "buy_farma_klece",
+    "kocka/obleceni": "buy_kocka_obleceni",
+    "kone/stelivo": "buy_kone_stelivo",
+    "kone/hracky": "buy_kone_hracky",
+    "kone/vycvik": "buy_kone_vycvik"
+  }
+}

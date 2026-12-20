@@ -153,7 +153,8 @@ def select(variants, cap, reserve=0.15):
         # Giving both a turn would favour the parent's first alphabetical type.
         if key[0] == 0 and (key[1], key[2]) in covered_parents:
             continue
-        if len(indexes) < 6:
+        if len(indexes) < 6 and key not in {(0, "kocka", "klece", ""),
+                                             (1, "kone", "jezdectvi", "masky-proti-hmyzu")}:
             continue
         count = sum(index in selected for index in indexes)
         if count >= 6:

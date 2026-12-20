@@ -3844,8 +3844,8 @@
       ]
     },
     "demand_equipment_kone_jezdectvi_masky_proti_hmyzu": {
-      "lead": "Masky proti hmyzu pro koně s různým zakrytím uší a nosu. Vybírejte podle střihu, velikosti a zapínání; případné UV vlastnosti ověřujte u konkrétního modelu.",
-      "intro": "Masky pro koně se liší rozsahem zakrytí, konstrukcí síťoviny a způsobem upevnění. Model bez uší není stejnou variantou jako maska s ušními díly nebo prodlouženým nosem. Při výběru proto nejprve určete potřebný střih a až potom srovnávejte stejné velikosti a provedení.",
+      "lead": "Maska proti mouchám pro koně může krýt jen okolí očí, ale také uši nebo nos. Porovnejte střihy a zjistěte, jak číst tabulku velikostí pro Pony, Cob a Full.",
+      "intro": "Nejdřív se podívejte, kde má kůň na hlavě nejméně místa pod stávající maskou. Jestli síťka u očí nedrží tvar, větší obvod pod čelistí sám o sobě problém nevyřeší. Při porovnávání nabídek sledujte také tvar síťky, polohu švů a způsob zapínání.",
       "criteria": [
         {
           "label": "Rozsah zakrytí",
@@ -3868,6 +3868,13 @@
           "heading": "Stejná kolekce může obsahovat více střihů",
           "paragraphs": [
             "Výrobci nabízejí varianty bez uší, s ušima a s různým nosním dílem. Na fotografii může být odnímatelná část, kterou obchod prodává zvlášť. Před porovnáním ceny si proto zapište přesné označení varianty a přečtěte obsah balení. Název celé řady nestačí k určení, jakou část hlavy maska zakrývá."
+          ]
+        },
+        {
+          "heading": "Jak porovnat velikosti Pony, Cob a Full",
+          "paragraphs": [
+            "V návodu si nejdřív najděte obrázek s měřicími body. Některé tabulky uvádějí rozměr hotové masky, jiné míry hlavy. U prvního typu se hodí rozložit dobře padnoucí masku na stůl a porovnat délku i šířku ve stejných bodech. U druhého postupujte přímo podle návodu pro měření koně.",
+            "Příklad z tabulky Horseware Amigo bez uší ukazuje, proč je potřeba znát konkrétní střih. U velikosti Pony uvádí výrobce rozměry masky 50 × 90 cm, u Cob 55 × 96 cm. Rozdíl tedy není stejný v obou směrech. Tato čísla platí jen pro uvedený model a nelze je přenést na jiné značky."
           ]
         },
         {
@@ -3901,7 +3908,41 @@
       "sources": [
         "editorial_root_flymask"
       ],
-      "links": []
+      "links": [
+        {
+          "label": "Ohlávky a vodítka pro koně",
+          "path": "/kone/jezdectvi/ohlavky-a-voditka/"
+        },
+        {
+          "label": "Deky pro koně včetně výběhových",
+          "path": "/kone/jezdectvi/deky/"
+        }
+      ],
+      "comparison": {
+        "title": "Které části hlavy má maska zakrýt?",
+        "columns": [
+          "Provedení",
+          "Co porovnat",
+          "Co může v ceně chybět"
+        ],
+        "rows": [
+          [
+            "Bez uší",
+            "Vykrojení u kořene uší a tvar síťky před očima.",
+            "Samostatná ochrana uší."
+          ],
+          [
+            "S ušima",
+            "Délka a šířka ušních dílů, pružnost materiálu a poloha švů.",
+            "Zakrytí nosu u kratších střihů."
+          ],
+          [
+            "S prodlouženým nosem",
+            "Délka předního dílu a způsob jeho upevnění.",
+            "Odnímatelný díl z fotografie může být příplatkový."
+          ]
+        ]
+      }
     },
     "demand_equipment_kone_misky_site_na_seno": {
       "lead": "Sítě na seno podle velikosti ok, tvaru a způsobu plnění. Porovnejte rozměry naplněné sítě, uchycení a skutečný obsah balení včetně držáků nebo závěsů.",
@@ -4222,5 +4263,8 @@
     "kone/pece/boxy-na-cisteni": "demand_equipment_kone_pece_boxy_na_cisteni",
     "kone/jezdectvi/zvony": "demand_equipment_kone_jezdectvi_zvony"
   },
-  "hubs": {}
+  "hubs": {},
+  "profile_dates": {
+    "demand_equipment_kone_jezdectvi_masky_proti_hmyzu": "2026-12-20"
+  }
 }

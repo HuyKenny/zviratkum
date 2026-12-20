@@ -1420,14 +1420,14 @@
       ],
       "parent": "jezdectvi",
       "slug": "masky-proti-hmyzu",
-      "label": "Masky proti hmyzu pro koně",
+      "label": "Masky proti mouchám a hmyzu pro koně",
       "icon": "horse",
       "intro": "Masky pro koně označené proti hmyzu porovnejte podle střihu a velikosti. Ověřte provedení kolem uší a nosu i způsob zapínání.",
       "pattern": "\\bmask\\w*\\b",
       "all_patterns": [
         "\\b(?:hmyz\\w*|mouch\\w*|mušk\\w*|fly)\\b"
       ],
-      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:repelent\\w*|sprej\\w*)\\b",
+      "exclude": "\\b(?:náhradní|příslušenství|adaptér\\w*|náhradn\\w*\\s+díl\\w*)\\b|\\b(?:repelent\\w*|sprej\\w*)\\b|\\b(?:deka|deky|dekou|výběhovk\\w*|čabrak\\w*|třásn\\w*)\\b",
       "demand": {
         "keyword": "maska proti mouchám pro koně",
         "volume": 200,

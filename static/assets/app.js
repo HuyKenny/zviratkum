@@ -478,7 +478,7 @@ async function initFilters() {
   let tail = null;
   if (extraCount && box.dataset.lastPage) {
     tail = document.createElement("section"); tail.className = "extra-tail"; tail.setAttribute("aria-labelledby", "extra-h");
-    tail.innerHTML = `<div class="section-heading"><h2 id="extra-h">Další produkty z jednoho obchodu</h2><span class="section-hint">${extraCount.toLocaleString("cs-CZ")} produktů</span></div>
+    tail.innerHTML = `<div class="section-heading"><h2 id="extra-h">Další produkty z jednoho obchodu</h2><span class="section-hint">${extraCount.toLocaleString("cs-CZ")} ${extraCount === 1 ? "produkt" : extraCount >= 2 && extraCount <= 4 ? "produkty" : "produktů"}</span></div>
       <p class="muted small">Tyto produkty prodává jen jeden obchod, proto u nich nemáme srovnání. Odkaz vede rovnou do obchodu.</p>
       <ul class="grid" id="extra-grid"></ul><p class="filter-more"><button type="button" class="btn alt">Zobrazit další produkty</button></p>`;
     (pager || moreBox).after(tail);

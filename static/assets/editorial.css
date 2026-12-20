@@ -120,9 +120,10 @@
 .pg-editorial .editorial-products .card .pimg{height:175px}
 .pg-editorial .editorial-products .chips{margin:20px 0 0}
 .pg-editorial .editorial-products .chips a{background:#fff;font-size:.87rem}
-.pg-editorial .editorial-products-empty{display:flex;align-items:center;justify-content:space-between;gap:28px}
-.pg-editorial .editorial-products-empty>div{max-width:760px}
-.pg-editorial .editorial-products-empty nav,.pg-editorial .editorial-products-empty>p{flex-shrink:0}
+.pg-editorial .editorial-products-empty{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px}
+.pg-editorial .editorial-products-empty>div{flex:1 1 320px;min-width:0;max-width:760px}
+.pg-editorial .editorial-products-empty nav,.pg-editorial .editorial-products-empty>p{min-width:0;max-width:100%}
+.pg-editorial .editorial-products-empty .chips li,.pg-editorial .editorial-products-empty .chips a{max-width:100%;overflow-wrap:anywhere}
 .pg-editorial .editorial-products-empty .chips{margin:0}
 .pg-editorial .editorial-products-empty>div>.hint{margin-bottom:0}
 .pg-editorial .blog-related{border-top:1px solid var(--line);padding-top:32px;margin-top:42px}

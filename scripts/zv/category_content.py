@@ -189,7 +189,12 @@ def render_guide(name, sp, category, child_slug=None, published_paths=None):
                       f'<table role="table" aria-labelledby="category-comparison-h"><thead role="rowgroup"><tr role="row">{headings}</tr></thead>'
                       f'<tbody role="rowgroup">{"".join(rows)}</tbody></table></section>')
     published = set(published_paths or ())
-    links = [link for link in guide.get("links", []) if link["path"] in published]
+    # Shared profiles may list alternative destinations for several animals.
+    # Restrict catalogue links to the current animal even when both targets exist.
+    from .listings import SPECIES_SLUG
+    other_animals = set(SPECIES_SLUG.values()) - {SPECIES_SLUG[sp]}
+    links = [link for link in guide.get("links", []) if link["path"] in published
+             and link["path"].split("/")[1] not in other_animals]
     more = ('<nav class="category-related" aria-label="Související rady a nástroje"><h3>Pokračujte ve výběru</h3><ul>'
             + "".join(f'<li><a href="{esc(link["path"])}">{esc(link["label"])}</a></li>' for link in links)
             + '</ul></nav>') if links else ""

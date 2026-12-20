@@ -58,3 +58,11 @@ Search guidance informing the structure:
 * [Google: helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
 
 More categories and longer text do not establish better rankings. This change addresses identifiable gaps in product discovery, intent coverage and buying information. Search performance and qualified outbound clicks need to be measured after indexing.
+
+## Existing search destinations with a seasonal supply
+
+The cat enclosure and horse fly mask URLs each carry a dedicated buying guide. When supply falls below six fresh matches, render that guide on the same URL with only the matching current examples. Link it from the animal or riding category. Show the regular listing again as soon as its normal supply and differentiation checks pass. No price claim is made in a guide-only title. The original catalogue cap still applies.
+
+Check category placement against actual product names. Sources for product distinctions include the [Zolux Rody catalogue](https://en.zolux.com/uploads/files/Catalogue_Zolux/Catalogue_2024/Export/Catalogue_ZOLUX_2024_Small_Animals.pdf#page=88), [JBL fish nutrition](https://www.jbl.de/en/theme-world-aquarium-fish-nutrition/section/88/fish-nutrition?country=gb) and [sera Cichlid Sticks](https://www.sera.de/en/product/freshwater-aquarium/sera-cichlid-sticks/).
+
+The static site keeps products without a species or a published brand listing available via search and barcode with noindex. Check each published HTML destination and traverse from the home page to every sitemap entry before deployment, including all paginated listings.
