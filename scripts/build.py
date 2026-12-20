@@ -24,11 +24,11 @@ APP = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(APP / "scripts"))
 from zv import catalog as C, settings as S, taxonomy as T, units as U  # noqa: E402
 from zv import listings as L, feeds as FD, offers as OF  # noqa: E402
-from zv import shipping as SH, seo as SEO, urls as URLS  # noqa: E402
+from zv import shipping as SH, seo as SEO, urls as URLS, retired as R  # noqa: E402
 from zv.category_content import render_guide, guide_for, guide_metrics, buying_guide_links  # noqa: E402
 from zv.html import Site, esc, czk, jsonld, icon, SITE, OPERATOR  # noqa: E402
 from zv.recommendations import comparable_products, small_food_packs  # noqa: E402
-from zv.editorial import build_editorial_pages, load_editorial, home_latest_articles  # noqa: E402
+from zv.editorial import build_editorial_pages, load_editorial, home_latest_articles, editorial_profile  # noqa: E402
 
 DIST = Path(os.environ.get("ZV_DIST") or APP / "dist")
 STATE = APP / "data/state"
@@ -48,6 +48,8 @@ class Out:
         self.files = 0
         self.bytes = 0
         self.sitemap = []
+        self.pages = set()
+        self.destinations = set()
         self.sigs = {}             # path -> content fingerprint for <lastmod>
         self.rank = {}             # product path -> sort key: the first product sitemap carries the most compared products
 
@@ -64,11 +66,30 @@ class Out:
         self.bytes += len(data)
 
     def page(self, path, html, index=False, sig=None):
-        self.write(path + "index.html" if path.endswith("/") else path, html)
+        path, html = URLS.public(path), URLS.public(html)
+        if path in self.pages:
+            raise ValueError(f"duplicate public URL: {path}")
+        self.pages.add(path)
+        # Only same-site HTML routes, excluding assets, query strings and fragment identifiers.
+        links = re.findall(r'<a [^>]*?href="(/(?:[a-z0-9-]+/)*)(?=["?#])', html)
+        self.destinations.update(set(links) - {path})
+        self.write(path + "index.html" if path.endswith("/") else path, html, rewrite=False)
         if index:
-            path = URLS.public(path)
+            if f'<link rel="canonical" href="{SITE}{path}">' not in html:
+                raise ValueError(f"sitemap URL is not self-canonical: {path}")
+            if os.environ.get("ZV_ENV") == "production" and '<meta name="robots" content="index,follow,max-image-preview:large">' not in html:
+                raise ValueError(f"non-indexable sitemap URL: {path}")
             self.sitemap.append(path)
-            self.sigs[path] = sig or SEO.page_signature(URLS.public(html))
+            self.sigs[path] = sig or SEO.page_signature(html)
+
+    def report_links(self):
+        missing = self.destinations - self.pages
+        orphans = set(self.sitemap) - self.destinations - {"/"}
+        print(f"SEO: {len(self.sitemap)} canonical sitemap URLs, {len(missing)} missing link targets, "
+              f"{len(orphans)} sitemap pages without incoming links")
+        for label, paths in (("missing", missing), ("unlinked", orphans)):
+            if paths:
+                print(f"SEO {label} (sample): {sorted(paths)[:5]}")
 
 
 def load_raw(synthetic):
@@ -197,7 +218,7 @@ def shipping_html(shop, goods_h=None, weight_g=None, title=""):
                  if quote.get("freeFromH") and quote["fromH"] != 0 else "")
     if quote.get("sourceUrl"):
         detail = (f'<details class="shipping-details"><summary>Podmínky</summary><p>{esc(quote["note"])} '
-                  'Cena od je orientační pro běžnou zásilku a platbu předem. Rozměry, balení a příplatky upřesní obchod.</p>'
+                  'Odhad pro platbu předem. Rozměry a příplatky ověřte v obchodě.</p>'
                   f'<p><a href="{esc(quote["sourceUrl"])}" target="_blank" rel="nofollow noopener">Ceník obchodu</a>'
                   f' · kontrola {cz_date(quote["verified"])}</p></details>')
     else:
@@ -252,7 +273,9 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
         ship = shipping_html(sh, o["p"], weight_g, v["title"])
         u = f'{czk(o["u"])}/{v["ulabel"]}' if o.get("u") and v.get("ulabel") else "–"
         was = f' <s>{czk(o["was"])}</s>' if o.get("was") else ""
-        rows.append(f'<tr class="{"stale" if o["stale"] else ""}" data-offer-at="{esc(o["at"])}"><th scope="row"><span class="offer-shop">{shop_logo(sh)}<span>{esc(sh.get("name", o["shop"]))}</span></span></th>'
+        # Expose only eligible prices (integer haléře) for the time-based JSON-LD update.
+        amount = f' data-price-h="{o["p"]}"' if o["eligible"] else ""
+        rows.append(f'<tr class="{"stale" if o["stale"] else ""}" data-offer-at="{esc(o["at"])}"{amount}><th scope="row"><span class="offer-shop">{shop_logo(sh)}<span>{esc(sh.get("name", o["shop"]))}</span></span></th>'
                     f'<td class="num" data-l="Cena"><b>{czk(o["p"])}</b>{was}</td><td class="num" data-l="Za jednotku">{u}</td><td data-l="Dostupnost">{esc(status)}</td><td data-l="Doprava">{ship}</td>'
                     f'<td data-l="Aktualizováno"><time datetime="{esc(o["at"])}">{local_time(o["at"])}</time></td>'
                     f'<td class="go-c"><a class="btn go" href="{esc(o["go"])}" rel="sponsored nofollow noopener" target="_blank" data-shop="{esc(o["shop"])}" data-placement="product_offer" aria-label="Do obchodu {esc(sh.get("name", o["shop"]))}, otevře se v novém okně">Do obchodu {icon("arrow-right")}</a></td></tr>')
@@ -403,7 +426,6 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
 
 
 SITEMAP_CHUNK = 5000
-MAX_RETIRED = 1900           # Workers static assets: 2000 static redirects in total
 
 
 def sitemap_files(lastmods, hubs, rank=None):
@@ -425,34 +447,6 @@ def sitemap_files(lastmods, hubs, rank=None):
     index = "".join(f"<sitemap><loc>{SITE}/{name}</loc><lastmod>{d}</lastmod></sitemap>" for name, d in files.pop("_index", []))
     files["sitemap.xml"] = f'<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{index}</sitemapindex>\n'
     return files
-
-
-def product_home(v, species_live, lists):
-    """Where a product's visitors go if the product leaves the catalogue: its category, else its species hub, else home."""
-    sp, category = v.get("species"), v.get("category")
-    if sp in SPECIES_SLUG and sp in species_live:
-        if category and (sp, category) in lists:
-            return f'/{SPECIES_SLUG[sp]}/{CAT_SLUG[category]}/'
-        return f'/{SPECIES_SLUG[sp]}/'
-    return "/"
-
-
-def live_target(path):
-    """A remembered target can disappear later (category below minimum): fall back to its parent, then home."""
-    path = URLS.public(path)
-    while path != "/" and not (DIST / path.lstrip("/") / "index.html").exists():
-        path = path.rstrip("/").rsplit("/", 1)[0] + "/"
-    return path
-
-
-def retire_products(prev_published, prev_retired, published, today, limit=MAX_RETIRED):
-    """{slug: [target, date]}: newly dropped products join, returning ones leave, the newest `limit` are kept."""
-    retired = {slug: list(x) for slug, x in prev_retired.items() if slug not in published}
-    for slug, target in prev_published.items():
-        if slug not in published and slug not in retired:
-            retired[slug] = [target, today]
-    keep = sorted(retired.items(), key=lambda x: (x[1][1], x[0]), reverse=True)[:limit]
-    return dict(keep)
 
 
 def page_url(path, i):
@@ -497,7 +491,7 @@ EXTRA_CHUNK = 2000
 def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key, *, description="", navigation="", help_html="", title=None, products_heading=None, canonical_path=None, extra=()):
     """extra: capped-out products of this list (no page of their own): only in /data/l/<key>-x<N>.json for the filters."""
     items = sorted(items, key=lambda v: (not v["fresh"], -len([o for o in v["offers"] if o["eligible"]]), v["u_min"] or 10**12, v["title"]))
-    # Crawlable pages link only to products that are indexable (a current offer); the client filters keep all of them.
+    # Listings include single-shop details as well. Stale offers stay out of the initial grid.
     shown = [v for v in items if v["fresh"]] or items
     pages = [shown[i:i + PER_PAGE] for i in range(0, len(shown), PER_PAGE)] or [[]]
     for n, chunk in enumerate(pages, 1):
@@ -526,8 +520,7 @@ def listing_pages(site, out, path, h1, intro, items, shops, crumbs, list_key, *,
         out.page(p, site.layout(p, page_title, page_description, body,
                                 crumbs=crumbs if n == 1 else crumbs + [(f"Strana {n}", p)], index=True, page_class="pg-list", extra_head=item_list,
                                 image=next(({"src": v["img"], "alt": v["title"]} for v in chunk if v.get("img")), None),
-                                canonical_path=page_url(canonical_path, n) if canonical_path else None), index=n == 1 and not canonical_path,
-                 sig=SEO.signature(page_heading, intro, [(v["slug"], v["min_h"]) for v in chunk]))
+                                canonical_path=page_url(canonical_path, n) if canonical_path else None), index=not canonical_path)
     out.write(f'/data/l/{list_key}.json', json.dumps([client_row(v, links=False, current_only=True) for v in items], ensure_ascii=False, separators=(",", ":")))
     for n in range(0, len(extra), EXTRA_CHUNK):
         out.write(f'/data/l/{list_key}-x{n // EXTRA_CHUNK + 1}.json',
@@ -681,7 +674,7 @@ def main():
             children_by_species[sp] = children
     published_paths = {f'/{SPECIES_SLUG[sp]}/' + (f'{category}/' if category else '') for sp, category in lists}
     published_paths.update(child['path'] for children in children_by_species.values() for child in children)
-    published_paths.update({'/kategorie/', '/pruvodce/', '/kalkulacka-krmeni/', '/seznam/', '/porovnat/', '/obchody/'})
+    published_paths.update({'/redakce/', '/kategorie/', '/pruvodce/', '/kalkulacka-krmeni/', '/seznam/', '/porovnat/', '/obchody/'})
     for collection, route in (('guides', 'poradna'), ('checklists', 'vybava'), ('breeds', 'plemena')):
         published_paths.add(f'/{route}/')
         published_paths.update(f'/{route}/{item["slug"]}/' for item in load_editorial()[collection])
@@ -737,11 +730,26 @@ def main():
         for v in hub["items"]:
             brand_paths.setdefault(v["slug"], (hub["path"], len(hub["items"])))
 
+    # Preserve the last known date across the signature upgrade on unchanged products.
+    previous_mods = prev.get("lastmod", {})
+    migrated = {}
     # product pages
     for v in variants:
         out.rank[f'/produkt/{v["slug"]}/'] = (-len({o["shop"] for o in v["offers"] if o["eligible"]}), not v.get("live"), v["title"])
-        out.page(f'/produkt/{v["slug"]}/', product_page(site, v, shops, limits, features, by_slug, built_iso, species_live, lists, brand_paths.get(v["slug"])),
-                 index=comparable(v), sig=SEO.signature(v["title"], v["img"], sorted((o["shop"], o["p"]) for o in v["offers"] if o["eligible"])))
+        path = f'/produkt/{v["slug"]}/'
+        brand = brand_paths.get(v["slug"])
+        index = comparable(v)
+        sig = None
+        if index:
+            offers = sorted((o["shop"], o["p"]) for o in v["offers"] if o["eligible"])
+            sig = "p2:" + SEO.signature(v["title"], v["img"], offers, v["brand"], v["gtin"], v["size"], v["desc"],
+                                         v["species"], v["category"], v["life_stage"], v["dog_size"], v["vet_diet"],
+                                         brand, [(slug, by_slug[slug]["min_h"]) for slug in v["siblings"]])
+            old = previous_mods.get(path)
+            if old and old[0] == SEO.signature(v["title"], v["img"], offers):
+                migrated[path] = [sig, old[1]]
+        out.page(path, product_page(site, v, shops, limits, features, by_slug, built_iso, species_live, lists, brand),
+                 index=index, sig=sig)
 
     # Capped-out products join the category and subcategory filters (not the hubs: they would repeat every row).
     extra_lists = L.primary_lists(extras, 0)
@@ -816,7 +824,8 @@ def main():
     directory_path = '/kategorie/'
     out.page(directory_path, site.layout(directory_path, 'Všechny kategorie chovatelských potřeb | Zvířátkům.cz',
              'Přehled kategorií pro psy, kočky, hlodavce, ptáky i další zvířata. Konkrétní typy potřeb, rady k výběru a srovnání cen obchodů.',
-             L.category_directory(lists, children_by_species), crumbs=[('Úvod', '/'), ('Všechny kategorie', directory_path)],
+             L.category_directory(lists, children_by_species)
+             + ('<p><a href="/znacky/">Všechny značky v katalogu</a></p>' if hubs else ''), crumbs=[('Úvod', '/'), ('Všechny kategorie', directory_path)],
              page_class='pg-category-directory'), index=True)
     out.write('/data/categories.json', json.dumps(category_report, ensure_ascii=False, separators=(',', ':')))
     print('category coverage: ' + json.dumps(category_report, ensure_ascii=False, separators=(',', ':')))
@@ -876,7 +885,7 @@ def main():
             ensure_ascii=False, separators=(',', ':')))
 
     editorial_report = build_editorial_pages(out, site, variants, shops, card_fn=card,
-                                             listing_paths=set(out.sitemap))
+                                             listing_paths=published_paths)
     small_packs = small_food_packs(variants) if features.get("samples_small_packs") else []
     if small_packs:
         small_body = ('<h1>Malá balení krmiva</h1><p class="lead">Kompletní krmiva pro psy a kočky v balení do 500 g. '
@@ -968,7 +977,8 @@ def main():
               "url": SITE + "/", "inLanguage": "cs", "publisher": {"@id": SITE + "/#org"}}]})
     out.page("/", site.layout("/", f"Chovatelské potřeby a krmivo: srovnání cen {L._shops_word(n_shops)} | Zvířátkům",
                               f"Srovnání cen granulí, krmiv a chovatelských potřeb {L._shops_word(n_shops)}: psi, kočky, hlodavci, ptáci, akvaristika i koně. Cena za kilogram a nákupní seznam.",
-                              home, index=True, extra_head=home_ld, page_class="pg-home"), index=True)
+                              home, index=True, extra_head=home_ld, page_class="pg-home",
+                              image={"src": "/img/brand/hero-pets.webp", "width": 1448, "height": 1086, "alt": "Pes a kočka vedle sebe"}), index=True)
 
     # tools (client-side; personal data never leaves the browser)
     tools = [
@@ -1026,31 +1036,34 @@ def main():
                                      crumbs=[("Úvod", "/"), ("Hledání", "/hledat/")], index=False, page_class="pg-app"))
 
     # info pages
+    out.page("/redakce/", editorial_profile(site, limits["stale_after_hours"]), index=True)
     shop_rows = "".join(
         f'<tr><th scope="row"><span class="offer-shop">{shop_logo(s)}<span>{esc(s["name"])}</span></span></th><td>{esc(s["domain"])}</td><td class="num">{sum(1 for v in variants for o in v["offers"] if o["shop"] == sid and o["eligible"])}</td>'
         f'<td>{shipping_html(s)}</td><td>{local_time(raw[sid]["fetched_at"]) if sid in raw else "–"}</td></tr>'
         for sid, s in shops.items() if s.get("enabled"))
     out.page("/obchody/", text_page(site, "/obchody/", "Obchody, které srovnáváme", "Seznam e‑shopů s chovatelskými potřebami, jejichž ceny srovnáváme.",
-                                    f'<h1>Obchody, které srovnáváme</h1><p>Srovnáváme jen obchody, se kterými máme schválenou partnerskou spolupráci v sítích CJ nebo eHub a které posílají ceny v korunách. '
+                                    f'<h1>Obchody, které srovnáváme</h1><p>Srovnáváme jen obchody, se kterými máme schválenou partnerskou spolupráci a které posílají ceny v korunách. '
                                     f'Lékárny zařazujeme jen se sekcí krmiv a pamlsků, léky a přípravky ne.</p>'
                                     f'<div class="tbl-wrap" data-scroll><table class="spec"><thead><tr><th>Obchod</th><th>Web</th><th>Aktuální nabídky</th><th>Doprava</th><th>Poslední načtení</th></tr></thead><tbody>{shop_rows}</tbody></table></div>'
                                     f'<p class="muted small">Loga a názvy obchodů jsou ochranné známky jejich vlastníků. Používáme je jen k označení, ve kterém obchodě nabídka je.</p>',
                                     "Obchody"), index=True)
     out.page("/jak-to-funguje/", text_page(site, "/jak-to-funguje/", "Jak to funguje a z čeho žijeme", "Odkud bereme ceny, jak párujeme produkty, jak počítáme cenu za kilogram a den a jak web vydělává.", f'''
 <h1>Jak to funguje a z čeho žijeme</h1>
-<h2>Odkud jsou ceny</h2><p>Ceny, dostupnost, obrázky a popisy posílají obchody v produktových feedech, buď přes partnerskou síť CJ, nebo přímo z obchodu (partneři sítě eHub). Načítáme je jednou denně. U každé nabídky vidíte, kdy jsme ji načetli. Nabídku starší než {limits["stale_after_hours"]} hodin označíme jako zastaralou a nepočítáme ji do nejnižší ceny. Platí vždy cena v obchodě.</p>
+<p><a href="/redakce/">Kdo připravuje články a jak ověřujeme podklady</a></p>
+<h2>Odkud jsou ceny</h2><p>Ceny, dostupnost, obrázky a popisy posílají obchody v produktových feedech, přes partnerské sítě nebo přímo. Načítáme je jednou denně. U každé nabídky vidíte, kdy jsme ji načetli. Nabídku starší než {limits["stale_after_hours"]} hodin označíme jako zastaralou a nepočítáme ji do nejnižší ceny. Platí vždy cena v obchodě.</p>
 <h2>Jak poznáme stejný produkt</h2><p>Nabídky různých obchodů spojíme jen podle platného čárového kódu (EAN), nebo podle značky, kódu výrobce a stejné velikosti balení. Jinou příchuť, recepturu, gramáž nebo multipack nikdy nespojujeme jen kvůli podobnému názvu. Když si nejsme jistí, necháme produkty zvlášť.</p>
 <h2>Cena za kilogram a za den</h2><p>Velikost balení čteme z názvu produktu, případně z údajů obchodu. U multipacku počítáme počet kusů i obsah jednoho kusu. Litry steliva na kilogramy nepřevádíme. Cenu za den počítá kalkulačka z denní dávky, kterou zadáte vy; plemeno ani hmotnost za vás nehádáme. Stejný počet gramů dvou různých krmiv neznamená stejnou výživu.</p>
 <h2>Krmiva a zdraví</h2><p>Neposuzujeme, které krmivo je zdravější, a nedáváme žádné skóre podle procenta masa ani bez obilovin. Filtr podle složení nezaručuje bezpečnost při alergii. U veterinárních diet se řiďte veterinářem.</p>
 <h2>Doprava</h2><p>Poštovné zjišťujeme z veřejných ceníků obchodů pro doručení v ČR. Uvádíme nejlevnější doložený použitelný tarif jako cenu „od“, včetně podmínek dopravy zdarma. Pokud známe hmotnost zboží, zohledňujeme zveřejněné hmotnostní limity. Hmotnost obalu, rozměry a případné zvláštní příplatky potvrdí až obchod.</p>
 <p>V podmínkách u nabídky najdete zdroj a datum kontroly. Bezplatný osobní odběr, klubové slevy a krátkodobé kupóny do běžného poštovného nezapočítáváme. Pokud si ceníky odporují nebo cenu nezveřejňují, cenu nevymýšlíme. Pořadí produktových nabídek se řídí cenou zboží bez dopravy.</p>
-<h2>Jak web vydělává</h2><p>Odkazy do obchodů jsou partnerské (sítě CJ a eHub). Když přes ně nakoupíte, obchod nám může zaplatit provizi. Cenu pro vás to nemění. Pořadí nabídek provize neovlivňuje: řadíme podle ceny a počtu obchodů s aktuální nabídkou. Placené pozice nemáme; kdyby vznikly, budou zřetelně označené.</p>
+<h2>Jak web vydělává</h2><p>Odkazy do obchodů jsou partnerské. Když přes ně nakoupíte, obchod nám může zaplatit provizi. Cenu pro vás to nemění. Pořadí nabídek provize neovlivňuje: řadíme podle ceny a počtu obchodů s aktuální nabídkou. Placené pozice nemáme; kdyby vznikly, budou zřetelně označené.</p>
 <h2>Vaše data</h2><p>Nákupní seznam, porovnání a profily mazlíčků se ukládají jen ve vašem prohlížeči. Nemáme registraci ani účty. Více v <a href="/ochrana-osobnich-udaju/">ochraně osobních údajů</a>.</p>''', "Jak to funguje"), index=True)
     o = OPERATOR
     out.page("/kontakt/", text_page(site, "/kontakt/", "Kontakt a provozovatel", "Kontakt na provozovatele srovnávače Zvířátkům.", f'''
 <h1>Kontakt</h1><p>Zvířátkům je srovnávač cen. Nic neprodáváme; objednávky, dopravu i reklamace vyřizuje obchod, u kterého nakoupíte.</p>
 <h2>Provozovatel</h2><table class="spec"><tr><th>Jméno</th><td>{esc(o["name"])}</td></tr><tr><th>Sídlo</th><td>{esc(o["address"])}</td></tr><tr><th>IČO</th><td>{esc(o["ico"])}</td></tr>
 <tr><th>DPH</th><td>{esc(o["vat"].capitalize())}</td></tr><tr><th>Datová schránka</th><td>{esc(o["ds"])}</td></tr><tr><th>E‑mail</th><td><a href="mailto:{esc(o["email"])}">{esc(o["email"])}</a></td></tr></table>
+<p><a href="/redakce/">Redakce, zdroje a opravy obsahu</a></p>
 <h2>Co nám napsat</h2><p>Chybnou cenu, velikost balení, zařazení nebo nefunkční odkaz. Pošlete prosím odkaz na stránku.</p>''', "Kontakt"), index=True)
     ga_txt = ('<h2>Měření návštěvnosti</h2><p>Google Tag Manager a Google Analytics 4 (Google Ireland Ltd.) načteme teprve po vašem souhlasu. Po souhlasu měříme zobrazení stránek a použití základních funkcí. Údaje z profilů mazlíčků, obsah seznamu, deníku, výdajů ani poznámek do měření neposíláme. Souhlas můžete odmítnout nebo odvolat tlačítkem „Nastavení cookies“ v patičce.</p>'
               if site.ga4 else '<h2>Měření návštěvnosti</h2><p>Měření návštěvnosti teď nepoužíváme.</p>')
@@ -1071,7 +1084,8 @@ def main():
         out.write(f"/{ik}.txt", ik)              # public by design: IndexNow verifies the host with this file
     # <lastmod> = the day the page content last changed (fingerprint kept in state), never simply the build date
     today = built.strftime("%Y-%m-%d")
-    prev_lm = prev.get("lastmod") or {}
+    prev_lm = {**previous_mods, **migrated}
+    out.report_links()
     in_sitemap = set(out.sitemap)
     lastmods = {p: [sig, SEO.lastmod(prev_lm, p, sig, today)] for p, sig in out.sigs.items() if p in in_sitemap}
     state["lastmod"] = lastmods
@@ -1079,7 +1093,7 @@ def main():
         STATE.mkdir(parents=True, exist_ok=True)
         (STATE / "indexnow.json").write_text(json.dumps(sorted(SITE + p for p, (_, d) in lastmods.items() if d == today)))
     if env == "production":
-        out.write("/robots.txt", f"User-agent: *\nAllow: /\nDisallow: /hledat/\nDisallow: /data/\n\nSitemap: {SITE}/sitemap.xml\n")
+        out.write("/robots.txt", f"User-agent: *\nAllow: /\nDisallow: /data/\n\nSitemap: {SITE}/sitemap.xml\n")
         for name, xml in sitemap_files(lastmods, {f'/{x}/' for x in SPECIES_SLUG.values()} | {'/znacky/'}, out.rank).items():
             out.write(f"/{name}", xml)
     else:
@@ -1099,23 +1113,38 @@ def main():
                '/data/category-demand.csv\n  Content-Type: text/csv; charset=utf-8\n'
                '  Content-Disposition: attachment; filename="zviratkum-kategorie.csv"\n')
     out.write("/_headers", headers)
-    # Products that left the catalogue: 301 to their category instead of a 404 (bounded by the static-redirect limit).
-    published = {v["slug"]: product_home(v, species_live, lists) for v in variants}
-    retired = retire_products(prev.get("published") or {}, prev.get("retired") or {}, published, today)
+    # Missing products: redirect only verified identical packs. Keep recent comparisons
+    # for returning visitors for the existing retention period, within the free asset budget.
+    published = {v["slug"]: R.snapshot(v) for v in variants}
+    retired, product_rules, temporary = R.transitions(prev, published, today, limits["drop_after_days"])
     state["published"], state["retired"] = published, retired
     stale = [old for old in (*URLS.MOVES, *URLS.PARENT_MOVES) if (DIST / old.lstrip("/") / "index.html").exists()]
     if stale:  # a moved listing written under its internal path would 200 while canonicals point elsewhere
         raise SystemExit(f"moved listings still written under internal paths: {stale[:5]}")
-    redirects = URLS.public(L.legacy_category_redirects(lists)) + URLS.redirect_rules(lambda path: (DIST / path.lstrip("/") / "index.html").exists()) + "".join(
-        f"/produkt/{slug}/ {live_target(target)} 301\n" for slug, (target, _) in sorted(retired.items()))
+    redirects = (URLS.public(L.legacy_category_redirects(lists))
+                 + URLS.redirect_rules(lambda path: (DIST / path.lstrip("/") / "index.html").exists())
+                 + product_rules)
     out.write("/_redirects", URLS.order_redirects(redirects), rewrite=False)     # old listing URLs must stay on the left-hand side
 
     # budgets: refuse to publish an output that breaks the file / size limits
     files = sum(1 for p in DIST.rglob("*") if p.is_file())
     size = sum(p.stat().st_size for p in DIST.rglob("*") if p.is_file())
-    report.update({"files": files, "bytes": size, "listings": len(lists), "env": env, "built": built_iso, "synthetic": synthetic,
+    kept = 0
+    for slug, row in sorted(temporary.items(), key=lambda item: -item[1]["shops"]):
+        if files >= limits["max_build_files"]:
+            break
+        html = URLS.public(R.temporary_page(site, slug, row, published_paths))
+        length = len(html.encode())
+        if size + length > limits["max_build_bytes"]:
+            break
+        out.write(f"/produkt/{slug}/index.html", html, rewrite=False)
+        files += 1
+        size += length
+        kept += 1
+    report.update({"temporary_details": kept, "product_redirects": product_rules.count(" 301"),
+                   "files": files, "bytes": size, "listings": len(lists), "env": env, "built": built_iso, "synthetic": synthetic,
                    "indexable_products": sum(1 for v in variants if comparable(v))})
-    print(json.dumps({k: report[k] for k in ("variants", "multi_shop", "indexable_products", "listings", "files", "bytes", "split_gtin_groups", "variants_capped", "extra_products", "extra_bytes")}))
+    print(json.dumps({k: report[k] for k in ("variants", "multi_shop", "indexable_products", "temporary_details", "product_redirects", "listings", "files", "bytes", "split_gtin_groups", "variants_capped", "extra_products", "extra_bytes")}))
     if files > limits["max_build_files"] or size > limits["max_build_bytes"]:
         sys.exit(f"build too big: {files} files / {size} bytes (limits {limits['max_build_files']} / {limits['max_build_bytes']}) - not deploying")
     if not synthetic:

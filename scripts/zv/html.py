@@ -20,13 +20,13 @@ def czk(h):
 
 
 def icon(name, cls="icon"):
-    return (f'<svg class="{esc(cls)}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    return (f'<svg class="{esc(cls)}" viewBox="0 0 24 24" aria-hidden="true">'
             f'<use href="/img/ui/brand-icons.svg#{esc(name)}"/></svg>')
 
 
 def jsonld(obj):
     # "</" can never close the script element
-    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
 
 
 class Site:
@@ -38,7 +38,7 @@ class Site:
         self.built_iso = built_iso
 
     def layout(self, path, title, desc, body, crumbs=None, index=True, extra_head="", page_class="", og_type="website", image=None, canonical_path=None):
-        robots = "index,follow" if index and self.env == "production" else "noindex,follow"
+        robots = "index,follow,max-image-preview:large" if index and self.env == "production" else "noindex,follow"
         canon = SITE + (canonical_path or path)
         bc = ""
         if crumbs and len(crumbs) > 1:
@@ -140,11 +140,11 @@ class Site:
 </main>
 <footer class="foot">
  <div class="wrap foot-in">
-  <div class="foot-brand"><a class="foot-logo" href="/"><img src="/img/brand/mark.svg" width="38" height="38" alt="">Zvířátkům.cz</a><p class="foot-tagline">Malé radosti. Velká přátelství.</p><p>Pomáháme vybrat potřeby pro vaše zvíře, porovnat ceny českých obchodů a mít každodenní péči pod kontrolou. Nákup dokončíte přímo u vybraného obchodu.</p></div>
+  <div class="foot-brand"><a class="foot-logo" href="/"><img src="/img/brand/mark.svg" width="38" height="38" alt="">Zvířátkům.cz</a><p class="foot-tagline">Malé radosti. Velká přátelství.</p><p>Porovnejte ceny chovatelských potřeb. Nakoupíte přímo u vybraného obchodu.</p></div>
   <div><h2>Nástroje</h2><ul><li><a href="/nastroje/">Všechny nástroje</a></li><li><a href="/kalkulacka-krmeni/">Kalkulačka krmení</a></li><li><a href="/seznam/">Můj nákupní seznam</a></li><li><a href="/hlidani/">Hlídání ceny a dostupnosti</a></li><li><a href="/vydaje/">Výdaje za mazlíčky</a></li><li><a href="/denik/">Deník a připomínky</a></li><li><a href="/skenovat/">Hledání podle čárového kódu</a></li></ul></div>
   <div><h2>Zvířátkům</h2><ul><li><a href="/kategorie/">Všechny kategorie</a></li><li><a href="/poradna/">Blog a rady</a></li><li><a href="/vybava/">Výbava pro nového mazlíčka</a></li><li><a href="/plemena/">Průvodce plemeny</a></li><li><a href="/jak-to-funguje/">Jak to funguje a z čeho žijeme</a></li><li><a href="/obchody/">Obchody</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a></li>{'<li><button type="button" class="linkbtn" id="consent-open">Nastavení cookies</button></li>' if self.ga4 else ""}</ul></div>
  </div>
- <p class="wrap foot-note">Odkazy do obchodů jsou partnerské: při nákupu můžeme dostat provizi, cena pro vás se nemění a pořadí nabídek neovlivňuje. Provozovatel: {esc(OPERATOR["name"])}, IČO {esc(OPERATOR["ico"])}.</p>
+ <p class="wrap foot-note">Za nákup přes partnerský odkaz můžeme získat provizi. Cenu ani pořadí nabídek to neovlivní. Provozovatel {esc(OPERATOR["name"])}, IČO {esc(OPERATOR["ico"])}.</p>
 </footer>
 </body>
 </html>

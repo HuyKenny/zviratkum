@@ -44,6 +44,21 @@ export function isStale(offer, now = Date.now(), hours = STALE_HOURS_DEFAULT) {
   return !Number.isFinite(t) || t > now + 300e3 || now - t > hours * 3600e3 || !!offer.st;
 }
 
+// A Product without offers or genuine reviews cannot qualify for a product snippet.
+// The input contains only offers originally eligible in the server-rendered table.
+export function currentProductSchema(product, rows, now, hours) {
+  if (product?.["@type"] !== "Product" || product.offers?.["@type"] !== "AggregateOffer") return product;
+  const prices = rows.filter(row => !isStale(row, now, hours) && Number.isSafeInteger(row.p) && row.p > 0)
+    .map(row => row.p);
+  if (!prices.length) return null;
+  if (prices.length === rows.length && prices.length === product.offers.offerCount) return product;
+  const updated = { ...product, offers: { ...product.offers, offerCount: prices.length,
+    lowPrice: (Math.min(...prices) / 100).toFixed(2), highPrice: (Math.max(...prices) / 100).toFixed(2) } };
+  // The original summary names the previous cheapest merchant and price range.
+  delete updated.description;
+  return updated;
+}
+
 export const CJ_PID = "101951839";
 const CJ_HOSTS = new Set(["anrdoezrs.net", "jdoqocy.com", "tkqlhce.com", "dpbolvw.net", "kqzyfj.com"]);
 export function cjUrl(value) {

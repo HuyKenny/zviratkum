@@ -4,17 +4,24 @@
 - `sitemap.xml` is a sitemap index: `sitemap-listings.xml` (species hubs, categories, subcategories, brand pages),
   `sitemap-content.xml` (guides, tools, info pages) and `sitemap-products-N.xml` (5,000 products each).
   Search Console then reports indexing per type.
-- `<lastmod>` is the day the page *content* last changed, not the build date. Fingerprints live in the encrypted
-  state (`lastmod: {path: [fingerprint, date]}`): products = title, image and current offer prices; listings = heading,
-  lead and the products on the page; other pages = HTML without build time, asset version and digits.
+- Canonical pagination pages are included. Duplicate public routes, noncanonical sitemap entries or a
+  noindex sitemap page on production stop publication. The build reports missing and unlinked HTML paths.
+- `<lastmod>` tracks material changes. Listings and content include rendered links, numbers and copy.
+  Fetch times and asset versions are ignored. Product fingerprints include current offers, names, brand,
+  GTIN, size, category, description and related packs. Unchanged legacy fingerprints retain their date.
 - `scripts/indexnow.py` submits only URLs whose lastmod is today (`data/state/indexnow.json`, never published),
   listings first, at most 10,000 per run.
 
 ## Stable product URLs
 - The 17,000-product cap prefers products that were published in the previous build (`live` in `catalog._rank`,
   right after the number of shops), so the indexed set does not churn daily.
-- A product that leaves the catalogue gets `301` to its category (or hub / home if that is gone) through `_redirects`;
-  the newest 1,900 are kept (Workers static assets allow 2,000 static redirects in total). State: `published`, `retired`.
+- Only an unambiguous exact GTIN, pack, brand, species and category match to a live product can
+  receive a permanent redirect. No generic redirect is inferred from old category-only records.
+  From the first build with snapshots, previously compared products can retain a dated reference
+  for up to `drop_after_days` (14 days), subject to spare file/byte capacity. No active offer,
+  purchase link or sitemap entry is generated on these temporary pages. Other missing URLs use
+  the existing Cloudflare 404 page. Returning URLs always take precedence over redirects.
+  See `scripts/zv/retired.py`. The encrypted state keeps no click links in these snapshots.
 
 ## Titles, descriptions, headings
 - Product title: `{name}: cena od X Kč` + `(N obchodů)` or `| Zvířátkům` only while ≤ 65 chars; the name is cut at a
@@ -27,10 +34,10 @@
 - Product + AggregateOffer (low/high price, count, InStock, NewCondition), description without markup, gtin8/12/13/14
   by real length, brand, size, image. Per-offer `Offer` lists were dropped (≈ 3–5 kB per page, no extra rich result).
 - Listings: BreadcrumbList + ItemList of the page's products. Home: Organization + WebSite (no SearchAction: /hledat/ is
-  noindex and blocked in robots.txt). No FAQPage (Google shows it only for government/health sites).
+  crawlable with noindex). No FAQPage (Google shows it only for government/health sites).
 
 ## Crawl and links
-- Listing HTML links only indexable products (with a current offer); client filters still use the full JSON list.
+- Listing HTML links products with a current offer, including single-shop products; client filters still use the full JSON list.
 - Product brand links to the most specific reviewed brand page; category pages show the 12 most searched brands as
   visible links on desktop (folded on phones, all brands in "Všechny značky a řady").
 - First listing row loads eagerly (first card `fetchpriority=high`) for LCP; `/img/*` cached for a week.
@@ -71,3 +78,16 @@
 - Pet supplies from the Alza affiliate feed (`network: alza`, feed key `alza_32754`). The feed's own idp is dropped; every
   link is the alza.cz product URL + `?idp=9648&banner_id=145719` (zviratkum.cz banner), checked in `feeds.click_ok`,
   `lib.js alzaUrl` and `check_pages.mjs`. Products match by EAN; shipping is unverified (alza.cz blocks our IP).
+
+## Search and editorial QA (20 December 2026)
+
+- Indexable pages allow large image previews. Private tools and single-shop details remain noindex.
+- Dog and cat dry food have separate guides, internal links and price medians for current packs of
+  at least 500 g. Guides can link back from the categories specified in each article.
+- The byline and Article author URL point to `/redakce/`. A dated source check does not imply
+  veterinary review. The rodent article separates model purchases from equipment and veterinary care.
+- For Google, inspect `/sitemap.xml` and sample a listing, its pagination, an article and a multi-shop
+  product in Search Console. IndexNow and local HTML checks do not confirm Google indexing.
+- Product JSON-LD follows the eligible offers in the visible price table. When a tab stays open
+  across the freshness limit, expired rows leave the aggregate. Expiry of the last row removes
+  the Product node, while the independent BreadcrumbList remains.

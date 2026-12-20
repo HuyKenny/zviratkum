@@ -1113,7 +1113,7 @@ function initPurchaseDock() {
 }
 function applyPriceFreshness(M) {
   const hours = M.stale_after_hours || 72, now = Date.now();
-  const built = M.built || document.querySelector('meta[name="zv-built"]')?.content;
+  const built = document.querySelector('meta[name="zv-built"]')?.content || M.built;
   const oldBuild = !!built && L.isStale({ at: built }, now, hours);
   let expired = 0;
   const targets = new Set([...$$("[data-price-at], [data-offer-at]"), ...(oldBuild ? $$(".card, .offers tbody tr, [data-calc], .p-main") : [])]);
@@ -1155,17 +1155,18 @@ function applyPriceFreshness(M) {
     warning.textContent = "Některé zobrazené nabídky jsou starší než " + hours + " hodin. U takto označených výrobků jde o cenu při poslední aktualizaci. Před nákupem ověřte cenu a dostupnost přímo v obchodě.";
     const main = $("main"); if (main) main.prepend(warning);
   }
-  if (oldBuild || $(".p-main.price-expired, .p-top.price-expired, .purchase-panel.price-expired")) {
+  // JSON-LD belongs to the HTML snapshot, not to the separately cached catalogue metadata.
+  // Never leave an empty Product when all prices expire, and preserve the separate breadcrumbs.
+  const offerRows = $$(".offers tbody tr[data-price-h]");
+  if (offerRows.some(row => row.dataset.expired === "1")) {
+    const rows = offerRows.map(row => ({ p: Number(row.dataset.priceH), at: row.dataset.offerAt,
+      st: row.dataset.expired === "1" }));
     for (const script of $$('script[type="application/ld+json"]')) {
       try {
-        const data = JSON.parse(script.textContent); let changed = false;
-        const strip = (obj) => {
-          if (!obj || typeof obj !== "object") return;
-          const type = obj["@type"];
-          if ((type === "Product" || Array.isArray(type) && type.includes("Product")) && obj.offers) { delete obj.offers; changed = true; }
-          Object.values(obj).forEach((value) => { if (Array.isArray(value)) value.forEach(strip); else if (value && typeof value === "object") strip(value); });
-        };
-        strip(data); if (changed) script.textContent = JSON.stringify(data);
+        const original = JSON.parse(script.textContent);
+        const updated = L.currentProductSchema(original, rows, now, hours);
+        if (!updated) script.remove();
+        else if (updated !== original) script.textContent = JSON.stringify(updated).replaceAll("<", "\\u003c");
       } catch { /* Leave unrelated structured data alone. */ }
     }
   }

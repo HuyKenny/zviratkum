@@ -459,15 +459,16 @@
     {
       "slug": "kolik-stoji-krecek-a-morce",
       "title": "Kolik stojí křeček a morče: výbava a měsíční náklady",
-      "meta_description": "Kolik stojí křeček a morče: ceny klecí, krmiva, sena a steliva ve srovnání Zvířátkům a odhad celoživotních nákladů podle PDSA.",
-      "summary": "Samotné zvíře je jen jedna položka. Ukážeme, kolik dnes stojí klec, krmivo, seno a stelivo pro křečka a morčata podle aktuálních cen v našem srovnání, a co uvádí PDSA k nákladům za celý život.",
+      "meta_description": "Kolik stojí křeček a dvě morčata měsíčně? Modelový rozpočet v Kč podle českých cen krmiva, sena a podestýlky. Výbavu na začátek počítáme zvlášť.",
+      "summary": "V modelovém měsíci vychází nákup krmiva a podestýlky pro jednoho křečka na 227 Kč. Pro dvě morčata včetně sena na 757 Kč. Co do částek patří a jak je přepočítat podle vlastní spotřeby?",
       "species": "hlodavci",
-      "category_label": "Chov",
-      "categories": ["klece", "krmivo"],
-      "category_paths": ["/hlodavci/klece/pro-krecky/", "/hlodavci/klece/pro-morcata/", "/hlodavci/krmivo/seno/"],
-      "selection_note": "Klece a krmivo pro křečky a morčata s aktuálními cenami. U klecí ověřte vnitřní rozměry dna podle doporučení v článku.",
+      "category_label": "Chov hlodavců",
+      "categories": ["klece", "krmivo", "stelivo"],
+      "category_paths": ["/hlodavci/klece/pro-krecky/", "/hlodavci/klece/pro-morcata/", "/hlodavci/krmivo/seno/", "/hlodavci/krmivo/pro-krecky/", "/hlodavci/krmivo/pro-morcata/"],
+      "product_terms": ["křeč", "morč", "krec", "morc"],
+      "selection_note": "Aktuální nabídky pro křečky a morčata. U klecí ověřte vnitřní rozměry dna podle doporučení v článku.",
       "takeaway": [
-        "Největší jednorázová položka je klec, levné klece bývají malé.",
+        "Při pořízení zaplatíte hlavně za ubikaci a vybavení. V dalších měsících se nejvíc projeví rychlost, s jakou spotřebujete jednotlivá balení.",
         "Morčata žijí v páru, takže krmivo, seno i místo počítejte pro dvě.",
         "Veterinář do běžných odhadů nákladů nepatří, počítejte s rezervou."
       ],
@@ -479,6 +480,40 @@
             "Cena samotného zvířete se liší podle chovatele, útulku i druhu a ověřený přehled pro Česko nemáme, proto ji neuvádíme. Z celkových výdajů je to ale jen jedna položka. Dál zaplatíte jednorázovou výbavu (klec, domek, misky, napáječku, kolotoč) a průběžně krmivo, seno a podestýlku.",
             "Morčata podle RSPCA nemají žít sama, takže od začátku počítejte se dvěma zvířaty a s výbavou i krmením pro pár. Ceny níže pocházejí ze srovnání Zvířátkům k 20. 12. 2026. Jde o nejnižší cenu každého produktu napříč obchody, rozpětí ukazuje nejlevnější a nejdražší produkt v kategorii."
           ]
+        },
+        {
+          "heading": "Měsíční rozpočet v korunách pro jednoho křečka a dvě morčata",
+          "paragraphs": [
+            "Pro příklad jsme použili prostřední ceny balení v českém katalogu Zvířátkům z 20. 12. 2026. Počty balení za 30 dní jsou modelové. Velikosti balení se liší a vlastní spotřeba záleží také na rozměrech ubikace. Z tabulky nelze odvodit krmnou dávku ani četnost čištění.",
+            "Částky pokrývají jen uvedené nákupy. Zvlášť připočtěte čerstvé krmení včetně zeleniny, dopravu, obměnu vybavení a rezervu na veterinární péči."
+          ],
+          "table": {
+            "headers": ["Nákup na 30 dní", "Jeden křeček", "Dvě morčata dohromady"],
+            "rows": [
+              ["Krmivo", "1 balení za 105 Kč", "1 balení za 169 Kč"],
+              ["Seno", "V tomto příkladu nezapočteno", "4 balení po 86 Kč, celkem 344 Kč"],
+              ["Podestýlka", "1 balení za 122 Kč", "2 balení po 122 Kč, celkem 244 Kč"],
+              ["Součet nákupů", "227 Kč", "757 Kč"]
+            ]
+          },
+          "subsections": [
+            {
+              "heading": "Jak si spočítat rozpočet podle účtenek",
+              "paragraphs": [
+                "Napište si na obal datum otevření. Cenu balení vydělte počtem dní, na které vystačilo, a vynásobte třiceti. Jestli vám balení za 105 Kč vydrží 45 dní, do měsíčního rozpočtu patří 70 Kč. Když přidáte jedno balení podestýlky za 122 Kč, vyjde vám 192 Kč.",
+                "U dvou morčat změní dvě další balení sena po 86 Kč měsíční součet ze 757 na 929 Kč. Seno mají mít stále k dispozici. Podle skutečné spotřeby upravujte rozpočet."
+              ],
+              "sources": ["rspca_guineapig_diet"]
+            }
+          ]
+        },
+        {
+          "heading": "Co platíte jen při pořízení",
+          "paragraphs": [
+            "U křečka stojí samotný kolotoč za 263 Kč a napáječka za 106 Kč dohromady 369 Kč. U morčat vyjde například seník za 79 Kč a dvě napáječky po 106 Kč na 291 Kč. Jde o ukázku části vybavení z cen níže. Zvlášť připočtěte vhodnou ubikaci, úkryty, misky a první náplň podestýlky.",
+            "U dna 100 × 50 cm má vrstva vysoká 25 cm objem 125 litrů před odečtením vybavení. Proto se cena prvního naplnění může výrazně lišit od částky za běžné doplňování. U stlačeného materiálu ověřte objem po rozbalení."
+          ],
+          "sources": ["pdsa_hamster_home"]
         },
         {
           "heading": "Výbava pro křečka",
@@ -506,7 +541,7 @@
           "table": {
             "headers": ["Položka", "Cena v našem srovnání", "Na co dát pozor"],
             "rows": [
-              ["Klec nebo ubikace", "749–4 989 Kč, polovina do 1 419 Kč", "Wood Green uvádí pro pár nejméně 153 × 61 cm. Nejbližší je klec 150 × 50 cm za 4 989 Kč."],
+              ["Klec nebo ubikace", "749–4 989 Kč, polovina do 1 419 Kč", "Klec 150 × 50 cm za 4 989 Kč je i pro pár samic menší než rozměry, které uvádí Woodgreen."],
               ["Seno", "29–345 Kč za balení, střed 86 Kč", "Stále k dispozici, většina stravy."],
               ["Krmivo pro morčata", "30–1 499 Kč za balení, střed 169 Kč", "Granule pro morčata jako doplněk sena."],
               ["Stelivo a podestýlka", "30–739 Kč za balení, střed 122 Kč", "Pro dvě morčata ho spotřebujete víc."],
@@ -520,7 +555,7 @@
           "sources": ["pdsa_hamster_home", "woodgreen_guineapig"],
           "paragraphs": [
             "Většina klecí pro křečky v našem srovnání měří 46–60 cm na délku. Největší klec pro křečky v našem srovnání (78 × 48 cm, 1 687 Kč) je pořád menší než 100 × 50 cm, které PDSA uvádí jako minimum. Když chcete splnit doporučení, hledejte větší terárium nebo výběh a kontrolujte plochu dna, ne počet pater. Podrobně v článku [jak velká klec pro křečka](/poradna/jak-velka-klec-pro-krecka/).",
-            "U morčat je rozdíl ještě větší. Charita Wood Green uvádí pro pár ubikaci nejméně 153 × 61 cm a k ní výběh. Klece kolem 80 cm za tisícovku jsou pro dvě morčata malé. Rozměry a vybavení rozebíráme v článku [klec pro morče](/poradna/klec-pro-morce/)."
+            "U morčat je rozdíl ještě větší. Woodgreen uvádí pro dvě samice nebo kastrovaného samce se samicí ubikaci nejméně 153 × 61 cm, pro dva samce 182 × 61 cm. K tomu počítejte i s výběhem. Klece kolem 80 cm za tisícovku jsou pro dvě morčata malé. Rozměry a vybavení rozebíráme v článku [klec pro morče](/poradna/klec-pro-morce/)."
           ]
         },
         {
@@ -547,9 +582,12 @@
           "sources": ["pdsa_hamster_home"]
         },
         {
+          "question": "Kolik stojí křeček měsíčně?",
+          "answer": "Jedno balení krmiva za 105 Kč a jedno balení podestýlky za 122 Kč vyjdou na 227 Kč. Jde o příklad nákupu podle cen z 20. 12. 2026. Výbavu, čerstvé krmení a péči veterináře počítejte zvlášť."
+        },
+        {
           "question": "Kolik stojí morče měsíčně?",
-          "answer": "PDSA pro Británii odhaduje kolem 70 liber měsíčně za morčata bez veterináře. V Česku tvoří průběžné náklady hlavně seno, granule a podestýlka, jejichž ceny vidíte v tabulce výše.",
-          "sources": ["a12_pdsa_choosing"]
+          "answer": "Pro dvě morčata dohromady vychází v našem příkladu krmivo, seno a podestýlka na 757 Kč za 30 dní. Při šesti baleních sena místo čtyř částka stoupne na 929 Kč. Přidejte čerstvou zeleninu, další výdaje a rezervu na veterináře."
         },
         {
           "question": "Proč počítat se dvěma morčaty?",

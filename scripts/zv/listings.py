@@ -10,6 +10,7 @@ import unicodedata
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
+from statistics import median
 from urllib.parse import urlsplit
 
 from . import taxonomy as T
@@ -541,6 +542,9 @@ def description(sp, category=None, title=None, f=None):
     lead = f"{title}: {f['fresh']} produktů {_shops_word(f['shops'])}" + (f" od {_price_word(f['min_h'])}" if f.get("min_h") else "") + ". " if f and f.get("fresh") else f"{title}: "
     tail = ("Porovnejte ceny českých obchodů, velikosti balení a cenu za kilogram." if category in {"granule", "mokre-krmivo", "krmivo", "pamlsky"}
             else "Porovnejte ceny a nabídky českých obchodů, ověřte dostupnost u prodejce.")
+    if category == "granule" and sp in {"pes", "kocka"}:
+        tail = ("Porovnejte cenu za kilogram pro štěňata i dospělé psy a náklady na den." if sp == "pes" else
+                "Porovnejte cenu za kilogram pro koťata, dospělé i kastrované kočky.")
     brands = (f or {}).get("brands") or []
     if len(brands) >= 2:
         with_brands = lead + "Značky " + ", ".join(brands[:3]) + " a další. " + tail
@@ -549,9 +553,26 @@ def description(sp, category=None, title=None, f=None):
     return lead + tail
 
 
+def dry_price_summary(sp, items):
+    """Median of one current unit price per regular pack, with no price weighting by shop count."""
+    rows = [v for v in items if v.get("fresh") and v.get("u_min") and v["u_min"] > 0
+            and v.get("category") == "granule" and (v.get("size") or {}).get("unit") == "g"
+            and (v["size"].get("total") or 0) >= 500 and not is_sample(v)]
+    if len(rows) < 3:
+        return ""
+    unit = round(median(v["u_min"] for v in rows))
+    return (f'<section class="category-help" aria-labelledby="dry-price-h"><h2 id="dry-price-h">'
+            f'Kolik stojí kilogram granulí pro {esc(SP_DAT[sp])}?</h2>'
+            f'<p>Medián v našem srovnání je <strong>{czk(unit)}/kg</strong>. Počet porovnaných variant je {len(rows)}. '
+            'U každé počítáme nejnižší aktuální cenu bez dopravy. Zahrnujeme balení od 500 g se známou hmotností, '
+            'vzorky vynecháváme. Polovina cen za kilogram je na úrovni mediánu nebo níž.</p>'
+            '<p><a href="/kalkulacka-krmeni/">Spočítat měsíční cenu podle vlastní spotřeby</a></p></section>')
+
+
 def category_help(sp, category, items, children, published_paths=None):
     from .category_content import render_guide
-    return render_guide(category_title(sp, category), sp, category, published_paths=published_paths)
+    summary = dry_price_summary(sp, items) if sp in {"pes", "kocka"} and category == "granule" else ""
+    return summary + render_guide(category_title(sp, category), sp, category, published_paths=published_paths)
 
 
 def hub_intro(sp):

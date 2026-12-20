@@ -518,3 +518,18 @@ test("Alza links: an https alza.cz product URL with only our idp and the zviratk
     "https://evilalza.cz/x-d1.htm?idp=9648&banner_id=145719",
   ]) assert.equal(L.partnerUrl(bad), null);
 });
+
+test("product schema keeps valid offers, recomputes partial expiry and never leaves an empty Product", () => {
+  const product = { "@type": "Product", description: "Old price range", offers: { "@type": "AggregateOffer",
+    offerCount: 3, lowPrice: "12.00", highPrice: "23.99", priceCurrency: "CZK" } };
+  const rows = [{ p: 1200, at: "2026-12-03T13:00:00Z" }, { p: 2399, at: AT }, { p: 1745, at: AT }];
+  const hoursLater = n => NOW + n * 3600000;
+  assert.equal(L.currentProductSchema(product, rows, NOW, 72), product);
+  const partial = L.currentProductSchema(product, rows, hoursLater(2), 72);
+  assert.deepEqual(partial.offers, { "@type": "AggregateOffer", offerCount: 2, priceCurrency: "CZK",
+    lowPrice: "17.45", highPrice: "23.99" });
+  assert.equal(partial.description, undefined);
+  assert.equal(L.currentProductSchema(partial, rows, hoursLater(73), 72), null);
+  const crumbs = { "@type": "BreadcrumbList" };
+  assert.equal(L.currentProductSchema(crumbs, rows, hoursLater(73), 72), crumbs);
+});
