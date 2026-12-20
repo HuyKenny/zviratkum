@@ -26,6 +26,14 @@
           "check": "Zadali jste denní množství, i když ho rozdělujete do více porcí?"
         }
       ],
+      "comparison": {
+        "title": "Jak cena a spotřeba granulí ovlivní výdaje za psa",
+        "columns": ["Modelový příklad", "Cena za kg", "Spotřeba za den", "Cena za 30 dní"],
+        "rows": [
+          ["První granule", "100 Kč", "240 g", "720 Kč"],
+          ["Druhé granule", "120 Kč", "180 g", "648 Kč"]
+        ]
+      },
       "sections": [
         {
           "heading": "Kdy levnější kilogram vyjde dráž",
@@ -88,6 +96,15 @@
           "check": "Stihnete otevřené balení spotřebovat podle pokynů výrobce?"
         }
       ],
+      "comparison": {
+        "title": "Modelový rozpočet na 30 dní při kombinovaném krmení kočky",
+        "columns": ["Druh krmiva", "Spotřeba", "Cena spotřeby", "Nákup celých balení"],
+        "rows": [
+          ["Granule", "900 g", "180 Kč", "1 pytel za 300 Kč"],
+          ["Kapsičky", "30 kusů", "480 Kč", "3 balení za 576 Kč"],
+          ["Celkem", "30 dní", "660 Kč", "876 Kč"]
+        ]
+      },
       "sections": [
         {
           "heading": "Jak započítat mokré krmivo do měsíční ceny",

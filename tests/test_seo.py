@@ -130,12 +130,22 @@ class BuyingGuides(unittest.TestCase):
     def test_separate_guides_and_reciprocal_species_links(self):
         dog = G.guide_for("pes", "granule")
         cat = G.guide_for("kocka", "granule")
-        for field in ("profile_id", "lead", "criteria", "sections", "questions"):
+        for field in ("profile_id", "lead", "criteria", "comparison", "sections", "questions"):
             self.assertNotEqual(dog[field], cat[field])
         paths = {"/poradna/jak-krmit-kote/", "/poradna/jak-casto-krmit-stene/"}
         kitten = G.buying_guide_links("kocka", "granule", "pro-kotata", paths)
         self.assertIn('href="/poradna/jak-krmit-kote/"', kitten)
         self.assertNotIn("krmit-stene", kitten)
+
+    def test_dry_food_comparisons_are_available_without_javascript(self):
+        for species in ("pes", "kocka"):
+            table = G.guide_for(species, "granule")["comparison"]
+            html = G.render_guide("Granule", species, "granule")
+            self.assertIn('class="category-comparison"', html)
+            self.assertIn(table["title"], html)
+            self.assertGreaterEqual(html.count('scope="row"'), 2)
+            for label in table["columns"][1:]:
+                self.assertEqual(html.count(f'data-label="{label}"'), len(table["rows"]))
 
     def test_unit_price_summary_ignores_stale_samples_and_unknown_sizes(self):
         base = dict(category="granule", fresh=True, size={"unit": "g", "total": 500}, title="Granule")

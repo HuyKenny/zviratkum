@@ -1073,7 +1073,7 @@ def main():
 <h2>Vaše osobní nástroje</h2><p>Seznam, porovnání, mazlíčky, výdaje, deník, hlídané ceny, vlastní zkušenosti a uložené checklisty drží jen váš prohlížeč (localStorage) na tomto zařízení. Na náš server se jejich obsah neposílá, není v odkazech do obchodů ani v měření. Smažete jej tlačítkem „Smazat všechna lokální data“ na stránkách <a href="/seznam/">Seznam</a> a <a href="/moji-mazlicci/">Moji mazlíčci</a>, nebo vymazáním dat webu v prohlížeči. Export uloží kopii do souboru na vašem zařízení. Import soubor zpracuje pouze v prohlížeči. Bez vlastní zálohy nelze smazaná data obnovit.</p>
 <h2>Čárové kódy a kamera</h2><p>Kameru spouštíte sami tlačítkem a povolením v prohlížeči. Čárové kódy se rozpoznávají přímo na zařízení. Obraz neukládáme ani neodesíláme. Pokud prohlížeč rozpoznávání nepodporuje nebo kameru nepovolíte, zadejte kód ručně.</p>
 {ga_txt}
-<h2>Odkazy do obchodů</h2><p>Odkazy vedou přes partnerské sítě, které si mohou uložit cookie, aby obchod poznal, že jste přišli od nás. Do odkazu nevkládáme žádné údaje o vás ani o vašem zvířeti.</p>''', "Ochrana osobních údajů"))
+<h2>Odkazy do obchodů</h2><p>Odkazy vedou přes partnerské sítě CJ a eHub, které si mohou uložit cookie, aby obchod poznal, že jste přišli od nás. Do odkazu nevkládáme žádné údaje o vás ani o vašem zvířeti.</p>''', "Ochrana osobních údajů"))
 
     nf = site.layout("/404.html", "Stránka nenalezena", "Tuto stránku jsme nenašli.", '<h1>Tuto stránku jsme nenašli</h1><p>Produkt mohl z nabídky zmizet. Zkuste hledání nahoře, nebo začněte na <a href="/">úvodní stránce</a>.</p>', index=False)
     out.write("/404.html", nf)
