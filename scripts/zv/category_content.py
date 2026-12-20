@@ -203,7 +203,9 @@ def render_guide(name, sp, category, child_slug=None, published_paths=None):
     provenance = (f'<details class="category-sources"><summary>{source_title}</summary>'
                   f'<p>Obsah zkontrolován {reviewed.day}. {reviewed.month}. {reviewed.year}. '
                   f'{source_note}Přesné údaje vybraného modelu a obsah balení ověřte v nabídce obchodu a návodu výrobce.</p>'
-                  + (f'<ul>{sources}</ul>' if sources else '') + '</details>')
+                  + (f'<ul>{sources}</ul>' if sources else '')
+                  + ('<p><a href="/redakce/">Redakce a práce se zdroji</a></p>' if "/redakce/" in published else '')
+                  + '</details>')
     return (f'<section class="category-help category-buying-guide" id="jak-vybrat" aria-labelledby="category-guide-h">'
             f'<h2 id="category-guide-h">{esc(name)}: jak vybírat</h2><p>{esc(guide["intro"])}</p>'
             f'<div class="category-criteria">{criteria}</div>{comparison}<div class="category-editorial">{sections}</div>'
@@ -233,10 +235,34 @@ BUYING_GUIDES = {
 }
 
 
+@lru_cache(maxsize=1)
+def _article_links():
+    """Reverse explicit article links. A broad subject alone does not justify a link from every child."""
+    from .editorial import load_editorial
+    from .listings import SPECIES_SLUG
+    links = {}
+    for item in load_editorial()["guides"]:
+        base = f'/{SPECIES_SLUG[item["species"]]}/'
+        for path in item.get("category_paths", []):
+            parent, child = path[len(base):].strip("/").split("/")
+            links.setdefault((item["species"], parent, child), []).append((item["slug"], item["title"]))
+        for parent in item["categories"]:
+            links.setdefault((item["species"], parent, None), []).append((item["slug"], item["title"]))
+    return links
+
+
 def buying_guide_links(sp, category, child_slug=None, published_paths=None):
     """Crawlable links to the matching poradna articles; only to published pages."""
     published = set(published_paths or ())
-    rows = [(slug, label) for slug, label in BUYING_GUIDES.get((sp, category, child_slug), ()) if f"/poradna/{slug}/" in published]
+    key = (sp, category, child_slug)
+    choices = dict(BUYING_GUIDES.get(key, ()))
+    for slug, label in _article_links().get(key, ()):
+        choices.setdefault(slug, label)
+    if category == "granule" and child_slug and not choices:
+        choices.update(BUYING_GUIDES.get((sp, category, None), ()))
+    existing = {link["path"] for link in guide_for(*key).get("links", [])}
+    available = published - existing
+    rows = [(slug, label) for slug, label in choices.items() if f"/poradna/{slug}/" in available][:3]
     if not rows:
         return ""
     return ('<nav class="category-related" aria-label="Poradna k tomuto výběru"><h2>Poradna k tomuto výběru</h2><ul>'

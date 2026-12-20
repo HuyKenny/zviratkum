@@ -272,12 +272,11 @@ class Editorial(unittest.TestCase):
         self.assertEqual(len(out.pages), sum(len(self.data[key]) + 1 for key in E.COLLECTIONS) + len(E.GUIDE_HUBS))
         self.assertEqual(set(report["pages"]), set(out.sitemap))
         guide = out.pages["/poradna/odolne-hracky-pro-psa/"]
-        self.assertIn('content="index,follow"', guide)
+        self.assertIn('content="index,follow,max-image-preview:large"', guide)
         self.assertIn('href="https://zviratkum.cz/poradna/odolne-hracky-pro-psa/"', guide)
         self.assertIn('id="section-1"', guide)
         self.assertIn('data-list="real-toy"', guide)
         self.assertIn('href="https://www.dogstrust.org.uk/', guide)
-        self.assertIn('"@type": "Article"', guide)
         self.assertNotIn('"reviewRating"', guide)
         schemas = [json.loads(value) for value in re.findall(r'<script type="application/ld\+json">(.*?)</script>', guide)]
         article = next(value for value in schemas if value["@type"] == "Article")

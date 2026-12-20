@@ -7,11 +7,13 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 APP = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(APP / "scripts"))
 from zv import seo as SEO  # noqa: E402
+from zv import category_content as G  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("zv_build_seo", APP / "scripts/build.py")
 B = importlib.util.module_from_spec(spec)
@@ -83,18 +85,66 @@ class Lastmod(unittest.TestCase):
         self.assertIn("<sitemapindex", files["sitemap.xml"])
         self.assertEqual(files["sitemap.xml"].count("<sitemap>"), 4)
 
+    def test_numeric_changes_count_but_offer_refreshes_do_not(self):
+        html = '<li data-price-at="2026-12-01T10:00:00Z">500 g za 75 Kč</li>'
+        self.assertEqual(SEO.page_signature(html), SEO.page_signature(html.replace("01T10", "02T11")))
+        self.assertNotEqual(SEO.page_signature(html), SEO.page_signature(html.replace("500", "600")))
+        self.assertNotEqual(SEO.page_signature(html), SEO.page_signature(html.replace("75", "80")))
+
 
 class Retired(unittest.TestCase):
-    def test_dropped_products_redirect_and_returning_ones_leave(self):
-        prev_pub = {"a": "/psi/granule/", "b": "/kocky/", "c": "/psi/"}
-        prev_ret = {"old": ["/psi/", "2026-12-01"], "c": ["/psi/", "2026-11-30"]}
-        r = B.retire_products(prev_pub, prev_ret, {"a": "/psi/granule/", "c": "/psi/"}, "2026-12-07")
-        self.assertEqual(r, {"b": ["/kocky/", "2026-12-07"], "old": ["/psi/", "2026-12-01"]})
+    pack = {"title": "Granule <test>", "gtin": "08595602526352", "brand": "Test", "pack": "1x3000g",
+            "species": "pes", "category": "granule", "shops": 2, "price": 54900, "at": "2026-12-01"}
 
-    def test_limit_keeps_the_newest(self):
-        prev_ret = {f"p{i}": ["/", f"2026-11-{10 + i:02d}"] for i in range(10)}
-        r = B.retire_products({}, prev_ret, {}, "2026-12-07", limit=3)
-        self.assertEqual(sorted(r), ["p7", "p8", "p9"])
+    def test_redirect_only_to_live_identical_pack(self):
+        prev = {"published": {"old": self.pack, "legacy": "/psi/"}, "retired": {"older": ["/", "2026-11-30"]}}
+        retired, rules, temp = B.R.transitions(prev, {"new": self.pack}, "2026-12-02", 14)
+        self.assertEqual(rules, "/produkt/old/ /produkt/new/ 301\n")
+        self.assertFalse(temp)
+        for replacement in [dict(self.pack, pack="3x1000g"), dict(self.pack, gtin=None),
+                            dict(self.pack, brand="Other"), dict(self.pack, shops=0)]:
+            self.assertFalse(B.R.transitions(prev, {"new": replacement}, "2026-12-02", 14)[1])
+        self.assertFalse(B.R.transitions(prev, {"x": self.pack, "y": self.pack}, "2026-12-02", 14)[1])
+        self.assertEqual(B.R.transitions({"retired": retired}, {"old": self.pack}, "2026-12-03", 14), ({}, "", {}))
+
+    def test_temporary_detail_has_no_current_offer_and_expires(self):
+        prev = {"published": {"old": self.pack}}
+        retired, rules, temp = B.R.transitions(prev, {}, "2026-12-02", 14)
+        self.assertFalse(rules)
+        html = B.R.temporary_page(B.Site("production", "", [], "a"), "old", temp["old"], {"/psi/granule/"})
+        self.assertIn("Granule &lt;test&gt;", html)
+        self.assertIn('href="/psi/granule/"', html)
+        self.assertIn('content="noindex,follow"', html)
+        self.assertIn("1. 12. 2026", html)
+        self.assertNotIn("InStock", html)
+        self.assertNotIn("AggregateOffer", html)
+        self.assertEqual(B.R.transitions({"retired": retired}, {}, "2026-12-16", 14), ({}, "", {}))
+
+    def test_static_rule_budget(self):
+        prev = {"published": {f"p{i}": self.pack for i in range(10)}}
+        _, rules, _ = B.R.transitions(prev, {"new": self.pack}, "2026-12-02", 14, limit=3)
+        self.assertEqual(len(rules.splitlines()), 3)
+
+
+class BuyingGuides(unittest.TestCase):
+    def test_separate_guides_and_reciprocal_species_links(self):
+        dog = G.guide_for("pes", "granule")
+        cat = G.guide_for("kocka", "granule")
+        for field in ("profile_id", "lead", "criteria", "sections", "questions"):
+            self.assertNotEqual(dog[field], cat[field])
+        paths = {"/poradna/jak-krmit-kote/", "/poradna/jak-casto-krmit-stene/"}
+        kitten = G.buying_guide_links("kocka", "granule", "pro-kotata", paths)
+        self.assertIn('href="/poradna/jak-krmit-kote/"', kitten)
+        self.assertNotIn("krmit-stene", kitten)
+
+    def test_unit_price_summary_ignores_stale_samples_and_unknown_sizes(self):
+        base = dict(category="granule", fresh=True, size={"unit": "g", "total": 500}, title="Granule")
+        packs = [dict(base, u_min=p) for p in (2700, 8700, 19000)]
+        bad = [dict(base, u_min=1, fresh=False), dict(base, u_min=2, title="Vzorek"),
+               dict(base, u_min=3, size=None), dict(base, u_min=4, size={"total": 150, "unit": "g"})]
+        self.assertFalse(B.L.dry_price_summary("kocka", bad))
+        html = B.L.dry_price_summary("pes", packs + bad)
+        self.assertIn("87 Kč/kg", html.replace(chr(160), " "))
 
 
 class ProductionBuild(unittest.TestCase):
@@ -126,6 +176,33 @@ class ProductionBuild(unittest.TestCase):
             body = (self.dist / name).read_text()
             self.assertEqual(body.count("<url>"), body.count("<lastmod>"))
         self.assertIn("Sitemap: https://zviratkum.cz/sitemap.xml", (self.dist / "robots.txt").read_text())
+
+    def test_sitemap_canonical_and_visibility_match_every_public_url(self):
+        seen = set()
+        for f in self.dist.glob("sitemap-*.xml"):
+            for loc in ET.parse(f).findall(".//{*}loc"):
+                self.assertNotIn(loc.text, seen)
+                seen.add(loc.text)
+                path = loc.text.removeprefix(B.SITE).lstrip("/")
+                html = (self.dist / path / "index.html").read_text()
+                self.assertIn(f'<link rel="canonical" href="{loc.text}">', html)
+                self.assertIn('content="index,follow,max-image-preview:large"', html)
+        self.assertIn(B.SITE + "/redakce/", seen)
+        self.assertNotIn(B.SITE + "/hledat/", seen)
+        self.assertNotIn("Disallow: /hledat/", (self.dist / "robots.txt").read_text())
+
+    def test_editorial_profile_and_rodent_budget(self):
+        rodents = [item for item in B.load_editorial()["guides"] if item["species"] == "hlodavci"]
+        home = B.home_latest_articles({"guides": rodents})
+        self.assertIn("Hlodavci a králíci", home)
+        self.assertNotIn("Život s kočkou", home)
+        article = (self.dist / "poradna/kolik-stoji-krecek-a-morce/index.html").read_text()
+        for n in (105 + 122, 169 + 4 * 86 + 2 * 122):
+            self.assertIn(f"{n} Kč", article)
+        self.assertIn('rel="author" href="/redakce/"', article)
+        self.assertIn('"url":"https://zviratkum.cz/redakce/"', article)
+        self.assertNotIn("reviewedBy", article)
+        self.assertIn("veterinární revizi", (self.dist / "redakce/index.html").read_text())
 
     def test_every_json_ld_block_parses(self):
         types = set()
@@ -168,7 +245,7 @@ class ProductionBuild(unittest.TestCase):
     def test_brand_hub_lists_the_brand_and_links_products_to_it(self):
         hub = (self.dist / "znacky/testfixture/index.html").read_text()
         self.assertIn("<h1>Testfixture</h1>", hub)
-        self.assertIn('content="index,follow"', hub)
+        self.assertIn('content="index,follow,max-image-preview:large"', hub)
         self.assertTrue(re.findall(r'href="/produkt/testfixture-[^"]+/"', hub))
         self.assertFalse((self.dist / "znacky/nobody").exists())
         self.assertIn('href="/znacky/testfixture/"', (self.dist / "znacky/index.html").read_text())

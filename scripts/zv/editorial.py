@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from . import taxonomy as T
-from .html import SITE, czk, esc, jsonld
+from .html import SITE, OPERATOR, czk, esc, jsonld
 from .listings import SP_DAT, category_title, selections
 
 
@@ -264,6 +264,10 @@ def latest_guides(guides, limit=3):
                                             item["slug"]))[:limit]
 
 
+def topic_label(item):
+    return item.get("category_label") or GUIDE_HUBS[hub_of(item["species"])]["label"]
+
+
 def home_latest_articles(data):
     cards = []
     for item in latest_guides(data["guides"]):
@@ -273,7 +277,7 @@ def home_latest_articles(data):
         cards.append(
             f'<li><a class="advice-card advice-card-image" href="/poradna/{esc(item["slug"])}/">'
             + feature_image(item, class_name="advice-cover", sizes=CARD_IMAGE_SIZES)
-            + f'<div class="advice-card-content"><span class="eyebrow">{"Život se psem" if item["species"] == "pes" else "Život s kočkou"}</span>'
+            + f'<div class="advice-card-content"><span class="eyebrow">{esc(T.SPECIES_LABEL.get(item["species"]) or topic_label(item))}</span>'
             + f'<h3>{esc(item["title"])}</h3><p>{esc(item["summary"])}</p>'
             + f'<div class="advice-meta">{meta}<span>{reading_minutes(item)} min čtení</span></div>'
             + '<span class="text-link">Přečíst článek</span></div></a></li>')
@@ -286,7 +290,7 @@ def home_latest_articles(data):
 
 def article_meta(item, reviewed, author=True):
     updated = item.get("updated", reviewed)
-    byline = '<span class="blog-byline">Redakce Zvířátkům</span>' if author else ""
+    byline = '<a class="blog-byline" rel="author" href="/redakce/">Redakce Zvířátkům</a>' if author else ""
     label = "Publikováno" if item.get("published") == updated else "Aktualizováno"
     return (f'<div class="blog-meta">{byline}<span>{label} '
             f'<time datetime="{esc(updated)}">{format_date(updated)}</time></span>'
@@ -424,7 +428,7 @@ def render_sources(item, sources, reviewed):
     )
     return (f'<section class="prose editorial-sources" aria-labelledby="zdroje"><h2 id="zdroje">Zdroje a redakční poznámka</h2><ul>{rows}</ul>'
             f'<p class="hint">Podklady zkontrolovány <time datetime="{esc(reviewed)}">{format_date(reviewed)}</time>. '
-            'Článek připravila Redakce Zvířátkům z uvedených podkladů. Výrobky jsme fyzicky netestovali. '
+            'Obsah připravila <a href="/redakce/">Redakce Zvířátkům</a> z uvedených podkladů. Výrobky jsme fyzicky netestovali. Veterinární revize není doložena. '
             '<a href="/jak-to-funguje/">Jak porovnáváme nabídky a financujeme web</a>.</p></section>')
 
 
@@ -442,6 +446,8 @@ def category_links(item, listing_paths):
         preferred = [target for target in item.get("category_paths", [])
                      if target.startswith(path) and target in listing_paths and target in choices]
         if preferred:
+            if category == "granule" and path in listing_paths:
+                links.append(f'<li><a href="{path}">{esc(category_title(item["species"], category))}</a></li>')
             links.extend(f'<li><a href="{target}">{esc(choices[target])}</a></li>' for target in preferred)
         elif path in listing_paths:
             links.append(f'<li><a href="{path}">{esc(category_title(item["species"], category))}</a></li>')
@@ -521,14 +527,39 @@ def related_links(item, page_map):
     return ('<section class="prose"><h2>Pokračovat prakticky</h2><ul>' + "".join(links) + "</ul></section>") if links else ""
 
 
+def editorial_team():
+    return {"@type": "Organization", "@id": SITE + "/redakce/#tym", "name": "Redakce Zvířátkům",
+            "url": SITE + "/redakce/", "parentOrganization": {"@id": SITE + "/#org"}}
+
+
+def editorial_profile(site, stale_hours):
+    path = "/redakce/"
+    body = f'''<article class="prose"><h1>Redakce Zvířátkům</h1>
+<p class="lead">Pomáháme chovatelům vybrat výbavu a spočítat, kolik bude stát její používání. Web provozuje {esc(OPERATOR["name"])}. <a href="/kontakt/">Kontaktní údaje provozovatele</a></p>
+<h2>Odkud bereme informace</h2>
+<p>U článků v <a href="/poradna/">poradně</a> najdete odkazy na podklady a vysvětlení, které údaje z nich vycházejí. Pro informace o péči používáme mimo jiné materiály veterinárních organizací a organizací na ochranu zvířat. U plemen vycházíme ze zveřejněných standardů. Údaje z obalu a pokyny výrobce patří ke konkrétnímu výrobku.</p>
+<h2>Kdo posuzuje zdravotní doporučení</h2>
+<p>Podpis redakce označuje společné autorství webu. Datum kontroly podkladů říká, kdy jsme pracovali se zdroji. Samostatnou veterinární revizi uvádíme jen tehdy, když ji můžeme doložit jménem odborníka a datem. Zdravotní potíže, dávkování léků i výběr veterinární diety řešte se svým veterinářem.</p>
+<h2>Jak vznikají ceny a příklady</h2>
+<p>Ceny posílají <a href="/obchody/">zapojené obchody</a>. Do aktuálního srovnání bereme dostupné nabídky staré nejvýše {stale_hours} hodin. Pro výpočet ceny za kilogram dělíme cenu balení jeho hmotností v kilogramech. Do mediánu započítáme každou zahrnutou variantu jednou, i když ji nabízí více obchodů.</p>
+<p>U rozpočtů v článcích uvádíme datum cen a modelovou spotřebu. Vlastní náklady získáte dosazením svých údajů do <a href="/kalkulacka-krmeni/">kalkulačky krmení</a>. Příklady z katalogu nejsou výsledkem fyzických testů ani doporučením ke koupi.</p>
+<h2>Provize a opravy</h2>
+<p>Za nákup přes partnerský odkaz můžeme získat provizi. Výše provize nemění pořadí nabídek. Podrobnosti najdete v <a href="/jak-to-funguje/">metodice porovnávání cen</a>.</p>
+<p>Pokud objevíte nesprávnou cenu, chybné přiřazení produktu nebo zastaralou radu, napište na <a href="mailto:{esc(OPERATOR["email"])}">{esc(OPERATOR["email"])}</a>. Připojte odkaz na stránku a zdroj, podle kterého můžeme údaj ověřit.</p></article>'''
+    return site.layout(path, "Redakce Zvířátkům a metodika tvorby článků",
+                       "Jak vybíráme zdroje, počítáme náklady a oddělujeme odborné podklady od příkladů z katalogu. Kontakt pro opravy.",
+                       body, crumbs=[("Úvod", "/"), ("Redakce", path)], page_class="pg-text",
+                       extra_head=jsonld({"@context": "https://schema.org", **editorial_team()}))
+
+
 def article_schema(path, item, sources, reviewed):
     schema = {
         "@context": "https://schema.org", "@type": "Article",
         "headline": item["title"], "description": item["summary"],
         "url": SITE + path, "mainEntityOfPage": SITE + path,
         "inLanguage": "cs", "dateModified": item.get("updated", reviewed),
-        "author": {"@type": "Organization", "name": "Redakce Zvířátkům", "url": SITE + "/kontakt/"},
-        "publisher": {"@type": "Organization", "name": "Zvířátkům", "url": SITE + "/"},
+        "author": editorial_team(),
+        "publisher": {"@type": "Organization", "@id": SITE + "/#org", "name": "Zvířátkům", "url": SITE + "/"},
         "citation": [sources[s]["url"] for s in used_sources(item)],
     }
     if item.get("image"):
@@ -541,7 +572,7 @@ def article_schema(path, item, sources, reviewed):
 
 def blog_card(item, reviewed, featured=False, heading_level=2):
     path = f'/poradna/{item["slug"]}/'
-    tag = item.get("category_label") or ("Pro psy" if item["species"] == "pes" else "Pro kočky")
+    tag = topic_label(item)
     class_name = "blog-feature" if featured else "blog-card"
     picture = f'<div class="blog-story-image">{feature_image(item, eager=featured, sizes=CARD_IMAGE_SIZES)}</div>' if item.get("image") else ""
     if not picture:
@@ -575,7 +606,7 @@ def ordered_guides(guides, species):
 def blog_index(guides, reviewed, species=None):
     title = GUIDE_HUBS[species]["title"] if species else "Rady pro vaše mazlíčky"
     lead = GUIDE_HUBS[species]["summary"] if species else (
-        "Jak zvládnout první dny, každodenní péči a společné soužití. Praktické články pro pejskaře a kočičí domácnosti "
+        "Jak zvládnout první dny, každodenní péči a společné soužití. Články o psech, kočkách, drobných savcích a dalších zvířatech "
         "s konkrétními postupy, odpověďmi na časté otázky a uvedenými zdroji.")
     sections = []
     for sp, hub in GUIDE_HUBS.items():
@@ -613,7 +644,7 @@ def related_articles(item, guides, page_map, reviewed):
 
 def blog_article(item, data, variants, shops, card_fn, listing_paths, page_map):
     sources, reviewed = data["sources"], data["reviewed"]
-    tag = item.get("category_label") or ("Pro psy" if item["species"] == "pes" else "Pro kočky")
+    tag = topic_label(item)
     image = item.get("image", {})
     caption = f'<figcaption>{esc(image["credit"])}</figcaption>' if image.get("credit") else ""
     cover = (f'<figure class="blog-article-cover">{feature_image(item, eager=True)}{caption}</figure>') if image else ""
@@ -646,7 +677,7 @@ def build_editorial_pages(out, site, variants, shops, card_fn=None, listing_path
         paths.append(path)
 
     indexes = {
-        "guides": ("Blog a poradna pro chovatele", "Rady pro psy, kočky, štěňata a koťata. Praktické postupy pro výchovu, krmení, domácnost a cestování, s odbornými zdroji a související výbavou.",
+        "guides": ("Blog a poradna pro chovatele", "Rady pro chovatele psů, koček, hlodavců, drůbeže i ryb. Krmení, vybavení, péče a cestování s odkazy na odborné zdroje.",
                    "Každý průvodce uvádí zdroje, otázky před nákupem a údaje, které zbývá ověřit. Články nepředstírají osobní testy výrobků ani individuální veterinární radu."),
         "checklists": ("Výbava pro nového mazlíčka", "Připravte domácnost pro psa nebo kočku. Začněte tím, co už máte, upravte poznámky a vyberte si konkrétní produkty až podle potřeb svého zvířete.",
                        "Checklist je praktická příprava, ne povinný nákupní balíček. Nabídky pod seznamem pocházejí ze skutečného katalogu; nic se automaticky neobjednává."),

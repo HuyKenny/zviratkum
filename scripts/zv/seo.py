@@ -128,7 +128,14 @@ def gtin_fields(gtin):
     return {"gtin14": g}
 
 
-_VOLATILE = re.compile(r'<meta name="zv-built"[^>]*>|/assets/[0-9a-f]{12}/|\?v=[0-9a-f]{12}|\d')
+# Only machine-generated timestamps and asset versions are volatile. In particular,
+# prices, measurements, topic ids, article dates and numbered URLs are content.
+_VOLATILE = re.compile(
+    r'<meta name="zv-built"[^>]*>|/assets/[0-9a-f]{12}/|\?v=[0-9a-f]{12}'
+    r'| data-(?:price|offer)-at="[^"]*"'
+    r'|<time datetime="\d{4}-\d{2}-\d{2}T[^"]*">[^<]*</time>'
+    r'|\b\d{1,2}\. \d{1,2}\. \d{4} \d{2}:\d{2}\b'
+)
 
 
 def signature(*parts):
@@ -137,7 +144,7 @@ def signature(*parts):
 
 
 def page_signature(html):
-    """Fallback fingerprint of a whole page, ignoring build time, asset version and all digits (times, counts)."""
+    """Fingerprint the rendered copy, links and numbers, ignoring routine fetches."""
     return hashlib.sha1(_VOLATILE.sub("", html).encode()).hexdigest()[:16]
 
 

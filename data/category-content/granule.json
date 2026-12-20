@@ -1,0 +1,134 @@
+{
+  "version": 2,
+  "reviewed": "2026-12-20",
+  "categories": {
+    "pes/granule": "dog_dry",
+    "kocka/granule": "cat_dry"
+  },
+  "profiles": {
+    "dog_dry": {
+      "lead": "Vyberte granule podle věku psa a velikosti plemene. U stejné receptury srovnejte cenu za kilogram. Při změně značky se vyplatí přepočítat i náklady na den podle dávky z obalu.",
+      "intro": "Dva stejně těžké pytle nemusí vydržet stejně dlouho. Než objednáte větší balení, zjistěte, jaké množství uvádí výrobce pro vašeho psa a za kolik dní pytel spotřebujete.",
+      "criteria": [
+        {
+          "label": "Štěně, dospělý pes nebo senior",
+          "why": "Na obalu hledejte věkové určení a údaj, zda jde o kompletní krmivo pro psy. U štěněte věnujte pozornost tabulce pro růst.",
+          "check": "Počítá tabulka s dnešní hmotností štěněte, nebo s očekávanou váhou v dospělosti?"
+        },
+        {
+          "label": "Velikost plemene",
+          "why": "Označení Mini, Medium a Maxi se mezi výrobci liší. Pod stejnou značkou se navíc prodávají podobně pojmenované řady pro různé velikosti psů.",
+          "check": "Do jakého hmotnostního rozmezí patří váš pes podle konkrétního výrobce?"
+        },
+        {
+          "label": "Kolik stojí den krmení",
+          "why": "Vynásobte cenu za kilogram počtem gramů na den a výsledek vydělte tisícem. Každou recepturu počítejte zvlášť.",
+          "check": "Zadali jste denní množství, i když ho rozdělujete do více porcí?"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Kdy levnější kilogram vyjde dráž",
+          "paragraphs": [
+            "V modelovém příkladu stojí první granule 100 Kč za kilogram. Při spotřebě 240 g denně vyjdou na 24 Kč. Druhé stojí 120 Kč za kilogram a při spotřebě 180 g denně vyjdou na 21,60 Kč. Za 30 dní je rozdíl 72 Kč ve prospěch druhého krmiva.",
+            "Čísla slouží jen k ukázce výpočtu. Pro svého psa použijte vlastní spotřebu nebo dávku z tabulky dané receptury. Při porovnání dvou obchodů přidejte také dopravu."
+          ]
+        },
+        {
+          "heading": "Co zkontrolovat u velkého pytle granulí",
+          "paragraphs": [
+            "Při spotřebě 200 g denně vydrží 12 kg na 60 dní. Ověřte si proto pokyny výrobce ke skladování po otevření. U nabídky 2 × 6 kg zjistěte, zda dostanete dva samostatně uzavřené pytle.",
+            "Původní obal si ponechte kvůli číslu šarže i datu minimální trvanlivosti. Při nákupu dalšího balení podle něj snadno zkontrolujete přesnou řadu a příchuť."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "question": "Kolik stojí granule pro psa na měsíc?",
+          "answer": "Při ceně 90 Kč za kilogram a modelové spotřebě 200 g denně spotřebujete za 30 dní 6 kg za 540 Kč. V kalkulačce můžete dosadit cenu vlastního balení a skutečnou spotřebu."
+        },
+        {
+          "question": "Jak vybrat granule pro štěně velkého plemene?",
+          "answer": "Začněte u krmiv určených pro růst. V popisu konkrétní řady ověřte, pro jakou velikost psa v dospělosti je výrobce určuje. Jestli údaj chybí, zeptejte se výrobce nebo veterináře."
+        },
+        {
+          "question": "Jak poznám stejné granule ve dvou obchodech?",
+          "answer": "Porovnejte výrobce, celou řadu, věk, velikost plemene, recepturu a hmotnost. U stejného balení pomůže i čárový kód. Při jiné gramáži přejděte na cenu za kilogram."
+        },
+        {
+          "question": "Znamená označení premium, že jsou granule pro mého psa lepší?",
+          "answer": "Samotný nápis premium neříká, pro kterého psa je krmivo vhodné. Více se dozvíte z určení krmiva a informací výrobce o složení, energetické hodnotě a kontrole výroby."
+        }
+      ],
+      "links": [
+        {"path": "/psi/granule/pro-stenata/", "label": "Granule pro štěňata"},
+        {"path": "/psi/granule/pro-mala-plemena/", "label": "Granule pro malá plemena"},
+        {"path": "/psi/granule/pro-velka-plemena/", "label": "Granule pro velká plemena"},
+        {"path": "/kalkulacka-krmeni/", "label": "Spočítat náklady na krmení psa"}
+      ],
+      "sources": ["labels", "food_wsava", "food_fediaf_complete", "food_storage"]
+    },
+    "cat_dry": {
+      "lead": "Porovnejte granule pro koťata, dospělé i kastrované kočky. Pokud střídáte granule s kapsičkami, počítejte do měsíčního rozpočtu jen skutečnou spotřebu suchého krmiva a přidejte cenu kapsiček.",
+      "intro": "Při výběru pro kočku se vyplatí začít u toho, co za den skutečně sní. Malý sáček může stačit na několik týdnů, když část jídelníčku tvoří mokré krmivo. Ve vícekočičí domácnosti rozhoduje i to, které kočky jedí stejnou recepturu.",
+      "criteria": [
+        {
+          "label": "Věk a určení krmiva",
+          "why": "Na etiketě rozlište krmivo pro koťata a pro dospělé kočky. Označení Sterilised popisuje zaměření řady, věk ověřte zvlášť.",
+          "check": "Je na obalu uvedeno kompletní krmivo pro kočky a odpovídá věkové skupině vaší kočky?"
+        },
+        {
+          "label": "Granule spolu s kapsičkami",
+          "why": "Výrobce může mít zvlášť tabulku pro samotné granule a zvlášť pro kombinaci s mokrým krmivem.",
+          "check": "S jakou gramáží kapsičky a jakým množstvím granulí vybraná tabulka počítá?"
+        },
+        {
+          "label": "Doba po otevření",
+          "why": "Pokud kočka spotřebuje jen část pytle za měsíc, přepočítejte si výdrž každého balení. U multipacku se podívejte i na velikost jednotlivých sáčků.",
+          "check": "Stihnete otevřené balení spotřebovat podle pokynů výrobce?"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Jak započítat mokré krmivo do měsíční ceny",
+          "paragraphs": [
+            "Modelový nákup tvoří 1,5 kg granulí za 300 Kč a 12 kapsiček za 192 Kč. Jedna kapsička tak stojí 16 Kč. Pokud v domácnosti za 30 dní ubyde 900 g granulí a 30 kapsiček, spotřebovali jste granule za 180 Kč a kapsičky za 480 Kč.",
+            "Spotřeba v tomto příkladu stojí 660 Kč. U pokladny ale při první objednávce celých balení zaplatíte 876 Kč. Do dalšího měsíce zbude 600 g granulí a šest kapsiček. Jde o výpočet ceny, množství pro svou kočku ověřte podle konkrétního krmiva."
+          ]
+        },
+        {
+          "heading": "Když máte doma dvě kočky",
+          "paragraphs": [
+            "Pokud obě jedí stejné granule, zvažte otevřený pytel na začátku a na konci týdne. Rozdíl vydělte sedmi a získáte průměrnou denní spotřebu celé domácnosti. Zapojte do výpočtu i případný druhý otevřený pytel.",
+            "Jestli má každá kočka jiné krmivo, počítejte výdrž balení pro každou zvlášť. Společný úbytek v misce vám neřekne, kolik která kočka snědla."
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "question": "Jak dlouho vydrží kočce 2 kg granulí?",
+          "answer": "Vydělte 2 000 g skutečnou denní spotřebou. Například při 40 g za den vychází balení na 50 dní. Příklad neudává doporučenou dávku."
+        },
+        {
+          "question": "Které granule vybrat pro kastrovanou kočku?",
+          "answer": "V kategorii pro kastrované kočky porovnejte věkové určení, energetickou hodnotu a pokyny pro krmení. Při zdravotních omezeních proberte výběr s veterinářem."
+        },
+        {
+          "question": "Stačí při srovnání granulí a kapsiček cena za kilogram?",
+          "answer": "Suché a mokré krmivo mají rozdílný obsah vody. Kilogramová cena se hodí pro porovnání různých balení stejného výrobku. Pro měsíční rozpočet sečtěte náklady na spotřebované množství obou druhů."
+        },
+        {
+          "question": "Jak porovnat dvě různá balení granulí pro koťata?",
+          "answer": "Zkontrolujte stejnou řadu Kitten, příchuť i věkové určení. Vydělte cenu celkovou hmotností v kilogramech a zohledněte, za jak dlouho kotě balení spotřebuje."
+        }
+      ],
+      "links": [
+        {"path": "/kocky/granule/pro-kotata/", "label": "Granule pro koťata"},
+        {"path": "/kocky/granule/pro-kastrovane-kocky/", "label": "Granule pro kastrované kočky"},
+        {"path": "/kocky/mokre-krmivo/", "label": "Kapsičky a konzervy pro kočky"},
+        {"path": "/kalkulacka-krmeni/", "label": "Spočítat cenu spotřebovaných granulí"}
+      ],
+      "sources": ["labels", "food_wsava", "food_fediaf_complete", "food_storage"]
+    }
+  }
+}
