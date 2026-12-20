@@ -94,7 +94,7 @@ class ComparisonEvidence(unittest.TestCase):
                        self.offer("a", 99999), self.offer("old", 500, False)]),
                 product("b", fresh=False, offers=[self.offer("a", 50), self.offer("b", 999999)])]
         html = L.price_examples(rows)
-        self.assertIn("2 obchodů", html)
+        self.assertIn("2 obchody", html)
         self.assertIn("100,90", html)
         self.assertIn("120", html)
         self.assertNotIn("999", html)

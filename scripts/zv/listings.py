@@ -15,6 +15,7 @@ from urllib.parse import urlsplit
 
 from . import taxonomy as T
 from .html import czk, esc, icon
+from .seo import shops_count
 
 SPECIES_SLUG = {"pes": "psi", "kocka": "kocky", "hlodavci": "hlodavci", "ptaci": "ptaci", "ryby": "akvaristika", "teraristika": "teraristika",
                 "kone": "kone", "farma": "drubez-a-hospodarska-zvirata"}
@@ -86,6 +87,9 @@ SPECIES_INTROS = {
 
 def category_title(sp, category):
     name = CATEGORY_NAMES.get(category, T.CATEGORY_LABEL.get(category, "Potřeby"))
+    if category == "klece":
+        name = {"kocka": "Voliéry, výběhy a ohrádky", "pes": "Klece a ohrádky",
+                "farma": "Kurníky, výběhy a hnízda", "kone": "Výběhy a ohrady"}.get(sp, name)
     if category == "pelisky" and sp == "kocka":
         name = "Pelíšky a škrabadla"
     if category == "pelisky" and sp == "hlodavci":
@@ -132,6 +136,16 @@ def legacy_category_redirects(lists):
             path = f"{hub}{category}"
             rules.extend((f"{path} {hub} 302", f"{path}/ {hub} 302"))
     return "\n".join(rules) + ("\n" if rules else "")
+
+
+def reclassified_redirects(published_paths):
+    """Preserve old links after correcting wrong merchant categories, only to a published replacement."""
+    rules = []
+    for old, new in (("/kone/klece/", "/kone/jezdectvi/deky/"),
+                     ("/akvaristika/pamlsky/", "/akvaristika/krmivo/")):
+        if old not in published_paths and new in published_paths:
+            rules.extend(f"{origin} {new} 302\n" for origin in (old[:-1], old))
+    return "".join(rules)
 
 
 def _selection(parent, slug, label, icon_name, intro, pattern=None, exclude=None, **fields):
@@ -510,7 +524,8 @@ SEO_TITLES = {
     ("pes", "mokre-krmivo"): "Konzervy a kapsičky pro psy",
     # the H1 names poultry and livestock; the title link is cut by Google at ~60 characters (audit 13. 12. 2026)
     ("farma", "doplnky"): "Vitamíny a doplňky stravy pro drůbež",
-    ("farma", "klece"): "Klece, voliéry a výběhy pro drůbež",
+    ("farma", "klece"): "Kurníky a výběhy pro drůbež",
+    ("kocka", "klece"): "Voliéry pro kočky a skládací ohrádky",
     ("farma", "lihne"): "Líhně a odchovny pro drůbež",
     ("farma", "misky"): "Krmítka a napáječky pro drůbež",
 }
@@ -520,6 +535,7 @@ SEO_TITLES = {
 # "kurník" 7 100. Only the <title>; the H1 stays the label.
 CHILD_SEO_TITLES = {
     ("kocka", "pece", "toalety"): "Kočičí záchody a toalety",
+    ("kone", "jezdectvi", "masky-proti-hmyzu"): "Masky proti mouchám pro koně",
     ("farma", "klece", "kurniky"): "Kurníky pro slepice",
     # Marketing Miner CZ, 13. 12. 2026: "napáječka pro slepice" 2 000, "klec pro morče" 2 700, "hnízdo pro slepice" 380;
     # Search Console shows all three on pages 1-2 already (pos. 10-14, 46)
@@ -545,6 +561,10 @@ def description(sp, category=None, title=None, f=None):
     if category == "granule" and sp in {"pes", "kocka"}:
         tail = ("Porovnejte cenu za kilogram pro štěňata i dospělé psy a náklady na den." if sp == "pes" else
                 "Porovnejte cenu za kilogram pro koťata, dospělé i kastrované kočky.")
+    if sp == "kocka" and category == "klece" and title == category_title(sp, category):
+        tail = "Porovnejte rozměry, uzavření střechy a způsob připojení k domu."
+    if sp == "kone" and category == "jezdectvi" and title.startswith("Masky proti"):
+        tail = "Vybírejte podle velikosti, střihu kolem očí a zakrytí uší a nosu."
     brands = (f or {}).get("brands") or []
     if len(brands) >= 2:
         with_brands = lead + "Značky " + ", ".join(brands[:3]) + " a další. " + tail
@@ -611,7 +631,7 @@ def price_examples(items, limit=3):
     for product, prices in rows[:limit]:
         url = f'/produkt/{product["slug"]}/#nabidky'
         examples.append(f'<li><div><a class="category-price-product" href="{esc(url)}">{esc(product["title"])}</a>'
-                        f'<p>{len(prices)} obchodů · od <strong>{esc(czk(min(prices.values())))}</strong>'
+                        f'<p>{shops_count(len(prices))} · od <strong>{esc(czk(min(prices.values())))}</strong>'
                         f' do {esc(czk(max(prices.values())))}</p></div>'
                         f'<a class="category-price-link" href="{esc(url)}" aria-label="Srovnat nabídky: {esc(product["title"])}">'
                         f'Srovnat nabídky {icon("arrow-right")}</a></li>')
@@ -705,16 +725,17 @@ def brand_intro(name, items):
     return text
 
 
-def brand_navigation(name, items, child_paths):
+def brand_navigation(name, items, child_paths, published_paths):
     """Where the brand's products sit: species x category listings (with counts) and the reviewed brand pages."""
     counts = {}
     for v in items:
         if v.get("fresh") and v.get("species") in SPECIES_SLUG and v.get("category"):
             counts[(v["species"], v["category"])] = counts.get((v["species"], v["category"]), 0) + 1
-    rows = sorted(counts.items(), key=lambda x: (-x[1], x[0]))[:16]
+    rows = [(key, n) for key, n in counts.items() if f"/{SPECIES_SLUG[key[0]]}/{key[1]}/" in published_paths]
+    rows = sorted(rows, key=lambda x: (-x[1], x[0]))[:16]
     links = "".join(f'<li><a href="/{SPECIES_SLUG[sp]}/{c}/">{esc(category_title(sp, c))}</a> <span class="muted">({n})</span></li>'
                     for (sp, c), n in rows)
-    pages = "".join(f'<li><a href="{esc(path)}">{esc(label)}</a></li>' for path, label in child_paths[:12])
+    pages = "".join(f'<li><a href="{esc(path)}">{esc(label)}</a></li>' for path, label in [pair for pair in child_paths if pair[0] in published_paths][:12])
     html = ""
     if pages:
         html += f'<section class="brand-pages" aria-labelledby="brand-pages-h"><h2 id="brand-pages-h">{esc(name)} podle kategorie</h2><ul class="chips">{pages}</ul></section>'

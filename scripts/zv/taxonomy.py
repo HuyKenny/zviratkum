@@ -228,6 +228,7 @@ def _specific_equipment_category(species, title):
         rules.append(("pece", r"\b(?:test\w*\s+(?:vody|na\s+(?:ph|no2|no3|gh|kh)|ph|no2|no3|gh|kh)|kapkov\w*\s+test\w*)\b"))
     if species == "kone":
         rules += [
+            ("jezdectvi", r"\b(?:výběhov\w*\s+(?:termo\s+)?dek\w*|dek[ay]\b.{0,55}\bvýběhov\w*|dek[ay]\s+proti\s+hmyzu)\b"),
             ("misky", r"\b(?:síť\w*\s+na\s+seno|krmn\w*\s+síť\w*|žlab\w*)\b"),
             ("pece", r"\b(?:box\w*|kufřík\w*)\s+na\s+čištění\b"),
             ("jezdectvi", r"\b(?:mask\w*\s+proti\s+(?:hmyz\w*|mouch\w*)|zvony)\b"),
@@ -258,6 +259,9 @@ def classify(path, title, desc="", title_first=False):
     # then the title, then the whole path
     segs = [x.strip() for x in re.split(r"\s*[|>]\s*", path) if x.strip()]
     species = _species(segs, title)
+    # Rody 3 is a small-animal habitat system, even in a shop's cat-toilet branch.
+    if re.search(r"\brody[. ]+3\b", title, re.I) and re.search(r"\b(?:zolux|komponenty)\b", title, re.I):
+        species = "hlodavci"
     category = None
     order = ([segs[-1]] if segs else []) + [title, path]
     if title_first:            # shops whose category tree is unreliable (data/shops.json "title_first")
@@ -269,6 +273,23 @@ def classify(path, title, desc="", title_first=False):
         if category:
             break
     category = _specific_equipment_category(species, title) or category
+    if category == "klece" and (species in {"pes", "kocka", "hlodavci"} or intended_species(title) == ("pes", "kocka")):
+        # A product sold for a cage is not necessarily a cage. Restrict overrides
+        # to explicit product names, not accessories bundled with an enclosure.
+        if re.search(r"\bautosedačk\w*\b", title, re.I):
+            category = "cestovani"
+        elif re.search(r"\b(?:sada\s+hraček|hračka)\b", title, re.I):
+            category = "hracky"
+        elif re.search(r"\btoalet\w*\b", title, re.I) and not re.search(r"\bklec\s+s\b", title, re.I):
+            category = "pece"
+        elif re.search(r"\bmiska\b", title, re.I) and not re.search(r"\b(?:klec|voliéra|ohrádka|výběh)\b", title, re.I):
+            category = "misky"
+    if species == "ryby" and category == "pamlsky" and re.search(
+            r"\b(?:JBL\s+ProNovo\s+(?:(?:Bel|Guppy)\s+Grano|Insect\s+Stick)|sera\s+Cichlids?\s+Sticks?)\b", title, re.I):
+        # The trade name or shape "sticks" alone does not mean a treat.
+        category = "krmivo"
+    if species == "kone" and category == "stelivo" and re.search(r"\bsandez[ií]a\b.*\bdezinf\w*", title, re.I):
+        category = "pece"
     if species == "kone" and category in ("pelisky", "obleceni", "venceni", "mokre-krmivo"):
         category = "jezdectvi"         # horse rugs, halters, lead ropes and saddle-pad "kapsy" are tack
     # Feed pasta can sit under a merchant's dry-food/granules branch. Its explicit
