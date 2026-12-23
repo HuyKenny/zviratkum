@@ -29,7 +29,7 @@ COLLECTIONS = {
 # (/poradna/..., /vybava/..., /plemena/...) or a page on an allow-listed sister site. They render
 # as plain followed links; anything else stops the build, everything around them stays escaped.
 INLINE_LINK = re.compile(r"\[([^\[\]]+)\]\(([^()\s]+)\)")
-INLINE_LINK_HOSTS = {"pranicky.cz"}
+INLINE_LINK_HOSTS = {"pranicky.cz", "zlevnilo.cz"}
 
 
 def inline_targets(text):
