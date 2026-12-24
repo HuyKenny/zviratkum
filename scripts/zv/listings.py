@@ -142,7 +142,9 @@ def reclassified_redirects(published_paths):
     """Preserve old links after correcting wrong merchant categories, only to a published replacement."""
     rules = []
     for old, new in (("/kone/klece/", "/kone/jezdectvi/deky/"),
-                     ("/akvaristika/pamlsky/", "/akvaristika/krmivo/")):
+                     ("/akvaristika/pamlsky/", "/akvaristika/krmivo/"),
+                     # below the stock minimum since 12/2026, still has GSC impressions
+                     ("/drubez-a-hospodarska-zvirata/misky/napajecky/", "/drubez-a-hospodarska-zvirata/misky/")):
         if old not in published_paths and new in published_paths:
             rules.extend(f"{origin} {new} 302\n" for origin in (old[:-1], old))
     return "".join(rules)
