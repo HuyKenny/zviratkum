@@ -1,0 +1,439 @@
+{
+ "version": 1,
+ "sources": {
+  "heatcycle": {
+   "name": "Cornell University: Dog Estrous Cycles",
+   "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/dog-estrous-cycles",
+   "supports": "Věk prvního hárání, interval mezi cykly, délka výtoku a čtyři fáze cyklu."
+  },
+  "whelping": {
+   "name": "Cornell University: Normal Whelping Process",
+   "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/normal-whelping-process",
+   "supports": "Délka březosti od ovulace a od krytí, pokles teploty, intervaly mezi štěňaty a očistky."
+  },
+  "msdwhelp": {
+   "name": "MSD Veterinary Manual: Whelping and Queening",
+   "url": "https://www.msdvetmanual.com/management-and-nutrition/management-of-reproduction-dogs-and-cats/whelping-and-queening-in-bitches-and-queens",
+   "supports": "Rozpětí 58–72 dní od prvního krytí a pokles rektální teploty před porodem."
+  },
+  "msdpreg": {
+   "name": "MSD Veterinary Manual: Pregnancy Determination",
+   "url": "https://www.msdvetmanual.com/management-and-nutrition/management-of-reproduction-dogs-and-cats/pregnancy-determination-in-dogs-and-cats",
+   "supports": "Vhodná doba pro ultrazvuk a rentgen."
+  },
+  "relaxin": {
+   "name": "VCA Animal Hospitals: Pregnancy Testing in the Dog",
+   "url": "https://vcahospitals.com/know-your-pet/pregnancy-testing-in-the-dog",
+   "supports": "Krevní test na relaxin, jeho načasování, falešně negativní výsledek a rozlišení falešné březosti."
+  },
+  "falsepreg": {
+   "name": "VCA Animal Hospitals: False Pregnancy in Dogs",
+   "url": "https://vcahospitals.com/know-your-pet/false-pregnancy-or-pseudopregnancy-in-dogs",
+   "supports": "Příznaky, nástup a délka falešné březosti a proč nemasírovat struky."
+  },
+  "pyometra": {
+   "name": "VCA Animal Hospitals: Pyometra in Dogs",
+   "url": "https://vcahospitals.com/know-your-pet/pyometra-in-dogs",
+   "supports": "Příznaky zánětu dělohy a doba po hárání, kdy se objevuje."
+  }
+ },
+ "guides": [
+  {
+   "slug": "harani-feny",
+   "title": "Hárání feny: jak dlouho trvá, příznaky a co dělat doma",
+   "meta_description": "Hárání feny trvá zhruba dva až tři týdny a opakuje se každých 5–11 měsíců. Fáze v tabulce, plodné dny, venčení, hárací kalhotky a kdy k veterináři.",
+   "summary": "Kdy přijde první hárání, jak poznáte plodné dny a jak přežít dva až tři týdny s kalhotkami, uklízením a nápadníky za plotem.",
+   "species": "pes",
+   "category_label": "Péče a zdraví",
+   "categories": [
+    "venceni"
+   ],
+   "category_paths": [
+    "/psi/venceni/voditka/"
+   ],
+   "selection_note": "Vodítka k porovnání cen. Při hárání se hodí pevné vodítko kratší délky, na kterém máte fenu pořád u sebe.",
+   "takeaway": [
+    "Krvavý výtok trvá obvykle 14 až 21 dní, první hárání přichází mezi 6. a 24. měsícem.",
+    "Nejrizikovější jsou dny, kdy výtok zesvětlá a krvácení zdánlivě končí.",
+    "Žízeň, apatie nebo hnis v týdnech po hárání znamenají hned k veterináři."
+   ],
+   "sections": [
+    {
+     "heading": "Jak dlouho hárání trvá a jak často přijde",
+     "sources": [
+      "heatcycle"
+     ],
+     "paragraphs": [
+      "Krvavý výtok trvá podle Cornellovy univerzity obvykle 14 až 21 dní. Většina fen hárá dvakrát do roka, průměrný odstup je 5 až 11 měsíců. Některá plemena mají jen jeden cyklus ročně, například basenji a tibetská doga.",
+      "První hárání přichází mezi 6. a 24. měsícem věku. Malá plemena bývají dřív, velká později. Zapište si první den krvácení do kalendáře. Příště budete vědět, kdy přibližně čekat další, a veterinář se na to datum bude ptát."
+     ]
+    },
+    {
+     "heading": "Čtyři fáze cyklu v tabulce",
+     "sources": [
+      "heatcycle"
+     ],
+     "paragraphs": [
+      "Lidé hárání říkají prvním dvěma fázím. Délky jsou průměry, u konkrétní feny se mohou výrazně lišit."
+     ],
+     "table": {
+      "headers": [
+       "Fáze",
+       "Jak dlouho",
+       "Co uvidíte"
+      ],
+      "rows": [
+       [
+        "Proestrus",
+        "6 až 11 dní",
+        "krvavý výtok, zduřelá vulva, psi mají zájem, fena je odhání"
+       ],
+       [
+        "Estrus (říje)",
+        "5 až 9 dní, krajně 1 až 20",
+        "výtok může zesvětlat do slámova, fena psa přijme"
+       ],
+       [
+        "Diestrus",
+        "asi dva měsíce",
+        "zájem psů mizí, hormony jsou stejné u březí i nebřezí feny"
+       ],
+       [
+        "Anestrus",
+        "několik měsíců",
+        "klid do dalšího cyklu"
+       ]
+      ]
+     }
+    },
+    {
+     "heading": "Kdy jsou plodné dny",
+     "sources": [
+      "heatcycle"
+     ],
+     "paragraphs": [
+      "Fena může zabřeznout ve chvíli, kdy krvácení slábne a barva výtoku se mění. Právě tehdy majitelé často poleví, protože to vypadá, že je konec. Počítání dnů není spolehlivé: říje může začít dřív i později a výtok nemusí zesvětlat vůbec.",
+      "Hlídejte proto fenu od prvního krvácení až do doby, kdy výtok úplně skončí a psi o ni ztratí zájem. Pokud krytí plánujete, přesný den určí veterinář z hladiny progesteronu v krvi."
+     ]
+    },
+    {
+     "heading": "Venčení při hárání",
+     "sources": [
+      "heatcycle"
+     ],
+     "paragraphs": [
+      "Ven chodit může a má. Změňte jen pravidla:"
+     ],
+     "bullets": [
+      "Vodítko po celou dobu, i u feny, která jinak poslouchá na slovo. [Přivolání](/poradna/jak-naucit-psa-privolani/) teď přestává platit.",
+      "Choďte v hodiny, kdy potkáte méně psů, a vynechte psí louky, výcvik ve skupině i hlídání v kolektivu.",
+      "Na zahradě ji nenechávejte samotnou. Nízký plot nápadníka nezastaví.",
+      "Cizího psa odhánějte klidně a včas, fenu nezvedejte do náruče, kdyby po vás skákal."
+     ]
+    },
+    {
+     "heading": "Doma: kalhotky, pelíšek a čištění",
+     "sources": [
+      "heatcycle"
+     ],
+     "paragraphs": [
+      "Hárací kalhotky chrání koberec, ne před zabřeznutím. Pes je dokáže stáhnout. Vložku měňte několikrát denně a kalhotky pravidelně sundávejte, aby se kůže nezapařila. Před venčením je dejte dolů vždycky.",
+      "Pelíšek přikryjte dekou, kterou vyperete na vyšší teplotu. Fena se sama olizuje. Když se čistí nadměrně, otřete okolí vlažnou vodou bez mýdla. Jak často ji koupat jindy, popisuje článek [jak často koupat psa](/poradna/jak-casto-koupat-psa/)."
+     ]
+    },
+    {
+     "heading": "Změny chování",
+     "sources": [
+      "heatcycle"
+     ],
+     "paragraphs": [
+      "Některé feny jsou přítulnější, jiné podrážděné. Častěji značkují, hůř jedí a chtějí ven. Trestat ji za to nemá smysl, pomůže klid a pravidelný režim. Ve vícepsí domácnosti oddělte nekastrovaného psa zavřenými dveřmi, ještě lépe jiným bytem."
+     ]
+    },
+    {
+     "heading": "Kdy k veterináři",
+     "sources": [
+      "pyometra",
+      "falsepreg"
+     ],
+     "paragraphs": [
+      "Nejvážnější komplikací je zánět dělohy (pyometra). Podle VCA se objevuje dva až šestnáct týdnů po hárání a bez léčby ohrožuje život. Do ordinace jděte ještě týž den, když v tomto období uvidíte:"
+     ],
+     "bullets": [
+      "hnisavý nebo zapáchající výtok,",
+      "výrazně větší žízeň a časté močení,",
+      "apatii, nechutenství, zvracení nebo horečku,",
+      "nafouklé, bolestivé břicho. U uzavřené formy výtok chybí úplně."
+     ]
+    },
+    {
+     "heading": "Po hárání: falešná březost a kastrace",
+     "sources": [
+      "falsepreg",
+      "heatcycle"
+     ],
+     "paragraphs": [
+      "Čtyři až devět týdnů po hárání může fena stavět hnízdo, nosit hračky jako štěňata a mít nalité struky, i když nebyla krytá. Jak to odlišit od skutečné březosti, najdete v článku [březost feny](/poradna/brezost-feny/).",
+      "Jestli a kdy kastrovat, proberte s veterinářem. Záleží na plemeni, věku a zdraví feny. Obecná rada z internetu to neurčí."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "question": "Jak dlouho fena krvácí při hárání?",
+     "answer": "Obvykle 14 až 21 dní. Množství i barva se liší, malé feny si výtok často stihnou olízat dřív, než si ho všimnete.",
+     "sources": [
+      "heatcycle"
+     ]
+    },
+    {
+     "question": "Kdy fena hárá poprvé?",
+     "answer": "Mezi 6. a 24. měsícem. Malá plemena většinou dřív než velká.",
+     "sources": [
+      "heatcycle"
+     ]
+    },
+    {
+     "question": "Jak poznám konec hárání?",
+     "answer": "Výtok ustane, vulva splaskne a psi o fenu přestanou jevit zájem. Dokud neplatí všechno tři, nechte ji na vodítku.",
+     "sources": [
+      "heatcycle"
+     ]
+    },
+    {
+     "question": "Může fena při prvním hárání zabřeznout?",
+     "answer": "Ano. První hárání je plnohodnotný cyklus, jen na březost bývá fena ještě mladá. Po nechtěném krytí volejte veterináře co nejdřív.",
+     "sources": [
+      "heatcycle"
+     ]
+    }
+   ],
+   "related": [
+    "poradna/brezost-feny",
+    "poradna/jak-naucit-psa-privolani"
+   ],
+   "published": "2026-12-28",
+   "updated": "2026-12-28",
+   "reviewed": "2026-12-28",
+   "image": {
+    "src": "/img/editorial/harani-feny.webp",
+    "thumbnail": "/img/editorial/harani-feny-600.webp",
+    "alt": "Světlá fena v postroji jde na vodítku vedle své majitelky.",
+    "credit": "Foto: gabesdotphotos photographer / Pexels",
+    "width": 1200,
+    "height": 800
+   }
+  },
+  {
+   "slug": "brezost-feny",
+   "title": "Březost feny: jak dlouho trvá, příznaky a příprava na porod",
+   "meta_description": "Březost feny trvá v průměru 63 dní od ovulace. Kdy ji potvrdí krev, ultrazvuk a rentgen, jak poznat falešnou březost a kdy při porodu volat veterináře.",
+   "summary": "Kalendář březosti od krytí po porod, spolehlivé testy a rozdíl mezi skutečnou a falešnou březostí. S jasným seznamem, kdy volat veterináře.",
+   "species": "pes",
+   "category_label": "Péče a zdraví",
+   "categories": [
+    "pelisky"
+   ],
+   "category_paths": [
+    "/psi/pelisky/deky/"
+   ],
+   "selection_note": "Deky k porovnání cen. Do porodní bedny se hodí takové, které vyperete na vysokou teplotu a nemají volné nitě.",
+   "takeaway": [
+    "V průměru 63 dní od ovulace. Od krytí je to nejisté, 58 až 72 dní.",
+    "Ultrazvuk je nejspolehlivější mezi 25. a 35. dnem, počet štěňat ukáže rentgen po 45. dni.",
+    "Víc než dvě hodiny bez dalšího štěněte znamenají telefonát veterináři."
+   ],
+   "sections": [
+    {
+     "heading": "Jak dlouho je fena březí",
+     "sources": [
+      "whelping",
+      "msdwhelp"
+     ],
+     "paragraphs": [
+      "Průměr je 63 dní od ovulace, tedy asi dva měsíce. Den krytí ale není den oplození. Spermie v těle feny přežijí řadu dní a vajíčko musí po ovulaci ještě dozrát. Od prvního krytí proto Cornellova univerzita počítá 63 dní plus minus týden a veterinární příručka MSD uvádí rozpětí 58 až 72 dní.",
+      "Příklad: po krytí 1. ledna 2027 vychází střed na 5. března, připravení ale buďte už od 26. února. Pokud veterinář před krytím měřil progesteron a znáte den ovulace, zpřesní se odhad na jeden až dva dny."
+     ]
+    },
+    {
+     "heading": "Kalendář březosti",
+     "sources": [
+      "relaxin",
+      "msdpreg",
+      "msdwhelp",
+      "whelping"
+     ],
+     "paragraphs": [
+      "Dny se počítají od krytí a jsou orientační."
+     ],
+     "table": {
+      "headers": [
+       "Den",
+       "Co se děje",
+       "Co udělat"
+      ],
+      "rows": [
+       [
+        "0–21",
+        "zvenku nic nepoznáte, ultrazvuk může falešně ukázat, že březí není",
+        "normální režim, žádné léky bez veterináře"
+       ],
+       [
+        "22–27",
+        "v krvi se objevuje relaxin",
+        "možný krevní test, negativní po týdnu zopakovat"
+       ],
+       [
+        "25–35",
+        "na ultrazvuku jsou vidět plody",
+        "nejlepší doba na vyšetření"
+       ],
+       [
+        "od 45",
+        "kostry štěňat ukáže rentgen",
+        "zjistit počet štěňat"
+       ],
+       [
+        "50–57",
+        "fena je těžší a hledá klid",
+        "postavit porodní bednu, měřit teplotu"
+       ],
+       [
+        "58–72",
+        "porod",
+        "mít po ruce číslo na pohotovost"
+       ]
+      ]
+     }
+    },
+    {
+     "heading": "Příznaky, které uvidíte sami",
+     "sources": [
+      "relaxin",
+      "falsepreg"
+     ],
+     "paragraphs": [
+      "V prvních třech týdnech prakticky žádné. Později fena přibírá, zvětšují se jí struky, bývá unavenější a může mít pár dní menší chuť k jídlu. Žádný z těchto příznaků ale březost nepotvrzuje, protože úplně stejně vypadá i falešná.",
+      "Těhotenský test pro lidi nepoužívejte, hledá jiný hormon. Feně se měří relaxin, který tvoří až placenta. U malých plemen s jedním nebo dvěma štěňaty může vyjít negativně, i když fena březí je."
+     ]
+    },
+    {
+     "heading": "Falešná březost: jak ji poznat",
+     "sources": [
+      "falsepreg",
+      "relaxin"
+     ],
+     "paragraphs": [
+      "Po hárání mají stejné hormony i feny, které nikdo nekryl. Proto se u většiny nekastrovaných fen objeví alespoň slabé příznaky. Začínají obvykle čtyři až devět týdnů po hárání."
+     ],
+     "bullets": [
+      "Fena staví hnízdo, hlídá hračky a nosí je do pelíšku.",
+      "Má zvětšené mléčné žlázy, někdy i mléko.",
+      "Je neklidná, unavená, méně jí nebo je podrážděná."
+     ]
+    },
+    {
+     "heading": "Co s falešnou březostí doma",
+     "sources": [
+      "falsepreg"
+     ],
+     "paragraphs": [
+      "Většina případů odezní sama za 14 až 21 dní. Struky nemasírujte a mléko neodstřikujte, tvořilo by se ho víc. Hračky, které hlídá, nenápadně ukliďte a přidejte procházky. K veterináři jděte, když nejí, je apatická, agresivní nebo má žlázy tvrdé, horké a bolestivé. Pokud mohla být krytá, nechte březost nejdřív vyloučit ultrazvukem."
+     ]
+    },
+    {
+     "heading": "Krmení a pohyb",
+     "sources": [
+      "whelping"
+     ],
+     "paragraphs": [
+      "V první polovině krmte jako dosud, přejídání jen přidá tuk. V poslední třetině potřebuje víc energie, ale do žaludku se jí toho vejde méně, takže dávku rozdělte do více porcí. Přechod na krmivo pro březí feny nebo štěňata a jeho množství určete s veterinářem. Vápník sami nepřidávejte.",
+      "Procházky nechte, vynechte skákání, tahání a dlouhé běhy. Odčervení i očkování řešte ještě před krytím nebo podle plánu od veterináře. Základní intervaly najdete v článku [jak často odčervovat psa](/poradna/jak-casto-odcervovat-psa-a-kocku/)."
+     ]
+    },
+    {
+     "heading": "Porodní bedna a poslední týden",
+     "sources": [
+      "msdwhelp",
+      "whelping"
+     ],
+     "paragraphs": [
+      "Bednu postavte aspoň týden předem do klidného rohu, ať si na ni fena zvykne. Musí se v ní natáhnout a štěňata nesmí vylézt ven. Dno vyložte dekami na vyprání.",
+      "Od 55. dne měřte dvakrát denně teplotu v konečníku. U většiny fen klesne osm až čtyřiadvacet hodin před porodem v průměru na 37,1 °C. Pokles trvá jen asi osm hodin, takže ho snadno přehlédnete. Když nepřijde, neznamená to nic špatného."
+     ]
+    },
+    {
+     "heading": "Porod: co je normální a kdy volat",
+     "sources": [
+      "whelping"
+     ],
+     "paragraphs": [
+      "Štěně se obvykle rodí do půl hodiny od začátku silných stahů a pauza mezi štěňaty může trvat až dvě hodiny. Veterinární pohotovost volejte hned, když:"
+     ],
+     "bullets": [
+      "od posledního štěněte uběhly víc než dvě hodiny a další v břiše jsou,",
+      "se objeví zelený výtok a štěně nevychází,",
+      "fena silně tlačí a nic se neděje, je zesláblá nebo hodně krvácí,",
+      "uplynulo 72 dní od krytí a porod nezačal."
+     ]
+    },
+    {
+     "heading": "Po porodu",
+     "sources": [
+      "whelping"
+     ],
+     "paragraphs": [
+      "Výtok zelené, červené až hnědé barvy je po porodu běžný a trvá asi tři týdny, někdy až osm. Má postupně slábnout a nesmí zapáchat. Kojící fena jí i několikrát víc než obvykle a musí mít stále vodu. Až přijde čas na první misky, pomůže přehled [jak často krmit štěně](/poradna/jak-casto-krmit-stene/)."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "question": "Kolik dní je fena březí?",
+     "answer": "V průměru 63 dní od ovulace. Od prvního krytí se porod očekává mezi 58. a 72. dnem.",
+     "sources": [
+      "whelping",
+      "msdwhelp"
+     ]
+    },
+    {
+     "question": "Kdy se pozná, že je fena březí?",
+     "answer": "Krevní test na relaxin funguje od 22. až 27. dne po krytí, ultrazvuk nejlépe mezi 25. a 35. dnem. Podle vzhledu to spolehlivě nepoznáte.",
+     "sources": [
+      "relaxin",
+      "msdpreg"
+     ]
+    },
+    {
+     "question": "Jak dlouho trvá falešná březost?",
+     "answer": "Většinou odezní za 14 až 21 dní. Když příznaky sílí nebo fena nejí, jděte k veterináři.",
+     "sources": [
+      "falsepreg"
+     ]
+    },
+    {
+     "question": "Od kdy se počítá březost feny?",
+     "answer": "Nejpřesněji od ovulace, kterou určí měření progesteronu. Když ji neznáte, počítejte od prvního krytí a nechte si rezervu týden na obě strany.",
+     "sources": [
+      "whelping"
+     ]
+    }
+   ],
+   "related": [
+    "poradna/harani-feny",
+    "poradna/jak-casto-krmit-stene"
+   ],
+   "published": "2026-12-28",
+   "updated": "2026-12-28",
+   "reviewed": "2026-12-28",
+   "image": {
+    "src": "/img/editorial/brezost-feny.webp",
+    "thumbnail": "/img/editorial/brezost-feny-600.webp",
+    "alt": "Kudrnatá fena leží na dece a kojí novorozená štěňata.",
+    "credit": "Foto: Briseed ~ / Pexels",
+    "width": 1200,
+    "height": 800
+   }
+  }
+ ]
+}
