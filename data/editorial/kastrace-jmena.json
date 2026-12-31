@@ -1,0 +1,544 @@
+{
+ "version": 1,
+ "sources": {
+  "metropole": {
+   "name": "Metropole Vet: ceník",
+   "url": "https://metropolevet.cz/cenik-2/",
+   "supports": "Cena kastrace kočky a kocoura v Praze, prosinec 2026."
+  },
+  "superzoo": {
+   "name": "Superzoo Veterina: ceník",
+   "url": "https://superzooveterina.cz/cen%C3%ADk",
+   "supports": "Cena kastrace kočky a kocoura, prosinec 2026."
+  },
+  "familyvet": {
+   "name": "Familyvet: ordinace a ceny",
+   "url": "https://familyvet.cz/ordinace.html",
+   "supports": "Ceny kastrace od, prosinec 2026."
+  },
+  "seman": {
+   "name": "MVDr. Boris Seman, Brno: ceník",
+   "url": "https://veterina-seman.cz/cenik-veterinarni-ordinace-brno-mvdr-boris-seman",
+   "supports": "Ceny kastrace od, prosinec 2026."
+  },
+  "nespor": {
+   "name": "MVDr. Nešpor, Brno: ceník",
+   "url": "https://veterinanespor.cz/cenik/",
+   "supports": "Cena kastrace kočky a kocoura, prosinec 2026."
+  },
+  "spaycornell": {
+   "name": "Cornell Feline Health Center: Spaying and Neutering",
+   "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/cornell-feline-health-center/health-information/feline-health-topics/spaying-and-neutering",
+   "supports": "Doporučený věk, přínosy zákroku a klid po operaci."
+  },
+  "spayvca": {
+   "name": "VCA Animal Hospitals: Spaying in Cats",
+   "url": "https://vcahospitals.com/know-your-pet/spaying-in-cats",
+   "supports": "Věk, mrouskání, riziko nádorů a kastrace během říje."
+  },
+  "spaypost": {
+   "name": "VCA Animal Hospitals: Post-operative Instructions in Cats",
+   "url": "https://vcahospitals.com/know-your-pet/post-operative-instructions-in-cats",
+   "supports": "Teplota, jídlo, klidový režim, kontrola rány a stehy."
+  },
+  "petnames": {
+   "name": "Echo24: nejčastější jména psů v Praze",
+   "url": "https://echo24.cz/a/S6MZD",
+   "supports": "Nejčastější jména pražských psů a fen."
+  },
+  "akcname": {
+   "name": "American Kennel Club: Choose Your Dog's Name",
+   "url": "https://www.akc.org/expert-advice/lifestyle/choose-your-dogs-name/",
+   "supports": "Délka jména a záměna s povely."
+  },
+  "petfinder": {
+   "name": "Petfinder: How to Choose the Perfect Dog Name",
+   "url": "https://www.petfinder.com/dogs-and-puppies/names/how-to-choose-best-dog-name",
+   "supports": "Délka jména a proč ho nespojovat s káráním."
+  },
+  "mze": {
+   "name": "Ministerstvo zemědělství: Centrální evidence psů",
+   "url": "https://mze.gov.cz/public/portal/mze/zivotni-prostredi/centralni-evidence-psu",
+   "supports": "Povinná evidence psů a zápis přes veterináře."
+  }
+ },
+ "guides": [
+  {
+   "slug": "kastrace-kocky",
+   "title": "Kastrace kočky: cena, kdy na ni jít a péče po operaci",
+   "meta_description": "Kolik stojí kastrace kočky a kocoura, v kolika měsících na ni jít, jak kočku připravit a co hlídat po operaci. Ceny z pěti ordinací z prosince 2026.",
+   "summary": "Ceny z pěti českých ordinací, vhodný věk, příprava den předem a přehled, co je po operaci v pořádku a s čím volat veterináři.",
+   "species": "kocka",
+   "category_label": "Péče a zdraví",
+   "categories": [
+    "granule"
+   ],
+   "category_paths": [
+    "/kocky/granule/pro-kastrovane-kocky/"
+   ],
+   "selection_note": "Granule pro kastrované kočky k porovnání cen. Po kastraci hlídejte hlavně energii v krmné dávce, ne jen nápis na obalu.",
+   "takeaway": [
+    "Kastrace kočky stojí ve srovnaných cenících 1 800 až 3 500 Kč, kocoura 1 500 až 2 500 Kč.",
+    "Nejčastěji se dělá kolem šestého měsíce, tedy před prvním mrouskáním.",
+    "Po operaci patří kočka na 7 až 10 dní domů do klidu. Lidské léky proti bolesti jí nikdy nedávejte."
+   ],
+   "sections": [
+    {
+     "heading": "Kolik stojí kastrace kočky a kocoura",
+     "sources": [
+      "metropole",
+      "superzoo",
+      "familyvet",
+      "seman",
+      "nespor"
+     ],
+     "paragraphs": [
+      "Zákrok u kočky je dražší, protože se otevírá břišní dutina. U kocoura jde o krátkou operaci bez vstupu do břicha. Ceny jsme opsali z veřejných ceníků v prosinci 2026:"
+     ],
+     "table": {
+      "headers": [
+       "Ordinace",
+       "Kočka",
+       "Kocour"
+      ],
+      "rows": [
+       [
+        "Metropole Vet, Praha",
+        "3 500 Kč",
+        "2 300 Kč"
+       ],
+       [
+        "Superzoo Veterina",
+        "3 500 Kč",
+        "2 500 Kč"
+       ],
+       [
+        "Familyvet",
+        "od 1 800 Kč",
+        "od 1 500 Kč"
+       ],
+       [
+        "MVDr. Seman, Brno",
+        "od 1 900 Kč",
+        "od 1 600 Kč"
+       ],
+       [
+        "MVDr. Nešpor, Brno",
+        "2 500 Kč",
+        "1 500 Kč"
+       ]
+      ]
+     }
+    },
+    {
+     "heading": "Na co se zeptat, než se objednáte",
+     "sources": [
+      "metropole",
+      "seman"
+     ],
+     "paragraphs": [
+      "Nízká částka v ceníku nemusí být konečná. Zavolejte a ověřte, co všechno zahrnuje:"
+     ],
+     "bullets": [
+      "předoperační vyšetření a případný odběr krve,",
+      "narkózu a léky proti bolesti na doma,",
+      "ochranný límec nebo obleček,",
+      "kontrolu a vytažení stehů,",
+      "příplatek za březí nebo mrouskající kočku."
+     ]
+    },
+    {
+     "heading": "V kolika měsících kočku kastrovat",
+     "sources": [
+      "spayvca",
+      "spaycornell"
+     ],
+     "paragraphs": [
+      "Tradiční věk je šest měsíců. Kočka dospívá zhruba v sedmi měsících, některé i dřív, a Cornellova univerzita doporučuje zákrok ještě před prvním mrouskáním. Přesný termín určí veterinář podle váhy a zdraví.",
+      "Mrouskání se bez krytí vrací každé dva až tři týdny a trvá asi týden. Kočka při něm hlasitě mňouká, válí se a tlačí se ven. Pokud jste ho propásli, kastrovat jde i během něj, jen je operace o něco složitější."
+     ]
+    },
+    {
+     "heading": "Co kastrace kočce přinese",
+     "sources": [
+      "spayvca",
+      "spaycornell"
+     ],
+     "paragraphs": [
+      "Není to jen ochrana před koťaty. U kočky zmizí riziko zánětu dělohy a nádorů vaječníků. Když je operovaná před prvním mrouskáním, má podle VCA méně než půlprocentní pravděpodobnost nádoru mléčné žlázy.",
+      "Kocour se po zákroku obvykle méně toulá, pere a značkuje. Zvyk, který už má zažitý, ale nemusí zmizet úplně. Povaha se jinak nemění a hravost zůstává."
+     ]
+    },
+    {
+     "heading": "Jak kočku připravit",
+     "sources": [
+      "spaypost"
+     ],
+     "paragraphs": [
+      "Pokyny k jídlu si vyžádejte v ordinaci, u malých koťat se lačnění zkracuje. Večer předem nachystejte:"
+     ],
+     "bullets": [
+      "pevnou přepravku s dekou,",
+      "klidnou místnost bez skákání do výšky,",
+      "čistý záchod s nízkým okrajem,",
+      "seznam léků a poslední očkování."
+     ]
+    },
+    {
+     "heading": "Péče po kastraci den po dni",
+     "sources": [
+      "spaypost",
+      "spaycornell"
+     ],
+     "paragraphs": [
+      "Většina koček jde domů tentýž den. Několik hodin může být malátná a vrávorat, proto ji nechte v teple na zemi, mimo postel a schody."
+     ],
+     "table": {
+      "headers": [
+       "Kdy",
+       "Co dělat"
+      ],
+      "rows": [
+       [
+        "První večer",
+        "teplo kolem 20 až 24 °C, voda, asi polovina běžné porce"
+       ],
+       [
+        "1. až 3. den",
+        "dvakrát denně zkontrolovat ránu, dávat jen předepsané léky"
+       ],
+       [
+        "Do 7. až 10. dne",
+        "jen doma, bez skákání a divokých her, límec nebo obleček pořád nasazený"
+       ],
+       [
+        "7. až 14. den",
+        "kontrola a vytažení stehů, pokud nejsou vstřebatelné"
+       ]
+      ]
+     }
+    },
+    {
+     "heading": "Kdy hned volat veterináře",
+     "sources": [
+      "spaypost"
+     ],
+     "paragraphs": [
+      "Lehké prosakování během prvních 24 hodin bývá v pořádku. Ordinaci nebo pohotovost volejte, když:"
+     ],
+     "bullets": [
+      "rána krvácí, je oteklá, zapáchá nebo se rozevírá,",
+      "kočka druhý den nejí nebo opakovaně zvrací,",
+      "je apatická a schovává se víc než první večer,",
+      "nemůže močit,",
+      "si stehy vykousala."
+     ]
+    },
+    {
+     "heading": "Krmení po kastraci",
+     "sources": [
+      "spayvca",
+      "spaypost"
+     ],
+     "paragraphs": [
+      "Kastrovaná kočka potřebuje méně energie, chuť k jídlu jí ale zůstane, často i vzroste. Granule proto odměřujte na gramy a kočku jednou za dva týdny zvažte. S rozdělením dávky pomůže článek [jak často krmit kočku](/poradna/jak-casto-krmit-kocku/).",
+      "Pohyb nahradí krátké lovecké hry. Rozjeďte je až po zhojení."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "question": "Kolik stojí kastrace kočky?",
+     "answer": "V pěti cenících z prosince 2026 to bylo 1 800 až 3 500 Kč. U kocoura 1 500 až 2 500 Kč. Doplňková vyšetření se mohou platit zvlášť.",
+     "sources": [
+      "metropole",
+      "superzoo",
+      "familyvet"
+     ]
+    },
+    {
+     "question": "Je kastrace povinná?",
+     "answer": "Pro běžného majitele v Česku plošně povinná není. Některé obce a spolky na ni ale přispívají, zeptejte se na úřadě.",
+     "sources": []
+    },
+    {
+     "question": "Jak dlouho se kočka z kastrace zotavuje?",
+     "answer": "Čilá bývá za den nebo dva. Klidový režim ale držte 7 až 10 dní, rána se hojí déle, než kočka vypadá.",
+     "sources": [
+      "spaypost"
+     ]
+    },
+    {
+     "question": "Měla by mít kočka před kastrací jednou koťata?",
+     "answer": "Nemusí. Zdraví to nepřidá, naopak zákrok před prvním mrouskáním nejvíc snižuje riziko nádoru mléčné žlázy.",
+     "sources": [
+      "spayvca",
+      "spaycornell"
+     ]
+    },
+    {
+     "question": "Může jít kočka po kastraci ven?",
+     "answer": "Nejdřív po kontrole u veterináře, obvykle po 10 až 14 dnech. Do té doby hrozí roztržení stehů a infekce.",
+     "sources": [
+      "spaypost"
+     ]
+    }
+   ],
+   "related": [
+    "poradna/jak-casto-krmit-kocku",
+    "poradna/jak-krmit-kote",
+    "poradna/prvni-dny-kotete-doma"
+   ],
+   "published": "2026-12-31",
+   "updated": "2026-12-31",
+   "reviewed": "2026-12-31",
+   "image": {
+    "src": "/img/editorial/kastrace-kocky.webp",
+    "thumbnail": "/img/editorial/kastrace-kocky-600.webp",
+    "alt": "Siamská kočka s obojkem se dívá do objektivu.",
+    "credit": "Foto: Leah Newhouse / Pexels",
+    "width": 1200,
+    "height": 800
+   }
+  },
+  {
+   "slug": "psi-jmena",
+   "title": "Jména pro psy: 170 tipů pro psa i fenku a jak vybrat",
+   "meta_description": "Nejhezčí jména pro psy a fenky: krátká, česká, podle barvy i podle písmena v průkazu původu. K tomu jednoduchý test, jestli jméno obstojí na procházce.",
+   "summary": "Seznamy jmen pro kluky i holky, jména podle barvy a abecedy a pět pravidel, díky kterým na jméno pes opravdu uslyší.",
+   "species": "pes",
+   "category_label": "Štěně a výchova",
+   "categories": [
+    "venceni"
+   ],
+   "category_paths": [
+    "/psi/venceni/obojky/",
+    "/psi/venceni/voditka/"
+   ],
+   "selection_note": "Obojky a vodítka k porovnání cen. Známku s telefonním číslem pověste na obojek hned první den.",
+   "takeaway": [
+    "Nejlépe funguje jméno o jedné až dvou slabikách, které se neplete s povely.",
+    "U psa s průkazem původu určuje první písmeno chovatel podle pořadí vrhu. Doma mu můžete říkat jinak.",
+    "Než se rozhodnete, zavolejte jméno desetkrát nahlas venku."
+   ],
+   "sections": [
+    {
+     "heading": "Jména pro psy kluky",
+     "sources": [
+      "petnames"
+     ],
+     "paragraphs": [
+      "V Praze byl podle evidence dlouhodobě nejčastější Ben. Pokud nechcete, aby se na louce otočili tři psi najednou, sáhněte po méně obvyklém:"
+     ],
+     "bullets": [
+      "Krátká: Max, Rex, Jack, Sam, Ron, Tom, Zak, Bak, Dag, Gin",
+      "Dvouslabičná: Charlie, Rocky, Archie, Bruno, Oskar, Hugo, Arny, Falco, Loki, Milo",
+      "Pohodová: Bertík, Matýsek, Ferda, Čenda, Pepin, Vilík, Toník, Kuba, Fanda, Béďa",
+      "Pro velkého psa: Thor, Atlas, Bady, Argo, Titan, Goro, Brit, Odin, Hektor, Baron"
+     ]
+    },
+    {
+     "heading": "Jména pro fenky",
+     "sources": [
+      "petnames"
+     ],
+     "paragraphs": [
+      "Mezi pražskými fenami vedly Jessie, Bella a Maggie. Z českých jmen Bára, Sára a Míša. Další nápady:"
+     ],
+     "bullets": [
+      "Krátká: Luna, Nela, Kira, Zoe, Mia, Ema, Lily, Fly, Iris, Amy",
+      "Něžná: Bonny, Daisy, Molly, Sisi, Coco, Penny, Ruby, Lola, Mery, Elsa",
+      "Česká: Rozárka, Andulka, Bětka, Žofka, Fany, Micka, Terka, Julča, Líza, Madla",
+      "Pro velkou fenu: Aura, Freya, Bora, Xena, Hera, Tara, Sierra, Athena, Gaia, Dara"
+     ]
+    },
+    {
+     "heading": "Jména podle barvy srsti",
+     "sources": [],
+     "paragraphs": [
+      "Vzhled napoví nejrychleji. Počítejte ale s tím, že štěně může vybarvit:"
+     ],
+     "table": {
+      "headers": [
+       "Barva",
+       "Pes",
+       "Fenka"
+      ],
+      "rows": [
+       [
+        "Černá",
+        "Blacky, Uhlík, Onyx, Havran",
+        "Berry, Nera, Kávenka, Borůvka"
+       ],
+       [
+        "Bílá",
+        "Sněhulák, Casper, Yeti, Cukr",
+        "Vločka, Perla, Snow, Bíba"
+       ],
+       [
+        "Hnědá",
+        "Bruno, Oříšek, Kakao, Medvěd",
+        "Čoko, Mokka, Kaštánka, Hazel"
+       ],
+       [
+        "Zlatá, krémová",
+        "Goldie, Med, Karamel, Lion",
+        "Honey, Sunny, Vanilka, Zlata"
+       ],
+       [
+        "Zrzavá",
+        "Lišák, Rusty, Zázvor, Foxy",
+        "Liška, Ginger, Skořice, Mandarinka"
+       ],
+       [
+        "Strakatá",
+        "Flíček, Domino, Puntík, Patch",
+        "Kopretina, Pinta, Pixie, Straka"
+       ]
+      ]
+     }
+    },
+    {
+     "heading": "Jména podle písmene v průkazu původu",
+     "sources": [],
+     "paragraphs": [
+      "Chovatel obvykle pojmenovává celý vrh stejným písmenem: první vrh od A, druhý od B. Jméno v průkazu zůstane, doma ho ale můžete zkrátit nebo úplně změnit."
+     ],
+     "table": {
+      "headers": [
+       "Písmeno",
+       "Pes",
+       "Fenka"
+      ],
+      "rows": [
+       [
+        "A",
+        "Arci, Aron, Alf",
+        "Abby, Aika, Asta"
+       ],
+       [
+        "B",
+        "Beny, Bart, Baxter",
+        "Beky, Brita, Bessy"
+       ],
+       [
+        "C",
+        "Cid, Cody, Conan",
+        "Cindy, Cora, Cleo"
+       ],
+       [
+        "D",
+        "Dasty, Dex, Drago",
+        "Dixi, Dona, Darci"
+       ],
+       [
+        "E",
+        "Eddy, Elvis, Enzo",
+        "Ela, Edna, Emi"
+       ],
+       [
+        "F",
+        "Fido, Flint, Frodo",
+        "Fiona, Flora, Fibi"
+       ],
+       [
+        "G",
+        "Gery, Gaston, Gogo",
+        "Gina, Grace, Greta"
+       ]
+      ]
+     }
+    },
+    {
+     "heading": "Pět pravidel pro výběr",
+     "sources": [
+      "akcname",
+      "petfinder"
+     ],
+     "paragraphs": [
+      "Pes nevnímá význam, jen zvuk. Dobré jméno se proto pozná podle toho, jak se volá:"
+     ],
+     "bullets": [
+      "Jedna nebo dvě slabiky. Bartoloměj skončí stejně jako Bart.",
+      "Jiný zvuk než povely. Sid se plete se „sedni“, Fej s „fuj“.",
+      "Jiný zvuk než členové rodiny. Když máte doma Báru, nedávejte fence Sára.",
+      "Obstojí i za deset let. Prcek bude možná vážit čtyřicet kilo.",
+      "Nestydíte se za něj. Budete ho křičet přes celý park."
+     ]
+    },
+    {
+     "heading": "Jak štěně na jméno naučit",
+     "sources": [
+      "akcname",
+      "petfinder"
+     ],
+     "paragraphs": [
+      "Řekněte jméno jednou, a jakmile se štěně podívá, dejte mu odměnu. Stačí pár opakování několikrát denně. Jméno neříkejte, když ho káráte, jinak si ho spojí s nepříjemností.",
+      "Jméno znamená „podívej se na mě“, ne „pojď sem“. Na to si zaveďte zvláštní povel. Postup popisuje článek [jak naučit psa přivolání](/poradna/jak-naucit-psa-privolani/). Kdy ho začít brát mezi lidi a psy, najdete u [socializace štěněte](/poradna/socializace-stenete/)."
+     ]
+    },
+    {
+     "heading": "Můžu přejmenovat psa z útulku?",
+     "sources": [],
+     "paragraphs": [
+      "Ano. Vyberte podobně znějící jméno a první dny říkejte obě za sebou, nové jako první. Potom staré vynechte. Pokud pes na původní jméno reaguje strachem, začněte rovnou s novým."
+     ]
+    },
+    {
+     "heading": "Kam jméno zapsat",
+     "sources": [
+      "mze"
+     ],
+     "paragraphs": [
+      "Od 1. července 2026 musí být psi v Centrální evidenci psů, zápis provádí veterinář. Samotný čip nestačí. Zkontrolujte, že u psa sedí i váš telefon, protože podle něj vás nálezce najde. Psa zároveň přihlaste na obecním úřadě kvůli poplatku."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "question": "Jaké je nejčastější jméno pro psa?",
+     "answer": "V Praze dlouhodobě Ben, u fen Jessie, Bella a Maggie. V jiných městech se pořadí může lišit.",
+     "sources": [
+      "petnames"
+     ]
+    },
+    {
+     "question": "Jaké jméno je pro psa nejlepší?",
+     "answer": "Krátké, zvučné a jiné než povely, které používáte. Otestujte ho hlasitým voláním venku.",
+     "sources": [
+      "akcname",
+      "petfinder"
+     ]
+    },
+    {
+     "question": "Musím použít jméno z průkazu původu?",
+     "answer": "Ne. V dokladech zůstane, ale doma volejte psa, jak chcete.",
+     "sources": []
+    },
+    {
+     "question": "Za jak dlouho se štěně naučí jméno?",
+     "answer": "Často za několik dní, když ho spojujete s odměnou. Spolehlivá reakce venku mezi psy trvá déle.",
+     "sources": [
+      "petfinder"
+     ]
+    }
+   ],
+   "related": [
+    "poradna/jak-naucit-psa-privolani",
+    "poradna/socializace-stenete",
+    "poradna/jak-casto-krmit-stene"
+   ],
+   "published": "2026-12-31",
+   "updated": "2026-12-31",
+   "reviewed": "2026-12-31",
+   "image": {
+    "src": "/img/editorial/psi-jmena.webp",
+    "thumbnail": "/img/editorial/psi-jmena-600.webp",
+    "alt": "Štěně zlatého retrívra s identifikační známkou na obojku.",
+    "credit": "Foto: Owen.outdoors / Pexels",
+    "width": 1200,
+    "height": 800
+   }
+  }
+ ]
+}
