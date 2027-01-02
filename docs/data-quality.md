@@ -43,6 +43,7 @@ structured data (`AggregateOffer`). Pages whose offers are all stale stay reacha
 | Feature | State | Condition |
 |---|---|---|
 | Price history chart | on, shows a chart from 5 daily observations (empty state before) | real observations only, 180 days kept in the encrypted state |
+| Deal verdict ("Má smysl čekat?", homepage "Dnes se vyplatí") | on, needs 30 days of our own history | `scripts/zv/pricestats.py`: usual = median of the last 90 days, days under half the 180-day median dropped; homepage only `kup` with a saving of 10 %+, in stock, with an image, max 2 per category, at least 4 or nothing. Visible text only, never structured data |
 | Similar products | on, only where category and attributes allow | same species/category; food also needs the same declared complete/complementary type, units, and known life stage/dog size. No nutritional equivalence claim |
 | Compatible accessories | off | needs exact model data from manufacturers |
 | Small packs | on, page appears only with real eligible offers | total pack weight at most 500 g, complete dog/cat food; ordinary paid packs, no claim of free samples or shipping included |

@@ -1,6 +1,7 @@
 {
   "_doc": "Features require real supporting data (docs/data-quality.md). Small packs are ordinary paid products, never promised free samples. Off = no button, no page, no link.",
   "price_history_chart": true,
+  "deal_box": true,
   "similar_products": true,
   "compatible_accessories": false,
   "samples_small_packs": true,

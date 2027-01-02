@@ -25,6 +25,7 @@ sys.path.insert(0, str(APP / "scripts"))
 from zv import catalog as C, settings as S, taxonomy as T, units as U  # noqa: E402
 from zv import listings as L, feeds as FD, offers as OF  # noqa: E402
 from zv import shipping as SH, seo as SEO, urls as URLS, retired as R  # noqa: E402
+from zv import pricestats as PS  # noqa: E402
 from zv.category_content import render_guide, guide_for, guide_metrics, buying_guide_links  # noqa: E402
 from zv.html import Site, esc, czk, jsonld, icon, SITE, OPERATOR  # noqa: E402
 from zv.recommendations import comparable_products, small_food_packs  # noqa: E402
@@ -235,16 +236,21 @@ def shipping_html(shop, goods_h=None, weight_g=None, title=""):
     return f'<div class="shipping-quote"><span class="shipping-price">{esc(price)}</span>{threshold}{detail}</div>'
 
 
-def card(v, shops, pos=None):
-    """pos: index on a listing page; the first row loads without lazy-loading (LCP), the very first with high priority."""
+def card(v, shops, pos=None, usual=None):
+    """pos: index on a listing page; the first row loads without lazy-loading (LCP), the very first with high priority.
+    usual: the usual price from our history (homepage "Dnes se vyplatí"): a saving badge and a struck-through usual price."""
     best = next((o for o in v["offers"] if o["eligible"]), None)
     price = (f'<span class="price">od {czk(v["min_h"])}</span>' if best else '<span class="price muted">bez aktuální nabídky</span>')
+    save = usual - v["min_h"] if best and usual and usual > v["min_h"] else 0
+    badge = f'<span class="deal-save">−{PS.whole_kc(save)}</span>' if save else ""
+    if save:
+        price += f'<span class="deal-usual">obvykle <s>{PS.whole_kc(usual)}</s></span>'
     unit = f'<span class="unit">{unit_txt(v)}</span>' if best and v.get("u_min") else ""
     n = len([o for o in v["offers"] if o["eligible"]])
     shops_txt = f'{n} obchod{"y" if 1 < n < 5 else "ů" if n >= 5 else ""}' if n else "nabídky zastaralé"
     if best and shops.get(best["shop"], {}).get("logo"):
         shops_txt = f'nejlevněji {shop_logo(shops[best["shop"]], "shop-logo sm")}' + (f' · {shops_txt}' if n > 1 else "")
-    return (f'<li class="card" data-price-at="{esc(best["at"] if best else "")}"><a href="/produkt/{esc(v["slug"])}/" class="card-a">{img_tag(v, eager=pos == 0, lazy=pos is None or pos >= 6)}'
+    return (f'<li class="card{" card-deal" if save else ""}" data-price-at="{esc(best["at"] if best else "")}"><a href="/produkt/{esc(v["slug"])}/" class="card-a">{badge}{img_tag(v, eager=pos == 0, lazy=pos is None or pos >= 6)}'
             f'<span class="ttl">{esc(v["title"])}</span></a>'
             f'<span class="meta">{price}{unit}<span class="shops">{shops_txt}</span></span>'
             f'<a class="card-offers" href="/produkt/{esc(v["slug"])}/#nabidky" aria-label="Zobrazit nabídky: {esc(v["title"])}">Zobrazit nabídky {icon("arrow-right")}</a>'
@@ -264,12 +270,53 @@ def history_svg(h):
             f'<figcaption>Nejnižší cena, kterou jsme zaznamenali: {czk(lo)} · nejvyšší {czk(hi)} · {len(pts)} denních záznamů od {cz_date(h[0][0])}.</figcaption></figure>')
 
 
+def deal_box(st, hist, today):
+    """'Má smysl čekat?' under the price chart: a verdict from our own daily minimum (zv/pricestats.py). Visible text only."""
+    if not st or not st["verdict"]:
+        return ""
+    cur, usual = st["current"], st["usual"]
+    diff = abs(cur - usual)
+    kc = PS.whole_kc
+    if st["verdict"] == "kup":
+        head, cls = "Nemá, kupte teď.", "deal-kup"
+        detail = (f'Dnes je o {kc(diff)} levněji než obvykle (obvykle {kc(usual)}).' if cur < 0.98 * usual and diff >= 1000
+                  else f'Obvykle stojí {kc(usual)}.')
+    elif st["verdict"] == "pockej":
+        head, cls, detail = "Spíš počkejte.", "deal-pockej", f'Obvykle stojí {kc(usual)}, dnes o {kc(diff)} víc.'
+    else:
+        head, cls, detail = "Cena je teď běžná.", "deal-bezne", f'Obvykle stojí kolem {kc(usual)}, výrazně levněji teď není.'
+    n, k, m = st["window"], st["known"], st["cheaper"]
+    flat = st["high"] <= st["low"]
+    if flat:
+        low = f'Za posledních {n} {PS.days_word(n)} se cena neměnila.'
+    elif st["low_day"] >= today or cur <= st["low"]:
+        low = f'Dnešní cena je nejnižší za posledních {n} {PS.days_word(n)}.'
+    else:
+        low = f'Nejlevněji bylo {cz_date(st["low_day"])} za {czk(st["low"])}.'
+    track = f'Cenu sledujeme {k} {PS.days_word(k)}'
+    if not flat:
+        track += (f', za posledních {n} {PS.days_word(n)} byla levnější {m} {PS.days_word(m)}' if st["verdict"] == "pockej"
+                  else f', za posledních {n} {PS.days_word(n)} byla stejně nízká nebo nižší {m} {PS.days_word(m)}')
+    rows = PS.changes(hist, today, usual, cur)
+    table = ""
+    if len(rows) > 1:
+        def when(a, b):
+            return cz_date(a) if a == b else f'{cz_date(a)} až {cz_date(b)}'
+        table = ('<details class="deal-changes"><summary>Jak se cena měnila</summary><table><thead><tr><th scope="col">Kdy</th>'
+                 '<th scope="col">Nejnižší cena</th></tr></thead><tbody>'
+                 + "".join(f'<tr><td>{when(a, b)}</td><td class="num">{czk(p)}</td></tr>' for a, b, p in rows)
+                 + '</tbody></table></details>')
+    return (f'<div class="deal-box {cls}"><p class="deal-q">Má smysl čekat?</p><p class="deal-v">{head}</p><p class="deal-d">{detail}</p>'
+            f'<p class="deal-l"><b>{low}</b> {track}.</p>{table}'
+            '<p class="deal-n">Nejnižší cena ze sledovaných e-shopů podle naší historie. Platí cena v košíku obchodu.</p></div>')
+
+
 def comparable(v):
     """Indexable product: a current offer in at least two shops (the comparison is the page's reason to exist)."""
     return bool(v.get("fresh")) and len({o["shop"] for o in v.get("offers", []) if o.get("eligible")}) >= 2
 
 
-def product_page(site, v, shops, limits, features, by_slug, built_iso, species_live=None, category_paths=None, brand_path=None, *, listed=True):
+def product_page(site, v, shops, limits, features, by_slug, built_iso, species_live=None, category_paths=None, brand_path=None, *, listed=True, deal=None, today=None):
     elig = sorted((o for o in v["offers"] if o["eligible"]), key=lambda o: (o["p"], o["shop"]))
     best = elig[0] if elig else None
     rows = []
@@ -332,7 +379,8 @@ def product_page(site, v, shops, limits, features, by_slug, built_iso, species_l
     hist = ""
     if features.get("price_history_chart"):
         if len(v["history"]) >= limits["history_min_points"]:
-            hist = '<section><h2>Vývoj ceny</h2>' + history_svg(v["history"]) + '</section>'
+            box = deal_box(deal, v["history"], today) if features.get("deal_box") and deal and today else ""
+            hist = '<section class="price-history"><h2>Vývoj ceny</h2>' + history_svg(v["history"]) + box + '</section>'
         else:
             hist = (f'<section><h2>Vývoj ceny</h2><p class="muted">Ceny zaznamenáváme od {cz_date(v["first_seen"])}. Graf ukážeme, až budeme mít aspoň '
                     f'{limits["history_min_points"]} denních záznamů; minulost nedopočítáváme.</p></section>')
@@ -722,6 +770,15 @@ def main():
         sys.exit("no product with a fresh offer - refusing to publish a site that would only show stale prices")
     by_slug = {v["slug"]: v for v in variants}
     built = datetime.now(timezone.utc)
+    # "Má smysl čekat?" / "Dnes se vyplatí": verdicts from our own daily minimum (visible text only, never JSON-LD)
+    today = state.get("built") or built.strftime("%Y-%m-%d")
+    deals = {}
+    if features.get("deal_box"):
+        for v in variants:
+            if v["fresh"] and v["min_h"]:
+                st = PS.price_stat(today, v["min_h"], v["history"])
+                if st:
+                    deals[v["slug"]] = st
     built_iso = built.strftime("%Y-%m-%dT%H:%M:%SZ")
     asset_v = hashlib.sha256(b''.join(p.name.encode() + b'\0' + p.read_bytes()
                                     for p in sorted((APP / "static/assets").glob("*")) if p.is_file())).hexdigest()[:12]
@@ -822,7 +879,7 @@ def main():
             if old and old[0] == SEO.signature(v["title"], v["img"], offers):
                 migrated[path] = [sig, old[1]]
         out.page(path, product_page(site, v, shops, limits, features, by_slug, built_iso, species_live, lists, brand,
-                                    listed=v["slug"] in listed_slugs),
+                                    listed=v["slug"] in listed_slugs, deal=deals.get(v["slug"]), today=today),
                  index=index, sig=sig)
 
     # Capped-out products join the category and subcategory filters (not the hubs: they would repeat every row).
@@ -1008,6 +1065,17 @@ def main():
                      f'<h2>Porovnejte, kde nakoupit</h2><p>Stejná varianta produktu v nabídce několika obchodů.</p></div>'
                      f'<a class="text-link" href="#druhy">Prohlédnout kategorie {icon("arrow-right")}</a></div>'
                      f'<ul class="grid home-product-grid">{"".join(card(v, shops) for v in multi)}</ul></section>') if multi else ''
+    deal_home, NBSP = "", "\u00a0"
+    if features.get("deal_box"):
+        in_stock = [v for v in variants if v["fresh"] and v["img"]]
+        good, picks = PS.home_picks([(deals[v["slug"]], v) for v in in_stock if v["slug"] in deals])
+        if picks:
+            deal_home = (f'<section class="home-section home-deals" aria-labelledby="h-deals"><div class="section-heading"><div><p class="eyebrow">Podle naší historie cen</p>'
+                         f'<h2 id="h-deals">Dnes se vyplatí</h2></div></div>'
+                         f'<p class="deal-strip">Dnes je levněji než obvykle <b>{len(good)}</b> {"produkty" if len(good) < 5 else "produktů"} '
+                         f'z {f"{len(in_stock):,}".replace(",", NBSP)} skladem. '
+                         f'U ostatních je cena běžná, nebo vyšší než obvykle. <small>Ceny z {cz_date(today)}.</small></p>'
+                         f'<ul class="grid home-product-grid">{"".join(card(v, shops, usual=st["usual"]) for st, v in picks)}</ul></section>')
     home = (
         '<section class="hero"><div class="hero-copy"><p class="eyebrow">Pro ně to pravé. Pro vás přehledně.</p>'
         '<h1>Srovnání cen<br><span>chovatelských potřeb</span></h1>'
@@ -1025,7 +1093,7 @@ def main():
         f'<li>{icon("bag")}<div><b>České obchody na jednom místě</b><span>Zapojené e-shopy: {n_shops}. Ceny s datem načtení.</span></div></li>'
         f'<li>{icon("calculator")}<div><b>Malé balení, nebo velký pytel?</b><span>Porovnejte cenu za kg i náklady na krmení.</span></div></li>'
         f'<li>{icon("shield")}<div><b>Výběr, kterému rozumíte</b><span>Pořadí cenových nabídek neovlivňuje provize.</span></div></li></ul>'
-        f'{logo_strip}{home_products}'
+        f'{logo_strip}{deal_home}{home_products}'
         '<section class="home-section"><div class="section-heading"><div><p class="eyebrow">O něco méně starostí</p>'
         '<h2>Co právě potřebujete vyřešit?</h2></div></div><ul class="journey-grid">'
         f'<li><a class="journey-card" href="/vybava/"><span class="journey-icon">{icon("paw")}</span><h3>Doma bude nový mazlíček</h3>'

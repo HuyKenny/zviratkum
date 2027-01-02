@@ -699,3 +699,13 @@ html.js .purchase-dock{display:none}
 .brand-chips a:hover,.brand-chips a:focus-visible{border-color:var(--pine)}
 @media (max-width:700px){.brand-chips{display:none}}
 .extra-tail{margin-top:44px}.extra-tail .section-heading{margin-bottom:6px}
+.deal-strip{margin:0 0 14px;color:var(--muted)}.deal-strip b{color:var(--carrot-2);font-size:1.05em}.deal-strip small{white-space:nowrap}
+.card-a{position:relative}.deal-save{position:absolute;top:6px;left:6px;z-index:1;background:var(--carrot);color:#fff;font-weight:700;font-size:.78rem;padding:3px 8px;border-radius:999px}
+.deal-usual{width:100%;color:var(--muted);font-size:.75rem}.deal-usual s{text-decoration-thickness:1px}
+.deal-box{margin:14px 0 0;padding:14px 16px;border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:var(--r);background:var(--card)}
+.deal-box p{margin:0 0 6px}.deal-box .deal-q{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.deal-box .deal-v{font:700 1.2rem ZvDisplay,sans-serif}.deal-box .deal-l{font-size:.92rem}.deal-box .deal-n{font-size:.78rem;color:var(--muted);margin:8px 0 0}
+.deal-kup{border-left-color:var(--pine);background:var(--moss)}.deal-kup .deal-v{color:var(--pine)}
+.deal-pockej{border-left-color:var(--carrot)}.deal-pockej .deal-v{color:var(--carrot-2)}
+.deal-changes summary{cursor:pointer;color:var(--pine);font-weight:600;font-size:.9rem;min-height:32px;display:flex;align-items:center}
+.deal-changes table{border-collapse:collapse;font-size:.88rem;margin:4px 0}.deal-changes th,.deal-changes td{padding:3px 14px 3px 0;text-align:left;border-bottom:1px solid var(--line)}.deal-changes .num{text-align:right}
